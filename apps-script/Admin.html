@@ -1935,8 +1935,11 @@ function pintarDet(box,c){box.textContent='';var t=el_('div','rm-res');function 
   box.appendChild(t)}
 function ocupHoras(f){var o={};(JOR.reservas||[]).forEach(function(r){if(r.fecha!==f||r.estado==='Anulada'||(RM&&RM.codigo&&r.codigo===RM.codigo))return;var a=parseInt(r.inicio,10),b=a+Number(r.horas);for(var h=a;h<b;h++)o[h]=r.banda});
   (JOR.bloqueos||[]).forEach(function(b){if(b.fecha!==f)return;var a=b.desde===''?0:Number(b.desde),z=b.hasta===''?24:Number(b.hasta);for(var h=a;h<z;h++)o[h]='Bloqueo'});return o}
+/* huella de lo que fija el precio: si cambia al editar, el total se recalcula con las tarifas */
+function pk_(m){return JSON.stringify([m.servicio,m.fecha,m.inicio,m.horas,(m.equipos||[]).length,!!m.video,!!m.raw])}
 function abrirRM(pre){
   pre=pre||{};RM={codigo:pre.codigo||'',paso:pre.codigo?2:1,servicio:pre.servicio||'',fecha:pre.fecha||'',inicio:pre.inicio===undefined?null:pre.inicio,horas:pre.horas||1,mes:(pre.fecha||JOR.hoy||'').slice(0,7),banda:pre.banda||'',nombre:pre.nombre||'',telefono:pre.telefono||'',correo:pre.correo||'',estado:pre.estado||'Reservado (con abono)',total:pre.total===undefined?'':pre.total,extras:pre.extras||0,equipos:(pre.equipos||[]),video:!!pre.video,raw:!!pre.raw,comentario:'',pago:'completo',medio:'Transferencia'};
+  RM.orig=pre.codigo?pk_(RM):null;
   if(pre.banda)RM.paso=1;pintarRM();
 }
 function pintarRM(){
@@ -2000,8 +2003,8 @@ function pintarRM(){
   f.appendChild(acc);d.appendChild(f);
 }
 function guardarRM(forzar){
-  var p={servicio:RM.servicio,fecha:RM.fecha,inicio:RM.inicio,horas:RM.horas,banda:RM.banda,nombre:RM.nombre,telefono:RM.telefono,correo:RM.correo,estado:RM.estado,total:RM.total,pago:RM.codigo?'':RM.pago,abono:RM.codigo?'':RM.abono,medio:RM.medio,extras:RM.extras,equipos:RM.equipos,video:RM.video,raw:RM.raw,comentario:RM.comentario,forzar:!!forzar,codigoEditar:RM.codigo||''};
-  RUN.withSuccessHandler(function(r){$('jdet').hidden=true;aviso('Reserva '+r.codigo+(RM.codigo?' actualizada':' guardada')+(r.desplazadas&&r.desplazadas.length?' · Se liberó el horario de una reserva sin abono: '+r.desplazadas.join(', ')+'. Avísales por WhatsApp.':''));jsel=RM.fecha;jmes=RM.fecha.slice(0,7);cargarJor()}).withFailureHandler(function(e){
+  var p={servicio:RM.servicio,fecha:RM.fecha,inicio:RM.inicio,horas:RM.horas,banda:RM.banda,nombre:RM.nombre,telefono:RM.telefono,correo:RM.correo,estado:RM.estado,total:(RM.codigo&&RM.orig&&pk_(RM)!==RM.orig)?'':RM.total,pago:RM.codigo?'':RM.pago,abono:RM.codigo?'':RM.abono,medio:RM.medio,extras:RM.extras,equipos:RM.equipos,video:RM.video,raw:RM.raw,comentario:RM.comentario,forzar:!!forzar,codigoEditar:RM.codigo||''};
+  RUN.withSuccessHandler(function(r){$('jdet').hidden=true;aviso('Reserva '+r.codigo+(RM.codigo?' actualizada':' guardada')+(RM.codigo&&r.total!==undefined?' · total '+clp(r.total):'')+(r.desplazadas&&r.desplazadas.length?' · Se liberó el horario de una reserva sin abono: '+r.desplazadas.join(', ')+'. Avísales por WhatsApp.':''));jsel=RM.fecha;jmes=RM.fecha.slice(0,7);cargarJor()}).withFailureHandler(function(e){
     var m=e.message||'Error';if(/CHOQUE/.test(m)){if(confirm(m.replace(/^.*CHOQUE:\s*/,'')+'\n\n¿Guardar igual?'))guardarRM(true)}else aviso(m)}).adminReservaManual(p);
 }
 /* ---------- Ficha manual de cliente ---------- */

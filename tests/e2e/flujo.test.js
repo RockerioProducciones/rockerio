@@ -4,7 +4,7 @@ const assert = require('assert');
 const { crear } = require('./gas-sim');
 const g = crear(), C = g.ctx, R = C.Reglas;
 let ok = 0, fallas = 0; const nombres = [];
-function t(n, f) { try { f(); ok++; console.log('  ok  ' + n); } catch (e) { fallas++; console.error('FALLA ' + n + '\n      ' + String(e.stack).split('\n').slice(0,4).join(' | ')); process.exitCode = 1; } }
+function t(n, f) { try { f(); ok++; console.log('  ok  ' + n); } catch (e) { fallas++; console.error('FALLA ' + n + '\n      ' + String(e.stack).split('\n').slice(0,6).join(' | ')); process.exitCode = 1; } }
 const sumar = (iso, n) => R.sumarDias(iso, n);
 const hoy = C.ahoraChile_().fecha, manana = sumar(hoy, 1);
 // primer día con atención en línea a partir de hoy+3 que no sea jueves (para que 17–22 y 9–14 sean predecibles)
@@ -584,10 +584,13 @@ t('Rockerío en vivo en la web pública: solo con la opción activa, bloque fijo
   const dow = (f) => new Date(f + 'T12:00:00Z').getUTCDay();
   let vie = sumar(hoy, 14); while (dow(vie) !== 5) vie = sumar(vie, 1);
   let lun = sumar(hoy, 14); while (dow(lun) !== 1) lun = sumar(lun, 1);
+  // según el día en que se corra, otras pruebas pueden haber ocupado ese viernes: se deja libre
+  g.admin('adminJornadas').reservas.filter((q) => q.fecha === vie).forEach((q) => g.admin('adminEliminarReserva', q.codigo));
+  g.admin('adminJornadas').bloqueos.filter((q) => q.fecha === vie).sort((a, b) => b.fila - a.fila).forEach((q) => g.admin('adminDesbloquear', q.fila));
   const pedir = (fecha, tel) => g.post(sol({ servicio: 'vivo', fecha, inicio: 3, horas: 1, extras: 4, video: true, banda: 'Show Web', telefono: tel }));
   assert.strictEqual(pedir(vie, '56977770001').ok, false, 'apagado: no se puede reservar');
   assert.strictEqual(g.get({ accion: 'agenda', dias: 22 }).dias[vie].vivo, undefined, 'apagado: la agenda no lo menciona');
-  g.admin('adminGuardarAjustes', { verVivo: 'SI' });
+  g.admin('adminGuardarAjustes', { verVivo: 'SI', usarCalendario: 'NO' }); // la hoja manda: así no pesan eventos sueltos de otras pruebas
   assert.strictEqual(g.get({ accion: 'agenda', dias: 22 }).dias[vie].vivo, true);
   assert.strictEqual(g.get({ accion: 'agenda', dias: 22 }).dias[lun].vivo, false, 'lunes no es día de shows');
   assert.strictEqual(pedir(lun, '56977770002').ok, false);
@@ -597,6 +600,18 @@ t('Rockerío en vivo en la web pública: solo con la opción activa, bloque fijo
   assert.strictEqual(g.get({ accion: 'agenda', dias: 22 }).dias[vie].vivo, false, 'ya ocupado');
   assert.strictEqual(pedir(vie, '56977770004').ok, false, 'no se puede reservar dos veces el mismo bloque');
   g.admin('adminGuardarAjustes', { verVivo: 'NO' });
+});
+t('editar una reserva sin total fijo recalcula el precio al cambiar horas o servicio', () => {
+  let f, k0 = 10; do { f = habLibre(17, 4, k0++); } while (new Date(f + 'T12:00:00Z').getUTCDay() === 5);
+  const base = { fecha: f, inicio: 17, banda: 'Edita Precio', nombre: 'Ed', telefono: '+56 9 5555 7001', estado: 'Reservado (con abono)' };
+  const a = g.admin('adminReservaManual', Object.assign({ servicio: 'ensayo', horas: 3 }, base));
+  const r3 = C.Reglas.calcularPrecio(C.getCfg_(), { servicio: 'ensayo', fecha: f, inicio: 17, horas: 3, extras: 0, video: false, raw: false }).total;
+  const r2 = C.Reglas.calcularPrecio(C.getCfg_(), { servicio: 'ensayo', fecha: f, inicio: 17, horas: 2, extras: 0, video: false, raw: false }).total;
+  const e2 = C.Reglas.calcularPrecio(C.getCfg_(), { servicio: 'grabacion', fecha: f, inicio: 17, horas: 2, extras: 0, video: false, raw: false }).total;
+  assert.strictEqual(a.total, r3); assert.ok(r2 < r3 && e2 !== r2);
+  const b = g.admin('adminReservaManual', Object.assign({ servicio: 'ensayo', horas: 2, codigoEditar: a.codigo, total: '' }, base)); assert.strictEqual(b.total, r2, '3 h → 2 h');
+  const c = g.admin('adminReservaManual', Object.assign({ servicio: 'grabacion', horas: 2, codigoEditar: a.codigo, total: '' }, base)); assert.strictEqual(c.total, e2, 'sala → estudio');
+  g.admin('adminEliminarReserva', a.codigo);
 });
 t('sin Google Calendar: la reserva se guarda, ocupa el horario y no crea eventos', () => {
   g.admin('adminGuardarAjustes', { usarCalendario: 'NO' });
