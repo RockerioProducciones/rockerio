@@ -17,6 +17,11 @@ const { sembrar } = require('./demo.js');
         await p.click('.area[data-p=' + k + ']'); await p.waitForTimeout(250);
         ok(await p.locator(sel).first().isVisible(), 'área ' + k + ' abre su contenido'); await p.screenshot({ path: 'a-' + k + '.png' });
       }
+      await p.click('.area[data-p=contenido]'); await p.waitForTimeout(300);
+      if (await p.locator('.sitio-card', { hasText: 'Ensayo grabado · subir sesión' }).count()) {
+        await p.locator('.sitio-card', { hasText: 'Ensayo grabado · subir sesión' }).click(); await p.waitForTimeout(500);
+        ok(await p.locator('#mzs').isVisible() && await p.locator('#mzs').isChecked() && await p.locator('#mzt').isVisible(), 'atajo «Ensayo grabado · subir sesión»: abre el mezclador con la casilla de ensayo marcada');
+      } else ok(false, 'falta el atajo de ensayo grabado');
       await p.click('.area[data-p=tienda]'); await p.waitForTimeout(300);
       ok(await p.locator('#sec-musica .vt-cols .vt-der input[type=date]').isVisible() && await p.locator('#sec-musica .vt-der .vt-nota').isVisible(), 'tienda: comentario y fecha de la venta junto al carro');
       await p.fill('#sec-musica .vt-der input[type=date]', '2026-11-01'); ok(/pasado/i.test(await p.locator('#sec-musica .vt-avif').innerText()), 'tienda: avisa que la venta queda en el pasado');
