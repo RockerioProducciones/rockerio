@@ -110,7 +110,23 @@ function enviarRecordatorios() {
 }
 
 /** Datos que el portal necesita para armar los mensajes de WhatsApp (nunca incluye el token). */
+/** Una sola vez: pone los textos con emojis de música en los 4 mensajes más usados (los que tengan menos de 3 emojis). El texto anterior queda en la bitácora de cambios. */
+function migrarMensajesEmoji_() {
+  var pr = PropertiesService.getScriptProperties();
+  if (pr.getProperty('MSG_EMOJI_V1')) return;
+  pr.setProperty('MSG_EMOJI_V1', '1');
+  try {
+    var cfg = getCfg_(), d = Reglas.normalizarConfig({}), nuevos = {}, re = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu;
+    ['msgRecordatorio', 'msgConfirmacion', 'msgCobroAbono', 'msgGracias'].forEach(function (k) {
+      var n = (String(cfg[k] || '').match(re) || []).length;
+      if (n < 3) nuevos[k] = d[k];
+    });
+    if (Object.keys(nuevos).length) ponerConfig_(nuevos);
+  } catch (e) { console.error('migrarMensajesEmoji_: ' + e); pr.deleteProperty('MSG_EMOJI_V1'); }
+}
+
 function waDatos_() {
+  migrarMensajesEmoji_();
   var cfg = getCfg_();
   return { plantillas: { msgRecordatorio: cfg.msgRecordatorio, msgConfirmacion: cfg.msgConfirmacion, msgCobroAbono: cfg.msgCobroAbono, msgGracias: cfg.msgGracias, msgResena: cfg.msgResena, msgDescarga: cfg.msgDescarga, msgHonor: cfg.msgHonor, msgPlan: cfg.msgPlan },
     originales: (function () { var d = Reglas.normalizarConfig({}), o = {}; CLAVES_MENSAJES.forEach(function (k) { o[k] = d[k]; }); return o; })(),

@@ -395,6 +395,15 @@ t('datos de transferencia de la tienda: se guardan en privado, salen en el resum
   assert.ok(!/Jaime Prueba/.test(JSON.stringify(g.get({ accion: 'config' }))), 'no sale en la config pública');
   assert.throws(() => g.admin('adminGuardarTransfTienda', 'x'.repeat(700)), /largo/);
 });
+t('los mensajes de WhatsApp con pocos emojis se actualizan una sola vez a los textos con emojis de música', () => {
+  const emo = (k) => ((g.admin('adminResumen').wa.plantillas[k].match(/[\u{1F300}-\u{1FAFF}]/gu)) || []).length;
+  g.admin('adminGuardarMensajes', { msgRecordatorio: 'Hola {nombre}, te recordamos tu reserva.', msgGracias: 'Gracias 🎸🔥🎶🤘 (mío)' });
+  const P = C.PropertiesService.getScriptProperties(); P.deleteProperty('MSG_EMOJI_V1');
+  const w = g.admin('adminResumen').wa.plantillas;
+  assert.ok(emo('msgRecordatorio') >= 3, 'recordatorio con emojis'); assert.ok(/🎸🔥🎶🤘 \(mío\)/.test(w.msgGracias), 'el que ya tenía emojis no se toca');
+  g.admin('adminGuardarMensajes', { msgRecordatorio: 'texto propio sin emojis' });
+  assert.strictEqual(g.admin('adminResumen').wa.plantillas.msgRecordatorio, 'texto propio sin emojis', 'no se repite');
+});
 t('claves fijas de /proaudix y /agenda: se crean, entran, se cambian y no se repiten', () => {
   let r = g.admin('adminGuardarClaveEnlace', 'proaudix', 'Gaby-Jaime26');
   assert.ok(r.socios.some((x) => x.rol === 'proaudix'));
