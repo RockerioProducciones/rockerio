@@ -13,3 +13,5 @@
 .colab-aviso{margin-top:1.2rem}
 .colab-aviso h3{margin:0 0 .3rem;font-size:1rem}
 .colab-aviso p{margin:0;font-size:.85rem;line-height:1.5;opacity:.85}
+
+.colab-aviso ul{margin:.6rem 0 0;padding-left:1.1rem;font-size:.85rem;line-height:1.5;opacity:.85}.colab-aviso li{margin:.3rem 0}.colab-aviso b{color:var(--oro,#f5c542)}.colab-nota{margin:.4rem 0 .8rem;font-size:.85rem;opacity:.8}
