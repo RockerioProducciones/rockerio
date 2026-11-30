@@ -424,7 +424,7 @@ section.tab-off{display:none!important}
 <table><tbody id="cml"></tbody></table></section>
 <section id="sec-wa"><h2>Mensajes de WhatsApp</h2>
 <p style="color:#b5afa6;margin:0 0 .5em">Textos de los mensajes. En la tarjeta de cada cliente y en el detalle de cada reserva hay un botón por mensaje: abre WhatsApp con el texto ya escrito (un toque, gratis). Variables: {nombre} {banda} {servicio} {fecha} {hora} {fin} {codigo} {total} {abono} {saldo} {direccion} {negocio} {sitio} {horasAnulacion} {enlaceDescarga} {enlaceResena} {enlaceHonor}. Vacío = vuelve al texto original.</p>
-<div id="wam"></div><div style="margin-top:6px"><button id="wag">Guardar mensajes</button></div>
+<div id="wam"></div><div style="margin-top:6px"><button id="wag">Guardar mensajes</button> <button id="wasug" class="sec" type="button">🎸 Cargar textos sugeridos con emojis</button></div><div class="mut" style="font-size:.8rem;margin-top:4px">Los sugeridos se cargan en las cajas; no se guardan hasta que pulses «Guardar mensajes».</div>
 <h3 style="margin:1em 0 .2em;font-size:15px">Recordatorios de mañana</h3><div id="wamanana"></div><p id="sinwa" style="color:#b5afa6"></p>
 <h3 style="margin:1em 0 .2em;font-size:15px">Envío automático (opcional)</h3>
 <p style="color:#b5afa6;margin:0 0 .5em">Envía solo el recordatorio del día anterior (18:00) a reservas confirmadas. Requiere WhatsApp Business Platform de Meta: número registrado, plantilla aprobada y token. Meta puede cobrar por conversación; fuera de la ventana de 24 h solo se permiten plantillas aprobadas. Cuerpo sugerido de la plantilla: «Hola {{1}}, te recordamos tu reserva de {{2}} el {{3}} de {{4}} a {{5}}. ¡Te esperamos!». Activa el envío y completa ID del número y nombre de plantilla en <b>Configuración &gt; WhatsApp</b>.</p>
@@ -547,6 +547,9 @@ var WA=null;
 /* Teléfono listo para WhatsApp: acomoda números chilenos mal escritos (+569 9 1234 5678, 9 1234 5678…) aunque estén así guardados. */
 function telWa(t){var d=String(t==null?'':t).replace(/\D/g,'').replace(/^00/,'');return(d.length>=8&&/^(?:569|56|9|0)*$/.test(d.slice(0,-8)))?'569'+d.slice(-8):d}
 function waTexto(t,r){var v=waVars(r,WA);return WA.plantillas[t].replace(/\{(\w+)\}/g,function(m,k){return v[k]!==undefined?v[k]:m})}
+/* Copia el mensaje por si WhatsApp de escritorio no muestra bien los emojis al abrir el enlace */
+function waCopiar(t){var ok=function(){aviso('Mensaje copiado. Si en WhatsApp ves ◆ en vez de emojis, bórralo y pega con ⌘V (Ctrl+V).')};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}else throw 0}catch(e){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);ok()}catch(e2){}}}
 function waUrl(t,r){return 'https://wa.me/'+telWa(r.telefono)+'?text='+encodeURIComponent(waTexto(t,r))}
 var WATIPOS=[['msgRecordatorio','Recordatorio de reserva'],['msgConfirmacion','Reserva confirmada'],['msgCobroAbono','Cobro de abono'],['msgDescarga','Enlace de descarga del material'],['msgResena','Pedir reseña'],['msgHonor','Invitación al Cuadro de Honor'],['msgPlan','Plan mensual confirmado'],['msgGracias','Gracias por venir']];
 var WABTN={msgRecordatorio:'⏰ Recordatorio',msgConfirmacion:'✅ Confirmada',msgCobroAbono:'💳 Cobrar abono',msgDescarga:'📥 Material',msgResena:'⭐ Reseña',msgHonor:'🏆 Honor',msgPlan:'✅ Plan',msgGracias:'🙏 Gracias'};
@@ -555,7 +558,7 @@ function planDe(r){var c=String(r&&r.plan||'');return c?((ultimo&&ultimo.planes)
 function fechasPlan(p){return(p.sesiones||[]).filter(function(x){return x.estado!=='Anulada'}).map(function(x,i){var q=String(x.fecha).slice(0,10).split('-'),dt=new Date(Date.UTC(+q[0],+q[1]-1,+q[2]));return(i+1)+') '+DS_[dt.getUTCDay()].replace(/^./,function(c){return c.toUpperCase()})+' '+q[2]+'/'+q[1]+'/'+q[0]+', de '+x.inicio+' a '+x.fin}).join('\n')}
 function waVars(r,W){var base=(W.sitio||'').replace(/\/+$/,'');var pl=planDe(r);return {plan:pl?String(pl.plan||'plan mensual').toLowerCase():'plan mensual',fechas:pl?fechasPlan(pl):(r.fechaTxt||''),nombre:r.contacto||'',banda:r.banda||'',servicio:r.servicio||'',fecha:r.fechaTxt||'',hora:r.inicio||'',fin:r.fin||'',codigo:r.codigo||'',total:r.total!==undefined?clp(r.total):'',abono:r.abono!==undefined?clp(r.abono):'',saldo:r.saldo!==undefined?clp(r.saldo):'',direccion:W.direccion,negocio:W.negocio,sitio:W.sitio||'https://rockerioproducciones.cl',horasAnulacion:W.horasAnulacion,enlaceDescarga:r.enlace||'',enlaceResena:base?base+'/'+(r.codigo&&/^[A-Za-z0-9-]{3,20}$/.test(String(r.codigo))?'?resena='+encodeURIComponent(r.codigo):'')+'#opiniones':'',enlaceHonor:base?base+'/#bandas':''}}
 function waBotones(r,tipos){var W=(JOR&&JOR.wa)||WA,box=document.createElement('div');box.className='fila wa-btns';(tipos||WATIPOS.map(function(x){return x[0]}).filter(function(k){return k!=='msgPlan'||planDe(r)})).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='sec';b.textContent=WABTN[k];
-  b.onclick=function(){var v=waVars(r,W);if(k==='msgDescarga'&&!v.enlaceDescarga){aviso('Esta banda aún no tiene enlace de material: agrégalo en su ficha de cliente.');return}if(/^MAN-/.test(String(r.telefono))||!r.telefono){aviso('Este cliente no tiene WhatsApp registrado.');return}var t=W.plantillas[k].replace(/\{(\w+)\}/g,function(m,x){return v[x]!==undefined?v[x]:m});window.open('https://wa.me/'+telWa(r.telefono)+'?text='+encodeURIComponent(t),'_blank','noopener')};box.appendChild(b)});return box}
+  b.onclick=function(){var v=waVars(r,W);if(k==='msgDescarga'&&!v.enlaceDescarga){aviso('Esta banda aún no tiene enlace de material: agrégalo en su ficha de cliente.');return}if(/^MAN-/.test(String(r.telefono))||!r.telefono){aviso('Este cliente no tiene WhatsApp registrado.');return}var t=W.plantillas[k].replace(/\{(\w+)\}/g,function(m,x){return v[x]!==undefined?v[x]:m});waCopiar(t);window.open('https://wa.me/'+telWa(r.telefono)+'?text='+encodeURIComponent(t),'_blank','noopener')};box.appendChild(b)});return box}
 function pintar(d){
   if(d.mensaje)aviso(d.mensaje);
   pintarExtra(d);
@@ -664,10 +667,11 @@ function pintarWA(d){
   var m=new Date(d.hoy+'T12:00:00');m.setDate(m.getDate()+1);var man=m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0')+'-'+String(m.getDate()).padStart(2,'0');
   var c=$('wamanana');c.textContent='';var lista=(d.reservas||[]).filter(function(r){return r.fecha===man&&r.estado==='Reservado (con abono)'});
   $('sinwa').textContent=lista.length?'':'No hay reservas confirmadas para mañana.';
-  lista.forEach(function(r){var f=document.createElement('div');f.className='fila';f.style.margin='4px 0';f.appendChild(par(r.inicio+'–'+r.fin+' · '+r.banda+' · '+r.contacto));var a=document.createElement('a');a.textContent='Enviar recordatorio';a.href=waUrl('msgRecordatorio',r);a.target='_blank';a.rel='noopener';a.style.cssText='color:var(--oro);margin-left:8px';f.appendChild(a);c.appendChild(f)});
+  lista.forEach(function(r){var f=document.createElement('div');f.className='fila';f.style.margin='4px 0';f.appendChild(par(r.inicio+'–'+r.fin+' · '+r.banda+' · '+r.contacto));var a=document.createElement('a');a.textContent='Enviar recordatorio';a.href=waUrl('msgRecordatorio',r);a.onclick=function(){waCopiar(waTexto('msgRecordatorio',r))};a.target='_blank';a.rel='noopener';a.style.cssText='color:var(--oro);margin-left:8px';f.appendChild(a);c.appendChild(f)});
   $('watest').textContent=d.wa.tieneToken?'Token guardado'+(d.wa.auto?' · envío automático ACTIVADO':' · envío automático apagado'):'Sin token';
 }
 $('wag').onclick=function(){var o={};[].forEach.call(document.querySelectorAll('#wam [data-msg]'),function(a){o[a.getAttribute('data-msg')]=a.value});ejecutar('adminGuardarMensajes',o)};
+$('wasug').onclick=function(){var o=(ultimo&&ultimo.wa&&ultimo.wa.originales)||{};[].forEach.call(document.querySelectorAll('#wam [data-msg]'),function(a){var k=a.getAttribute('data-msg');if(o[k])a.value=o[k]});aviso('Textos sugeridos cargados: revísalos y pulsa «Guardar mensajes».')};
 $('watg').onclick=function(){ejecutar('adminGuardarWaToken',$('wat').value);$('wat').value=''};
 $('watb').onclick=function(){confirmarSN('¿Borrar el token guardado?',function(){ejecutar('adminGuardarWaToken','')},'Sí, borrar')};
 $('wap').onclick=function(){aviso('Enviando prueba…');ejecutar('adminProbarWhatsApp',$('wan').value)};
@@ -1699,7 +1703,7 @@ function textoConsumosWa(r,cons,pend,transf){
 function enviarConsumosWa(r,cons,pend){
   var tr=(ultimo&&ultimo.transfTienda)||'';
   if(pend>0&&!tr){aviso('Primero guarda los datos de transferencia (botón «Datos de transferencia»).');formTransfTienda(r);return}
-  window.open('https://wa.me/'+telWa(r.telefono)+'?text='+encodeURIComponent(textoConsumosWa(r,cons,pend,tr)),'_blank')}
+  var tx=textoConsumosWa(r,cons,pend,tr);waCopiar(tx);window.open('https://wa.me/'+telWa(r.telefono)+'?text='+encodeURIComponent(tx),'_blank')}
 function formTransfTienda(r){
   var d=$('jdet');d.textContent='';d.hidden=false;cierraFuera(d);var f=el_('div','ficha-j');
   f.appendChild(el_('h3','','Datos de transferencia · tienda y líquidos'));f.appendChild(el_('div','sub','Se envían junto al detalle de consumos. Solo los ve el administrador; quedan aparte del balance de sala y estudio.'));

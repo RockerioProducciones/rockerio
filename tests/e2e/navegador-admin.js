@@ -68,6 +68,7 @@ const { sembrar } = require('./demo.js');
       // ---- Reservas y jornadas ----
       await p.click('.area[data-p=jornadas]'); await p.locator('#jtabs button[data-v=cal]').click(); if (await p.locator('.jnav button', { hasText: /^Mes$/ }).count()) await p.locator('.jnav button', { hasText: /^Mes$/ }).click(); await p.waitForSelector('.cuad .dia:not(.vacio)'); await p.waitForTimeout(300);
       ok(await p.locator('.area').first().getAttribute('data-p') === 'jornadas', 'Reservas y jornadas es la primera tarjeta');
+      if ((await p.locator('.cuad .ev:not(.bloq)').count()) < 2) { await p.locator('.jnav button', { hasText: /^›$/ }).click(); await p.waitForTimeout(300); } // a fin de mes las reservas de la demo caen en el mes siguiente
       ok(await p.locator('.cuad .ev:not(.bloq)').count() >= 2, 'el calendario muestra jornadas con banda y horario');
       { // arrastrar y soltar una reserva a otro día (escritorio)
         const J0 = g.admin('adminJornadas'); const hoyJ = J0.hoy;
@@ -101,6 +102,7 @@ const { sembrar } = require('./demo.js');
           }
         }
       }
+      if (!(await p.locator('.cuad .ev:not(.bloq)').count())) { await p.locator('.jnav button', { hasText: /^›$/ }).click(); await p.waitForTimeout(300); } // a fin de mes las reservas de la demo caen en el mes siguiente
       await p.screenshot({ path: 'j-calendario.png', fullPage: true });
       await p.locator('.cuad .ev:not(.bloq)').first().click(); await p.waitForSelector('.ficha-j');
       const ft = await p.locator('.ficha-j').innerText(); ok(/WhatsApp/.test(ft) && /Saldo/.test(ft) && /@/.test(ft), 'la ficha de la jornada muestra contacto, correo y montos');
