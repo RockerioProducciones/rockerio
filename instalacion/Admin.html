@@ -1416,7 +1416,7 @@ function pintarMenu(d){
     var n=a[3]?a[3](c):0;if(n){var i=document.createElement('i');i.textContent=n;i.title='Pendientes';b.appendChild(i)}
     b.onclick=function(){abrirArea(a[0])};m.appendChild(b)});
   var tot=0;AREAS.forEach(function(a){if(a[3])tot+=a[3](c)});var cn=$('campana-n');cn.textContent=tot;cn.hidden=!tot;$('campana').onclick=function(ev){ev.stopPropagation();campanaMenu(c)};
-  badgesJt();var v=$('ver-sitio');if(d.sitioUrl){v.href=d.sitioUrl;v.hidden=false}
+  badgesJt();var v=$('ver-sitio');if(d.sitioUrl){v.href=d.sitioUrl.replace(/\/+$/,'')+'/?sinconteo=1';v.hidden=false}
   if(!document.body.getAttribute('data-panel'))abrirArea('jornadas');
 }
 

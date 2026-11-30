@@ -5,15 +5,24 @@
   'use strict';
   try {
     var q = /[?&]sinconteo=([01])/.exec(location.search);
+    // La marca se guarda en dos lugares (almacenamiento y cookie de 1 año) y se renueva en cada visita: así Safari no la borra por inactividad.
+    var marcada = function () { var c = false; try { c = localStorage.getItem('rk_sinconteo') === '1'; } catch (e0) { c = false; } return c || /(?:^|; )rk_sinconteo=1/.test(document.cookie || ''); };
+    var poner1 = function () { try { localStorage.setItem('rk_sinconteo', '1'); } catch (e1) { /* sigue */ } try { document.cookie = 'rk_sinconteo=1; max-age=31536000; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e2) { /* sigue */ } };
+    var quitar1 = function () { try { localStorage.removeItem('rk_sinconteo'); } catch (e3) { /* sigue */ } try { document.cookie = 'rk_sinconteo=; max-age=0; path=/'; } catch (e4) { /* sigue */ } };
     if (q) {
-      if (q[1] === '1') localStorage.setItem('rk_sinconteo', '1'); else localStorage.removeItem('rk_sinconteo');
-      var av = document.createElement('div'); av.setAttribute('role', 'status');
-      av.textContent = q[1] === '1' ? '✔ Listo: este dispositivo ya no cuenta como visita.' : 'Este dispositivo vuelve a contarse como visita.';
-      av.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#111;color:#FCC631;border:1px solid #FCC631;border-radius:12px;padding:12px 16px;font:600 14px/1.3 system-ui,sans-serif;max-width:90vw;text-align:center';
-      var poner = function () { document.body.appendChild(av); setTimeout(function () { av.remove(); }, 6000); };
-      if (document.body) poner(); else document.addEventListener('DOMContentLoaded', poner);
+      var yaEstaba = marcada();
+      if (q[1] === '1') poner1(); else quitar1();
+      try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])sinconteo=[01]&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e5) { /* sigue */ }
+      if (q[1] === '0' || !yaEstaba) {
+        var av = document.createElement('div'); av.setAttribute('role', 'status');
+        av.textContent = q[1] === '1' ? '✔ Listo: este dispositivo ya no cuenta como visita.' : 'Este dispositivo vuelve a contarse como visita.';
+        av.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#111;color:#FCC631;border:1px solid #FCC631;border-radius:12px;padding:12px 16px;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';
+        var poner = function () { document.body.appendChild(av); setTimeout(function () { av.remove(); }, 6000); };
+        if (document.body) poner(); else document.addEventListener('DOMContentLoaded', poner);
+      }
     }
-    if (localStorage.getItem('rk_sinconteo') === '1' || navigator.webdriver || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    if (marcada()) { poner1(); return; }
+    if (navigator.webdriver || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
   } catch (e) { return; }
   var SEC = ['reservar', 'nosotros', 'ficha', 'planes', 'galeria', 'opiniones', 'proaudix', 'contacto', 'tienda', 'bandas', 'vivo', 'cotizar', 'reglamento'];
   function seccion() { var h = decodeURIComponent((location.hash || '').slice(1)); return SEC.indexOf(h) >= 0 ? h : 'inicio'; }
