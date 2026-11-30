@@ -1,0 +1,15 @@
+/* Colaboradores: tarjetas de músicos y profesionales recomendados */
+.colab-card{display:flex;flex-direction:column;gap:.6rem;text-align:left}
+.colab-cab{display:flex;gap:.8rem;align-items:center}
+.colab-foto{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--oro);background:#000;display:flex;align-items:center;justify-content:center;font:700 1.6rem Oswald,sans-serif;color:var(--oro)}
+.colab-card h3{margin:0;font-size:1.1rem}
+.colab-rol{display:inline-block;margin-top:.2rem;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--oro);border:1px solid color-mix(in srgb,var(--oro) 45%,transparent);border-radius:999px;padding:.15rem .6rem}
+.colab-card .colab-desc{margin:0;line-height:1.5}
+.colab-audios,.colab-contacto{display:flex;flex-wrap:wrap;gap:.4rem}
+.colab-audio{flex:1 1 100%}
+.colab-audio .et{font-size:.8rem;font-weight:700;margin:0 0 .25rem}
+.colab-audio audio{width:100%}
+.colab-audio iframe{width:100%;height:80px;border:0;border-radius:10px}
+.colab-aviso{margin-top:1.2rem}
+.colab-aviso h3{margin:0 0 .3rem;font-size:1rem}
+.colab-aviso p{margin:0;font-size:.85rem;line-height:1.5;opacity:.85}

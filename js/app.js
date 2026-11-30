@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var R = window.Reglas, API = (window.ROCKERIO && window.ROCKERIO.APPS_SCRIPT_URL) || '';
+  var PREVIA_COLAB = ((/[?&]previaColab=([\w]{10,40})/.exec(location.search)) || [])[1] || ''; // vista previa privada de «Colaboradores» (sección oculta al público)
   var $ = function (id) { return document.getElementById(id); };
   var cfg = R.normalizarConfig({}), ahora = R.ahoraChile(new Date());
   var conexion = false, enviando = false, agenda = null;
@@ -202,7 +203,7 @@
     if (cfg.proaudixWhatsapp) pl.unshift(['WhatsApp', 'https://wa.me/' + cfg.proaudixWhatsapp]);
     enlaces($('pa-links'), pl.concat(pares(cfg.proaudixEnlaces)));
     txt($('hero-t'), cfg.heroTitulo); txt($('hero-p'), cfg.heroTexto);
-    [['nosotros', 'verProduccion'], ['ficha', 'verFicha'], ['planes', 'verPlanes'], ['galeria', 'verGaleria'], ['opiniones', 'verEvaluaciones'], ['proaudix', 'verProaudix'], ['contacto', 'verContacto'], ['bandas', 'verHonor'], ['tienda', 'verTienda'], ['cotizar', 'verCotizar'], ['reglamento', 'verReglamento'], ['vivo', 'verVivo']].forEach(function (x) { if (!cfg[x[1]]) $(x[0]).hidden = true; else if (x[0] !== 'reglamento' && x[0] !== 'tienda' && x[0] !== 'galeria') $(x[0]).hidden = false; });
+    [['nosotros', 'verProduccion'], ['ficha', 'verFicha'], ['planes', 'verPlanes'], ['galeria', 'verGaleria'], ['opiniones', 'verEvaluaciones'], ['proaudix', 'verProaudix'], ['contacto', 'verContacto'], ['bandas', 'verHonor'], ['tienda', 'verTienda'], ['cotizar', 'verCotizar'], ['reglamento', 'verReglamento'], ['vivo', 'verVivo'], ['colaboradores', 'verColaboradores']].forEach(function (x) { if (!cfg[x[1]] && !(x[0] === 'colaboradores' && PREVIA_COLAB)) $(x[0]).hidden = true; else if (x[0] !== 'reglamento' && x[0] !== 'tienda' && x[0] !== 'galeria') $(x[0]).hidden = false; });
     if (!cfg.verHonor) $('bandas').hidden = true;
     if (cfg.verVivo && $('vivo-info')) { var vi = $('vivo-info'); vi.textContent = ''; [['📅 ' + cfg.vivoDias], ['🕖 ' + R.horaTxt(cfg.vivoDesde) + ' a ' + R.horaTxt(cfg.vivoHasta) + ' (' + (cfg.vivoHasta - cfg.vivoDesde) + ' horas)'], ['💵 ' + R.clp(cfg.vivoPrecio) + ' por presentación']].forEach(function (x) { vi.appendChild(el('span', 'chip', x[0])); }); [].forEach.call(document.querySelectorAll('#vivo .vv-h'), function (h) { var a = cfg.vivoDesde + Number(h.getAttribute('data-o')), n = Number(h.getAttribute('data-n')), b = Math.min(cfg.vivoHasta, a + n); h.textContent = R.horaTxt(a) + ' – ' + R.horaTxt(b); }); $('vivo-wsp').href = wspUrl('Hola, quiero consultar por una presentación en Rockerío en vivo.'); }
     pintarHoras(); refrescarAgenda(); if (fichaDatos) pintarFicha();
@@ -745,7 +746,7 @@
 
   window.RK = {
     pintarSesionFicha: function () { if (RK.mezclador && document.getElementById('ficha-mez') && window.RK.sesionesVivo) RK.mezclador(window.RK.sesionesVivo, 'ficha-mez', 'ficha-mez-vacio', { kick: 'Sesión en vivo · Prueba tú mismo', tit: 'Tu ensayo, pista por pista', sub: 'Un tramo de una sesión grabada aquí. Escucha cada instrumento solo o sin él, y alterna entre en bruto, mezcla y master.' }); },
-    visor: visor, cfg: function () { return cfg; }, micsCatalogo: function () { return dato('microfonos', 'data/microfonos.json').catch(function () { return []; }); }, wsp: wspUrl, el: el, pedir: pedir, api: API, calendario: calendario, bloques: bloques,
+    visor: visor, cfg: function () { return cfg; }, micsCatalogo: function () { return dato('microfonos', 'data/microfonos.json').catch(function () { return []; }); }, wsp: wspUrl, el: el, pedir: pedir, api: API, previaColab: PREVIA_COLAB, calendario: calendario, bloques: bloques,
     estado: function () { return S; }, traerAgenda: traerAgenda, mostrarPago: mostrarPago, conectado: function () { return conexion; }, ahora: function () { return ahora; }
   };
   window.RK.listo = new Promise(function (ok) { window.RK._listo = ok; });

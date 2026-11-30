@@ -19,6 +19,7 @@
     var f = document.createElement('iframe'); f.src = src; f.className = cls; f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
     f.setAttribute('referrerpolicy', 'no-referrer'); return f;
   }
+  RK.reproductor = reproductor;
   function muestra(item) {
     var d = el('div', 'muestra'); if (item.etiqueta) d.appendChild(el('div', 'et', item.etiqueta));
     var b = el('button', 'btn chico', '▶ Escuchar'); b.type = 'button';

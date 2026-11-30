@@ -64,7 +64,7 @@ var Reglas = (function () {
     presentacion: '',             // vacío = la sección Producción muestra un texto base
     // Textos de la portada y secciones visibles del sitio
     heroTitulo: 'Tu banda suena aquí', heroTexto: 'Sala de ensayo y estudio de grabación en Quinta Normal, Santiago.',
-    verProduccion: true, verFicha: true, verPlanes: true, verGaleria: true, verEvaluaciones: true, visitasActivo: true, verProaudix: true, verContacto: true, verTienda: true, verHonor: true, verCotizar: true, verReglamento: true, verVivo: false,
+    verProduccion: true, verFicha: true, verPlanes: true, verGaleria: true, verEvaluaciones: true, visitasActivo: true, verProaudix: true, verContacto: true, verTienda: true, verHonor: true, verCotizar: true, verReglamento: true, verVivo: false, verColaboradores: false,
     // Rockerío en vivo: presentaciones de bloque fijo (días y horario configurables) con cobro fijo
     vivoPrecio: 100000, vivoDias: 'Viernes y sábado', vivoDesde: 19, vivoHasta: 23,
     // Colores de los servicios en el calendario del portal
@@ -233,7 +233,7 @@ var Reglas = (function () {
     c.presentacion = aTexto(raw.presentacion, d.presentacion);
     ['sitioWeb', 'redInstagram', 'redFacebook', 'redYoutube', 'redTiktok', 'redSpotify', 'redYoutubeMusic', 'redTwitch', 'redLinktree', 'correoContacto', 'mapsUrl', 'enlacesExtra', 'proaudixWeb', 'proaudixInstagram', 'proaudixFacebook', 'proaudixYoutube', 'proaudixEnlaces'].forEach(function (k) { c[k] = aTexto(raw[k], d[k]); });
     c.heroTitulo = aTexto(raw.heroTitulo, d.heroTitulo) || d.heroTitulo; c.heroTexto = aTexto(raw.heroTexto, d.heroTexto) || d.heroTexto;
-    ['verProduccion', 'verFicha', 'verPlanes', 'verGaleria', 'verEvaluaciones', 'verProaudix', 'verContacto', 'verTienda', 'verHonor', 'verCotizar', 'verReglamento', 'verVivo'].forEach(function (k) { c[k] = aBool(raw[k], d[k]); });
+    ['verProduccion', 'verFicha', 'verPlanes', 'verGaleria', 'verEvaluaciones', 'verProaudix', 'verContacto', 'verTienda', 'verHonor', 'verCotizar', 'verReglamento', 'verVivo', 'verColaboradores'].forEach(function (k) { c[k] = aBool(raw[k], d[k]); });
     c.visitasActivo = aBool(raw.visitasActivo, d.visitasActivo);
     c.liberarSolo = aBool(raw.liberarSolo, d.liberarSolo);
     c.usarCalendario = aBool(raw.usarCalendario, d.usarCalendario);

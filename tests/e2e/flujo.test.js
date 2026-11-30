@@ -1203,5 +1203,18 @@ t('revisión nocturna: avisa si quedan pocos correos o hay muchos errores de gua
   for (let i = 0; i < 5; i++) g.admin('adminRegistrarError', 'adminGuardarCliente', 'prueba ' + i, 1, 'test');
   assert.strictEqual(C.vigilarLimites(), 1); assert.ok(g.estado.correos.some((c) => /revisión nocturna/.test(c.subject)));
 });
+t('colaboradores: oculto por defecto; se guarda, se valida y solo se ve con la vista previa o al activarlo', () => {
+  let r = g.get({ accion: 'colaboradores' }); assert.strictEqual(r.activo, false); assert.strictEqual(r.lista.length, 0);
+  assert.throws(() => g.admin('adminGuardarColaborador', { nombre: 'Ana', rol: '' }));
+  assert.throws(() => g.admin('adminGuardarColaborador', { nombre: 'Ana', rol: 'Locución', audios: [{ t: 'x', u: 'javascript:alert(1)' }] }));
+  const res = g.admin('adminGuardarColaborador', { nombre: 'Ana Pérez', rol: 'Locución', descripcion: 'Voz comercial', telefono: '+56 9 1234 5678', correo: 'ana@x.cl', audios: [{ t: 'Demo', u: 'https://drive.google.com/file/d/abc/view' }], visible: true });
+  assert.strictEqual(res.colaboradores.lista.length, 1); assert.strictEqual(res.colaboradores.activo, false);
+  r = g.get({ accion: 'colaboradores' }); assert.strictEqual(r.lista.length, 0);
+  r = g.get({ accion: 'colaboradores', previa: res.colaboradores.previa }); assert.strictEqual(r.lista.length, 1); assert.strictEqual(r.lista[0].nombre, 'Ana Pérez');
+  g.admin('adminGuardarAjustes', { verColaboradores: 'SI' });
+  r = g.get({ accion: 'colaboradores' }); assert.strictEqual(r.activo, true); assert.strictEqual(r.lista.length, 1);
+  g.admin('adminGuardarAjustes', { verColaboradores: 'NO' });
+  const del = g.admin('adminEliminarColaborador', res.colaboradores.lista[0].fila); assert.strictEqual(del.colaboradores.lista.length, 0);
+});
 
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');

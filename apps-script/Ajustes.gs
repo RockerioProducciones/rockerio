@@ -82,6 +82,7 @@ var ESQUEMA = [
   ['verHonor', 'Mostrar «Cuadro de honor»', 'sino', 'Portada y secciones', 'Bandas destacadas.'],
   ['verCotizar', 'Mostrar «Cotizar»', 'sino', 'Portada y secciones', 'Formulario de cotización.'],
   ['verReglamento', 'Mostrar «Reglamento»', 'sino', 'Portada y secciones', 'Reglamento interno.'],
+  ['verColaboradores', 'Mostrar «Colaboradores»', 'sino', 'Colaboradores', 'Pestaña pública con los colaboradores que recomiendas (baterista de sesión, locución, arreglos…). Apagada hasta que la actives; antes puedes verla con el enlace de vista previa del portal.'],
   ['verVivo', 'Mostrar «Rockerío en vivo»', 'sino', 'Rockerío en vivo', 'Pestaña pública con las presentaciones en vivo. Apagada hasta que la actives.'],
   ['vivoPrecio', 'Rockerío en vivo: precio de la presentación', 'pesos', 'Rockerío en vivo', 'Cobro fijo por presentación. Parte en $100.000 y lo puedes subir o bajar.'],
   ['vivoDias', 'Rockerío en vivo: días', 'lista', 'Rockerío en vivo', 'Días en que se pueden agendar presentaciones.', ['Viernes y sábado', 'Solo viernes', 'Solo sábado', 'Jueves a sábado', 'Viernes a domingo']],

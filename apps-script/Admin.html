@@ -408,6 +408,11 @@ section.tab-off{display:none!important}
 <button id="mg2">Agregar</button><button id="mcancel" class="sec" style="display:none">Cancelar</button></div>
 <div class="fila" style="margin-top:6px"><label style="color:#b5afa6">…o sube el archivo de audio (mp3, wav, m4a u ogg, hasta 12 MB) con el grupo, tipo y etiqueta de arriba:</label><input type="file" id="ma" accept="audio/mpeg,audio/wav,audio/mp4,audio/ogg,.mp3,.wav,.m4a,.ogg"><button id="msub">Subir audio</button></div>
 <table><tbody id="mue"></tbody></table></section>
+<section id="sec-colab"><h2>Colaboradores</h2>
+<p style="color:#b5afa6;margin:0 0 .5em">Red de contactos de confianza (bateristas de sesión, locución, arreglistas…). No hay cobros ni intermediación. La sección pública está <b id="colab-estado">oculta</b> hasta que la actives.</p>
+<div class="fila" style="gap:8px;margin:.3rem 0 .6rem"><button id="colab-pub" type="button" class="sec">Mostrar en el sitio</button><a id="colab-prev" target="_blank" rel="noopener" class="vs-btn sec" style="display:inline-block">👁 Ver vista previa privada</a></div>
+<div id="colab-form" class="sitio-caja"></div>
+<table><tbody id="colab-tab"></tbody></table></section>
 <section id="sec-mez"><h2>Mezclador de pistas</h2>
 <p style="color:#b5afa6;margin:0 0 .5em">El «mini DAW» del sitio (Demostración técnica y Ensayo grabado): marca «sesión de ensayo grabado» para que aparezca en la Ficha técnica → Ensayo grabado. Elige un tramo de unos 20 segundos de una canción y exporta cada instrumento por separado, todas las pistas con la misma duración y el mismo punto de inicio, en mp3 (máx. 12 MB c/u). <b>En bruto</b>: la pista sin procesar. <b>Mezcla</b>: la pista ya mezclada (EQ, compresión, panning, efectos), sin master. <b>Master</b>: la pista exportada pasando por la cadena de master. No necesitas llenar todo: con 2 pistas ya funciona, y las etapas vacías no se muestran. Pega un enlace de Drive o sube el archivo.</p>
 <label style="display:flex;gap:8px;align-items:center;margin:.2rem 0 .5rem;color:var(--oro);font-weight:600"><input type="checkbox" id="mzs"> 🎙️ Es una sesión de ensayo grabado (se escucha en la Ficha técnica → Ensayo grabado, no en Producción)</label>
@@ -1082,6 +1087,48 @@ var MEZ_I=['Batería','Bajo','Guitarras','Voces','Otros','Completa'],MEZ_E=['En 
   d.appendChild(l);d.appendChild(u);d.appendChild(f);g.appendChild(d)})})})();
 function mezLimpiar(){$('mzs').checked=false;['mzt','mzd'].forEach(function(i){$(i).value=''});[].forEach.call(document.querySelectorAll('.mzu,.mzf'),function(i){i.value=''})}
 $('mzx').onclick=mezLimpiar;
+
+/* ---------- Colaboradores (red de contactos; la sección pública está oculta hasta activarla) ---------- */
+var CO={fila:0,foto:'',aud:[{t:'',u:''},{t:'',u:''},{t:'',u:''}],lista:[],activo:false,previa:''};
+var REDES_CO=['Instagram','YouTube','TikTok','Facebook','Spotify','Bandcamp','SoundCloud','X','Sitio web'];
+function coLeer(f,max,ok,okTipo){if(!f)return;if(f.size>max){aviso('El archivo pesa demasiado (máximo '+Math.round(max/1024)+' KB).');return}var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){aviso('No pudimos leer el archivo.')};r.readAsDataURL(f)}
+function coForm(c){
+  c=c||{};CO.fila=c.fila||0;CO.foto=c.foto||'';CO.aud=[0,1,2].map(function(i){var a=(c.audios||[])[i]||{};return{t:a.t||'',u:a.u||''}});
+  var f=$('colab-form');f.textContent='';
+  f.appendChild(el_('h4','',CO.fila?'Editar colaborador':'Nuevo colaborador'));
+  function fila(lbl,nodo){var w=el_('div','');w.style.cssText='margin:6px 0';var l=el_('label','',lbl);l.style.cssText='display:block;font-weight:600;font-size:.85rem';w.appendChild(l);w.appendChild(nodo);f.appendChild(w);return nodo}
+  function inp(id,v,ph,max){var i=document.createElement('input');i.id=id;i.value=v||'';i.placeholder=ph||'';i.maxLength=max||120;i.style.width='100%';return i}
+  fila('Nombre',inp('co-n',c.nombre,'Nombre del colaborador',80));fila('Rol',inp('co-r',c.rol,'Ej. Baterista de sesión, Locución, Arreglista',60));
+  var d=document.createElement('textarea');d.id='co-d';d.rows=3;d.maxLength=500;d.style.width='100%';d.value=c.descripcion||'';d.placeholder='Trayectoria y en qué puede ayudar a una banda (máx. 500 letras)';fila('Descripción',d);
+  var fw=el_('div','fila');var fi=inp('co-f',CO.foto,'https://… (o sube una imagen)',400);fi.style.flex='1';fi.oninput=function(){CO.foto=fi.value.trim()};fw.appendChild(fi);
+  var fa=document.createElement('input');fa.type='file';fa.accept='image/png,image/jpeg,image/webp';fa.onchange=function(){var g=fa.files[0];coLeer(g,400*1024,function(b64){aviso('Subiendo foto…');RUN.withSuccessHandler(function(u){CO.foto=u;fi.value=u;aviso('Foto subida ✔')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminSubirFotoColab({b64:b64,nombre:$('co-n').value})})};fw.appendChild(fa);fila('Foto (JPG, PNG o WebP, hasta 400 KB)',fw);
+  fila('Teléfono (WhatsApp)',inp('co-t',c.telefono?'+'+c.telefono:'','+56 9 1234 5678',20));fila('Correo',inp('co-c',c.correo,'correo@ejemplo.cl',120));
+  var mc=el_('label','','');mc.style.cssText='display:flex;gap:8px;align-items:center;margin:6px 0';var cm=document.createElement('input');cm.type='checkbox';cm.id='co-mc';cm.checked=c.mostrarContacto!==false;mc.appendChild(cm);mc.appendChild(document.createTextNode('Mostrar su WhatsApp y correo en el sitio (con su permiso)'));f.appendChild(mc);
+  var rt=document.createElement('textarea');rt.id='co-rs';rt.rows=3;rt.style.width='100%';rt.placeholder='Una por línea: Instagram | @usuario  ·  Sitio web | https://…';rt.value=(c.redes||[]).map(function(x){return x.r+' | '+x.u}).join('\n');fila('Redes (hasta 3)',rt);
+  fila('Video de YouTube (opcional)',inp('co-v',c.video,'https://www.youtube.com/watch?v=…',200));
+  f.appendChild(el_('h4','','Muestras de audio (1 a 3)'));
+  CO.aud.forEach(function(a,i){var w=el_('div','fila');w.style.cssText='gap:6px;flex-wrap:wrap;margin:4px 0';var t=inp('co-at'+i,a.t,'Título '+(i+1),60);t.style.cssText='flex:1;min-width:140px;width:auto';t.oninput=function(){a.t=t.value};var u=inp('co-au'+i,a.u,'Enlace https:// (Drive, YouTube, SoundCloud) o sube el audio',400);u.style.cssText='flex:2;min-width:200px;width:auto';u.oninput=function(){a.u=u.value.trim()};
+    var fa2=document.createElement('input');fa2.type='file';fa2.accept='audio/mpeg,audio/wav,audio/mp4,audio/ogg,.mp3,.wav,.m4a,.ogg';fa2.onchange=function(){var g=fa2.files[0];coLeer(g,12*1024*1024,function(b64){aviso('Subiendo audio a tu Drive…');RUN.withSuccessHandler(function(url){a.u=url;u.value=url;aviso('Audio subido ✔')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminSubirArchivoAudio({grupo:'colaborador-'+($('co-n').value||'x'),etiqueta:a.t||('audio'+(i+1)),b64:b64})})};
+    w.appendChild(t);w.appendChild(u);w.appendChild(fa2);f.appendChild(w)});
+  var ow=el_('div','fila');ow.style.cssText='gap:12px;align-items:center;margin:8px 0';var vl=el_('label','','');var vc=document.createElement('input');vc.type='checkbox';vc.id='co-vi';vc.checked=c.visible!==false;vl.appendChild(vc);vl.appendChild(document.createTextNode(' Visible'));ow.appendChild(vl);
+  var ol=el_('label','','Orden ');var oi=document.createElement('input');oi.type='number';oi.id='co-o';oi.min=0;oi.max=999;oi.value=c.orden||0;oi.style.width='70px';ol.appendChild(oi);ow.appendChild(ol);f.appendChild(ow);
+  var ac=el_('div','fila');ac.appendChild(btn(CO.fila?'Guardar cambios':'Agregar colaborador',coGuardar));if(CO.fila)ac.appendChild(btn('Cancelar',function(){coForm()},'sec'));f.appendChild(ac)}
+function coGuardar(){
+  var redes=[];$('co-rs').value.split('\n').forEach(function(l){l=l.trim();if(!l)return;var i=l.indexOf('|');if(i<0){redes.push({r:'Sitio web',u:l});return}var r=l.slice(0,i).trim(),u=l.slice(i+1).trim();var k=REDES_CO.filter(function(x){return x.toLowerCase()===r.toLowerCase()})[0]||'Sitio web';redes.push({r:k,u:u})});
+  var o={fila:CO.fila,nombre:$('co-n').value,rol:$('co-r').value,descripcion:$('co-d').value,foto:$('co-f').value.trim(),telefono:$('co-t').value,correo:$('co-c').value,mostrarContacto:$('co-mc').checked,redes:redes,video:$('co-v').value.trim(),audios:CO.aud.map(function(a){return{t:a.t,u:a.u}}),visible:$('co-vi').checked,orden:$('co-o').value};
+  RUN.withSuccessHandler(function(r){pintar(r);coForm();aviso('Colaborador guardado ✔')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminGuardarColaborador(o)}
+function pintarColab(d){
+  if(!d)return;CO.lista=d.lista||[];CO.activo=!!d.activo;CO.previa=d.previa||'';
+  $('colab-estado').textContent=CO.activo?'visible':'oculta';$('colab-estado').style.color=CO.activo?'#3ddc97':'#ffb454';
+  $('colab-pub').textContent=CO.activo?'Ocultar del sitio':'Mostrar en el sitio';
+  var b=((ultimo&&ultimo.sitioUrl)||'https://rockerioproducciones.cl').replace(/\/+$/,'');$('colab-prev').href=b+'/?previaColab='+encodeURIComponent(CO.previa)+'#colaboradores';
+  var t=$('colab-tab');t.textContent='';
+  if(!CO.lista.length){var tr=document.createElement('tr');tr.appendChild(td('Aún no hay colaboradores. Agrega el primero arriba.'));t.appendChild(tr)}
+  CO.lista.forEach(function(c){var tr=document.createElement('tr');tr.appendChild(td(c.nombre+(c.visible?'':' (oculto)')));tr.appendChild(td(c.rol));tr.appendChild(td((c.audios||[]).length+' audio(s)'));
+    var cc=document.createElement('td');cc.appendChild(btn('Editar',function(){coForm(c);$('colab-form').scrollIntoView({behavior:'smooth',block:'start'})},'sec'));
+    cc.appendChild(btnDel('Eliminar','¿Eliminar a '+c.nombre+' de los colaboradores?',function(){RUN.withSuccessHandler(function(r){pintar(r);aviso('Colaborador eliminado')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminEliminarColaborador(c.fila)}));tr.appendChild(cc);t.appendChild(tr)});
+  if(!$('co-n')||!CO.fila&&!$('co-n').value)coForm()}
+$('colab-pub').onclick=function(){var q=CO.activo?'¿Ocultar la sección Colaboradores del sitio?':'¿Mostrar la sección Colaboradores en el sitio para todo el público?';confirmarSN(q,function(){ejecutar('adminGuardarAjustes',{verColaboradores:CO.activo?'NO':'SI'});aviso(CO.activo?'Sección oculta ✔':'Sección publicada ✔')},CO.activo?'Sí, ocultar':'Sí, publicar')};
 var SES_RE=/^sesi[oó]n/i;
 $('mzb').onclick=function(){var g=$('mzt').value.trim();if(!g){aviso('Escribe el nombre de la canción.');return}if($('mzs').checked&&!SES_RE.test(g))g=('Sesión · '+g).slice(0,80);if(!$('mzs').checked&&SES_RE.test(g)){aviso('El nombre empieza con «Sesión»: se tratará como ensayo grabado.')}
   var pistas={},cadena=Promise.resolve();
@@ -1129,7 +1176,7 @@ $('plbus').onchange=function(){var v=$('plbus').value,x=(JOR.clientes||[]).filte
 $('plg').onclick=function(){ejecutar('adminCrearPlan',{tipo:$('plt').value,banda:$('plb').value,contacto:$('plc').value,telefono:$('plf').value,correo:$('ple').value,pagado:$('plp').checked});['plb','plc','plf','ple'].forEach(function(i){$(i).value=''});$('plp').checked=false};
 function pintarExtra(d){
   pintarPlanes(d.planes||[]);pintarPend();
-  pintarCuentas(d.cuenta);pintarSolicitudes(d.solicitudes);pintarMuestras(d.muestras);
+  pintarCuentas(d.cuenta);pintarSolicitudes(d.solicitudes);pintarMuestras(d.muestras);pintarColab(d.colaboradores);
   pintarMod(d.honor,'hon','sinhon','honor',function(x,e){
     var cab=document.createElement('div');cab.style.cssText='display:flex;gap:10px;align-items:center';
     if(/^https:\/\//.test(x.logo)){var im=document.createElement('img');im.src=x.logo;im.referrerPolicy='no-referrer';im.style.cssText='width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid #403d3b';cab.appendChild(im)}
@@ -1356,7 +1403,7 @@ var AREAS=[
  ['socios','Socios y respaldo','Enlaces para compartir y copias'],
  ['visitas','Visitas','Alcance del sitio: de dónde y cuánta gente']
 ];
-var DE={'Editor del sitio web':'contenido','Reservas y jornadas':'jornadas','Reservas':'jornadas','Bloqueos':'jornadas','Planes mensuales':'jornadas','Cotizaciones y solicitudes':'jornadas','Cuadro de honor':'jornadas','Reseñas':'jornadas','Agregar banda al cuadro de honor':'jornadas','Ventas del mes':'tienda','Presentación personal':'contenido','Reglamento interno':'contenido','Muestras de audio':'contenido','Comparador de sonido (Raw → Mix → Master)':'contenido','Mensajes de WhatsApp':'mensajes','Configuración':'config','Sitio':'config','Costos del mes y cierre':'conta','Contabilidad formal':'conta','Enlaces para compartir':'socios','Respaldo':'socios'};
+var DE={'Editor del sitio web':'contenido','Reservas y jornadas':'jornadas','Reservas':'jornadas','Bloqueos':'jornadas','Planes mensuales':'jornadas','Cotizaciones y solicitudes':'jornadas','Cuadro de honor':'jornadas','Reseñas':'jornadas','Agregar banda al cuadro de honor':'jornadas','Ventas del mes':'tienda','Presentación personal':'contenido','Reglamento interno':'contenido','Muestras de audio':'contenido','Colaboradores':'contenido','Comparador de sonido (Raw → Mix → Master)':'contenido','Mensajes de WhatsApp':'mensajes','Configuración':'config','Sitio':'config','Costos del mes y cierre':'conta','Contabilidad formal':'conta','Enlaces para compartir':'socios','Respaldo':'socios'};
 [].forEach.call(document.querySelectorAll('section'),function(s){var h=s.querySelector('h2'),p=s.id==='sec-musica'?'tienda':s.id==='sec-beb'?'bebestibles':(s.id==='sec-conta'||s.id==='sec-ct'||s.id==='sec-rc')?'conta':s.id==='sec-wa'?'mensajes':s.id==='sec-vis'?'visitas':(h&&DE[h.textContent.trim()]);if(p)s.setAttribute('data-p',p)});
 var JT={'Reservas':'cob','Bloqueos':'cob','Planes mensuales':'cob','Cotizaciones y solicitudes':'sol','Cuadro de honor':'sol','Reseñas':'sol','Agregar banda al cuadro de honor':'sol'};
 [].forEach.call(document.querySelectorAll('section'),function(s){var h=s.querySelector('h2');if(h&&JT[h.textContent.trim()])s.setAttribute('data-jt',JT[h.textContent.trim()])});
