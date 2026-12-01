@@ -153,7 +153,7 @@
     (prods || []).forEach(function (p) { if (typeof p.stock === 'number') { uds += p.stock; val += p.stock * (Number(p.precio) || 0); } });
     var d = document.createElement('details'); d.className = 'rc-d'; d.open = true; d.appendChild(el('summary', '', 'Totales: stock, efectivo, transferencia y por cobrar'));
     var cg = el('div', 'cifras'); d.appendChild(cg);
-    [['Unidades en stock', uds + ' un.'], ['Valor del stock', clp(val)], ['Efectivo', clp(ac.efectivo)], ['Transferencia', clp(ac.transferencia)], ['Total cobrado', clp(ac.cobrado)], ['Por cobrar', clp(ac.porCobrar)], ['Total vendido', clp(ac.cobrado + ac.porCobrar)], ['Unidades vendidas', ac.unidades + ' un.']].forEach(function (x) { var c = el('div', 'cifra'); c.appendChild(el('small', '', x[0])); c.appendChild(el('b', '', x[1])); cg.appendChild(c); });
+    [['Unidades en stock', uds + ' un.'], ['Valor del stock', clp(val)], ['Efectivo (se transfiere al cierre)', clp(ac.efectivo)], ['Transferencia directa', clp(ac.transferencia)], ['Total cobrado (llega por transferencia)', clp(ac.cobrado)], ['Por cobrar', clp(ac.porCobrar)], ['Total vendido', clp(ac.cobrado + ac.porCobrar)], ['Unidades vendidas', ac.unidades + ' un.']].forEach(function (x) { var c = el('div', 'cifra'); c.appendChild(el('small', '', x[0])); c.appendChild(el('b', '', x[1])); cg.appendChild(c); });
     d.appendChild(el('p', 'sub', 'Acumulado de todo el historial (sin ventas anuladas). Valor del stock a precio de venta; solo cuenta productos con stock controlado.'));
     return d;
   }

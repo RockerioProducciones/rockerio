@@ -717,7 +717,7 @@ function totalesCatalogo(txt,prods,r){
   var c=el_('div','rc-card');c.style.margin='.6rem 0';c.appendChild(el_('h3','rc-h','Totales · '+txt));
   function bloque(t,filas){c.appendChild(el_('h4','rc-h2',t));c.appendChild(rcTabla(['Concepto','Monto'],filas))}
   bloque('📦 Stock actual',[{c:['Unidades en stock',uds+' un.']},{c:['Valor del stock (a precio de venta)',clp(val)]},{c:['Productos agotados',String(agot)]}].concat(sin?[{c:['Productos sin control de stock (no suman)',String(sin)]}]:[]));
-  bloque('💰 Ventas acumuladas (todo el historial, sin anuladas)',[{c:['Efectivo',clp(ac.efectivo)]},{c:['Transferencia',clp(ac.transferencia)]},{c:['Total cobrado',clp(ac.cobrado)],tot:1},{c:['Por cobrar (entregado, aún sin pagar)',clp(ac.porCobrar)]},{c:['Total vendido (cobrado + por cobrar)',clp(ac.cobrado+ac.porCobrar)],tot:1},{c:['Unidades vendidas',ac.unidades+' un. en '+ac.ventas+' ventas']}]);
+  bloque('💰 Ventas acumuladas (todo el historial, sin anuladas)',[{c:['Efectivo (lo recibes tú y al cierre se lo transfieres a Jaime)',clp(ac.efectivo)]},{c:['Transferencia (directo a Jaime)',clp(ac.transferencia)]},{c:['Total cobrado = lo que Jaime debe recibir por transferencia al cierre',clp(ac.cobrado)],tot:1},{c:['Por cobrar (entregado, aún sin pagar)',clp(ac.porCobrar)]},{c:['Total vendido (cobrado + por cobrar)',clp(ac.cobrado+ac.porCobrar)],tot:1},{c:['Unidades vendidas',ac.unidades+' un. en '+ac.ventas+' ventas']}]);
   c.appendChild(par('Mes seleccionado: cobrado '+clp(mes.cobrado)+' · por cobrar '+clp(mes.porCobrar)+'.','color:#b5afa6;font-size:13px;margin:.3rem 0'));
   var cont=prods?prods.filter(function(p){return typeof p.stock==='number'}):[];
   if(cont.length){
@@ -924,8 +924,8 @@ function pintarRC(d){
     var itj=[['caja','Caja chica del mes',m.caja,'Se transfiere a la cuenta de Jaime.'],
       ['luz','Luz',m.luzSala,'Boleta '+clp(m.luz)+' − aporte ProAudix '+clp(m.aporte)+(m.boletaIngresada?'':' · ⚠ falta ingresar la boleta')],
       ['sala','Su '+m.pct.salaJaime+'% de la utilidad de la sala',Math.max(0,Math.round(m.salaJaime)),'Utilidad de la sala '+clp(m.utilidadSala)+' (ya descontadas luz y caja chica).'],
-      ['musica','🛍️ Tienda de música · efectivo a entregar',ef1,'Solo el efectivo que recibiste tú. Las transferencias de clientes ('+clp(tr1)+') ya llegaron directo a Jaime: solo validar.'],
-      ['bebestibles','🥤 Bebestibles · efectivo a entregar',ef2,'Solo el efectivo que recibiste tú. Las transferencias de clientes ('+clp(tr2)+') ya llegaron directo a Jaime: solo validar.']];
+      ['musica','🛍️ Tienda de música · efectivo a transferir',ef1,'El efectivo que recibiste tú, que se transfiere a Jaime. Total tienda en su cuenta al cierre: '+clp(tr1+ef1)+' (clientes '+clp(tr1)+' ya llegaron directo: solo validar + tu transferencia '+clp(ef1)+').'],
+      ['bebestibles','🥤 Bebestibles · efectivo a transferir',ef2,'El efectivo que recibiste tú, que se transfiere a Jaime. Total bebestibles en su cuenta al cierre: '+clp(tr2+ef2)+' (clientes '+clp(tr2)+' ya llegaron directo: solo validar + tu transferencia '+clp(ef2)+').']];
     var tjc=el_('div','rc-card');tjc.appendChild(el_('h3','rc-h','💸 Transferencias a Jaime · '+d.ref));
     tjc.appendChild(par('Cada línea es una transferencia o entrega separada, para llevar el control. Marca «Hecha» cuando la envíes: queda guardada con su fecha.','color:#b5afa6;font-size:13px;margin:0 0 .4rem'));
     var totTj=0,pendTj=0;
