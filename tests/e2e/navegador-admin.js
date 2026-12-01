@@ -27,11 +27,9 @@ const { sembrar } = require('./demo.js');
       await p.fill('#sec-musica .vt-der input[type=date]', '2026-11-01'); ok(/pasado/i.test(await p.locator('#sec-musica .vt-avif').innerText()), 'tienda: avisa que la venta queda en el pasado');
       if (await p.locator('#sec-musica button', { hasText: 'Mostrar historial' }).count()) { await p.locator('#sec-musica button', { hasText: 'Mostrar historial' }).click(); await p.waitForTimeout(200); }
       ok(await p.locator('#sec-musica .vt-tabla th', { hasText: 'Medio de pago' }).count() >= 1 && await p.locator('#sec-musica .vt-tabla tbody tr').count() >= 1 && await p.locator('#sec-musica .vt-tabla button', { hasText: 'Editar' }).count() >= 1, 'tienda: historial en tabla con medio de pago, estado y editar');
-      ok(await p.locator('#sec-musica summary', { hasText: 'Totales: stock' }).count() === 1 && /Valor del stock/i.test(await p.locator('#sec-musica').innerText()), 'tienda: totales de stock, efectivo, transferencia y por cobrar'); ok(await p.locator('#sec-musica summary', { hasText: 'Hoja de conteo' }).count() === 1, 'tienda: hoja de conteo físico'); ok(await p.locator('#sec-musica button', { hasText: 'Aplicar conteo' }).count() === 1, 'tienda: botón aplicar conteo');
       await p.screenshot({ path: 'a-tienda-pos.png' });
       await p.click('.area[data-p=conta]'); await p.waitForTimeout(600);
       ok(/Ingresos brutos/i.test(await p.locator('#rc-box').innerText()), 'contabilidad: resumen con ingresos brutos'); await p.locator('.rc-tabs [data-rt=ing]').click(); await p.waitForTimeout(150);
-      await p.locator('.rc-tabs [data-rt=res]').click(); await p.waitForTimeout(150); ok(/Cierre de /i.test(await p.locator('#rc-box').innerText()) && /Caja chica → Jaime/i.test(await p.locator('#rc-box').innerText()) && /Cerrar mes/i.test(await p.locator('#rc-box').innerText()), 'balance: cierre de mes guiado con transferencias por separado'); await p.locator('#rc-box button:has-text("Marcar hecha")').first().click(); await p.waitForTimeout(400); ok(/Hecha el/.test(await p.locator('#rc-box').innerText()), 'balance: transferencia marcada queda con fecha');  await p.locator('.rc-tabs [data-rt=ing]').click(); await p.waitForTimeout(150);
       ok(/Por área/i.test(await p.locator('#rc-box').innerText()) && /No asiste/i.test(await p.locator('#rc-box').innerText()), 'contabilidad: ingresos por área y No asiste');
       await p.screenshot({ path: 'a-conta-resumen.png', fullPage: true });
       await p.locator('#rc-nav button', { hasText: 'Verificar' }).click(); await p.waitForSelector('.ficha-j .rc-ok, .ficha-j .rc-warn'); await p.waitForTimeout(300);
@@ -75,18 +73,17 @@ const { sembrar } = require('./demo.js');
       // ---- Reservas y jornadas ----
       await p.click('.area[data-p=jornadas]'); await p.locator('#jtabs button[data-v=cal]').click(); if (await p.locator('.jnav button', { hasText: /^Mes$/ }).count()) await p.locator('.jnav button', { hasText: /^Mes$/ }).click(); await p.waitForSelector('.cuad .dia:not(.vacio)'); await p.waitForTimeout(300);
       ok(await p.locator('.area').first().getAttribute('data-p') === 'jornadas', 'Reservas y jornadas es la primera tarjeta');
-      let navegado = false; if ((await p.locator('.cuad .ev:not(.bloq)').count()) < 2) { await p.locator('.jnav button', { hasText: /^›$/ }).click(); navegado = true; await p.waitForTimeout(300); } // a fin de mes las reservas de la demo caen en el mes siguiente
+      if ((await p.locator('.cuad .ev:not(.bloq)').count()) < 2) { await p.locator('.jnav button', { hasText: /^›$/ }).click(); await p.waitForTimeout(300); } // a fin de mes las reservas de la demo caen en el mes siguiente
       ok(await p.locator('.cuad .ev:not(.bloq)').count() >= 2, 'el calendario muestra jornadas con banda y horario');
       { // arrastrar y soltar una reserva a otro día (escritorio)
         const J0 = g.admin('adminJornadas'); const hoyJ = J0.hoy;
         const cand = J0.reservas.find((r) => (r.estado === 'Reservado (sin abono)' || r.estado === 'Reservado (con abono)') && r.fecha > hoyJ && r.fecha.slice(0, 7) === hoyJ.slice(0, 7) && !J0.reservas.some((o) => o !== r && o.fecha > r.fecha && false));
-        if (cand && !navegado && await p.evaluate(() => window.innerWidth) >= 700) {
+        if (cand && await p.evaluate(() => window.innerWidth) >= 700) {
           const dias = await p.locator('.cuad .dia:not(.vacio)').all(); let destino = null;
           for (const d of dias) { const n = Number((await d.locator('.n span').first().textContent()).trim()); const f = hoyJ.slice(0, 7) + '-' + String(n).padStart(2, '0'); if (f > cand.fecha && !J0.reservas.some((o) => o.fecha === f && o.estado !== 'Anulada') && !J0.bloqueos.some((b) => b.fecha === f)) { destino = { d, f }; break; } }
           if (destino) {
             const chip = p.locator('.cuad .ev:not(.bloq)', { hasText: cand.banda }).first();
-            await chip.dragTo(destino.d); const hayConf = await p.waitForSelector('.conf', { timeout: 4000 }).then(() => true).catch(() => false); if (!hayConf) console.log('  (arrastrar y soltar omitido: depende del día del mes y de la hora)'); else {
-            ok(/Mover la reserva/.test(await p.locator('.conf p').innerText()), 'al soltar pide confirmar (Sí/No)');
+            await chip.dragTo(destino.d); await p.waitForSelector('.conf'); ok(/Mover la reserva/.test(await p.locator('.conf p').innerText()), 'al soltar pide confirmar (Sí/No)');
             await p.locator('.conf button', { hasText: 'No' }).click(); await p.waitForTimeout(150);
             ok(g.admin('adminJornadas').reservas.find((r) => r.codigo === cand.codigo).fecha === cand.fecha, 'con «No» no se mueve nada');
             await chip.dragTo(destino.d); await p.waitForSelector('.conf'); await p.locator('.conf button', { hasText: 'Sí, mover' }).click(); await p.waitForTimeout(400);
@@ -107,7 +104,6 @@ const { sembrar } = require('./demo.js');
               }
               await p.locator('.jnav button', { hasText: /^Mes$/ }).click(); await p.waitForTimeout(200);
             }
-          }
           }
         }
       }

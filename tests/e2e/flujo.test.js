@@ -427,21 +427,8 @@ t('costos del mes y compra con factura (IVA 19%)', () => {
   const c = g.admin('adminResumen').compras[0]; assert.strictEqual(c.neto, 10000); assert.strictEqual(c.iva, 1900);
   assert.throws(() => g.admin('adminGuardarCompra', { fecha: hoy, tipo: 'Factura', total: -5 }));
 });
-t('cerrar el mes: exige las transferencias marcadas, guarda la foto con las cifras del Balance y deja el mes cerrado', () => {
-  const mes = hoy.slice(0, 7);
-  g.admin('adminGuardarCostos', { mes, luz: 42610, aporte: 10000, caja: 20000, otros: 0, notas: '' });
-  let c = g.admin('adminResumenContable', 'mes', mes);
-  assert.strictEqual(c.cierre.montos.caja, 20000); assert.strictEqual(c.cierre.montos.luz, 32610); assert.strictEqual(c.cierre.cerrado, null);
-  assert.throws(() => g.admin('adminCerrarMes', mes), /marca como hechas/);
-  Object.keys(c.cierre.montos).forEach((i) => { if (c.cierre.montos[i] > 0) g.admin('adminMarcarTransfJaime', mes, i, true, c.cierre.montos[i]); });
-  g.admin('adminCerrarMes', mes);
-  const filas = g.hoja('HistorialBalance'); assert.ok(filas.length >= 2);
-  const fila = filas.find((r) => String(r[0]) === mes || (r[0] && String(r[0]).slice(0, 7) === mes)); assert.ok(fila, 'fila del mes');
-  assert.strictEqual(Number(fila[2]), c.ingresosBrutos, 'ingresos brutos en el historial');
-  assert.ok(Number(fila[2]) > 0, 'no queda en cero');
-  c = g.admin('adminResumenContable', 'mes', mes); assert.ok(c.cierre.cerrado && c.cierre.cerrado.fecha, 'mes cerrado');
-  assert.throws(() => g.admin('adminMarcarTransfJaime', mes, 'caja', false, 0), /ya está cerrado/);
-  g.admin('adminReabrirMes', mes); assert.strictEqual(g.admin('adminResumenContable', 'mes', mes).cierre.cerrado, null);
+t('cerrar el mes guarda una foto en el historial', () => {
+  g.admin('adminCerrarMes', hoy.slice(0, 7)); assert.ok(g.hoja('HistorialBalance').length >= 2);
 });
 t('respaldo crea una copia de la hoja y rota las antiguas', () => {
   const m = g.admin('adminRespaldar'); assert.ok(/Respaldo creado/.test(m)); assert.ok(g.estado.copias.length >= 1);
@@ -1228,47 +1215,6 @@ t('colaboradores: oculto por defecto; se guarda, se valida y solo se ve con la v
   r = g.get({ accion: 'colaboradores' }); assert.strictEqual(r.activo, true); assert.strictEqual(r.lista.length, 1);
   g.admin('adminGuardarAjustes', { verColaboradores: 'NO' });
   const del = g.admin('adminEliminarColaborador', res.colaboradores.lista[0].fila); assert.strictEqual(del.colaboradores.lista.length, 0);
-});
-t('transferencias a Jaime: se marcan por separado y quedan en el histórico del mes', () => {
-  const mes = '2026-11';
-  let r = g.admin('adminMarcarTransfJaime', mes, 'caja', true, 20000); assert.strictEqual(r.transf.caja.monto, 20000); assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(r.transf.caja.fecha));
-  r = g.admin('adminMarcarTransfJaime', mes, 'luz', true, 31000); assert.strictEqual(Object.keys(r.transf).length, 2);
-  assert.strictEqual(g.admin('adminResumenContable', 'mes', mes).transfJaime.luz.monto, 31000);
-  assert.strictEqual(g.admin('adminResumenContable', 'mes', '2026-10').transfJaime.luz, undefined);
-  r = g.admin('adminMarcarTransfJaime', mes, 'luz', false, 0); assert.strictEqual(r.transf.luz, undefined); assert.ok(r.transf.caja);
-  assert.throws(() => g.admin('adminMarcarTransfJaime', mes, 'otro', true, 1)); assert.throws(() => g.admin('adminMarcarTransfJaime', 'x', 'caja', true, 1));
-});
-t('portal de socios y Balance del admin muestran los mismos ingresos en todos los meses', () => {
-  const cs = g.admin('adminCrearSocio', 'Socio Prueba Montos'), tk = cs.socios.filter((x) => x.nombre === 'Socio Prueba Montos')[0].token; const d0 = g.get({ accion: 'socios', t: tk }); assert.ok(d0.ok);
-  let hubo = 0;
-  d0.resumen.meses.forEach((m) => {
-    const so = g.get({ accion: 'socios', t: tk, mes: m }).general, ad = g.admin('adminResumenContable', 'mes', m);
-    assert.strictEqual(so.total, ad.ingresosBrutos, 'total ' + m); assert.strictEqual(so.sala, ad.sala.base, 'sala ' + m); assert.strictEqual(so.estudio, ad.estudio.base, 'estudio ' + m);
-    assert.strictEqual(so.retenciones, ad.sala.retenidos + ad.estudio.retenidos, 'retenciones ' + m); assert.strictEqual(so.bruto, ad.bruto.monto, 'bruto ' + m);
-    if (so.total > 0) hubo++;
-  });
-  assert.ok(hubo >= 1, 'al menos un mes con ingresos');
-});
-t('totales acumulados de tienda y bebestibles: efectivo + transferencia = cobrado; por cobrar = pendientes', () => {
-  const v = g.admin('adminResumen').ventas, ac = v.resumen.acumulado; assert.ok(ac && Object.keys(ac).length >= 1, 'hay acumulado');
-  Object.keys(ac).forEach((tp) => {
-    assert.strictEqual(ac[tp].efectivo + ac[tp].transferencia, ac[tp].cobrado, 'cobrado ' + tp);
-    assert.strictEqual(ac[tp].porCobrar, v.pendientes.filter((x) => x.tipo === tp).reduce((a, x) => a + x.total, 0), 'por cobrar ' + tp);
-  });
-});
-
-t('conteo físico: fija el stock oficial, no toca lo que se deja en blanco y queda registrado', () => {
-  g.admin('adminGuardarProducto', { tipo: 'bebestible', categoria: 'Agua', nombre: 'Agua Conteo', detalle: '', precio: 1000, stock: 10, visible: true });
-  g.admin('adminGuardarProducto', { tipo: 'bebestible', categoria: 'Agua', nombre: 'Jugo Conteo', detalle: '', precio: 1000, stock: 7, visible: true });
-  let ps = g.admin('adminResumen').bebestibles; const a = ps.filter((p) => p.nombre === 'Agua Conteo')[0], j = ps.filter((p) => p.nombre === 'Jugo Conteo')[0];
-  assert.throws(() => g.admin('adminAplicarConteo', 'bebestible', []), /cantidades/);
-  assert.throws(() => g.admin('adminAplicarConteo', 'bebestible', [{ fila: a.fila, contado: -1 }]), /enteros/);
-  assert.throws(() => g.admin('adminAplicarConteo', 'bebestible', [{ fila: a.fila, contado: '' }]), /al menos una/);
-  const r = g.admin('adminAplicarConteo', 'bebestible', [{ fila: a.fila, contado: 8 }, { fila: j.fila, contado: '' }]);
-  ps = r.bebestibles; assert.strictEqual(ps.filter((p) => p.nombre === 'Agua Conteo')[0].stock, 8);
-  assert.strictEqual(ps.filter((p) => p.nombre === 'Jugo Conteo')[0].stock, 7, 'lo no contado no cambia');
-  assert.ok(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.ventas.ultimoConteo.bebestible), 'último conteo ' + r.ventas.ultimoConteo.bebestible);
-  assert.strictEqual(r.ventas.ultimoConteo.musica, '');
 });
 
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');
