@@ -4154,8 +4154,24 @@ function adminGuardarTransfTienda(texto) {
 
 /* ---------- Transferencias del cierre a Jaime (histórico mensual de lo ya transferido) ---------- */
 var ITEMS_TRANSF = ['caja', 'luz', 'sala', 'musica', 'bebestibles'];
-function leerTransfJaime_() {
-  try { var o = JSON.parse(PropertiesService.getScriptProperties().getProperty('TRANSF_JAIME') || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
+var HOJA_TRANSF = 'TransfJaime';
+function hojaTransf_() {
+  var ss = abrirBd_();
+  prepararSimple_(ss, HOJA_TRANSF, ['Mes (AAAA-MM)', 'Concepto', 'Fecha en que se marcó', 'Monto'], [], { 1: '@', 3: '@' });
+  return ss.getSheetByName(HOJA_TRANSF);
+}
+function txtMes_(v) { return Object.prototype.toString.call(v) === '[object Date]' ? Utilities.formatDate(v, Reglas.TZ, 'yyyy-MM') : String(v || ''); }
+/** Lo ya transferido a Jaime en un mes: { caja: {fecha, monto}, ... } (se guarda en la hoja TransfJaime, junto al resto de tus datos). */
+function leerTransfJaime_(mes) {
+  var out = {};
+  try {
+    var sh = hojaTransf_(), n = sh.getLastRow();
+    if (n < 2) return out;
+    sh.getRange(2, 1, n - 1, 4).getValues().forEach(function (r) {
+      if (txtMes_(r[0]) === String(mes) && ITEMS_TRANSF.indexOf(String(r[1])) >= 0) out[String(r[1])] = { fecha: String(r[2] instanceof Date ? Utilities.formatDate(r[2], Reglas.TZ, 'yyyy-MM-dd') : r[2]), monto: Number(r[3]) || 0 };
+    });
+  } catch (e) { /* si no se puede leer, el Balance igual carga */ }
+  return out;
 }
 /** Marca (o desmarca) una transferencia del cierre como hecha. mes AAAA-MM, item uno de ITEMS_TRANSF, monto = lo transferido. */
 function adminMarcarTransfJaime(mes, item, hecho, monto) {
@@ -4164,12 +4180,14 @@ function adminMarcarTransfJaime(mes, item, hecho, monto) {
   if (!/^\d{4}-\d{2}$/.test(mes) || ITEMS_TRANSF.indexOf(item) < 0) throw new Error('Datos no válidos.');
   var m = Math.round(Number(monto)) || 0;
   conBloqueo_(function () {
-    var props = PropertiesService.getScriptProperties(), todo = leerTransfJaime_();
-    todo[mes] = todo[mes] || {};
-    if (hecho) todo[mes][item] = { fecha: ahoraChile_().fecha, monto: m }; else delete todo[mes][item];
-    props.setProperty('TRANSF_JAIME', JSON.stringify(todo));
+    var sh = hojaTransf_(), n = sh.getLastRow(), fila = 0;
+    if (n > 1) sh.getRange(2, 1, n - 1, 2).getValues().forEach(function (r, i) { if (!fila && txtMes_(r[0]) === mes && String(r[1]) === item) fila = i + 2; });
+    if (hecho) {
+      var datos = [mes, item, ahoraChile_().fecha, m];
+      if (fila) sh.getRange(fila, 1, 1, 4).setValues([datos]); else { var f = n + 1; sh.getRange(f, 1, 1, 2).setNumberFormat('@'); sh.getRange(f, 3).setNumberFormat('@'); sh.getRange(f, 1, 1, 4).setValues([datos]); }
+    } else if (fila) sh.deleteRow(fila);
   });
-  return { ok: true, mes: mes, transf: leerTransfJaime_()[mes] || {} };
+  return { ok: true, mes: mes, transf: leerTransfJaime_(mes) };
 }
 
 /* ---------- costos mensuales (luz, caja chica…) ---------- */
@@ -4821,7 +4839,7 @@ function resumenContable_(periodo, ref) {
       pct: { salaJC: cfg.repartoSalaJC, salaJaime: cfg.repartoSalaJaime, estudioEstudio: cfg.repartoEstudioEstudio, estudioJC: cfg.repartoEstudioJC }
     };
     out.mes.totalJC = out.mes.salaJC + out.mes.estudioJC + bruto.monto; out.mes.totalJaime = out.mes.salaJaime; out.mes.totalEstudio = out.mes.estudioEstudio; out.mes.totalGabriela = out.mes.estudioEstudio; out.mes.estudioJCTotal = out.mes.estudioJC;
-    out.transfJaime = leerTransfJaime_()[R.ref] || {};
+    out.transfJaime = leerTransfJaime_(R.ref);
     out.meses = [];
     var yy = Number(R.ref.slice(0, 4)), mx = Number(R.ref.slice(5, 7));
     for (var k = 0; k < 12; k++) { var d = new Date(Date.UTC(yy, mx - 1 - k, 1)); out.meses.push(d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2)); }
