@@ -27,6 +27,7 @@ const { sembrar } = require('./demo.js');
       await p.fill('#sec-musica .vt-der input[type=date]', '2026-11-01'); ok(/pasado/i.test(await p.locator('#sec-musica .vt-avif').innerText()), 'tienda: avisa que la venta queda en el pasado');
       if (await p.locator('#sec-musica button', { hasText: 'Mostrar historial' }).count()) { await p.locator('#sec-musica button', { hasText: 'Mostrar historial' }).click(); await p.waitForTimeout(200); }
       ok(await p.locator('#sec-musica .vt-tabla th', { hasText: 'Medio de pago' }).count() >= 1 && await p.locator('#sec-musica .vt-tabla tbody tr').count() >= 1 && await p.locator('#sec-musica .vt-tabla button', { hasText: 'Editar' }).count() >= 1, 'tienda: historial en tabla con medio de pago, estado y editar');
+      ok(await p.locator('#sec-musica summary', { hasText: 'Totales: stock' }).count() === 1 && /Valor del stock/i.test(await p.locator('#sec-musica').innerText()), 'tienda: totales de stock, efectivo, transferencia y por cobrar'); ok(await p.locator('#sec-musica summary', { hasText: 'Hoja de conteo' }).count() === 1, 'tienda: hoja de conteo físico');
       await p.screenshot({ path: 'a-tienda-pos.png' });
       await p.click('.area[data-p=conta]'); await p.waitForTimeout(600);
       ok(/Ingresos brutos/i.test(await p.locator('#rc-box').innerText()), 'contabilidad: resumen con ingresos brutos'); await p.locator('.rc-tabs [data-rt=ing]').click(); await p.waitForTimeout(150);

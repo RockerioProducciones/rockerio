@@ -1236,5 +1236,12 @@ t('portal de socios y Balance del admin muestran los mismos ingresos en todos lo
   });
   assert.ok(hubo >= 1, 'al menos un mes con ingresos');
 });
+t('totales acumulados de tienda y bebestibles: efectivo + transferencia = cobrado; por cobrar = pendientes', () => {
+  const v = g.admin('adminResumen').ventas, ac = v.resumen.acumulado; assert.ok(ac && Object.keys(ac).length >= 1, 'hay acumulado');
+  Object.keys(ac).forEach((tp) => {
+    assert.strictEqual(ac[tp].efectivo + ac[tp].transferencia, ac[tp].cobrado, 'cobrado ' + tp);
+    assert.strictEqual(ac[tp].porCobrar, v.pendientes.filter((x) => x.tipo === tp).reduce((a, x) => a + x.total, 0), 'por cobrar ' + tp);
+  });
+});
 
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');

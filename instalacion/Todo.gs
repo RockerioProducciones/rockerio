@@ -4011,13 +4011,16 @@ function leerVentas_() {
  * Lo pendiente cuenta en el mes de la venta, y también se informa el total pendiente de todos los meses.
  */
 function resumirVentas_(ventas, mes) {
-  var r = { mes: mes, cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, pendienteTotal: 0, porTipo: {}, porVendedor: {}, meses: [] };
+  var r = { mes: mes, cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, pendienteTotal: 0, porTipo: {}, porVendedor: {}, acumulado: {}, meses: [] };
   var vistos = {};
   function suma(mapa, clave, campo, monto) { mapa[clave] = mapa[clave] || { cobrado: 0, porCobrar: 0 }; mapa[clave][campo] += monto; }
   ventas.forEach(function (v) {
     if (v.pago === PAGO.ANULADA) return;
     var m = (v.cobro || v.fecha).slice(0, 7);
     vistos[v.fecha.slice(0, 7)] = true; vistos[m] = true;
+    var ac = r.acumulado[v.tipo] = r.acumulado[v.tipo] || { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, unidades: 0, ventas: 0 };
+    ac.ventas++; ac.unidades += Number(v.cantidad) || 0;
+    if (v.pago === PAGO.PENDIENTE) ac.porCobrar += v.total; else { ac.cobrado += v.total; if (v.pago === PAGO.EFECTIVO) ac.efectivo += v.total; else ac.transferencia += v.total; }
     if (v.pago === PAGO.PENDIENTE) {
       r.pendienteTotal += v.total;
       if (v.fecha.slice(0, 7) === mes) { r.porCobrar += v.total; suma(r.porTipo, v.tipo, 'porCobrar', v.total); suma(r.porVendedor, v.vendedor || '—', 'porCobrar', v.total); }

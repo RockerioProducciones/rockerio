@@ -147,6 +147,16 @@
     });
     tb.appendChild(bd); w.appendChild(tb); return w;
   }
+  /* Totales globales del catálogo (stock, efectivo, transferencia, por cobrar) para revisar con transparencia. */
+  function totalesCatalogo(txt, prods) {
+    var ac = (datos.resumen.acumulado || {})[txt] || { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, unidades: 0, ventas: 0 }, uds = 0, val = 0;
+    (prods || []).forEach(function (p) { if (typeof p.stock === 'number') { uds += p.stock; val += p.stock * (Number(p.precio) || 0); } });
+    var d = document.createElement('details'); d.className = 'rc-d'; d.open = true; d.appendChild(el('summary', '', 'Totales: stock, efectivo, transferencia y por cobrar'));
+    var cg = el('div', 'cifras'); d.appendChild(cg);
+    [['Unidades en stock', uds + ' un.'], ['Valor del stock', clp(val)], ['Efectivo', clp(ac.efectivo)], ['Transferencia', clp(ac.transferencia)], ['Total cobrado', clp(ac.cobrado)], ['Por cobrar', clp(ac.porCobrar)], ['Total vendido', clp(ac.cobrado + ac.porCobrar)], ['Unidades vendidas', ac.unidades + ' un.']].forEach(function (x) { var c = el('div', 'cifra'); c.appendChild(el('small', '', x[0])); c.appendChild(el('b', '', x[1])); cg.appendChild(c); });
+    d.appendChild(el('p', 'sub', 'Acumulado de todo el historial (sin ventas anuladas). Valor del stock a precio de venta; solo cuenta productos con stock controlado.'));
+    return d;
+  }
   /* Historial como el del administrador; por tipo (Música/Bebestibles) o de todo el mes (tipo = null). */
   function histVentas(txt, clave) {
     var k = clave || 'todo', lista = datos.ventas.filter(function (x) { return !clave || x.tipo === txt; }), box = el('div', 'vt-hist-box');
@@ -244,6 +254,7 @@
       der.appendChild(va);
     }
     carro();
+    s.appendChild(totalesCatalogo(tipo === 'musica' ? 'Música' : 'Bebestibles', lista));
     s.appendChild(histVentas(tipo === 'musica' ? 'Música' : 'Bebestibles', tipo));
     s.appendChild(histStock(tipo));
   }
