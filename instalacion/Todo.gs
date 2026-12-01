@@ -4156,7 +4156,8 @@ function adminGuardarTransfTienda(texto) {
 
 
 /* ---------- Transferencias del cierre a Jaime (histórico mensual de lo ya transferido) ---------- */
-var ITEMS_TRANSF = ['caja', 'luz', 'sala', 'musica', 'bebestibles'];
+var ITEMS_TRANSF = ['caja', 'luz', 'sala', 'estudio', 'bebestibles', 'musica'];
+var NOMBRES_TRANSF = { caja: 'Caja chica', luz: 'Luz', sala: 'Sala (Jaime)', estudio: 'Estudio (Gabriela)', bebestibles: 'Bebestibles', musica: 'Tienda de música' };
 var HOJA_TRANSF = 'TransfJaime';
 function hojaTransf_() {
   var ss = abrirBd_();
@@ -4171,26 +4172,44 @@ function leerTransfJaime_(mes) {
     var sh = hojaTransf_(), n = sh.getLastRow();
     if (n < 2) return out;
     sh.getRange(2, 1, n - 1, 4).getValues().forEach(function (r) {
-      if (txtMes_(r[0]) === String(mes) && ITEMS_TRANSF.indexOf(String(r[1])) >= 0) out[String(r[1])] = { fecha: String(r[2] instanceof Date ? Utilities.formatDate(r[2], Reglas.TZ, 'yyyy-MM-dd') : r[2]), monto: Number(r[3]) || 0 };
+      if (txtMes_(r[0]) === String(mes) && (ITEMS_TRANSF.indexOf(String(r[1])) >= 0 || String(r[1]) === 'CERRADO')) out[String(r[1])] = { fecha: String(r[2] instanceof Date ? Utilities.formatDate(r[2], Reglas.TZ, 'yyyy-MM-dd') : r[2]), monto: Number(r[3]) || 0 };
     });
   } catch (e) { /* si no se puede leer, el Balance igual carga */ }
   return out;
+}
+/** Guarda o quita una marca (dentro de un bloqueo ya tomado). item = concepto de ITEMS_TRANSF o 'CERRADO'. */
+function marcarTransf_(mes, item, hecho, monto) {
+  var sh = hojaTransf_(), n = sh.getLastRow(), fila = 0;
+  if (n > 1) sh.getRange(2, 1, n - 1, 2).getValues().forEach(function (r, i) { if (!fila && txtMes_(r[0]) === mes && String(r[1]) === item) fila = i + 2; });
+  if (hecho) {
+    var datos = [mes, item, ahoraChile_().fecha, monto];
+    if (fila) sh.getRange(fila, 1, 1, 4).setValues([datos]); else { var f = n + 1; sh.getRange(f, 1, 1, 2).setNumberFormat('@'); sh.getRange(f, 3).setNumberFormat('@'); sh.getRange(f, 1, 1, 4).setValues([datos]); }
+  } else if (fila) sh.deleteRow(fila);
 }
 /** Marca (o desmarca) una transferencia del cierre como hecha. mes AAAA-MM, item uno de ITEMS_TRANSF, monto = lo transferido. */
 function adminMarcarTransfJaime(mes, item, hecho, monto) {
   exigirAdmin_();
   mes = String(mes || ''); item = String(item || '');
   if (!/^\d{4}-\d{2}$/.test(mes) || ITEMS_TRANSF.indexOf(item) < 0) throw new Error('Datos no válidos.');
+  if (leerTransfJaime_(mes).CERRADO) throw new Error('Este mes ya está cerrado. Reábrelo para cambiar las transferencias.');
   var m = Math.round(Number(monto)) || 0;
-  conBloqueo_(function () {
-    var sh = hojaTransf_(), n = sh.getLastRow(), fila = 0;
-    if (n > 1) sh.getRange(2, 1, n - 1, 2).getValues().forEach(function (r, i) { if (!fila && txtMes_(r[0]) === mes && String(r[1]) === item) fila = i + 2; });
-    if (hecho) {
-      var datos = [mes, item, ahoraChile_().fecha, m];
-      if (fila) sh.getRange(fila, 1, 1, 4).setValues([datos]); else { var f = n + 1; sh.getRange(f, 1, 1, 2).setNumberFormat('@'); sh.getRange(f, 3).setNumberFormat('@'); sh.getRange(f, 1, 1, 4).setValues([datos]); }
-    } else if (fila) sh.deleteRow(fila);
-  });
+  conBloqueo_(function () { marcarTransf_(mes, item, hecho, m); });
   return { ok: true, mes: mes, transf: leerTransfJaime_(mes) };
+}
+/** Montos de cada transferencia del cierre (una sola fuente para el portal y para el cierre). */
+function montosCierre_(c) {
+  var m = c.mes || {};
+  return {
+    caja: Math.max(0, Math.round(m.caja || 0)), luz: Math.max(0, Math.round(m.luzSala || 0)), sala: Math.max(0, Math.round(m.salaJaime || 0)),
+    estudio: Math.max(0, Math.round(m.estudioEstudio || 0)), bebestibles: Math.round((c.bebestibles && c.bebestibles.efectivo) || 0), musica: Math.round((c.musica && c.musica.efectivo) || 0)
+  };
+}
+/** Reabre un mes cerrado (por si hay que corregir algo). No borra la copia fija: se vuelve a guardar al cerrar de nuevo. */
+function adminReabrirMes(mes) {
+  exigirAdmin_();
+  if (!mesValido_(mes)) throw new Error('Mes inválido.');
+  conBloqueo_(function () { marcarTransf_(String(mes), 'CERRADO', false, 0); });
+  return { ok: true, mes: String(mes), transf: leerTransfJaime_(String(mes)) };
 }
 
 /* ---------- costos mensuales (luz, caja chica…) ---------- */
@@ -4233,17 +4252,22 @@ var CELDAS_CIERRE_TRIB = ['B15', 'B16', 'B17', 'B25', 'B26']; // IVA a pagar, re
 /** Guarda una «foto» del Balance de un mes (AAAA-MM) en la hoja HistorialBalance. Reemplaza la del mismo mes. */
 function cerrarMes_(mes) {
   if (!mesValido_(mes)) throw new Error('Mes inválido.');
-  var ss = abrirBd_(), b = ss.getSheetByName(HOJAS.balance), celda = b.getRange('B1'), formula = celda.getFormula(), valor = celda.getValue();
-  var fila;
-  try {
-    celda.setValue("'" + mes);
-    SpreadsheetApp.flush();
-    var t = ss.getSheetByName(HOJAS.tributario);
-    fila = [mes, new Date()].concat(CELDAS_CIERRE.map(function (c) { return b.getRange(c).getValue(); }), CELDAS_CIERRE_TRIB.map(function (c) { return t.getRange(c).getValue(); }));
-  } finally {
-    if (formula) celda.setFormula(formula); else celda.setValue(valor);
-    SpreadsheetApp.flush();
+  var ss = abrirBd_(), c = resumenContable_('mes', mes), m = c.mes, cfg = getCfg_();
+  /* Las cifras salen del mismo cálculo que ves en el Balance (no de las celdas de la hoja). */
+  var propias = [c.ingresosBrutos, c.sala.total, c.estudio.total, c.bruto.monto, (c.musica.cobrado || 0) + (c.bebestibles.cobrado || 0), m.luzSala, m.utilidadSala, m.totalJC, m.totalJaime, m.totalEstudio];
+  var trib = [0, 0, 0, 0, 0];
+  if (cfg.contabilidadFormal) {
+    var b = ss.getSheetByName(HOJAS.balance), celda = b.getRange('B1'), formula = celda.getFormula(), valor = celda.getValue();
+    try {
+      celda.setValue("'" + mes); SpreadsheetApp.flush();
+      var t = ss.getSheetByName(HOJAS.tributario);
+      trib = CELDAS_CIERRE_TRIB.map(function (x) { return t.getRange(x).getValue(); });
+    } catch (eT) { trib = [0, 0, 0, 0, 0]; } finally {
+      if (formula) celda.setFormula(formula); else celda.setValue(valor);
+      SpreadsheetApp.flush();
+    }
   }
+  var fila = [mes, new Date()].concat(propias, trib);
   var h = ss.getSheetByName(HOJAS.historial), f = filaPorTexto_(h, mes, 1);
   var fh = f || h.getLastRow() + 1; try { h.getRange(fh, 1).setNumberFormat('@'); } catch (eF) { /* sigue */ }
   h.getRange(fh, 1, 1, fila.length).setValues([fila]);
@@ -4265,7 +4289,12 @@ function leerHistorial_() {
 
 function adminCerrarMes(mes) {
   exigirAdmin_();
-  return conBloqueo_(function () { cerrarMes_(mes); return adminResumen(); });
+  if (!mesValido_(mes)) throw new Error('Mes inválido.');
+  var c = resumenContable_('mes', mes), hechas = leerTransfJaime_(mes), montos = montosCierre_(c);
+  if (!c.mes.boletaIngresada) throw new Error('Falta ingresar la boleta de luz de ' + mes + ' (sección «Costos del mes»).');
+  var falta = ITEMS_TRANSF.filter(function (i) { return montos[i] > 0 && !hechas[i]; }).map(function (i) { return NOMBRES_TRANSF[i]; });
+  if (falta.length) throw new Error('Antes de cerrar, marca como hechas estas transferencias: ' + falta.join(', ') + '.');
+  return conBloqueo_(function () { cerrarMes_(mes); marcarTransf_(mes, 'CERRADO', true, 0); return adminResumen(); });
 }
 
 /* ===== Socios ===== */
@@ -4843,6 +4872,7 @@ function resumenContable_(periodo, ref) {
     };
     out.mes.totalJC = out.mes.salaJC + out.mes.estudioJC + bruto.monto; out.mes.totalJaime = out.mes.salaJaime; out.mes.totalEstudio = out.mes.estudioEstudio; out.mes.totalGabriela = out.mes.estudioEstudio; out.mes.estudioJCTotal = out.mes.estudioJC;
     out.transfJaime = leerTransfJaime_(R.ref);
+    out.cierre = { montos: montosCierre_(out), hechas: out.transfJaime, cerrado: out.transfJaime.CERRADO || null, sinFinalizar: out.proyectado.sesiones };
     out.meses = [];
     var yy = Number(R.ref.slice(0, 4)), mx = Number(R.ref.slice(5, 7));
     for (var k = 0; k < 12; k++) { var d = new Date(Date.UTC(yy, mx - 1 - k, 1)); out.meses.push(d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2)); }

@@ -427,8 +427,21 @@ t('costos del mes y compra con factura (IVA 19%)', () => {
   const c = g.admin('adminResumen').compras[0]; assert.strictEqual(c.neto, 10000); assert.strictEqual(c.iva, 1900);
   assert.throws(() => g.admin('adminGuardarCompra', { fecha: hoy, tipo: 'Factura', total: -5 }));
 });
-t('cerrar el mes guarda una foto en el historial', () => {
-  g.admin('adminCerrarMes', hoy.slice(0, 7)); assert.ok(g.hoja('HistorialBalance').length >= 2);
+t('cerrar el mes: exige las transferencias marcadas, guarda la foto con las cifras del Balance y deja el mes cerrado', () => {
+  const mes = hoy.slice(0, 7);
+  g.admin('adminGuardarCostos', { mes, luz: 42610, aporte: 10000, caja: 20000, otros: 0, notas: '' });
+  let c = g.admin('adminResumenContable', 'mes', mes);
+  assert.strictEqual(c.cierre.montos.caja, 20000); assert.strictEqual(c.cierre.montos.luz, 32610); assert.strictEqual(c.cierre.cerrado, null);
+  assert.throws(() => g.admin('adminCerrarMes', mes), /marca como hechas/);
+  Object.keys(c.cierre.montos).forEach((i) => { if (c.cierre.montos[i] > 0) g.admin('adminMarcarTransfJaime', mes, i, true, c.cierre.montos[i]); });
+  g.admin('adminCerrarMes', mes);
+  const filas = g.hoja('HistorialBalance'); assert.ok(filas.length >= 2);
+  const fila = filas.find((r) => String(r[0]) === mes || (r[0] && String(r[0]).slice(0, 7) === mes)); assert.ok(fila, 'fila del mes');
+  assert.strictEqual(Number(fila[2]), c.ingresosBrutos, 'ingresos brutos en el historial');
+  assert.ok(Number(fila[2]) > 0, 'no queda en cero');
+  c = g.admin('adminResumenContable', 'mes', mes); assert.ok(c.cierre.cerrado && c.cierre.cerrado.fecha, 'mes cerrado');
+  assert.throws(() => g.admin('adminMarcarTransfJaime', mes, 'caja', false, 0), /ya está cerrado/);
+  g.admin('adminReabrirMes', mes); assert.strictEqual(g.admin('adminResumenContable', 'mes', mes).cierre.cerrado, null);
 });
 t('respaldo crea una copia de la hoja y rota las antiguas', () => {
   const m = g.admin('adminRespaldar'); assert.ok(/Respaldo creado/.test(m)); assert.ok(g.estado.copias.length >= 1);
