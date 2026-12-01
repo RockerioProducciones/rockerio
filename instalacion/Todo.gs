@@ -4371,7 +4371,11 @@ function resumenGeneral_(mes) {
     if (String(r[RES.servicio - 1]) === ETIQUETA_SERVICIO.grabacion) o.estudio += base; else o.sala += base;
     o.extras += Number(r[RES.extrasM - 1]) || 0; o.video += Number(r[RES.videoM - 1]) || 0; o.bruto += Number(r[RES.rawM - 1]) || 0;
   });
-  o.total = o.sala + o.estudio + o.extras + o.video + o.bruto;
+  /* Cifras de ingresos: las mismas que ve el administrador en el Balance (una sola fuente), incluida la retención por «No asiste». */
+  var c = resumenContable_('mes', mes);
+  o.jornadas = c.sala.sesiones + c.estudio.sesiones; o.horas = c.sala.horas + c.estudio.horas;
+  o.sala = c.sala.base; o.estudio = c.estudio.base; o.extras = c.sala.extras + c.estudio.extras; o.video = c.sala.video + c.estudio.video;
+  o.retenciones = c.sala.retenidos + c.estudio.retenidos; o.bruto = c.bruto.monto; o.total = c.ingresosBrutos;
   o.historial = leerHistorial_();
   return o;
 }

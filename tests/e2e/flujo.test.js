@@ -1225,5 +1225,16 @@ t('transferencias a Jaime: se marcan por separado y quedan en el histórico del 
   r = g.admin('adminMarcarTransfJaime', mes, 'luz', false, 0); assert.strictEqual(r.transf.luz, undefined); assert.ok(r.transf.caja);
   assert.throws(() => g.admin('adminMarcarTransfJaime', mes, 'otro', true, 1)); assert.throws(() => g.admin('adminMarcarTransfJaime', 'x', 'caja', true, 1));
 });
+t('portal de socios y Balance del admin muestran los mismos ingresos en todos los meses', () => {
+  const cs = g.admin('adminCrearSocio', 'Socio Prueba Montos'), tk = cs.socios.filter((x) => x.nombre === 'Socio Prueba Montos')[0].token; const d0 = g.get({ accion: 'socios', t: tk }); assert.ok(d0.ok);
+  let hubo = 0;
+  d0.resumen.meses.forEach((m) => {
+    const so = g.get({ accion: 'socios', t: tk, mes: m }).general, ad = g.admin('adminResumenContable', 'mes', m);
+    assert.strictEqual(so.total, ad.ingresosBrutos, 'total ' + m); assert.strictEqual(so.sala, ad.sala.base, 'sala ' + m); assert.strictEqual(so.estudio, ad.estudio.base, 'estudio ' + m);
+    assert.strictEqual(so.retenciones, ad.sala.retenidos + ad.estudio.retenidos, 'retenciones ' + m); assert.strictEqual(so.bruto, ad.bruto.monto, 'bruto ' + m);
+    if (so.total > 0) hubo++;
+  });
+  assert.ok(hubo >= 1, 'al menos un mes con ingresos');
+});
 
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');
