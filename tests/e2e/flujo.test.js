@@ -1257,18 +1257,24 @@ t('totales acumulados de tienda y bebestibles: efectivo + transferencia = cobrad
   });
 });
 
-t('conteo físico: fija el stock oficial, no toca lo que se deja en blanco y queda registrado', () => {
+t('cierre de stock mensual: lo contado es el stock oficial, queda el historial y el mes siguiente parte con él', () => {
   g.admin('adminGuardarProducto', { tipo: 'bebestible', categoria: 'Agua', nombre: 'Agua Conteo', detalle: '', precio: 1000, stock: 10, visible: true });
   g.admin('adminGuardarProducto', { tipo: 'bebestible', categoria: 'Agua', nombre: 'Jugo Conteo', detalle: '', precio: 1000, stock: 7, visible: true });
-  let ps = g.admin('adminResumen').bebestibles; const a = ps.filter((p) => p.nombre === 'Agua Conteo')[0], j = ps.filter((p) => p.nombre === 'Jugo Conteo')[0];
-  assert.throws(() => g.admin('adminAplicarConteo', 'bebestible', []), /cantidades/);
-  assert.throws(() => g.admin('adminAplicarConteo', 'bebestible', [{ fila: a.fila, contado: -1 }]), /enteros/);
-  assert.throws(() => g.admin('adminAplicarConteo', 'bebestible', [{ fila: a.fila, contado: '' }]), /al menos una/);
-  const r = g.admin('adminAplicarConteo', 'bebestible', [{ fila: a.fila, contado: 8 }, { fila: j.fila, contado: '' }]);
+  const mes = g.admin('adminResumen').mesActual; let ps = g.admin('adminResumen').bebestibles; const a = ps.filter((p) => p.nombre === 'Agua Conteo')[0], j = ps.filter((p) => p.nombre === 'Jugo Conteo')[0];
+  let c = g.admin('adminResumenContable', 'mes', mes).stock.bebestible, ia = c.items.filter((x) => x.nombre === 'Agua Conteo')[0];
+  assert.strictEqual(c.cerrado, false); assert.strictEqual(ia.esperado, 10, 'esperado = stock actual si no hubo ventas'); assert.strictEqual(ia.ingresos, 10, 'el stock agregado cuenta como entrada');
+  assert.throws(() => g.admin('adminCerrarStock', 'bebestible', mes, []), /cantidades/);
+  assert.throws(() => g.admin('adminCerrarStock', 'bebestible', mes, [{ fila: a.fila, contado: -1 }]), /enteros/);
+  assert.throws(() => g.admin('adminCerrarStock', 'bebestible', mes, [{ fila: a.fila, contado: '' }]), /al menos una/);
+  assert.throws(() => g.admin('adminCerrarStock', 'bebestible', 'x', [{ fila: a.fila, contado: 1 }]), /Mes inv/);
+  const r = g.admin('adminCerrarStock', 'bebestible', mes, [{ fila: a.fila, contado: 8 }, { fila: j.fila, contado: '' }]);
   ps = r.bebestibles; assert.strictEqual(ps.filter((p) => p.nombre === 'Agua Conteo')[0].stock, 8);
-  assert.strictEqual(ps.filter((p) => p.nombre === 'Jugo Conteo')[0].stock, 7, 'lo no contado no cambia');
-  assert.ok(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.ventas.ultimoConteo.bebestible), 'último conteo ' + r.ventas.ultimoConteo.bebestible);
-  assert.strictEqual(r.ventas.ultimoConteo.musica, '');
+  assert.strictEqual(ps.filter((p) => p.nombre === 'Jugo Conteo')[0].stock, 7, 'lo no contado conserva el stock del sistema');
+  c = g.admin('adminResumenContable', 'mes', mes).stock.bebestible; ia = c.items.filter((x) => x.nombre === 'Agua Conteo')[0];
+  assert.strictEqual(c.cerrado, true); assert.strictEqual(ia.contado, 8); assert.strictEqual(ia.diferencia, -2); assert.strictEqual(ia.inicial, 0);
+  const r2 = g.admin('adminCerrarStock', 'bebestible', mes, [{ fila: a.fila, contado: 9 }]); // repetir reemplaza el cierre
+  assert.strictEqual(r2.bebestibles.filter((p) => p.nombre === 'Agua Conteo')[0].stock, 9);
+  const sig = g.admin('adminResumenContable', 'mes', mes).meses[0]; assert.ok(sig);
 });
 
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');

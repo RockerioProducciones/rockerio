@@ -308,6 +308,8 @@ section.tab-off{display:none!important}
 .rc-card{border:1px solid var(--borde);border-radius:14px;padding:.4rem .8rem .6rem;margin:.6rem 0;background:rgba(0,0,0,.15)}.rc-h2{margin:.5rem 0 .2rem;font-size:.92rem;color:var(--mut)}
 .rc-sub{display:block;color:var(--mut);font-size:.76rem;margin-top:1px}
 .rc-dias{display:grid;gap:4px}.rc-dia{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;font-size:.85rem}.rc-dia i{display:block;height:10px;border-radius:6px;background:var(--oro)}
+.rc-paso{display:flex;gap:10px;align-items:center;margin:0 0 .5rem}.rc-paso .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--k,#FCC631);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center}.rc-paso b{font-size:1.08rem;display:block}.rc-paso small{color:var(--mut);display:block;font-size:.78rem;line-height:1.3}.rc-flujo{border:1px solid var(--borde);border-radius:12px;overflow:hidden;margin:.3rem 0 .6rem}.rc-fl{display:flex;justify-content:space-between;gap:10px;padding:.45rem .75rem;border-left:4px solid var(--k,transparent)}.rc-fl+.rc-fl{border-top:1px solid rgba(255,255,255,.06)}.rc-fl.sub{color:var(--mut);font-size:.9rem}.rc-fl.tot{background:rgba(255,255,255,.05);font-weight:700}.rc-fl b{white-space:nowrap}.rc-info2{border:1px solid #3b4a63;background:rgba(96,165,250,.08);border-radius:12px;padding:.6rem .8rem;margin:.4rem 0}
+.rc-sk{display:grid;gap:8px;margin:.5rem 0}.rc-sk-f{border:1px solid var(--borde);border-radius:12px;padding:.5rem .7rem;background:rgba(0,0,0,.18)}.rc-sk-n{font-weight:700;margin-bottom:.3rem}.rc-sk-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end}.rc-sk-g small{display:block;color:var(--mut);font-size:.7rem}.rc-sk-g b{font-size:1.05rem}.rc-sk-g input{width:100%;min-height:38px;box-sizing:border-box}@media(max-width:700px){.rc-sk-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.rc-cajas{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-socios{grid-template-columns:1fr}.rc-t{font-size:.84rem}.rc-t th,.rc-t td{padding:.3rem .35rem}}
 @media print{#imprimir .rc-pane{display:block!important}#imprimir .rc-tabs{display:none}#imprimir .rc-d>*{display:block}#imprimir .rc-c{border-color:#888}}
 .rc-aviso{border:1px solid var(--oro);background:rgba(var(--hl,252,198,49),.08);border-radius:10px;padding:.7rem .9rem;margin:.2rem 0 .8rem;line-height:1.5}
@@ -712,7 +714,7 @@ var HIST_VER={musica:true,bebestible:true};
 
 /* Totales globales de un catálogo (stock, efectivo, transferencia, por cobrar…) para revisar con tu colega */
 function tipoDe(txt){return txt==='Bebestible'||/bebest/i.test(txt)?'bebestible':'musica'}
-function totalesCatalogo(txt,prods,r,ucs){
+function totalesCatalogo(txt,prods,r){
   var ac=(r.acumulado||{})[txt]||{cobrado:0,efectivo:0,transferencia:0,porCobrar:0,unidades:0,ventas:0},mes=(r.porTipo||{})[txt]||{cobrado:0,porCobrar:0};
   var uds=0,val=0,sin=0,agot=0;(prods||[]).forEach(function(p){if(typeof p.stock==='number'){uds+=p.stock;val+=p.stock*(Number(p.precio)||0);if(p.stock===0)agot++}else sin++});
   var c=el_('div','rc-card');c.style.margin='.6rem 0';c.appendChild(el_('h3','rc-h','Totales · '+txt));
@@ -722,8 +724,7 @@ function totalesCatalogo(txt,prods,r,ucs){
   c.appendChild(par('Mes seleccionado: cobrado '+clp(mes.cobrado)+' · por cobrar '+clp(mes.porCobrar)+'.','color:#b5afa6;font-size:13px;margin:.3rem 0'));
   var cont=prods?prods.filter(function(p){return typeof p.stock==='number'}):[];
   if(cont.length){
-    var w=el_('div','');w.appendChild(par('Cuenta lo que hay en el cooler y en la bodega (o por desempacar) y compáralo con el stock del sistema. Registra antes todas las ventas. Si dejas un producto en blanco, no se toca. Al final puedes aplicar el conteo: lo contado pasa a ser el stock oficial (queda registrado con la diferencia).','color:#b5afa6;font-size:13px;margin:0 0 .4rem'));
-    var uc=((ucs||{})[tipoDe(txt)])||'';if(uc)w.appendChild(par('Último conteo aplicado: '+fechaCorta(uc.slice(0,10))+' '+uc.slice(11)+'.','color:#3ddc97;font-size:13px;margin:0 0 .4rem'));
+    var w=el_('div','');w.appendChild(par('Cuenta lo que hay en el cooler y en la bodega (o por desempacar) y compáralo con el stock del sistema. Hoja de apoyo para contar: no cambia el stock. Para dejar lo contado como stock oficial y empezar el mes siguiente, usa Contabilidad → Resumen mensual → paso 3.','color:#b5afa6;font-size:13px;margin:0 0 .4rem'));
     var tb=document.createElement('table');tb.className='rc-t';var hd=document.createElement('tr');['Producto','Sistema','Cooler','Bodega','Contado','Diferencia'].forEach(function(h){var th=document.createElement('th');th.textContent=h;hd.appendChild(th)});tb.appendChild(hd);
     var difs=[];var tot=el_('div','');tot.style.cssText='margin-top:6px;font-weight:700';
     function recalcular(){var sis=0,con=0;difs.forEach(function(f){var c1=Number(f.a.value)||0,c2=Number(f.b.value)||0,ct=c1+c2,df=ct-f.p.stock;sis+=f.p.stock;con+=ct;f.ct.textContent=String(ct);f.df.textContent=(df>0?'+':'')+df;f.df.style.color=(f.a.value===''&&f.b.value==='')?'#b5afa6':(df===0?'#3ddc97':'#ff6b6b')});tot.textContent='Total sistema: '+sis+' un. · contado: '+con+' un. · diferencia: '+(con-sis>0?'+':'')+(con-sis)}
@@ -731,11 +732,7 @@ function totalesCatalogo(txt,prods,r,ucs){
       function ent(){var i=document.createElement('input');i.type='number';i.min=0;i.inputMode='numeric';i.style.cssText='width:64px';i.oninput=recalcular;var c=document.createElement('td');c.appendChild(i);tr.appendChild(c);return i}
       var a=ent(),b=ent(),ct=td('0'),df=td('—');tr.appendChild(ct);tr.appendChild(df);difs.push({p:p,a:a,b:b,ct:ct,df:df});tb.appendChild(tr)});
     var ww=el_('div','vt-tabla-w');ww.appendChild(tb);w.appendChild(ww);w.appendChild(tot);recalcular();
-    var ap=btn('✔ Aplicar conteo como stock oficial',function(){
-      var its=[],dif=[];difs.forEach(function(f){if(f.a.value===''&&f.b.value==='')return;var ct=(Number(f.a.value)||0)+(Number(f.b.value)||0);its.push({fila:f.p.fila,contado:ct});if(ct!==f.p.stock)dif.push(f.p.nombre+': '+f.p.stock+' → '+ct)});
-      if(!its.length){aviso('Escribe lo contado en al menos un producto.');return}
-      confirmarSN('Se fijará el stock oficial de '+its.length+' producto(s) con lo contado.'+(dif.length?' Cambian: '+dif.join(' · ')+'.':' No hay diferencias.')+' Queda registrado en el historial.',function(){ejecutar('adminAplicarConteo',tipoDe(txt),its)},'Aplicar conteo')});
-    ap.style.marginTop='8px';w.appendChild(ap);
+
     c.appendChild(rcDet('📋 Hoja de conteo físico (cooler y bodega)',w))}
   return rcDet('Totales: stock, efectivo, transferencia y por cobrar',c,true)}
 function pos(id,tipo,titulo,ico,prods,d){
@@ -808,7 +805,7 @@ function pos(id,tipo,titulo,ico,prods,d){
       var cc=td((x.cliente?'🎸 '+x.cliente+' · ':'')+(x.nota||'—')+(x.vendedor?' · '+x.vendedor:''));cc.className='vt-com';tr.appendChild(cc);
       var ca=document.createElement('td');ca.className='vt-acc';var tg=btn('Cobrar ▾',function(){ca.classList.toggle('abierto')});tg.className+=' vt-cob-t';ca.appendChild(tg);ca.appendChild(btn('Cobrado: efectivo',function(){pedirCobro(ca,x,PAGOS[0],'efectivo')}));ca.appendChild(btn('Cobrado: transferencia',function(){pedirCobro(ca,x,PAGOS[1],'transferencia')},'sec'));ca.appendChild(anular(x));tr.appendChild(ca);tbpb.appendChild(tr)});
     tbp.appendChild(tbpb);var wrp=el_('div','vt-tabla-w');wrp.appendChild(tbp);var hbp=el_('div','vt-hist');hbp.appendChild(wrp);caja.appendChild(hbp)}
-  caja.appendChild(totalesCatalogo(txt,prods,r,v.ultimoConteo));
+  caja.appendChild(totalesCatalogo(txt,prods,r));
   var hist=v.ventas.filter(function(x){return x.tipo===txt});
   var hh=el_('div','vt-hist-cab');hh.appendChild(el_('b','','Historial de ventas ('+hist.length+')'));hh.appendChild(btn(HIST_VER[tipo]?'Ocultar historial':'Mostrar historial',function(){HIST_VER[tipo]=!HIST_VER[tipo];pintarCatalogos(ultimo)},'sec'));caja.appendChild(hh);
   if(HIST_VER[tipo]){var hb=el_('div','vt-hist');
@@ -884,30 +881,88 @@ var RC_TAB='res';
 function rcCaja(t,v,sub,col,grande){var k=el_('div','rc-c'+(grande?' g':''));k.style.setProperty('--k',col||'#FCC631');k.appendChild(el_('small','',t));k.appendChild(el_('b','',v));if(sub)k.appendChild(el_('span','',sub));return k}
 function rcDet(titulo,hijo,abierto){var d=document.createElement('details');d.className='rc-d';if(abierto)d.open=true;d.appendChild(el_('summary','',titulo));d.appendChild(hijo);return d}
 
+/* ---------- Balance del mes en pasos simples: 1 ingresos · 2 reparto · 3 stock y cuentas aparte · 4 transferencias · cierre ---------- */
+function rcPaso(n,t,sub,col){var h=el_('div','rc-paso');h.style.setProperty('--k',col||'#FCC631');h.appendChild(el_('span','n',String(n)));var x=el_('div','');x.appendChild(el_('b','',t));if(sub)x.appendChild(el_('small','',sub));h.appendChild(x);return h}
+function rcFlujo(filas){var t=el_('div','rc-flujo');filas.forEach(function(f){var r=el_('div','rc-fl'+(f.tot?' tot':'')+(f.sub?' sub':''));if(f.col)r.style.setProperty('--k',f.col);r.appendChild(el_('span','',f.t));r.appendChild(el_('b','',f.v));t.appendChild(r)});return t}
+function rcStock(d,tipo,titulo,ico){
+  var st=(d.stock||{})[tipo],o=tipo==='bebestible'?d.bebestibles:d.musica;
+  var c=el_('div','rc-card');c.appendChild(el_('h4','rc-h2',ico+' '+titulo));
+  var mm=el_('div','rc-chips');[['Vendido',clp(o.cobrado+o.porCobrar)],['Clientes transfirieron (validar)',clp(o.transferencia)],['Efectivo tuyo (lo transfieres a Jaime)',clp(o.efectivo)],['Por cobrar',clp(o.porCobrar)]].forEach(function(x){var s=el_('span','rc-chip');s.appendChild(document.createTextNode(x[0]+' '));s.appendChild(el_('b','',x[1]));mm.appendChild(s)});c.appendChild(mm);
+  if(!st||!st.items.length){c.appendChild(par('No hay productos con control de stock.','color:#b5afa6'));return c}
+  var sum=function(k){return st.items.reduce(function(a,x){return a+(typeof x[k]==='number'?x[k]:0)},0)};
+  var kp=el_('div','rc-cajas');
+  kp.appendChild(rcCaja('Empezó con',st.items.some(function(x){return x.inicial!==null})?sum('inicial')+' un.':'—','inicio de '+MESES_N[Number(d.ref.slice(5,7))-1],'#60a5fa'));
+  kp.appendChild(rcCaja('Entró',sum('ingresos')+' un.','reposiciones del mes','#22c55e'));
+  kp.appendChild(rcCaja('Se vendió',sum('vendidas')+' un.','sin anuladas','#FCC631'));
+  kp.appendChild(rcCaja(st.cerrado?'Quedó (contado)':'Debería quedar',(st.cerrado?sum('contado'):sum('esperado'))+' un.',st.cerrado?'conteo del '+fechaCorta(st.cerradoEl.slice(0,10)):'hoy el sistema tiene '+sum('actual'),st.cerrado?'#3ddc97':'#f472b6'));c.appendChild(kp);
+  var lst=el_('div','rc-sk'),ins=[];
+  st.items.forEach(function(x){var f=el_('div','rc-sk-f');f.appendChild(el_('div','rc-sk-n',x.nombre));var gr=el_('div','rc-sk-g');
+    function cel(t,v,col){var q=el_('div','');q.appendChild(el_('small','',t));var b=el_('b','',String(v));if(col)b.style.color=col;q.appendChild(b);gr.appendChild(q);return b}
+    cel('Inicio',x.inicial===null?'—':x.inicial);cel('Entró',x.ingresos);cel('Vendido',x.vendidas);cel('Debería',x.esperado===null?'—':x.esperado);
+    var cq=el_('div','');cq.appendChild(el_('small','','Contado'));var dq=el_('div','');dq.appendChild(el_('small','','Diferencia'));var db=el_('b','','—');dq.appendChild(db);
+    function pintaDif(v){if(v===null||v===''||x.esperado===null){db.textContent='—';db.style.color='#b5afa6';return}var df=Number(v)-x.esperado;db.textContent=(df>0?'+':'')+df;db.style.color=df===0?'#3ddc97':(df<0?'#ff6b6b':'#ffb454')}
+    if(st.cerrado){cq.appendChild(el_('b','',String(x.contado)));pintaDif(x.contado)}
+    else{var i=document.createElement('input');i.type='number';i.min=0;i.inputMode='numeric';i.placeholder=String(x.actual);i.oninput=function(){pintaDif(i.value)};cq.appendChild(i);ins.push({x:x,i:i})}
+    gr.appendChild(cq);gr.appendChild(dq);f.appendChild(gr);lst.appendChild(f)});
+  c.appendChild(lst);
+  if(st.items.some(function(x){return x.origen==='calculado'}))c.appendChild(par('El «inicio» de este mes se calculó con el stock actual, lo vendido y lo repuesto. Desde el próximo cierre partirá con el conteo exacto.','color:#b5afa6;font-size:12px;margin:.3rem 0'));
+  var sig=MESES_N[(Number(d.ref.slice(5,7)))%12],nom=MESES_N[Number(d.ref.slice(5,7))-1];
+  var bar=el_('div','fila');bar.style.marginTop='6px';
+  if(!st.cerrado)bar.appendChild(btn('Llenar con lo que debería haber',function(){ins.forEach(function(q){if(q.x.esperado!==null){q.i.value=q.x.esperado;q.i.oninput()}})},'sec'));
+  bar.appendChild(btn(st.cerrado?'Volver a contar '+nom:'✔ Cerrar stock de '+nom+' y empezar '+sig+' con lo contado',function(){
+    if(st.cerrado){st.cerrado=false;pintarRC(d);return}
+    var its=[],dif=[];ins.forEach(function(q){if(q.i.value==='')return;var v=Number(q.i.value);its.push({fila:q.x.fila,contado:v});if(q.x.esperado!==null&&v!==q.x.esperado)dif.push(q.x.nombre+': '+(v-q.x.esperado>0?'+':'')+(v-q.x.esperado))});
+    if(!its.length){aviso('Escribe lo contado en al menos un producto.');return}
+    var sinContar=st.items.length-its.length;
+    confirmarSN('Se fijará el stock oficial con lo contado ('+its.length+' producto(s)'+(sinContar?'; '+sinContar+' sin contar conservan el stock del sistema':'')+'). '+(dif.length?'Diferencias contra lo esperado: '+dif.join(' · ')+'. ':'Sin diferencias. ')+sig.charAt(0).toUpperCase()+sig.slice(1)+' parte con estas cantidades.',function(){RUN.withSuccessHandler(function(r){pintar(r);cargarRC();aviso('Stock cerrado ✔')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminCerrarStock(tipo,d.ref,its)},'Cerrar stock')}));
+  c.appendChild(bar);return c}
+function rcMes(d,R){
+  var m=d.mes,ci=d.cierre||{},nom=MESES_N[Number(d.ref.slice(5,7))-1]+' '+d.ref.slice(0,4);
+  var top=el_('div',ci.cerrado?'rc-ok':'rc-info2');top.appendChild(el_('b','',ci.cerrado?'✔ '+nom.charAt(0).toUpperCase()+nom.slice(1)+' cerrado el '+fechaCorta(ci.cerrado.fecha):'📅 '+nom.charAt(0).toUpperCase()+nom.slice(1)+' · mes abierto'));
+  top.appendChild(par('Cuenta cada reserva cuando queda «Finalizada» o «No asiste», con sus adicionales. Los planes mensuales suman igual, sesión a sesión, al finalizarse.','margin:.2rem 0 0;font-size:13px;color:#b5afa6'));R.appendChild(top);
+  /* 1 · ingresos */
+  var c1=el_('div','rc-card');c1.appendChild(rcPaso(1,'Ingresos del mes','Solo reservas finalizadas o «No asiste».','#22c55e'));
+  var g=el_('div','rc-cajas');
+  g.appendChild(rcCaja('🎸 Sala de ensayo',clp(d.sala.total),d.sala.sesiones+' sesiones · '+d.sala.horas+' h','#22c55e'));
+  g.appendChild(rcCaja('🎛️ Estudio',clp(d.estudio.total),d.estudio.sesiones+' sesiones · '+d.estudio.horas+' h','#ef4444'));
+  g.appendChild(rcCaja('💾 Material en bruto',clp(d.bruto.monto),'100% Juan Carlos','#FCC631'));
+  g.appendChild(rcCaja('Total de ingresos',clp(d.ingresosBrutos),'sala + estudio + bruto','#a78bfa',true));c1.appendChild(g);
+  var ex=[];if(d.arriendos.monto)ex.push('arriendos '+clp(d.arriendos.monto));if(d.noAsiste.n)ex.push(d.noAsiste.n+' «No asiste» ('+clp(d.noAsiste.cobro)+')');
+  if(ex.length)c1.appendChild(par('Incluye: '+ex.join(' · ')+'.','color:#b5afa6;font-size:13px;margin:.2rem 0'));
+  if(d.proyectado.sesiones>0)c1.appendChild(par('⏳ '+d.proyectado.sesiones+' reserva(s) ('+clp(d.proyectado.monto)+') aún sin finalizar: no suman todavía.','color:#ffb454;margin:.3rem 0'));
+  R.appendChild(c1);
+  /* 2 · reparto */
+  var c2=el_('div','rc-card');c2.appendChild(rcPaso(2,'Reparto entre socios','Se calcula solo con los porcentajes de Configuración.','#60a5fa'));
+  if(!m.boletaIngresada)c2.appendChild(par('⚠ Falta ingresar la boleta de luz de este mes (sección «Costos del mes», más abajo). Mientras tanto la sala se calcula sin ese costo.','color:#ffb454;font-weight:700;margin:.2rem 0'));
+  var fs=[{t:'Total sala',v:clp(d.sala.total),col:'#22c55e'},{t:'− Luz que paga la sala (boleta '+clp(m.luz)+' − ProAudix '+clp(m.aporte)+')',v:clp(m.luzSala),sub:1},{t:'− Caja chica',v:clp(m.caja),sub:1}];
+  if(m.otros)fs.push({t:'− Otros gastos de sala',v:clp(m.otros),sub:1});if(m.movSala)fs.push({t:'± Otros ingresos/gastos de sala',v:clp(m.movSala),sub:1});
+  fs.push({t:'Utilidad de la sala',v:clp(m.utilidadSala),tot:1,col:'#22c55e'},{t:'→ Jaime ('+m.pct.salaJaime+'%)',v:clp(m.salaJaime),col:'#60a5fa'},{t:'→ Juan Carlos ('+m.pct.salaJC+'%)',v:clp(m.salaJC),col:'#FCC631'});
+  c2.appendChild(el_('h4','rc-h2','🎸 Sala'));c2.appendChild(rcFlujo(fs));
+  var fe=[{t:'Total estudio'+(m.movEstudio?' (± otros '+clp(m.movEstudio)+')':''),v:clp(m.utilidadEstudio),tot:1,col:'#ef4444'},{t:'→ Gabriela ('+m.pct.estudioEstudio+'%)',v:clp(m.estudioEstudio),col:'#f472b6'},{t:'→ Juan Carlos ('+m.pct.estudioJC+'%)',v:clp(m.estudioJC),col:'#FCC631'}];
+  c2.appendChild(el_('h4','rc-h2','🎛️ Estudio'));c2.appendChild(rcFlujo(fe));
+  c2.appendChild(el_('h4','rc-h2','Total para cada uno'));
+  var so=el_('div','rc-socios');
+  so.appendChild(rcCaja('Juan Carlos',clp(m.totalJC),'sala '+clp(m.salaJC)+' · estudio '+clp(m.estudioJC)+' · bruto '+clp(m.brutoJC),'#FCC631',true));
+  so.appendChild(rcCaja('Jaime',clp(m.totalJaime),'sala '+clp(m.salaJaime),'#60a5fa',true));
+  so.appendChild(rcCaja('Gabriela',clp(m.totalGabriela),'estudio '+clp(m.estudioEstudio),'#f472b6',true));c2.appendChild(so);R.appendChild(c2);
+  /* 3 · stock y cuentas aparte */
+  var c3=el_('div','rc-card');c3.appendChild(rcPaso(3,'Bebestibles y tienda','Cuentas aparte (no suman al reparto). Aquí también se cuenta el stock para cerrar el mes.','#f59e0b'));
+  c3.appendChild(rcStock(d,'bebestible','Bebestibles','🥤'));
+  c3.appendChild(rcDet('🛍️ Tienda de música: ventas y stock',rcStock(d,'musica','Tienda de música','🛍️')));R.appendChild(c3);
+  /* 4 · transferencias y cierre */
+  R.appendChild(rcCierre(d));
+}
+
 /* ---------- Cierre de mes guiado: sala primero, luz y caja, bebestibles/tienda en una línea, transferencias y cierre ---------- */
 var MESES_N=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function rcCierre(d){
   var m=d.mes,ci=d.cierre||{montos:{},hechas:{},cerrado:null,sinFinalizar:0},tj=ci.hechas||{},mt=ci.montos||{};
   var nom=MESES_N[Number(d.ref.slice(5,7))-1]+' '+d.ref.slice(0,4);
-  var c=el_('div','rc-card');c.appendChild(el_('h3','rc-h','🧾 Cierre de '+nom));
+  var c=el_('div','rc-card');c.appendChild(rcPaso(4,'Transferencias y cierre de '+nom,'Marca cada transferencia cuando la envíes; al estar todas se activa «Cerrar mes».','#FCC631'));
   if(ci.cerrado)c.appendChild(par('✔ Mes cerrado el '+fechaCorta(ci.cerrado.fecha)+'. La copia fija quedó guardada en el historial de balances.','color:#3ddc97;font-weight:700;margin:0 0 .4rem'));
   if(!m.boletaIngresada)c.appendChild(par('⚠ Falta ingresar la boleta de luz de este mes (sección «Costos del mes», más abajo). Sin ella no se puede cerrar.','color:#ffb454;font-weight:700;margin:.3rem 0'));
   if(ci.sinFinalizar>0)c.appendChild(par('⚠ Hay '+ci.sinFinalizar+' reserva(s) de este mes sin finalizar: no suman. Finalízalas o déjalas para el mes que corresponda antes de cerrar.','color:#ffb454;margin:.3rem 0'));
   function paso(t){var h=el_('h4','rc-h2',t);h.style.marginTop='.9rem';c.appendChild(h)}
-  paso('1 · Sala y estudio');
-  var g=el_('div','rc-cajas');
-  g.appendChild(rcCaja('Utilidad de la sala',clp(m.utilidadSala),'Total sala '+clp(d.sala.total)+' − luz y caja chica','#22c55e',true));
-  g.appendChild(rcCaja('Jaime ('+m.pct.salaJaime+'%)',clp(m.salaJaime),'de la sala','#60a5fa'));
-  g.appendChild(rcCaja('Juan Carlos ('+m.pct.salaJC+'%)',clp(m.salaJC),'de la sala','#FCC631'));
-  g.appendChild(rcCaja('Utilidad del estudio',clp(m.utilidadEstudio),'Gabriela '+clp(m.estudioEstudio)+' · Juan Carlos '+clp(m.estudioJC),'#ef4444'));c.appendChild(g);
-  paso('2 · Luz y caja chica');
-  c.appendChild(rcTabla(['Concepto','Monto'],[{c:['Luz que paga la sala (boleta '+clp(m.luz)+' − ProAudix '+clp(m.aporte)+')',clp(m.luzSala)]},{c:['Caja chica',clp(m.caja)]}]));
-  paso('3 · Bebestibles y tienda (cuenta aparte)');
-  [['🥤 Bebestibles',d.bebestibles],['🛍️ Tienda de música',d.musica]].forEach(function(x){var o=x[1];
-    c.appendChild(par(x[0]+': vendido '+clp(o.cobrado+o.porCobrar)+' · clientes transfirieron '+clp(o.transferencia)+' (solo validar) · efectivo tuyo '+clp(o.efectivo)+' (lo transfieres) · por cobrar '+clp(o.porCobrar),'margin:.3rem 0'))});
-  c.appendChild(par('El conteo físico (cooler y bodega) se hace en la sección Bebestibles, aparte del cierre.','color:#b5afa6;font-size:13px;margin:.2rem 0'));
-  paso('4 · Transferencias y cierre');
-  c.appendChild(par('Marca cada transferencia cuando la envíes. Cuando estén todas, se activa «Cerrar mes».','color:#b5afa6;font-size:13px;margin:0 0 .3rem'));
   var filas=[['caja','Caja chica → Jaime','Se transfiere a la cuenta de Jaime.'],['luz','Luz → Jaime','Boleta '+clp(m.luz)+' − aporte ProAudix '+clp(m.aporte)],['sala','Sala · su '+m.pct.salaJaime+'% → Jaime','Utilidad de la sala '+clp(m.utilidadSala)+' (ya descontadas luz y caja chica).'],['estudio','Estudio · su '+m.pct.estudioEstudio+'% → Gabriela','Utilidad del estudio '+clp(m.utilidadEstudio)],['bebestibles','🥤 Bebestibles · efectivo → Jaime','Efectivo que recibiste tú. Los clientes ya le transfirieron '+clp(d.bebestibles.transferencia)+' directo.'],['musica','🛍️ Tienda · efectivo → Jaime','Efectivo que recibiste tú. Los clientes ya le transfirieron '+clp(d.musica.transferencia)+' directo.']];
   var pend=0,tot=0;
   filas.forEach(function(x){var monto=mt[x[0]]||0,hecha=tj[x[0]];tot+=monto;if(monto>0&&!hecha)pend+=monto;
@@ -919,6 +974,7 @@ function rcCierre(d){
     else if(hecha){f.appendChild(par('✔ Hecha el '+fechaCorta(hecha.fecha),'color:#3ddc97;margin:0'));if(!ci.cerrado)f.appendChild(btn('Deshacer',function(){RUN.withSuccessHandler(function(r){aplicar(r);aviso('Marca quitada')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminMarcarTransfJaime(d.ref,x[0],false,0)},'sec'))}
     else if(!ci.cerrado)f.appendChild(btn('Marcar hecha',function(){RUN.withSuccessHandler(function(r){aplicar(r);aviso('Registrada ✔')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminMarcarTransfJaime(d.ref,x[0],true,monto)}));
     c.appendChild(f)});
+  var stB=(d.stock||{}).bebestible;if(stB&&stB.items.length&&!ci.cerrado)c.appendChild(par(stB.cerrado?'✔ Stock de bebestibles contado y cerrado ('+fechaCorta(stB.cerradoEl.slice(0,10))+'): '+nom+' termina con ese conteo y el mes siguiente parte con él.':'⚠ Aún no contaste los bebestibles de este mes (paso 3). Puedes cerrar igual, pero conviene contar para que el mes siguiente parta con el stock real.',stB.cerrado?'color:#3ddc97;margin:.3rem 0':'color:#ffb454;margin:.3rem 0'));
   var rt=el_('div','');rt.style.cssText='margin:8px 0;font-weight:700';rt.textContent='Total de transferencias del cierre: '+clp(tot)+' · pendiente: '+clp(pend);c.appendChild(rt);
   if(ci.cerrado){c.appendChild(btn('Reabrir mes (para corregir algo)',function(){confirmarSN('¿Reabrir '+nom+'? Podrás cambiar las transferencias y volver a cerrarlo.',function(){RUN.withSuccessHandler(function(r){d.cierre.hechas=r.transf;d.cierre.cerrado=null;d.transfJaime=r.transf;pintarRC(d);aviso('Mes reabierto')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminReabrirMes(d.ref)},'Sí, reabrir')},'sec'))}
   else{var cb=btn('Cerrar mes',function(){confirmarSN('¿Cerrar '+nom+'? Guarda la copia fija del balance y el mes queda cerrado. El mes siguiente parte de cero solo.',function(){RUN.withSuccessHandler(function(r){pintar(r);cargarRC();aviso('Mes cerrado ✔')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminCerrarMes(d.ref)},'Sí, cerrar')});
@@ -944,34 +1000,16 @@ function pintarRC(d){
   if((d.descuadres||[]).length){var dq=el_('div','rc-warn');dq.appendChild(el_('b','','⚠ '+d.descuadres.length+' reserva(s) cuyo total no coincide con lo que cuenta el balance. '));dq.appendChild(document.createTextNode('Suele pasar cuando el total se cambió a mano en versiones anteriores. «Cuadrar» deja el balance igual al total de cada reserva (el total que tú pusiste no cambia).'));
     dq.appendChild(rcDet('Ver las '+d.descuadres.length+' reservas',rcTabla(['Fecha','Reserva','Estado','Total reserva','Cuenta el balance'],d.descuadres.map(function(x){return{c:[fechaCorta(x.fecha),x.codigo+' · '+x.banda,x.estado,clp(x.total),clp(x.montos)]}}))));
     dq.appendChild(btn('Cuadrar todas',function(){confirmarSN('¿Cuadrar '+d.descuadres.length+' reserva(s)? El balance usará el total de cada reserva. Los montos originales quedan guardados.',function(){RUN.withSuccessHandler(function(r){aviso('Cuadradas: '+r.cuadradas+' ✔');cargarRC()}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminCuadrarReservas([])},'Sí, cuadrar')}));R.appendChild(dq)}
+  if(d.mes){rcMes(d,R);R.appendChild(par('Porcentajes: se cambian en Configuración → Pagos y balance → Reparto de ingresos.','color:#b5afa6;font-size:13px;margin:.3rem 0'))}
+  else{
   var g=el_('div','rc-cajas');
-  g.appendChild(rcCaja('Ingresos brutos',clp(d.ingresosBrutos),'sala + estudio + bruto','#FCC631',true));
-  g.appendChild(rcCaja('🎸 Sala de ensayo',clp(d.sala.total),d.sala.sesiones+' sesiones · '+d.sala.horas+' h','#22c55e'));
-  g.appendChild(rcCaja('🎛️ Estudio',clp(d.estudio.total),d.estudio.sesiones+' sesiones · '+d.estudio.horas+' h','#ef4444'));
-  g.appendChild(rcCaja('⏳ Sin finalizar',clp(d.proyectado.monto),d.proyectado.sesiones+' reserva(s): aún no suman','#94a3b8'));R.appendChild(g);
-  var g2=el_('div','rc-chips');
-  [['Arriendos',clp(d.arriendos.monto)],['Material en bruto',clp(d.bruto.monto)],['No asiste',clp(d.noAsiste.cobro)],['Tienda (aparte)',clp(d.musica.cobrado)],['Bebestibles (aparte)',clp(d.bebestibles.cobrado)]].forEach(function(x){var c=el_('span','rc-chip');c.appendChild(document.createTextNode(x[0]+' '));c.appendChild(el_('b','',x[1]));g2.appendChild(c)});R.appendChild(g2);
-  if(d.mes){var m=d.mes;
-    R.appendChild(rcCierre(d));
-    var detSoc=el_('div','');
-    detSoc.appendChild(el_('h3','rc-h','Lo que corresponde a cada socio'));
-    var ob=el_('div',m.boletaIngresada?'rc-ok':'rc-warn');ob.appendChild(el_('div','',m.boletaIngresada?'Boleta de luz ingresada: '+clp(m.luz)+(m.notas?' · '+m.notas:''):'Falta ingresar la boleta de luz de este mes (sección «Costos del mes y cierre», más abajo). Mientras tanto la utilidad se calcula sin ese costo.'));detSoc.appendChild(ob);
-    var so=el_('div','rc-socios');
-    so.appendChild(rcCaja('Juan Carlos',clp(m.totalJC),'sala '+clp(m.salaJC)+' · estudio '+clp(m.estudioJC)+' · bruto '+clp(m.brutoJC),'#FCC631',true));
-    so.appendChild(rcCaja('Jaime',clp(m.totalJaime),'sala '+clp(m.salaJaime),'#60a5fa',true));
-    so.appendChild(rcCaja('Gabriela',clp(m.totalGabriela),'estudio '+clp(m.estudioEstudio),'#f472b6',true));detSoc.appendChild(so);
-    var cuadro=rcTabla(['Concepto','Monto'],[
-      {c:['Total sala',clp(d.sala.total)]},{c:['− Luz que paga la sala (boleta '+clp(m.luz)+' − aporte ProAudix '+clp(m.aporte)+')',clp(m.luzSala)]},{c:['− Caja chica',clp(m.caja)]},{c:['− Otros gastos de sala',clp(m.otros)]},{c:['± Otros ingresos y gastos de sala (con nota)',clp(m.movSala)]},
-      {c:['Utilidad de la sala',clp(m.utilidadSala)],tot:1},
-      {c:['   Juan Carlos ('+m.pct.salaJC+'%)',clp(m.salaJC)]},{c:['   Jaime ('+m.pct.salaJaime+'%)',clp(m.salaJaime)]},
-      {c:['Total estudio',clp(d.estudio.total)]},{c:['± Otros ingresos y gastos del estudio (con nota)',clp(m.movEstudio)]},{c:['Utilidad del estudio',clp(m.utilidadEstudio)],tot:1},
-      {c:['   Gabriela ('+m.pct.estudioEstudio+'%)',clp(m.estudioEstudio)]},{c:['   Juan Carlos ('+m.pct.estudioJC+'%) — ítem aparte',clp(m.estudioJC)]},
-      {c:['Material en bruto (Juan Carlos 100%)',clp(m.brutoJC)]},
-      {c:['TOTAL JUAN CARLOS',clp(m.totalJC)],tot:1},{c:['TOTAL JAIME',clp(m.totalJaime)],tot:1},{c:['TOTAL GABRIELA',clp(m.totalGabriela)],tot:1}]);
-    detSoc.appendChild(rcDet('Ver el cálculo paso a paso',cuadro));
-    R.appendChild(rcDet('Ver detalle por socio y cálculo completo',detSoc));
-    R.appendChild(par('Porcentajes: se cambian en Configuración → Pagos y balance → Reparto de ingresos.','color:#b5afa6;font-size:13px;margin:.3rem 0'))}
-  else{R.appendChild(el_('h3','rc-h','Ingresos por día'));
+    g.appendChild(rcCaja('Ingresos brutos',clp(d.ingresosBrutos),'sala + estudio + bruto','#FCC631',true));
+    g.appendChild(rcCaja('🎸 Sala de ensayo',clp(d.sala.total),d.sala.sesiones+' sesiones · '+d.sala.horas+' h','#22c55e'));
+    g.appendChild(rcCaja('🎛️ Estudio',clp(d.estudio.total),d.estudio.sesiones+' sesiones · '+d.estudio.horas+' h','#ef4444'));
+    g.appendChild(rcCaja('⏳ Sin finalizar',clp(d.proyectado.monto),d.proyectado.sesiones+' reserva(s): aún no suman','#94a3b8'));R.appendChild(g);
+    var g2=el_('div','rc-chips');
+    [['Arriendos',clp(d.arriendos.monto)],['Material en bruto',clp(d.bruto.monto)],['No asiste',clp(d.noAsiste.cobro)],['Tienda (aparte)',clp(d.musica.cobrado)],['Bebestibles (aparte)',clp(d.bebestibles.cobrado)]].forEach(function(x){var c=el_('span','rc-chip');c.appendChild(document.createTextNode(x[0]+' '));c.appendChild(el_('b','',x[1]));g2.appendChild(c)});R.appendChild(g2);
+    R.appendChild(el_('h3','rc-h','Ingresos por día'));
     if(d.porDia.length){var mx=Math.max.apply(null,d.porDia.map(function(x){return x.total}))||1,bar=el_('div','rc-dias');d.porDia.forEach(function(x){var f=el_('div','rc-dia');f.appendChild(el_('span','',fechaCorta(x.fecha).slice(0,5)));var br=el_('i');br.style.width=Math.max(4,Math.round(x.total/mx*100))+'%';f.appendChild(br);f.appendChild(el_('b','',clp(x.total)));bar.appendChild(f)});R.appendChild(bar)}
     else R.appendChild(par('Sin ingresos en la semana.','color:#b5afa6'))}
   /* ===== INGRESOS ===== */

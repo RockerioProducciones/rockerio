@@ -375,7 +375,8 @@ function resumenContable_(periodo, ref) {
       pct: { salaJC: cfg.repartoSalaJC, salaJaime: cfg.repartoSalaJaime, estudioEstudio: cfg.repartoEstudioEstudio, estudioJC: cfg.repartoEstudioJC }
     };
     out.mes.totalJC = out.mes.salaJC + out.mes.estudioJC + bruto.monto; out.mes.totalJaime = out.mes.salaJaime; out.mes.totalEstudio = out.mes.estudioEstudio; out.mes.totalGabriela = out.mes.estudioEstudio; out.mes.estudioJCTotal = out.mes.estudioJC;
-    out.transfJaime = leerTransfJaime_(R.ref);
+    out.stock = { bebestible: resumenStock_('bebestible', R.ref), musica: resumenStock_('musica', R.ref) };
+  out.transfJaime = leerTransfJaime_(R.ref);
     out.cierre = { montos: montosCierre_(out), hechas: out.transfJaime, cerrado: out.transfJaime.CERRADO || null, sinFinalizar: out.proyectado.sesiones };
     out.meses = [];
     var yy = Number(R.ref.slice(0, 4)), mx = Number(R.ref.slice(5, 7));

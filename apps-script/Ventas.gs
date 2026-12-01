@@ -354,8 +354,7 @@ function datosVentas_(mes) {
     ventas: todas.filter(function (v) { return (v.cobro || v.fecha).slice(0, 7) === mes || v.fecha.slice(0, 7) === mes; }).slice(0, 300),
     pendientes: todas.filter(function (v) { return v.pago === PAGO.PENDIENTE; }),
     sesiones: sesionesVenta_(),
-    ingresosStock: leerIngresosStock_(),
-    ultimoConteo: { musica: ultimoConteo_('musica'), bebestible: ultimoConteo_('bebestible') }
+    ingresosStock: leerIngresosStock_()
   };
 }
 
@@ -402,45 +401,101 @@ function adminAnularVenta(id) {
   });
 }
 
+var HOJA_STOCKM = 'StockMensual';
+function hojaStockM_() {
+  var ss = abrirBd_(), sh = ss.getSheetByName(HOJA_STOCKM);
+  if (!sh) {
+    sh = ss.insertSheet(HOJA_STOCKM);
+    sh.getRange(1, 1, 1, 10).setValues([['Mes', 'Tipo', 'Producto', 'Inicial', 'Ingresos', 'Vendidas', 'Esperado', 'Contado (final)', 'Diferencia', 'Cerrado el']]).setFontWeight('bold'); sh.setFrozenRows(1);
+    try { sh.getRange(2, 1, 1999, 1).setNumberFormat('@'); } catch (e) { /* el texto igual se entiende */ }
+  }
+  return sh;
+}
+function mesAnterior_(m) { var y = Number(m.slice(0, 4)), mm = Number(m.slice(5, 7)), d = new Date(Date.UTC(y, mm - 2, 1)); return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2); }
+function mesSiguiente_(m) { var y = Number(m.slice(0, 4)), mm = Number(m.slice(5, 7)), d = new Date(Date.UTC(y, mm, 1)); return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2); }
+
+/** Cierres de stock guardados: {mes|producto → fila}. */
+function leerStockMensual_(tipo) {
+  var sh = abrirBd_().getSheetByName(HOJA_STOCKM), out = {};
+  if (!sh || sh.getLastRow() < 2) return out;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 10).getValues().forEach(function (r) {
+    if (r[1] !== tipoCatalogo_(tipo)) return;
+    var m = r[0] instanceof Date ? Utilities.formatDate(r[0], 'America/Santiago', 'yyyy-MM') : String(r[0]).slice(0, 7);
+    out[m + '|' + String(r[2]).toLowerCase()] = { inicial: Number(r[3]), ingresos: Number(r[4]), vendidas: Number(r[5]), esperado: Number(r[6]), contado: Number(r[7]), diferencia: Number(r[8]), cerrado: String(r[9]) };
+  });
+  return out;
+}
+
 /**
- * Conteo físico del mes: fija el stock oficial. items = [{fila, contado}]; los productos sin cifra no se tocan.
- * Cada cambio queda en la hoja «ConteoStock» (stock del sistema, contado y diferencia) para poder revisarlo después.
+ * Stock de un mes por producto: con cuánto empezó, cuánto entró, cuánto se vendió, cuánto debería quedar y, si ya se cerró,
+ * cuánto se contó de verdad. Solo productos que llevan control de stock.
  */
-function adminAplicarConteo(tipo, items) {
+function resumenStock_(tipo, mes) {
+  mes = mesValido_(mes) ? mes : mesActual_();
+  var prods = leerProductos_(tipo).filter(function (p) { return typeof p.stock === 'number'; });
+  var vend = {}, ing = {}, snap = leerStockMensual_(tipo), ant = mesAnterior_(mes);
+  leerVentas_().forEach(function (v) {
+    if (v.pago === PAGO.ANULADA || String(v.tipo) !== ETIQUETA_TIPO[tipoCatalogo_(tipo)] || v.fecha.slice(0, 7) !== mes) return;
+    var k = String(v.producto).toLowerCase(); vend[k] = (vend[k] || 0) + v.cantidad;
+  });
+  try {
+    var sh = abrirBd_().getSheetByName('StockIngresos');
+    if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 7).getValues().forEach(function (r) {
+      if (r[1] !== tipoCatalogo_(tipo)) return;
+      var f = r[0] instanceof Date ? Utilities.formatDate(r[0], 'America/Santiago', 'yyyy-MM') : String(r[0]).slice(0, 7);
+      if (f !== mes || /Conteo/.test(String(r[6]))) return;
+      var k = String(r[2]).toLowerCase(); ing[k] = (ing[k] || 0) + (Number(r[3]) || 0);
+    });
+  } catch (e) { /* sin historial de ingresos */ }
+  var esActual = mes === mesActual_(), cerrado = false, items = prods.map(function (p) {
+    var k1 = nombreProd_(p.nombre, p.detalle).toLowerCase(), k2 = String(p.nombre).toLowerCase();
+    var vendidas = (vend[k2] || 0) + (k1 !== k2 ? (vend[k1] || 0) : 0), entro = (ing[k1] || 0) + (k1 !== k2 ? (ing[k2] || 0) : 0);
+    var s = snap[mes + '|' + k1] || snap[mes + '|' + k2], sa = snap[ant + '|' + k1] || snap[ant + '|' + k2], inicial = null, origen = '';
+    if (s) { inicial = s.inicial; origen = 'cierre'; cerrado = true; entro = s.ingresos; vendidas = s.vendidas; }
+    else if (sa) { inicial = sa.contado; origen = 'conteo'; }
+    else if (esActual) { inicial = p.stock + vendidas - entro; origen = 'calculado'; }
+    var esperado = inicial === null ? null : inicial + entro - vendidas;
+    return { fila: p.fila, nombre: p.nombre, detalle: p.detalle, actual: p.stock, inicial: inicial, origen: origen, ingresos: entro, vendidas: vendidas, esperado: esperado, contado: s ? s.contado : null, diferencia: s ? s.diferencia : null };
+  });
+  var cerradoEl = ''; Object.keys(snap).forEach(function (k) { if (k.indexOf(mes + '|') === 0) cerradoEl = snap[k].cerrado; });
+  return { mes: mes, tipo: tipoCatalogo_(tipo), items: items, cerrado: cerrado, cerradoEl: cerradoEl };
+}
+
+/**
+ * Cierra el stock de un mes: lo contado pasa a ser el stock oficial y el inicial del mes siguiente. items = [{fila, contado}].
+ * Un producto sin cifra conserva el stock del sistema. Se puede repetir el cierre del mismo mes: reemplaza el anterior.
+ */
+function adminCerrarStock(tipo, mes, items) {
   exigirAdmin_();
+  if (!mesValido_(mes)) throw new Error('Mes inválido.');
   if (!Array.isArray(items) || !items.length) throw new Error('No hay cantidades contadas.');
   return conBloqueo_(function () {
-    var cat = hojaCatalogo_(tipo), ss = abrirBd_(), sh = ss.getSheetByName('ConteoStock');
-    if (!sh) { sh = ss.insertSheet('ConteoStock'); sh.getRange(1, 1, 1, 7).setValues([['Fecha y hora', 'Tipo', 'Producto', 'Stock del sistema', 'Contado (oficial)', 'Diferencia', 'Nota']]).setFontWeight('bold'); sh.setFrozenRows(1); }
-    var ahora = Utilities.formatDate(new Date(), 'America/Santiago', 'yyyy-MM-dd HH:mm'), vistos = {}, cambios = [];
+    var cat = hojaCatalogo_(tipo), res = resumenStock_(tipo, mes), pf = {}, vistos = {}, cambios = [];
+    res.items.forEach(function (x) { pf[x.fila] = x; });
     items.forEach(function (it) {
-      var f = filaProducto_(cat, it.fila), c = String(it.contado === null || it.contado === undefined ? '' : it.contado).trim();
+      var f = Number(it.fila), c = String(it.contado === null || it.contado === undefined ? '' : it.contado).trim();
       if (vistos[f]) throw new Error('Un producto viene repetido en el conteo.'); vistos[f] = 1;
       if (c === '') return;
       if (!(Number(c) >= 0 && Number(c) % 1 === 0)) throw new Error('Las cantidades contadas deben ser números enteros.');
-      var r = cat.getRange(f, 1, 1, 5).getValues()[0];
-      if (r[4] === '') throw new Error('«' + r[1] + '» no lleva control de stock.');
-      cambios.push({ f: f, nombre: nombreProd_(r[1], r[2]), antes: Number(r[4]), nuevo: Number(c) });
+      if (!pf[f]) throw new Error('Un producto del conteo no lleva control de stock.');
+      cambios.push({ f: f, n: Number(c) });
     });
     if (!cambios.length) throw new Error('Escribe al menos una cantidad contada.');
-    cambios.forEach(function (k) {
-      cat.getRange(k.f, 5).setValue(k.nuevo);
-      var n = sh.getLastRow() + 1; try { sh.getRange(n, 1).setNumberFormat('@'); } catch (e) { /* el texto igual se entiende */ }
-      sh.appendRow([ahora, tipoCatalogo_(tipo), textoSeguro_(String(k.nombre).slice(0, 150)), k.antes, k.nuevo, k.nuevo - k.antes, 'Conteo físico']);
+    var ahora = Utilities.formatDate(new Date(), 'America/Santiago', 'yyyy-MM-dd HH:mm'), sh = hojaStockM_(), nuevos = [], log = [];
+    var cont = {}; cambios.forEach(function (k) { cont[k.f] = k.n; });
+    res.items.forEach(function (x) {
+      var contado = cont[x.fila] !== undefined ? cont[x.fila] : x.actual, ini = x.inicial === null ? x.actual : x.inicial;
+      var esp = ini + x.ingresos - x.vendidas;
+      nuevos.push([mes, res.tipo, textoSeguro_(nombreProd_(x.nombre, x.detalle).slice(0, 150)), ini, x.ingresos, x.vendidas, esp, contado, contado - esp, ahora]);
+      if (contado !== x.actual) { cat.getRange(filaProducto_(cat, x.fila), 5).setValue(contado); log.push(x.nombre + ': ' + x.actual + '→' + contado); }
     });
-    registrarCambio_('Conteo de stock', tipoCatalogo_(tipo), '', cambios.map(function (k) { return k.nombre + ': ' + k.antes + '→' + k.nuevo; }).join(' | ').slice(0, 900));
-    var m = sh.getLastRow(); if (m > 2001) sh.deleteRows(2, m - 2001);
+    // reemplaza el cierre anterior del mismo mes y tipo
+    var n = sh.getLastRow();
+    if (n > 1) { var viejos = sh.getRange(2, 1, n - 1, 2).getValues(); for (var i = viejos.length - 1; i >= 0; i--) { var mm = viejos[i][0] instanceof Date ? Utilities.formatDate(viejos[i][0], 'America/Santiago', 'yyyy-MM') : String(viejos[i][0]).slice(0, 7); if (mm === mes && viejos[i][1] === res.tipo) sh.deleteRow(i + 2); } }
+    nuevos.forEach(function (r) { var f = sh.getLastRow() + 1; try { sh.getRange(f, 1).setNumberFormat('@'); } catch (e) { /* ok */ } sh.appendRow(r); });
+    registrarCambio_('Cierre de stock ' + mes, res.tipo, '', (log.length ? log.join(' | ') : 'sin diferencias').slice(0, 900));
     return adminResumen();
   });
-}
-
-/** Último conteo físico aplicado por tipo ("yyyy-MM-dd HH:mm" o ''). */
-function ultimoConteo_(tipo) {
-  try {
-    var sh = abrirBd_().getSheetByName('ConteoStock'); if (!sh || sh.getLastRow() < 2) return '';
-    var f = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().filter(function (r) { return r[1] === tipoCatalogo_(tipo); });
-    return f.length ? String(f[f.length - 1][0]) : '';
-  } catch (e) { return ''; }
 }
 
 /** Ajusta el stock de un producto (por nombre) sumando `delta` unidades. Si el producto no lleva stock, no hace nada. */
