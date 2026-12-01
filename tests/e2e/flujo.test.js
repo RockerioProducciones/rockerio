@@ -1257,4 +1257,18 @@ t('totales acumulados de tienda y bebestibles: efectivo + transferencia = cobrad
   });
 });
 
+t('conteo físico: fija el stock oficial, no toca lo que se deja en blanco y queda registrado', () => {
+  g.admin('adminGuardarProducto', { tipo: 'bebestible', categoria: 'Agua', nombre: 'Agua Conteo', detalle: '', precio: 1000, stock: 10, visible: true });
+  g.admin('adminGuardarProducto', { tipo: 'bebestible', categoria: 'Agua', nombre: 'Jugo Conteo', detalle: '', precio: 1000, stock: 7, visible: true });
+  let ps = g.admin('adminResumen').bebestibles; const a = ps.filter((p) => p.nombre === 'Agua Conteo')[0], j = ps.filter((p) => p.nombre === 'Jugo Conteo')[0];
+  assert.throws(() => g.admin('adminAplicarConteo', 'bebestible', []), /cantidades/);
+  assert.throws(() => g.admin('adminAplicarConteo', 'bebestible', [{ fila: a.fila, contado: -1 }]), /enteros/);
+  assert.throws(() => g.admin('adminAplicarConteo', 'bebestible', [{ fila: a.fila, contado: '' }]), /al menos una/);
+  const r = g.admin('adminAplicarConteo', 'bebestible', [{ fila: a.fila, contado: 8 }, { fila: j.fila, contado: '' }]);
+  ps = r.bebestibles; assert.strictEqual(ps.filter((p) => p.nombre === 'Agua Conteo')[0].stock, 8);
+  assert.strictEqual(ps.filter((p) => p.nombre === 'Jugo Conteo')[0].stock, 7, 'lo no contado no cambia');
+  assert.ok(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(r.ventas.ultimoConteo.bebestible), 'último conteo ' + r.ventas.ultimoConteo.bebestible);
+  assert.strictEqual(r.ventas.ultimoConteo.musica, '');
+});
+
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');

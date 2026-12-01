@@ -711,7 +711,8 @@ function pintarCatalogos(d){pos('sec-musica','musica','Tienda de música','🎸'
 var HIST_VER={musica:true,bebestible:true};
 
 /* Totales globales de un catálogo (stock, efectivo, transferencia, por cobrar…) para revisar con tu colega */
-function totalesCatalogo(txt,prods,r){
+function tipoDe(txt){return txt==='Bebestible'||/bebest/i.test(txt)?'bebestible':'musica'}
+function totalesCatalogo(txt,prods,r,ucs){
   var ac=(r.acumulado||{})[txt]||{cobrado:0,efectivo:0,transferencia:0,porCobrar:0,unidades:0,ventas:0},mes=(r.porTipo||{})[txt]||{cobrado:0,porCobrar:0};
   var uds=0,val=0,sin=0,agot=0;(prods||[]).forEach(function(p){if(typeof p.stock==='number'){uds+=p.stock;val+=p.stock*(Number(p.precio)||0);if(p.stock===0)agot++}else sin++});
   var c=el_('div','rc-card');c.style.margin='.6rem 0';c.appendChild(el_('h3','rc-h','Totales · '+txt));
@@ -721,7 +722,8 @@ function totalesCatalogo(txt,prods,r){
   c.appendChild(par('Mes seleccionado: cobrado '+clp(mes.cobrado)+' · por cobrar '+clp(mes.porCobrar)+'.','color:#b5afa6;font-size:13px;margin:.3rem 0'));
   var cont=prods?prods.filter(function(p){return typeof p.stock==='number'}):[];
   if(cont.length){
-    var w=el_('div','');w.appendChild(par('Cuenta lo que hay en el cooler y en la bodega (o por desempacar) y compáralo con el stock del sistema. Es una hoja de apoyo: no se guarda ni cambia el stock; si hay diferencias, corrige el stock del producto después.','color:#b5afa6;font-size:13px;margin:0 0 .4rem'));
+    var w=el_('div','');w.appendChild(par('Cuenta lo que hay en el cooler y en la bodega (o por desempacar) y compáralo con el stock del sistema. Registra antes todas las ventas. Si dejas un producto en blanco, no se toca. Al final puedes aplicar el conteo: lo contado pasa a ser el stock oficial (queda registrado con la diferencia).','color:#b5afa6;font-size:13px;margin:0 0 .4rem'));
+    var uc=((ucs||{})[tipoDe(txt)])||'';if(uc)w.appendChild(par('Último conteo aplicado: '+fechaCorta(uc.slice(0,10))+' '+uc.slice(11)+'.','color:#3ddc97;font-size:13px;margin:0 0 .4rem'));
     var tb=document.createElement('table');tb.className='rc-t';var hd=document.createElement('tr');['Producto','Sistema','Cooler','Bodega','Contado','Diferencia'].forEach(function(h){var th=document.createElement('th');th.textContent=h;hd.appendChild(th)});tb.appendChild(hd);
     var difs=[];var tot=el_('div','');tot.style.cssText='margin-top:6px;font-weight:700';
     function recalcular(){var sis=0,con=0;difs.forEach(function(f){var c1=Number(f.a.value)||0,c2=Number(f.b.value)||0,ct=c1+c2,df=ct-f.p.stock;sis+=f.p.stock;con+=ct;f.ct.textContent=String(ct);f.df.textContent=(df>0?'+':'')+df;f.df.style.color=(f.a.value===''&&f.b.value==='')?'#b5afa6':(df===0?'#3ddc97':'#ff6b6b')});tot.textContent='Total sistema: '+sis+' un. · contado: '+con+' un. · diferencia: '+(con-sis>0?'+':'')+(con-sis)}
@@ -729,6 +731,11 @@ function totalesCatalogo(txt,prods,r){
       function ent(){var i=document.createElement('input');i.type='number';i.min=0;i.inputMode='numeric';i.style.cssText='width:64px';i.oninput=recalcular;var c=document.createElement('td');c.appendChild(i);tr.appendChild(c);return i}
       var a=ent(),b=ent(),ct=td('0'),df=td('—');tr.appendChild(ct);tr.appendChild(df);difs.push({p:p,a:a,b:b,ct:ct,df:df});tb.appendChild(tr)});
     var ww=el_('div','vt-tabla-w');ww.appendChild(tb);w.appendChild(ww);w.appendChild(tot);recalcular();
+    var ap=btn('✔ Aplicar conteo como stock oficial',function(){
+      var its=[],dif=[];difs.forEach(function(f){if(f.a.value===''&&f.b.value==='')return;var ct=(Number(f.a.value)||0)+(Number(f.b.value)||0);its.push({fila:f.p.fila,contado:ct});if(ct!==f.p.stock)dif.push(f.p.nombre+': '+f.p.stock+' → '+ct)});
+      if(!its.length){aviso('Escribe lo contado en al menos un producto.');return}
+      confirmarSN('Se fijará el stock oficial de '+its.length+' producto(s) con lo contado.'+(dif.length?' Cambian: '+dif.join(' · ')+'.':' No hay diferencias.')+' Queda registrado en el historial.',function(){ejecutar('adminAplicarConteo',tipoDe(txt),its)},'Aplicar conteo')});
+    ap.style.marginTop='8px';w.appendChild(ap);
     c.appendChild(rcDet('📋 Hoja de conteo físico (cooler y bodega)',w))}
   return rcDet('Totales: stock, efectivo, transferencia y por cobrar',c,true)}
 function pos(id,tipo,titulo,ico,prods,d){
@@ -801,7 +808,7 @@ function pos(id,tipo,titulo,ico,prods,d){
       var cc=td((x.cliente?'🎸 '+x.cliente+' · ':'')+(x.nota||'—')+(x.vendedor?' · '+x.vendedor:''));cc.className='vt-com';tr.appendChild(cc);
       var ca=document.createElement('td');ca.className='vt-acc';var tg=btn('Cobrar ▾',function(){ca.classList.toggle('abierto')});tg.className+=' vt-cob-t';ca.appendChild(tg);ca.appendChild(btn('Cobrado: efectivo',function(){pedirCobro(ca,x,PAGOS[0],'efectivo')}));ca.appendChild(btn('Cobrado: transferencia',function(){pedirCobro(ca,x,PAGOS[1],'transferencia')},'sec'));ca.appendChild(anular(x));tr.appendChild(ca);tbpb.appendChild(tr)});
     tbp.appendChild(tbpb);var wrp=el_('div','vt-tabla-w');wrp.appendChild(tbp);var hbp=el_('div','vt-hist');hbp.appendChild(wrp);caja.appendChild(hbp)}
-  caja.appendChild(totalesCatalogo(txt,prods,r));
+  caja.appendChild(totalesCatalogo(txt,prods,r,v.ultimoConteo));
   var hist=v.ventas.filter(function(x){return x.tipo===txt});
   var hh=el_('div','vt-hist-cab');hh.appendChild(el_('b','','Historial de ventas ('+hist.length+')'));hh.appendChild(btn(HIST_VER[tipo]?'Ocultar historial':'Mostrar historial',function(){HIST_VER[tipo]=!HIST_VER[tipo];pintarCatalogos(ultimo)},'sec'));caja.appendChild(hh);
   if(HIST_VER[tipo]){var hb=el_('div','vt-hist');
