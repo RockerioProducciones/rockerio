@@ -458,6 +458,27 @@ function adminGuardarTransfTienda(texto) {
   return { ok: true, transfTienda: t };
 }
 
+
+/* ---------- Transferencias del cierre a Jaime (histórico mensual de lo ya transferido) ---------- */
+var ITEMS_TRANSF = ['caja', 'luz', 'sala', 'musica', 'bebestibles'];
+function leerTransfJaime_() {
+  try { var o = JSON.parse(PropertiesService.getScriptProperties().getProperty('TRANSF_JAIME') || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
+}
+/** Marca (o desmarca) una transferencia del cierre como hecha. mes AAAA-MM, item uno de ITEMS_TRANSF, monto = lo transferido. */
+function adminMarcarTransfJaime(mes, item, hecho, monto) {
+  exigirAdmin_();
+  mes = String(mes || ''); item = String(item || '');
+  if (!/^\d{4}-\d{2}$/.test(mes) || ITEMS_TRANSF.indexOf(item) < 0) throw new Error('Datos no válidos.');
+  var m = Math.round(Number(monto)) || 0;
+  conBloqueo_(function () {
+    var props = PropertiesService.getScriptProperties(), todo = leerTransfJaime_();
+    todo[mes] = todo[mes] || {};
+    if (hecho) todo[mes][item] = { fecha: ahoraChile_().fecha, monto: m }; else delete todo[mes][item];
+    props.setProperty('TRANSF_JAIME', JSON.stringify(todo));
+  });
+  return { ok: true, mes: mes, transf: leerTransfJaime_()[mes] || {} };
+}
+
 /* ---------- costos mensuales (luz, caja chica…) ---------- */
 
 function leerCostos_() {

@@ -1216,5 +1216,14 @@ t('colaboradores: oculto por defecto; se guarda, se valida y solo se ve con la v
   g.admin('adminGuardarAjustes', { verColaboradores: 'NO' });
   const del = g.admin('adminEliminarColaborador', res.colaboradores.lista[0].fila); assert.strictEqual(del.colaboradores.lista.length, 0);
 });
+t('transferencias a Jaime: se marcan por separado y quedan en el histórico del mes', () => {
+  const mes = '2026-11';
+  let r = g.admin('adminMarcarTransfJaime', mes, 'caja', true, 20000); assert.strictEqual(r.transf.caja.monto, 20000); assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(r.transf.caja.fecha));
+  r = g.admin('adminMarcarTransfJaime', mes, 'luz', true, 31000); assert.strictEqual(Object.keys(r.transf).length, 2);
+  assert.strictEqual(g.admin('adminResumenContable', 'mes', mes).transfJaime.luz.monto, 31000);
+  assert.strictEqual(g.admin('adminResumenContable', 'mes', '2026-10').transfJaime.luz, undefined);
+  r = g.admin('adminMarcarTransfJaime', mes, 'luz', false, 0); assert.strictEqual(r.transf.luz, undefined); assert.ok(r.transf.caja);
+  assert.throws(() => g.admin('adminMarcarTransfJaime', mes, 'otro', true, 1)); assert.throws(() => g.admin('adminMarcarTransfJaime', 'x', 'caja', true, 1));
+});
 
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');

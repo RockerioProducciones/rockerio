@@ -30,6 +30,7 @@ const { sembrar } = require('./demo.js');
       await p.screenshot({ path: 'a-tienda-pos.png' });
       await p.click('.area[data-p=conta]'); await p.waitForTimeout(600);
       ok(/Ingresos brutos/i.test(await p.locator('#rc-box').innerText()), 'contabilidad: resumen con ingresos brutos'); await p.locator('.rc-tabs [data-rt=ing]').click(); await p.waitForTimeout(150);
+      await p.locator('.rc-tabs [data-rt=res]').click(); await p.waitForTimeout(150); ok(/Transferencias a Jaime/i.test(await p.locator('#rc-box').innerText()) && /Caja chica del mes/i.test(await p.locator('#rc-box').innerText()), 'balance: transferencias a Jaime por separado'); await p.locator('#rc-box button:has-text("Marcar hecha")').first().click(); await p.waitForTimeout(400); ok(/Hecha el/.test(await p.locator('#rc-box').innerText()), 'balance: transferencia marcada queda con fecha');  await p.locator('.rc-tabs [data-rt=ing]').click(); await p.waitForTimeout(150);
       ok(/Por área/i.test(await p.locator('#rc-box').innerText()) && /No asiste/i.test(await p.locator('#rc-box').innerText()), 'contabilidad: ingresos por área y No asiste');
       await p.screenshot({ path: 'a-conta-resumen.png', fullPage: true });
       await p.locator('#rc-nav button', { hasText: 'Verificar' }).click(); await p.waitForSelector('.ficha-j .rc-ok, .ficha-j .rc-warn'); await p.waitForTimeout(300);

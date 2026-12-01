@@ -896,6 +896,25 @@ function pintarRC(d){
       {c:['Material en bruto (Juan Carlos 100%)',clp(m.brutoJC)]},
       {c:['TOTAL JUAN CARLOS',clp(m.totalJC)],tot:1},{c:['TOTAL JAIME',clp(m.totalJaime)],tot:1},{c:['TOTAL GABRIELA',clp(m.totalGabriela)],tot:1}]);
     R.appendChild(rcDet('Ver el cálculo paso a paso',cuadro));
+    /* Transferencias a Jaime: cada monto por separado, con registro de lo ya transferido */
+    var tj=d.transfJaime||{},ef1=d.musica.efectivo||0,ef2=d.bebestibles.efectivo||0,tr1=d.musica.transferencia||0,tr2=d.bebestibles.transferencia||0;
+    var itj=[['caja','Caja chica del mes',m.caja,'Se transfiere a la cuenta de Jaime.'],
+      ['luz','Luz',m.luzSala,'Boleta '+clp(m.luz)+' − aporte ProAudix '+clp(m.aporte)+(m.boletaIngresada?'':' · ⚠ falta ingresar la boleta')],
+      ['sala','Su '+m.pct.salaJaime+'% de la utilidad de la sala',Math.max(0,Math.round(m.salaJaime)),'Utilidad de la sala '+clp(m.utilidadSala)+' (ya descontadas luz y caja chica).'],
+      ['musica','🛍️ Tienda de música · efectivo a entregar',ef1,'Solo el efectivo que recibiste tú. Las transferencias de clientes ('+clp(tr1)+') ya llegaron directo a Jaime: solo validar.'],
+      ['bebestibles','🥤 Bebestibles · efectivo a entregar',ef2,'Solo el efectivo que recibiste tú. Las transferencias de clientes ('+clp(tr2)+') ya llegaron directo a Jaime: solo validar.']];
+    var tjc=el_('div','rc-card');tjc.appendChild(el_('h3','rc-h','💸 Transferencias a Jaime · '+d.ref));
+    tjc.appendChild(par('Cada línea es una transferencia o entrega separada, para llevar el control. Marca «Hecha» cuando la envíes: queda guardada con su fecha.','color:#b5afa6;font-size:13px;margin:0 0 .4rem'));
+    var totTj=0,pendTj=0;
+    itj.forEach(function(x){var monto=Math.round(x[2]||0),hecha=tj[x[0]];totTj+=monto;if(!hecha)pendTj+=monto;
+      var f=el_('div','fila');f.style.cssText='align-items:center;gap:8px;margin:6px 0;padding:6px 8px;border:1px solid #333;border-radius:8px';
+      var tx=el_('div','');tx.style.cssText='flex:1;min-width:200px';tx.appendChild(el_('div','',x[1]));tx.firstChild.style.fontWeight='700';tx.appendChild(par(x[3],'color:#b5afa6;font-size:12px;margin:2px 0 0'));f.appendChild(tx);
+      var mb=el_('b','',clp(monto));mb.style.cssText='font-size:1.1rem;color:#FCC631';f.appendChild(mb);
+      if(hecha){f.appendChild(par('✔ Hecha el '+fechaCorta(hecha.fecha)+' · '+clp(hecha.monto),'color:#3ddc97;margin:0'));f.appendChild(btn('Deshacer',function(){RUN.withSuccessHandler(function(r){d.transfJaime=r.transf;pintarRC(d);aviso('Marca quitada')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminMarcarTransfJaime(d.ref,x[0],false,0)},'sec'))}
+      else f.appendChild(btn('Marcar hecha',function(){RUN.withSuccessHandler(function(r){d.transfJaime=r.transf;pintarRC(d);aviso('Registrada ✔')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminMarcarTransfJaime(d.ref,x[0],true,monto)}));
+      tjc.appendChild(f)});
+    var rt=el_('div','');rt.style.cssText='margin-top:8px;font-weight:700';rt.textContent='Total del cierre con Jaime: '+clp(totTj)+' · pendiente por transferir: '+clp(pendTj);tjc.appendChild(rt);
+    R.appendChild(tjc);
     R.appendChild(par('Porcentajes: se cambian en Configuración → Pagos y balance → Reparto de ingresos.','color:#b5afa6;font-size:13px;margin:.3rem 0'))}
   else{R.appendChild(el_('h3','rc-h','Ingresos por día'));
     if(d.porDia.length){var mx=Math.max.apply(null,d.porDia.map(function(x){return x.total}))||1,bar=el_('div','rc-dias');d.porDia.forEach(function(x){var f=el_('div','rc-dia');f.appendChild(el_('span','',fechaCorta(x.fecha).slice(0,5)));var br=el_('i');br.style.width=Math.max(4,Math.round(x.total/mx*100))+'%';f.appendChild(br);f.appendChild(el_('b','',clp(x.total)));bar.appendChild(f)});R.appendChild(bar)}
