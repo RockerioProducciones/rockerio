@@ -147,6 +147,16 @@
     });
     tb.appendChild(bd); w.appendChild(tb); return w;
   }
+  /* Totales globales del catálogo (stock, efectivo, transferencia, por cobrar) para revisar con transparencia. */
+  function totalesCatalogo(txt, prods) {
+    var ac = (datos.resumen.acumulado || {})[txt] || { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, unidades: 0, ventas: 0 }, uds = 0, val = 0;
+    (prods || []).forEach(function (p) { if (typeof p.stock === 'number') { uds += p.stock; val += p.stock * (Number(p.precio) || 0); } });
+    var d = document.createElement('details'); d.className = 'rc-d'; d.open = true; d.appendChild(el('summary', '', 'Totales: stock, efectivo, transferencia y por cobrar'));
+    var cg = el('div', 'cifras'); d.appendChild(cg);
+    [['Unidades en stock', uds + ' un.'], ['Valor del stock', clp(val)], ['Efectivo (se transfiere al cierre)', clp(ac.efectivo)], ['Transferencia directa', clp(ac.transferencia)], ['Total cobrado (llega por transferencia)', clp(ac.cobrado)], ['Por cobrar', clp(ac.porCobrar)], ['Total vendido', clp(ac.cobrado + ac.porCobrar)], ['Unidades vendidas', ac.unidades + ' un.']].forEach(function (x) { var c = el('div', 'cifra'); c.appendChild(el('small', '', x[0])); c.appendChild(el('b', '', x[1])); cg.appendChild(c); });
+    d.appendChild(el('p', 'sub', 'Acumulado de todo el historial (sin ventas anuladas). Valor del stock a precio de venta; solo cuenta productos con stock controlado.'));
+    return d;
+  }
   /* Historial como el del administrador; por tipo (Música/Bebestibles) o de todo el mes (tipo = null). */
   function histVentas(txt, clave) {
     var k = clave || 'todo', lista = datos.ventas.filter(function (x) { return !clave || x.tipo === txt; }), box = el('div', 'vt-hist-box');
@@ -244,6 +254,7 @@
       der.appendChild(va);
     }
     carro();
+    s.appendChild(totalesCatalogo(tipo === 'musica' ? 'Música' : 'Bebestibles', lista));
     s.appendChild(histVentas(tipo === 'musica' ? 'Música' : 'Bebestibles', tipo));
     s.appendChild(histStock(tipo));
   }
@@ -253,7 +264,7 @@
     sel.onchange = function () { mes = sel.value; cargar(); }; sel.style.maxWidth = '180px'; s.appendChild(sel);
     var gn = datos.general; s.appendChild(el('h3', '', 'Resumen general del mes (sala y estudio)'));
     var cg = el('div', 'cifras'); s.appendChild(cg);
-    [['Jornadas finalizadas', gn.jornadas, 1], ['Horas', gn.horas, 1], ['Sala de ensayo', gn.sala], ['Estudio', gn.estudio], ['Extras y video', gn.extras + gn.video], ['Material en bruto', gn.bruto], ['Total ingresos', gn.total], ['Reservas por realizar', gn.pendientes, 1]].forEach(function (x) { var d = el('div', 'cifra'); d.appendChild(el('small', '', x[0])); d.appendChild(el('b', '', x[2] ? String(x[1]) : clp(x[1]))); cg.appendChild(d); });
+    [['Jornadas finalizadas', gn.jornadas, 1], ['Horas', gn.horas, 1], ['Sala de ensayo', gn.sala], ['Estudio', gn.estudio], ['Extras y video', gn.extras + gn.video], ['Material en bruto', gn.bruto], ['No asiste (retención)', gn.retenciones || 0], ['Total ingresos', gn.total], ['Reservas por realizar', gn.pendientes, 1]].forEach(function (x) { var d = el('div', 'cifra'); d.appendChild(el('small', '', x[0])); d.appendChild(el('b', '', x[2] ? String(x[1]) : clp(x[1]))); cg.appendChild(d); });
     if (gn.historial && gn.historial.length) {
       s.appendChild(el('h3', '', 'Balances cerrados')); var th0 = el('table', 'tab-p'), bh0 = el('tbody'); th0.appendChild(bh0); s.appendChild(th0);
       gn.historial.slice(0, 12).forEach(function (h) { var tr = el('tr'); [h.mes, 'Brutos ' + clp(h.brutos), 'Sala ' + clp(h.sala), 'Estudio ' + clp(h.estudio), 'Juan Carlos ' + clp(h.jc), 'Jaime ' + clp(h.jaime), 'Estudio ' + clp(h.est)].forEach(function (x) { tr.appendChild(el('td', '', x)); }); bh0.appendChild(tr); });
