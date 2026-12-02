@@ -318,7 +318,7 @@ function leerVentas_() {
  * Lo pendiente cuenta en el mes de la venta, y también se informa el total pendiente de todos los meses.
  */
 function resumirVentas_(ventas, mes) {
-  var r = { mes: mes, cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, pendienteTotal: 0, porTipo: {}, porVendedor: {}, acumulado: {}, meses: [] };
+  var r = { mes: mes, cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, pendienteTotal: 0, porTipo: {}, porVendedor: {}, acumulado: {}, mensual: {}, meses: [] };
   var vistos = {};
   function suma(mapa, clave, campo, monto) { mapa[clave] = mapa[clave] || { cobrado: 0, porCobrar: 0 }; mapa[clave][campo] += monto; }
   ventas.forEach(function (v) {
@@ -328,6 +328,10 @@ function resumirVentas_(ventas, mes) {
     var ac = r.acumulado[v.tipo] = r.acumulado[v.tipo] || { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, unidades: 0, ventas: 0 };
     ac.ventas++; ac.unidades += Number(v.cantidad) || 0;
     if (v.pago === PAGO.PENDIENTE) ac.porCobrar += v.total; else { ac.cobrado += v.total; if (v.pago === PAGO.EFECTIVO) ac.efectivo += v.total; else ac.transferencia += v.total; }
+    var mt = r.mensual[v.tipo] = r.mensual[v.tipo] || { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, unidades: 0, ventas: 0, pendienteAnterior: 0 };
+    if (v.fecha.slice(0, 7) === mes) { mt.ventas++; mt.unidades += Number(v.cantidad) || 0; }
+    if (v.pago === PAGO.PENDIENTE) { if (v.fecha.slice(0, 7) === mes) mt.porCobrar += v.total; else if (v.fecha.slice(0, 7) < mes) mt.pendienteAnterior += v.total; }
+    else if (m === mes) { mt.cobrado += v.total; if (v.pago === PAGO.EFECTIVO) mt.efectivo += v.total; else mt.transferencia += v.total; }
     if (v.pago === PAGO.PENDIENTE) {
       r.pendienteTotal += v.total;
       if (v.fecha.slice(0, 7) === mes) { r.porCobrar += v.total; suma(r.porTipo, v.tipo, 'porCobrar', v.total); suma(r.porVendedor, v.vendedor || '—', 'porCobrar', v.total); }
@@ -345,7 +349,7 @@ function mesActual_() { return ahoraChile_().fecha.slice(0, 7); }
 function mesValido_(m) { return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(m || '')); }
 
 /** Datos de ventas para mostrar: resumen del mes + historial de ese mes + todas las pendientes. */
-function datosVentas_(mes) {
+function datosVentas_(mes, conStock) {
   mes = mesValido_(mes) ? mes : mesActual_();
   var todas = leerVentas_(), resumen = resumirVentas_(todas, mes);
   if (resumen.meses.indexOf(mes) < 0) resumen.meses.unshift(mes);
@@ -354,7 +358,8 @@ function datosVentas_(mes) {
     ventas: todas.filter(function (v) { return (v.cobro || v.fecha).slice(0, 7) === mes || v.fecha.slice(0, 7) === mes; }).slice(0, 300),
     pendientes: todas.filter(function (v) { return v.pago === PAGO.PENDIENTE; }),
     sesiones: sesionesVenta_(),
-    ingresosStock: leerIngresosStock_()
+    ingresosStock: leerIngresosStock_(),
+    stock: conStock ? { musica: resumenStock_('musica', mes, todas), bebestible: resumenStock_('bebestible', mes, todas) } : undefined
   };
 }
 
@@ -406,7 +411,7 @@ function hojaStockM_() {
   var ss = abrirBd_(), sh = ss.getSheetByName(HOJA_STOCKM);
   if (!sh) {
     sh = ss.insertSheet(HOJA_STOCKM);
-    sh.getRange(1, 1, 1, 10).setValues([['Mes', 'Tipo', 'Producto', 'Inicial', 'Ingresos', 'Vendidas', 'Esperado', 'Contado (final)', 'Diferencia', 'Cerrado el']]).setFontWeight('bold'); sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, 11).setValues([['Mes', 'Tipo', 'Producto', 'Inicial', 'Ingresos', 'Vendidas', 'Esperado', 'Contado (final)', 'Diferencia', 'Cerrado el', 'Ventas del mes siguiente ya descontadas']]).setFontWeight('bold'); sh.setFrozenRows(1);
     try { sh.getRange(2, 1, 1999, 1).setNumberFormat('@'); } catch (e) { /* el texto igual se entiende */ }
   }
   return sh;
@@ -418,10 +423,10 @@ function mesSiguiente_(m) { var y = Number(m.slice(0, 4)), mm = Number(m.slice(5
 function leerStockMensual_(tipo) {
   var sh = abrirBd_().getSheetByName(HOJA_STOCKM), out = {};
   if (!sh || sh.getLastRow() < 2) return out;
-  sh.getRange(2, 1, sh.getLastRow() - 1, 10).getValues().forEach(function (r) {
+  sh.getRange(2, 1, sh.getLastRow() - 1, 11).getValues().forEach(function (r) {
     if (r[1] !== tipoCatalogo_(tipo)) return;
     var m = r[0] instanceof Date ? Utilities.formatDate(r[0], 'America/Santiago', 'yyyy-MM') : String(r[0]).slice(0, 7);
-    out[m + '|' + String(r[2]).toLowerCase()] = { inicial: Number(r[3]), ingresos: Number(r[4]), vendidas: Number(r[5]), esperado: Number(r[6]), contado: Number(r[7]), diferencia: Number(r[8]), cerrado: String(r[9]) };
+    out[m + '|' + String(r[2]).toLowerCase()] = { inicial: Number(r[3]), ingresos: Number(r[4]), vendidas: Number(r[5]), esperado: Number(r[6]), contado: Number(r[7]), diferencia: Number(r[8]), cerrado: String(r[9]), adelantadas: Number(r[10]) || 0 };
   });
   return out;
 }
@@ -430,11 +435,11 @@ function leerStockMensual_(tipo) {
  * Stock de un mes por producto: con cuánto empezó, cuánto entró, cuánto se vendió, cuánto debería quedar y, si ya se cerró,
  * cuánto se contó de verdad. Solo productos que llevan control de stock.
  */
-function resumenStock_(tipo, mes) {
+function resumenStock_(tipo, mes, ventas) {
   mes = mesValido_(mes) ? mes : mesActual_();
   var prods = leerProductos_(tipo).filter(function (p) { return typeof p.stock === 'number'; });
   var vend = {}, ing = {}, snap = leerStockMensual_(tipo), ant = mesAnterior_(mes);
-  leerVentas_().forEach(function (v) {
+  (ventas || leerVentas_()).forEach(function (v) {
     if (v.pago === PAGO.ANULADA || String(v.tipo) !== ETIQUETA_TIPO[tipoCatalogo_(tipo)] || v.fecha.slice(0, 7) !== mes) return;
     var k = String(v.producto).toLowerCase(); vend[k] = (vend[k] || 0) + v.cantidad;
   });
@@ -450,12 +455,12 @@ function resumenStock_(tipo, mes) {
   var esActual = mes === mesActual_(), cerrado = false, items = prods.map(function (p) {
     var k1 = nombreProd_(p.nombre, p.detalle).toLowerCase(), k2 = String(p.nombre).toLowerCase();
     var vendidas = (vend[k2] || 0) + (k1 !== k2 ? (vend[k1] || 0) : 0), entro = (ing[k1] || 0) + (k1 !== k2 ? (ing[k2] || 0) : 0);
-    var s = snap[mes + '|' + k1] || snap[mes + '|' + k2], sa = snap[ant + '|' + k1] || snap[ant + '|' + k2], inicial = null, origen = '';
+    var adel = 0, s = snap[mes + '|' + k1] || snap[mes + '|' + k2], sa = snap[ant + '|' + k1] || snap[ant + '|' + k2], inicial = null, origen = '';
     if (s) { inicial = s.inicial; origen = 'cierre'; cerrado = true; entro = s.ingresos; vendidas = s.vendidas; }
-    else if (sa) { inicial = sa.contado; origen = 'conteo'; }
+    else if (sa) { inicial = sa.contado; origen = 'conteo'; if (sa.adelantadas) { vendidas = Math.max(0, vendidas - sa.adelantadas); adel = sa.adelantadas; } }
     else if (esActual) { inicial = p.stock + vendidas - entro; origen = 'calculado'; }
     var esperado = inicial === null ? null : inicial + entro - vendidas;
-    return { fila: p.fila, nombre: p.nombre, detalle: p.detalle, actual: p.stock, inicial: inicial, origen: origen, ingresos: entro, vendidas: vendidas, esperado: esperado, contado: s ? s.contado : null, diferencia: s ? s.diferencia : null };
+    return { fila: p.fila, nombre: p.nombre, detalle: p.detalle, actual: p.stock, inicial: inicial, origen: origen, ingresos: entro, vendidas: vendidas, yaDescontadas: adel, esperado: esperado, contado: s ? s.contado : null, diferencia: s ? s.diferencia : null };
   });
   var cerradoEl = ''; Object.keys(snap).forEach(function (k) { if (k.indexOf(mes + '|') === 0) cerradoEl = snap[k].cerrado; });
   return { mes: mes, tipo: tipoCatalogo_(tipo), items: items, cerrado: cerrado, cerradoEl: cerradoEl };
@@ -472,6 +477,8 @@ function adminCerrarStock(tipo, mes, items) {
   return conBloqueo_(function () {
     var cat = hojaCatalogo_(tipo), res = resumenStock_(tipo, mes), pf = {}, vistos = {}, cambios = [];
     res.items.forEach(function (x) { pf[x.fila] = x; });
+    var adelantadas = {}; // ventas de meses posteriores ya registradas: el stock del sistema ya las descontó, y el conteo físico no las tiene
+    leerVentas_().forEach(function (v) { if (v.pago === PAGO.ANULADA || String(v.tipo) !== ETIQUETA_TIPO[res.tipo] || v.fecha.slice(0, 7) <= mes) return; var k = String(v.producto).toLowerCase(); adelantadas[k] = (adelantadas[k] || 0) + v.cantidad; });
     items.forEach(function (it) {
       var f = Number(it.fila), c = String(it.contado === null || it.contado === undefined ? '' : it.contado).trim();
       if (vistos[f]) throw new Error('Un producto viene repetido en el conteo.'); vistos[f] = 1;
@@ -486,7 +493,7 @@ function adminCerrarStock(tipo, mes, items) {
     res.items.forEach(function (x) {
       var contado = cont[x.fila] !== undefined ? cont[x.fila] : x.actual, ini = x.inicial === null ? x.actual : x.inicial;
       var esp = ini + x.ingresos - x.vendidas;
-      nuevos.push([mes, res.tipo, textoSeguro_(nombreProd_(x.nombre, x.detalle).slice(0, 150)), ini, x.ingresos, x.vendidas, esp, contado, contado - esp, ahora]);
+      nuevos.push([mes, res.tipo, textoSeguro_(nombreProd_(x.nombre, x.detalle).slice(0, 150)), ini, x.ingresos, x.vendidas, esp, contado, contado - esp, ahora, adelantadas[String(x.nombre).toLowerCase()] || 0]);
       if (contado !== x.actual) { cat.getRange(filaProducto_(cat, x.fila), 5).setValue(contado); log.push(x.nombre + ': ' + x.actual + '→' + contado); }
     });
     // reemplaza el cierre anterior del mismo mes y tipo

@@ -1277,4 +1277,18 @@ t('cierre de stock mensual: lo contado es el stock oficial, queda el historial y
   const sig = g.admin('adminResumenContable', 'mes', mes).meses[0]; assert.ok(sig);
 });
 
+t('venta del mes nuevo registrada antes del cierre: el conteo ya no la tiene y no se descuenta dos veces', () => {
+  g.admin('adminGuardarProducto', { tipo: 'bebestible', categoria: 'Bebida', nombre: 'Bebida Cierre', detalle: '', precio: 1000, stock: 20, visible: true });
+  const res = g.admin('adminResumen'), act = res.mesActual, ant = (() => { let y = Number(act.slice(0, 4)), m = Number(act.slice(5, 7)) - 1; if (!m) { y--; m = 12; } return y + '-' + String(m).padStart(2, '0'); })();
+  const b = res.bebestibles.filter((p) => p.nombre === 'Bebida Cierre')[0];
+  g.admin('adminVender', 'bebestible', b.fila, 1, 'Entregado en sesión (pago pendiente)', 'cliente');
+  const antes = g.admin('adminResumenContable', 'mes', act).stock.bebestible.items.filter((x) => x.nombre === 'Bebida Cierre')[0];
+  assert.strictEqual(antes.vendidas, 1);
+  g.admin('adminCerrarStock', 'bebestible', ant, [{ fila: b.fila, contado: 19 }]); // el conteo físico ya no tiene la botella entregada
+  const ds = g.admin('adminResumenContable', 'mes', act).stock.bebestible.items.filter((x) => x.nombre === 'Bebida Cierre')[0];
+  assert.strictEqual(ds.inicial, 19); assert.strictEqual(ds.vendidas, 0, 'la venta ya estaba descontada en el conteo'); assert.strictEqual(ds.yaDescontadas, 1);
+  const c = g.admin('adminResumen').ventas.resumen.mensual.Bebestibles; assert.ok(c && c.ventas >= 1, 'el total del mes sí cuenta la venta');
+  const cs2 = g.admin('adminCrearSocio', 'Colega Stock'), tk2 = cs2.socios.filter((x) => x.nombre === 'Colega Stock')[0].token; const so = g.get({ accion: 'socios', t: tk2 }); assert.ok(so.ok && so.stock && so.stock.bebestible.items.length, 'el colega ve el stock del mes'); assert.ok(so.resumen.mensual, 'y los totales del mes');
+});
+
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');

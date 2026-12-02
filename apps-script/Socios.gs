@@ -132,9 +132,9 @@ function sociosDatos_(token, mes) {
   var nombre = socioDe_(token);
   if (!nombre) return { ok: false, codigo: 'ENLACE', error: 'Este enlace no es válido o fue desactivado. Pide uno nuevo.' };
   if (tipoSocio_(token) === 'social') return { ok: true, socio: nombre, tipo: 'social', ahora: ahoraChile_(), agenda: agendaDetalle_(), colores: coloresAgenda_() };
-  var v = datosVentas_(mes);
+  var v = datosVentas_(mes, true);
   return { ok: true, socio: nombre, tipo: 'colega', ahora: ahoraChile_(), agenda: agendaDetalle_(true), colores: coloresAgenda_(), musica: catalogoSocios_('musica'), bebestibles: catalogoSocios_('bebestible'),
-    resumen: v.resumen, ventas: v.ventas, pendientes: v.pendientes, sesiones: v.sesiones, ingresosStock: v.ingresosStock, general: resumenGeneral_(mes) };
+    resumen: v.resumen, ventas: v.ventas, pendientes: v.pendientes, sesiones: v.sesiones, ingresosStock: v.ingresosStock, stock: v.stock, general: resumenGeneral_(mes) };
 }
 
 function sociosVender_(sol) {

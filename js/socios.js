@@ -147,15 +147,60 @@
     });
     tb.appendChild(bd); w.appendChild(tb); return w;
   }
-  /* Totales globales del catálogo (stock, efectivo, transferencia, por cobrar) para revisar con transparencia. */
-  function totalesCatalogo(txt, prods) {
-    var ac = (datos.resumen.acumulado || {})[txt] || { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, unidades: 0, ventas: 0 }, uds = 0, val = 0;
-    (prods || []).forEach(function (p) { if (typeof p.stock === 'number') { uds += p.stock; val += p.stock * (Number(p.precio) || 0); } });
-    var d = document.createElement('details'); d.className = 'rc-d'; d.open = true; d.appendChild(el('summary', '', 'Totales: stock, efectivo, transferencia y por cobrar'));
-    var cg = el('div', 'cifras'); d.appendChild(cg);
-    [['Unidades en stock', uds + ' un.'], ['Valor del stock', clp(val)], ['Efectivo (se transfiere al cierre)', clp(ac.efectivo)], ['Transferencia directa', clp(ac.transferencia)], ['Total cobrado (llega por transferencia)', clp(ac.cobrado)], ['Por cobrar', clp(ac.porCobrar)], ['Total vendido', clp(ac.cobrado + ac.porCobrar)], ['Unidades vendidas', ac.unidades + ' un.']].forEach(function (x) { var c = el('div', 'cifra'); c.appendChild(el('small', '', x[0])); c.appendChild(el('b', '', x[1])); cg.appendChild(c); });
-    d.appendChild(el('p', 'sub', 'Acumulado de todo el historial (sin ventas anuladas). Valor del stock a precio de venta; solo cuenta productos con stock controlado.'));
-    return d;
+  function accionCobrar(v, td) {
+        var tg = el('button', 'pb vt-cob-t', 'Cobrar ▾'); tg.type = 'button'; tg.onclick = function () { td.classList.toggle('abierto'); }; td.appendChild(tg);
+        [['Cobrado: efectivo', PAGOS[0], 'efectivo'], ['Cobrado: transferencia', PAGOS[1], 'transferencia']].forEach(function (o) {
+          var b = el('button', 'pb', o[0]); b.type = 'button';
+          b.onclick = function () {
+            var nodes = [].slice.call(td.childNodes); td.textContent = ''; td.classList.remove('abierto');
+            td.appendChild(el('span', 'vt-conf', '¿Registrar ' + clp(v.total) + ' cobrados en ' + o[2] + '?'));
+            var si = el('button', 'pb', 'Sí, cobrado'); si.type = 'button';
+            si.onclick = function () {
+              datos.pendientes = datos.pendientes.filter(function (q) { return q.id !== v.id; }); datos.ventas.forEach(function (q) { if (q.id === v.id) q.pago = o[1]; }); pintar(); aviso('Cobro registrado ✔', true);
+              post('socios_cobrar', { id: v.id, pago: o[1] }).then(function (x) { cargar(); if (!x.ok) aviso(x.error || 'No se pudo registrar.'); }).catch(function () { cargar(); aviso('No se pudo registrar. Revisa tu conexión.'); });
+            };
+            var no = el('button', 'pb sec', 'No'); no.type = 'button'; no.onclick = function () { td.textContent = ''; nodes.forEach(function (n) { td.appendChild(n); }); };
+            td.appendChild(si); td.appendChild(no);
+          };
+          td.appendChild(b);
+        });
+      }
+  var MESES_N = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function mesTxt(m) { return /^\d{4}-\d{2}$/.test(m || '') ? MESES_N[Number(m.slice(5, 7)) - 1] + ' ' + m.slice(0, 4) : ''; }
+  function tarjeta(t, v, sub, col) { var c = el('div', 'rk-c'); c.style.setProperty('--k', col); c.appendChild(el('small', '', t)); c.appendChild(el('b', '', v)); if (sub) c.appendChild(el('span', '', sub)); return c; }
+  /* Mes en curso de un catálogo: cuánto stock hay, cuánto se vendió y cómo se pagó. Todo del mes elegido (por defecto, el actual). */
+  function bloqueMes(txt, tipo) {
+    var key = tipo === 'musica' ? 'musica' : 'bebestible', st = (datos.stock || {})[key], ac = (datos.resumen.mensual || {})[txt] || { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, unidades: 0, ventas: 0, pendienteAnterior: 0 };
+    var w = el('div', 'rk-card');
+    var cab = el('div', 'rk-cab'); var t = el('b', '', (tipo === 'musica' ? '🎸 ' : '🥤 ') + 'Resumen de ' + mesTxt(mes)); cab.appendChild(t);
+    var sel = el('select'); datos.resumen.meses.forEach(function (m) { var o = el('option', '', mesTxt(m)); o.value = m; if (m === mes) o.selected = true; sel.appendChild(o); });
+    sel.onchange = function () { mes = sel.value; cargar(); }; cab.appendChild(sel); w.appendChild(cab);
+    w.appendChild(el('h4', 'rk-h', 'Stock'));
+    if (st && st.items.length) {
+      var sum = function (k) { return st.items.reduce(function (a, x) { return a + (typeof x[k] === 'number' ? x[k] : 0); }, 0); }, g = el('div', 'rk-g');
+      g.appendChild(tarjeta('Empezó el mes con', st.items.some(function (x) { return x.inicial !== null; }) ? sum('inicial') + ' un.' : '—', st.items.some(function (x) { return x.origen === 'conteo' || x.origen === 'cierre'; }) ? 'conteo oficial' : 'calculado', '#60a5fa'));
+      g.appendChild(tarjeta('Entró', sum('ingresos') + ' un.', 'reposiciones', '#22c55e'));
+      g.appendChild(tarjeta('Se vendió', sum('vendidas') + ' un.', ac.ventas + ' ventas', '#FCC631'));
+      g.appendChild(tarjeta('Hay ahora', sum('actual') + ' un.', st.cerrado ? 'mes cerrado' : 'stock del sistema', '#f472b6')); w.appendChild(g);
+      var lw = el('div', 'rk-sk'); st.items.forEach(function (x) { var f = el('div', 'rk-sk-f'); f.appendChild(el('b', '', x.nombre + (x.detalle ? ' · ' + x.detalle : '')));
+        var r = el('span', ''); r.textContent = (x.inicial === null ? '' : 'Inicio ' + x.inicial + ' · ') + 'entró ' + x.ingresos + ' · vendió ' + x.vendidas; f.appendChild(r);
+        var q = el('em', x.actual === 0 ? 'ag' : '', x.actual === 0 ? 'Agotado' : 'Quedan ' + x.actual); f.appendChild(q); lw.appendChild(f); }); w.appendChild(lw);
+    } else w.appendChild(el('p', 'sub', 'Sin productos con control de stock.'));
+    w.appendChild(el('h4', 'rk-h', 'Dinero del mes'));
+    var m = el('div', 'rk-g');
+    m.appendChild(tarjeta('Total vendido', clp(ac.cobrado + ac.porCobrar), ac.unidades + ' un. en ' + ac.ventas + ' ventas', '#a78bfa'));
+    m.appendChild(tarjeta('Transferencia directa', clp(ac.transferencia), 'llega a la cuenta de Jaime', '#60a5fa'));
+    m.appendChild(tarjeta('Efectivo', clp(ac.efectivo), 'se transfiere al cierre', '#22c55e'));
+    m.appendChild(tarjeta('Por cobrar', clp(ac.porCobrar), ac.pendienteAnterior ? '+ ' + clp(ac.pendienteAnterior) + ' de meses anteriores' : 'entregado sin pagar', '#ffb454')); w.appendChild(m);
+    return w;
+  }
+  /* Lo pendiente de pago y a qué banda pertenece. */
+  function bloquePendientes(txt) {
+    var lista = (datos.pendientes || []).filter(function (x) { return x.tipo === txt; }), box = el('div', 'rk-card');
+    box.appendChild(el('b', '', '⏳ Pendiente de pago (' + lista.length + ')'));
+    if (!lista.length) { box.appendChild(el('p', 'sub', 'Nada pendiente.')); return box; }
+    var tot = lista.reduce(function (a, x) { return a + x.total; }, 0); box.appendChild(el('p', 'sub', 'Total por cobrar: ' + clp(tot) + '. Cuando te paguen, toca «Cobrar».'));
+    var h = el('div', 'vt-hist'); h.appendChild(tablaVentas(lista, accionCobrar)); box.appendChild(h); return box;
   }
   /* Historial como el del administrador; por tipo (Música/Bebestibles) o de todo el mes (tipo = null). */
   function histVentas(txt, clave) {
@@ -254,7 +299,8 @@
       der.appendChild(va);
     }
     carro();
-    s.appendChild(totalesCatalogo(tipo === 'musica' ? 'Música' : 'Bebestibles', lista));
+    s.appendChild(bloqueMes(tipo === 'musica' ? 'Música' : 'Bebestibles', tipo));
+    s.appendChild(bloquePendientes(tipo === 'musica' ? 'Música' : 'Bebestibles'));
     s.appendChild(histVentas(tipo === 'musica' ? 'Música' : 'Bebestibles', tipo));
     s.appendChild(histStock(tipo));
   }
@@ -262,43 +308,34 @@
     var s = $('v-historial'); s.textContent = ''; var r = datos.resumen;
     var sel = el('select'); r.meses.forEach(function (m) { var o = el('option', '', m); o.value = m; if (m === mes) o.selected = true; sel.appendChild(o); });
     sel.onchange = function () { mes = sel.value; cargar(); }; sel.style.maxWidth = '180px'; s.appendChild(sel);
-    var gn = datos.general; s.appendChild(el('h3', '', 'Resumen general del mes (sala y estudio)'));
-    var cg = el('div', 'cifras'); s.appendChild(cg);
-    [['Jornadas finalizadas', gn.jornadas, 1], ['Horas', gn.horas, 1], ['Sala de ensayo', gn.sala], ['Estudio', gn.estudio], ['Extras y video', gn.extras + gn.video], ['Material en bruto', gn.bruto], ['No asiste (retención)', gn.retenciones || 0], ['Total ingresos', gn.total], ['Reservas por realizar', gn.pendientes, 1]].forEach(function (x) { var d = el('div', 'cifra'); d.appendChild(el('small', '', x[0])); d.appendChild(el('b', '', x[2] ? String(x[1]) : clp(x[1]))); cg.appendChild(d); });
+    var gn = datos.general;
+    function paso(n, t, col) { var p = el('div', 'rk-paso'); p.style.setProperty('--k', col); p.appendChild(el('i', '', String(n))); p.appendChild(el('b', '', t)); return p; }
+    var c1 = el('div', 'rk-card'); c1.appendChild(paso(1, 'Ingresos de ' + mesTxt(mes) + ' (sala y estudio)', '#22c55e'));
+    var g1 = el('div', 'rk-g');
+    g1.appendChild(tarjeta('🎸 Sala de ensayo', clp(gn.sala), '', '#22c55e')); g1.appendChild(tarjeta('🎛️ Estudio', clp(gn.estudio), '', '#ef4444'));
+    g1.appendChild(tarjeta('Extras y video', clp(gn.extras + gn.video), 'arriendos y GoPro', '#60a5fa')); g1.appendChild(tarjeta('Material en bruto', clp(gn.bruto), '', '#FCC631')); c1.appendChild(g1);
+    var g1b = el('div', 'rk-g'); g1b.style.marginTop = '8px';
+    g1b.appendChild(tarjeta('Total de ingresos', clp(gn.total), gn.jornadas + (gn.jornadas === 1 ? ' jornada · ' : ' jornadas · ') + gn.horas + ' h', '#a78bfa'));
+    if (gn.retenciones) g1b.appendChild(tarjeta('No asiste (retención)', clp(gn.retenciones), 'incluido en el total', '#94a3b8')); c1.appendChild(g1b);
+    c1.appendChild(el('p', 'sub', 'Solo cuentan las reservas finalizadas o «No asiste».' + (gn.pendientes ? ' ⏳ ' + gn.pendientes + ' reserva(s) por realizar aún no suman.' : ''))); s.appendChild(c1);
+    var c2 = el('div', 'rk-card'); c2.appendChild(paso(2, 'Tienda y bebestibles · cuenta aparte', '#f59e0b'));
+    var g2 = el('div', 'rk-g');
+    g2.appendChild(tarjeta('Total vendido', clp(r.cobrado + r.porCobrar), 'tienda + bebestibles', '#a78bfa')); g2.appendChild(tarjeta('Transferencia directa', clp(r.transferencia), 'a la cuenta de Jaime', '#60a5fa'));
+    g2.appendChild(tarjeta('Efectivo', clp(r.efectivo), 'se transfiere al cierre', '#22c55e')); g2.appendChild(tarjeta('Por cobrar', clp(r.porCobrar), r.pendienteTotal > r.porCobrar ? 'pendiente total ' + clp(r.pendienteTotal) : 'entregado sin pagar', '#ffb454')); c2.appendChild(g2);
+    var partes = []; Object.keys(r.porTipo).forEach(function (k) { partes.push(k + ': ' + clp(r.porTipo[k].cobrado)); }); if (partes.length) c2.appendChild(el('p', 'sub', 'Cobrado por área → ' + partes.join(' · ')));
+    s.appendChild(c2);
     if (gn.historial && gn.historial.length) {
-      s.appendChild(el('h3', '', 'Balances cerrados')); var th0 = el('table', 'tab-p'), bh0 = el('tbody'); th0.appendChild(bh0); s.appendChild(th0);
-      gn.historial.slice(0, 12).forEach(function (h) { var tr = el('tr'); [h.mes, 'Brutos ' + clp(h.brutos), 'Sala ' + clp(h.sala), 'Estudio ' + clp(h.estudio), 'Juan Carlos ' + clp(h.jc), 'Jaime ' + clp(h.jaime), 'Estudio ' + clp(h.est)].forEach(function (x) { tr.appendChild(el('td', '', x)); }); bh0.appendChild(tr); });
+      var c3 = el('div', 'rk-card'); c3.appendChild(paso(3, 'Balances de meses cerrados', '#60a5fa'));
+      gn.historial.slice(0, 12).forEach(function (h) {
+        var f = el('div', 'rk-card'); f.style.margin = '.4rem 0'; f.appendChild(el('b', '', mesTxt(h.mes) || h.mes)); var gg = el('div', 'rk-g'); gg.style.marginTop = '6px';
+        gg.appendChild(tarjeta('Ingresos', clp(h.brutos), 'sala ' + clp(h.sala) + ' · estudio ' + clp(h.estudio), '#a78bfa')); gg.appendChild(tarjeta('Juan Carlos', clp(h.jc), '', '#FCC631')); gg.appendChild(tarjeta('Jaime', clp(h.jaime), '', '#60a5fa')); gg.appendChild(tarjeta('Gabriela', clp(h.est), 'estudio', '#f472b6'));
+        f.appendChild(gg); c3.appendChild(f);
+      }); s.appendChild(c3);
     }
-    s.appendChild(el('h3', '', 'Tienda y bebestibles · cuenta aparte (no suma al balance)'));
-    var c = el('div', 'cifras'); s.appendChild(c);
-    [['Cobrado del mes', r.cobrado], ['Efectivo', r.efectivo], ['Transferencia', r.transferencia], ['Por cobrar (mes)', r.porCobrar], ['Pendiente total', r.pendienteTotal]].forEach(function (x) {
-      var d = el('div', 'cifra'); d.appendChild(el('small', '', x[0])); d.appendChild(el('b', '', clp(x[1]))); c.appendChild(d);
-    });
-    var det = el('p', 'sub'); var partes = [];
-    Object.keys(r.porTipo).forEach(function (k) { partes.push(k + ': ' + clp(r.porTipo[k].cobrado)); });
-    Object.keys(r.porVendedor).forEach(function (k) { partes.push('Vendió ' + k + ': ' + clp(r.porVendedor[k].cobrado)); });
-    det.textContent = partes.join(' · '); s.appendChild(det);
     s.appendChild(el('h3', '', 'Por cobrar'));
     if (!datos.pendientes.length) s.appendChild(el('p', 'sub', 'Nada por cobrar.'));
     if (datos.pendientes.length) {
-      var hp = el('div', 'vt-hist'); hp.appendChild(tablaVentas(datos.pendientes, function (v, td) {
-        var tg = el('button', 'pb vt-cob-t', 'Cobrar ▾'); tg.type = 'button'; tg.onclick = function () { td.classList.toggle('abierto'); }; td.appendChild(tg);
-        [['Cobrado: efectivo', PAGOS[0], 'efectivo'], ['Cobrado: transferencia', PAGOS[1], 'transferencia']].forEach(function (o) {
-          var b = el('button', 'pb', o[0]); b.type = 'button';
-          b.onclick = function () {
-            var nodes = [].slice.call(td.childNodes); td.textContent = ''; td.classList.remove('abierto');
-            td.appendChild(el('span', 'vt-conf', '¿Registrar ' + clp(v.total) + ' cobrados en ' + o[2] + '?'));
-            var si = el('button', 'pb', 'Sí, cobrado'); si.type = 'button';
-            si.onclick = function () {
-              datos.pendientes = datos.pendientes.filter(function (q) { return q.id !== v.id; }); datos.ventas.forEach(function (q) { if (q.id === v.id) q.pago = o[1]; }); pintar(); aviso('Cobro registrado ✔', true);
-              post('socios_cobrar', { id: v.id, pago: o[1] }).then(function (x) { cargar(); if (!x.ok) aviso(x.error || 'No se pudo registrar.'); }).catch(function () { cargar(); aviso('No se pudo registrar. Revisa tu conexión.'); });
-            };
-            var no = el('button', 'pb sec', 'No'); no.type = 'button'; no.onclick = function () { td.textContent = ''; nodes.forEach(function (n) { td.appendChild(n); }); };
-            td.appendChild(si); td.appendChild(no);
-          };
-          td.appendChild(b);
-        });
-      })); s.appendChild(hp);
+      var hp = el('div', 'vt-hist'); hp.appendChild(tablaVentas(datos.pendientes, accionCobrar)); s.appendChild(hp);
     }
     s.appendChild(histVentas('', null));
   }
