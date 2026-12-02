@@ -34,7 +34,7 @@ Además hay dos portales aparte: uno para el colega ProAudix y otro de agenda pa
 
 ## Avisos y respaldos automáticos
 
-- Respaldo diario de toda la base a Drive (se conservan las últimas 30 copias).
+- Respaldo diario de toda la base a Drive (se conservan las últimas 5 copias).
 - Recordatorio de WhatsApp el día anterior a cada reserva.
 - Aviso diario por correo si hay reservas o planes sin pago hace más de 24 horas o 3 días.
 - Resumen semanal por correo (lunes) con los ingresos de cada cuenta por separado.

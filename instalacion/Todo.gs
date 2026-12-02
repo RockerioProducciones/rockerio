@@ -2044,7 +2044,7 @@ function filaProducto_(sh, fila) {
 /* ---------- Respaldos ---------- */
 
 var CARPETA_RESPALDOS = 'Rockerío · Respaldos';
-var RESPALDOS_A_CONSERVAR = 30;
+var RESPALDOS_A_CONSERVAR = 5;
 
 /**
  * Copia diaria (3 AM) de toda la base de datos a la carpeta "Rockerío · Respaldos" de tu Google Drive.
