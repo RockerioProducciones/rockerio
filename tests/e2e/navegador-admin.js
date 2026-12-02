@@ -79,7 +79,7 @@ const { sembrar } = require('./demo.js');
       ok(await p.locator('.cuad .ev:not(.bloq)').count() >= 2, 'el calendario muestra jornadas con banda y horario');
       { // arrastrar y soltar una reserva a otro día (escritorio)
         const J0 = g.admin('adminJornadas'); const hoyJ = J0.hoy;
-        const cand = J0.reservas.find((r) => (r.estado === 'Reservado (sin abono)' || r.estado === 'Reservado (con abono)') && r.fecha > hoyJ && r.fecha.slice(0, 7) === hoyJ.slice(0, 7) && !J0.reservas.some((o) => o !== r && o.fecha > r.fecha && false));
+        const cand = J0.reservas.find((r) => (r.estado === 'Reservado (sin abono)' || r.estado === 'Reservado (con abono)') && r.fecha > hoyJ && r.fecha.slice(0, 7) === hoyJ.slice(0, 7) && J0.reservas.filter((o) => o.banda === r.banda && o.fecha.slice(0, 7) === hoyJ.slice(0, 7) && o.estado !== 'Anulada').length === 1);
         if (cand && !navegado && await p.evaluate(() => window.innerWidth) >= 700) {
           const dias = await p.locator('.cuad .dia:not(.vacio)').all(); let destino = null;
           for (const d of dias) { const n = Number((await d.locator('.n span').first().textContent()).trim()); const f = hoyJ.slice(0, 7) + '-' + String(n).padStart(2, '0'); if (f > cand.fecha && !J0.reservas.some((o) => o.fecha === f && o.estado !== 'Anulada') && !J0.bloqueos.some((b) => b.fecha === f)) { destino = { d, f }; break; } }
