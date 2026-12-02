@@ -1298,4 +1298,14 @@ t('balance: muestra lo ya agendado para el mes siguiente y los abonos recibidos 
   assert.strictEqual(g.admin('adminResumenContable', 'semana', '2026-12-01').sigMes.n, 0, 'en la vista semanal no aplica');
 });
 
+t('honor: si Drive falla (límite excedido) la banda se registra igual, sin logo, y se avisa', () => {
+  g.estado.driveFalla = true;
+  try {
+    const r = g.post({ accion: 'honor', banda: 'Sin Drive', telefono: '56911110077', correo: 's@s.cl', resena: 'Somos una banda que prueba el límite', logoB64: 'data:image/png;base64,' + PNG });
+    assert.ok(r.ok, JSON.stringify(r)); assert.ok(/logo/i.test(r.mensaje), r.mensaje);
+    const h = g.admin('adminResumen').honor.find((x) => x.banda === 'Sin Drive'); assert.ok(h && !h.logo, 'queda registrada sin logo');
+    assert.strictEqual(g.post({ accion: 'honor', banda: 'Falsa2', telefono: '56911110078', correo: 'f@f.cl', resena: 'Texto largo suficiente aquí', logoB64: Buffer.from('<?php 1 ?>').toString('base64') }).ok, false, 'un archivo falso se sigue rechazando');
+  } finally { g.estado.driveFalla = false; }
+});
+
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');

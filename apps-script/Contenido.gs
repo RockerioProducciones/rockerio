@@ -93,8 +93,14 @@ function registrarHonor_(sol) {
   else if (String(sol.ultimo || '').trim() && !ultimo) e = 'El enlace de tu último trabajo debe empezar con https://';
   else if (resena.length < 10) e = 'Cuéntanos algo de tu banda (mínimo 10 caracteres).';
   if (e) return { ok: false, codigo: 'DATOS', error: e };
+  var avisoLogo = false;
   if (String(sol.logoB64 || '').trim()) {
-    try { logo = guardarLogo_(sol.logoB64, banda); } catch (er) { return { ok: false, codigo: 'DATOS', error: String(er.message || er) }; }
+    try { logo = guardarLogo_(sol.logoB64, banda); }
+    catch (er) {
+      var msg = String(er.message || er);
+      if (/imagen|grande|válido/i.test(msg)) return { ok: false, codigo: 'DATOS', error: msg }; // problema del archivo: que lo corrija
+      logo = ''; avisoLogo = true; // problema de Drive: la banda se registra igual, sin logo
+    }
   }
 
   var res = null;
@@ -105,9 +111,9 @@ function registrarHonor_(sol) {
       if (hay) { res = { ok: false, codigo: 'DUPLICADA', error: 'Ya tienes una solicitud en revisión.' }; return; }
     }
     sh.appendRow([new Date(), 'PENDIENTE', textoSeguro_(banda), tel, textoSeguro_(correo), logo, ig, enlace, yt, textoSeguro_(resena), textoSeguro_(genero), textoSeguro_(formacion), rd.lista.length ? JSON.stringify(rd.lista) : '', ultimo]);
-    res = { ok: true, mensaje: '¡Gracias! Revisaremos tu información y la publicaremos pronto.' };
+    res = { ok: true, mensaje: '¡Gracias! Revisaremos tu información y la publicaremos pronto.' + (avisoLogo ? ' No pudimos guardar tu logo ahora; te lo pediremos por WhatsApp.' : '') };
   });
-  if (res.ok) avisarAdmin_('Nueva solicitud para el cuadro de honor: ' + banda, 'Banda: ' + banda + '\nTeléfono: +' + tel + '\n\nApruébala en el portal de administración.');
+  if (res.ok) avisarAdmin_('Nueva solicitud para el cuadro de honor: ' + banda, 'Banda: ' + banda + '\nTeléfono: +' + tel + (avisoLogo ? '\n\n⚠ El logo no se pudo guardar en Drive (límite o espacio). Pídeselo por WhatsApp.' : '') + '\n\nApruébala en el portal de administración.');
   return res;
 }
 
@@ -368,8 +374,22 @@ function adminGuardarPresentacion(titulo, texto) {
 var CARPETA_LOGOS = 'Rockerío · Logos de bandas', CARPETA_AUDIOS = 'Rockerío · Muestras de audio';
 
 function carpetaDrive_(nombre) {
-  var it = DriveApp.getFoldersByName(nombre);
-  return it.hasNext() ? it.next() : crearCarpeta_(nombre);
+  // el id de la carpeta se recuerda un rato: así cada subida no vuelve a buscarla en Drive
+  var cache = CacheService.getScriptCache(), clave = 'carp_' + String(nombre).replace(/[^A-Za-z0-9]/g, '').slice(0, 60);
+  try { var id = cache.get(clave); if (id) { var c = DriveApp.getFolderById(id); if (!(c.isTrashed && c.isTrashed())) return c; } } catch (e) { /* se vuelve a buscar */ }
+  var it = DriveApp.getFoldersByName(nombre), f = it.hasNext() ? it.next() : crearCarpeta_(nombre);
+  try { cache.put(clave, f.getId(), 21600); } catch (e2) { /* sin caché */ }
+  return f;
+}
+/** La carpeta queda visible «con el enlace» una sola vez: así cada archivo nuevo ya es público sin tocar sus permisos (esa operación es la que Google más limita). */
+function carpetaPublica_(carpeta) {
+  var cache = CacheService.getScriptCache(), clave = 'pub_' + carpeta.getId();
+  try { if (cache.get(clave)) return true; } catch (e) { /* sin caché */ }
+  try {
+    if (carpeta.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK && carpeta.getSharingAccess() !== DriveApp.Access.ANYONE) carpeta.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    try { cache.put(clave, '1', 21600); } catch (e2) { /* sin caché */ }
+    return true;
+  } catch (e3) { return false; }
 }
 /** Decodifica base64 (con o sin prefijo data:) y valida el tamaño máximo en bytes. */
 function decodificar_(b64, maxBytes) {
@@ -396,8 +416,10 @@ function tipoAudio_(b) {
   return null;
 }
 function guardarPublico_(carpeta, nombre, tipo, bytes) {
+  var carpetaOk = carpetaPublica_(carpeta);
   var f = carpeta.createFile(Utilities.newBlob(bytes, tipo, nombre));
-  f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  try { if (!carpetaOk) f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); }
+  catch (e) { try { f.setTrashed(true); } catch (e2) { /* sin limpiar */ } throw e; }
   return f.getId();
 }
 /** Guarda el logo que sube una banda (máx. 400 KB, PNG/JPG/WebP) y devuelve su enlace público. */
