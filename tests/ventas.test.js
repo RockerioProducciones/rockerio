@@ -40,5 +40,14 @@ t('resumen: separa por vendedor', () => {
   const r = J(ctx.resumirVentas_([v({ total: 1000 }), v({ id: 'V-2', vendedor: 'Gabriela Martelli', total: 2000 })], '2026-11'));
   assert.strictEqual(r.porVendedor['Jaime Encina'].cobrado, 1000); assert.strictEqual(r.porVendedor['Gabriela Martelli'].cobrado, 2000);
 });
+t('resumen del mes: lo cobrado hoy de ventas de meses anteriores va aparte y no infla el mes', () => {
+  const r = J(ctx.resumirVentas_([
+    v({ id: 'V-1', fecha: '2026-11-20', cobro: '2026-12-01', pago: 'Venta transferencia', total: 17000, cantidad: 17, tipo: 'Bebestibles' }),
+    v({ id: 'V-2', fecha: '2026-12-01', cobro: '', pago: 'Entregado en sesión (pago pendiente)', total: 1000, cantidad: 1, tipo: 'Bebestibles' }),
+    v({ id: 'V-3', fecha: '2026-11-25', cobro: '', pago: 'Entregado en sesión (pago pendiente)', total: 3000, cantidad: 3, tipo: 'Bebestibles' })], '2026-12'));
+  const m = r.mensual.Bebestibles;
+  assert.strictEqual(m.cobrado + m.porCobrar, 1000); assert.strictEqual(m.porCobrar, 1000); assert.strictEqual(m.ventas, 1);
+  assert.strictEqual(m.cobrosAnteriores.total, 17000); assert.strictEqual(m.cobrosAnteriores.transferencia, 17000); assert.strictEqual(m.pendienteAnterior, 3000);
+});
 t('mesValido_', () => { assert.ok(ctx.mesValido_('2026-11')); assert.ok(!ctx.mesValido_('2026-13')); assert.ok(!ctx.mesValido_("2026-1'")); });
 console.log(ok + ' pruebas de ventas ok');

@@ -715,12 +715,13 @@ var HIST_VER={musica:true,bebestible:true};
 /* Totales globales de un catálogo (stock, efectivo, transferencia, por cobrar…) para revisar con tu colega */
 function tipoDe(txt){return txt==='Bebestible'||/bebest/i.test(txt)?'bebestible':'musica'}
 function totalesCatalogo(txt,prods,r){
-  var ac=(r.mensual||{})[txt]||{cobrado:0,efectivo:0,transferencia:0,porCobrar:0,unidades:0,ventas:0,pendienteAnterior:0};
+  var ac=(r.mensual||{})[txt]||{cobrado:0,efectivo:0,transferencia:0,porCobrar:0,unidades:0,ventas:0,pendienteAnterior:0,cobrosAnteriores:{efectivo:0,transferencia:0,total:0}};
   var uds=0,val=0,sin=0,agot=0;(prods||[]).forEach(function(p){if(typeof p.stock==='number'){uds+=p.stock;val+=p.stock*(Number(p.precio)||0);if(p.stock===0)agot++}else sin++});
   var c=el_('div','rc-card');c.style.margin='.6rem 0';c.appendChild(el_('h3','rc-h','Totales · '+txt));
   function bloque(t,filas){c.appendChild(el_('h4','rc-h2',t));c.appendChild(rcTabla(['Concepto','Monto'],filas))}
   bloque('📦 Stock actual',[{c:['Unidades en stock',uds+' un.']},{c:['Valor del stock (a precio de venta)',clp(val)]},{c:['Productos agotados',String(agot)]}].concat(sin?[{c:['Productos sin control de stock (no suman)',String(sin)]}]:[]));
   bloque('💰 Ventas de '+r.mes+' (solo este mes, sin anuladas)',[{c:['Efectivo (lo recibes tú y al cierre se lo transfieres a Jaime)',clp(ac.efectivo)]},{c:['Transferencia (directo a Jaime)',clp(ac.transferencia)]},{c:['Total cobrado = lo que Jaime debe recibir por transferencia al cierre',clp(ac.cobrado)],tot:1},{c:['Por cobrar (entregado, aún sin pagar)',clp(ac.porCobrar)]},{c:['Total vendido (cobrado + por cobrar)',clp(ac.cobrado+ac.porCobrar)],tot:1},{c:['Unidades vendidas',ac.unidades+' un. en '+ac.ventas+' ventas']}]);
+  var ca=ac.cobrosAnteriores||{total:0};if(ca.total)c.appendChild(par('↩ Además se cobraron este mes '+clp(ca.total)+' de ventas de meses anteriores (efectivo '+clp(ca.efectivo)+' · transferencia '+clp(ca.transferencia)+'). No son ventas de este mes; el efectivo igual se transfiere a Jaime en este cierre.','color:#b5afa6;font-size:13px;margin:.3rem 0'));
   if(ac.pendienteAnterior)c.appendChild(par('⏳ Además hay '+clp(ac.pendienteAnterior)+' por cobrar de meses anteriores (se ven en «Por cobrar»).','color:#ffb454;font-size:13px;margin:.3rem 0'));
   var cont=prods?prods.filter(function(p){return typeof p.stock==='number'}):[];
   if(cont.length){
@@ -741,8 +742,8 @@ function pos(id,tipo,titulo,ico,prods,d){
   /* cabecera */
   var cab=el_('div','vt-cab');var tt=el_('div');var h=el_('h2','vt-h');h.appendChild(el_('span','vt-ico',ico));h.appendChild(document.createTextNode(' Registrar venta de '+(tipo==='musica'?'tienda e insumos':'bebestibles')+' en sala'));tt.appendChild(h);
   tt.appendChild(el_('p','vt-sub','Toca los productos para armar la venta. Descuenta el stock automáticamente. Cuenta aparte: no suma al balance ni a los impuestos.'));cab.appendChild(tt);
-  var pt=r.porTipo[txt]||{cobrado:0,porCobrar:0},uni=0;v.ventas.forEach(function(x){if(x.tipo===txt&&x.pago!=='Anulada')uni+=Number(x.cantidad)||0});
-  var st=el_('div','vt-stats');[['Ventas mes ('+r.mes+')',clp(pt.cobrado)],['Unidades',String(uni)],['Por cobrar',clp(pt.porCobrar)]].forEach(function(x){var b=el_('div');b.appendChild(el_('small','',x[0]));b.appendChild(el_('b','',x[1]));st.appendChild(b)});
+  var mq=(r.mensual||{})[txt]||{cobrado:0,porCobrar:0},pt={cobrado:mq.cobrado+mq.porCobrar,porCobrar:mq.porCobrar},uni=0;v.ventas.forEach(function(x){if(x.tipo===txt&&x.pago!=='Anulada')uni+=Number(x.cantidad)||0});
+  var st=el_('div','vt-stats');[['Vendido en '+r.mes,clp(pt.cobrado)],['Unidades',String(uni)],['Por cobrar',clp(pt.porCobrar)]].forEach(function(x){var b=el_('div');b.appendChild(el_('small','',x[0]));b.appendChild(el_('b','',x[1]));st.appendChild(b)});
   var sm=document.createElement('select');r.meses.forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=m;if(m===r.mes)o.selected=true;sm.appendChild(o)});sm.onchange=function(){ejecutar('adminResumen',sm.value)};st.appendChild(sm);cab.appendChild(st);caja.appendChild(cab);
   /* paso 1 */
   var vis=prods.filter(function(p){return p.visible});

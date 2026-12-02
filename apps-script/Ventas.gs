@@ -328,10 +328,13 @@ function resumirVentas_(ventas, mes) {
     var ac = r.acumulado[v.tipo] = r.acumulado[v.tipo] || { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, unidades: 0, ventas: 0 };
     ac.ventas++; ac.unidades += Number(v.cantidad) || 0;
     if (v.pago === PAGO.PENDIENTE) ac.porCobrar += v.total; else { ac.cobrado += v.total; if (v.pago === PAGO.EFECTIVO) ac.efectivo += v.total; else ac.transferencia += v.total; }
-    var mt = r.mensual[v.tipo] = r.mensual[v.tipo] || { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, unidades: 0, ventas: 0, pendienteAnterior: 0 };
-    if (v.fecha.slice(0, 7) === mes) { mt.ventas++; mt.unidades += Number(v.cantidad) || 0; }
-    if (v.pago === PAGO.PENDIENTE) { if (v.fecha.slice(0, 7) === mes) mt.porCobrar += v.total; else if (v.fecha.slice(0, 7) < mes) mt.pendienteAnterior += v.total; }
-    else if (m === mes) { mt.cobrado += v.total; if (v.pago === PAGO.EFECTIVO) mt.efectivo += v.total; else mt.transferencia += v.total; }
+    var mt = r.mensual[v.tipo] = r.mensual[v.tipo] || { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, unidades: 0, ventas: 0, pendienteAnterior: 0, cobrosAnteriores: { efectivo: 0, transferencia: 0, total: 0 } };
+    // «Ventas del mes»: lo vendido con fecha de este mes. Lo cobrado en este mes de ventas de meses anteriores va aparte, para no inflar el mes.
+    if (v.fecha.slice(0, 7) === mes) {
+      mt.ventas++; mt.unidades += Number(v.cantidad) || 0;
+      if (v.pago === PAGO.PENDIENTE) mt.porCobrar += v.total; else { mt.cobrado += v.total; if (v.pago === PAGO.EFECTIVO) mt.efectivo += v.total; else mt.transferencia += v.total; }
+    } else if (v.pago === PAGO.PENDIENTE) { if (v.fecha.slice(0, 7) < mes) mt.pendienteAnterior += v.total; }
+    else if (m === mes && v.fecha.slice(0, 7) < mes) { var ca = mt.cobrosAnteriores; ca.total += v.total; if (v.pago === PAGO.EFECTIVO) ca.efectivo += v.total; else ca.transferencia += v.total; }
     if (v.pago === PAGO.PENDIENTE) {
       r.pendienteTotal += v.total;
       if (v.fecha.slice(0, 7) === mes) { r.porCobrar += v.total; suma(r.porTipo, v.tipo, 'porCobrar', v.total); suma(r.porVendedor, v.vendedor || '—', 'porCobrar', v.total); }

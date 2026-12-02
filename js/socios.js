@@ -182,16 +182,17 @@
       g.appendChild(tarjeta('Entró', sum('ingresos') + ' un.', 'reposiciones', '#22c55e'));
       g.appendChild(tarjeta('Se vendió', sum('vendidas') + ' un.', ac.ventas + ' ventas', '#FCC631'));
       g.appendChild(tarjeta('Hay ahora', sum('actual') + ' un.', st.cerrado ? 'mes cerrado' : 'stock del sistema', '#f472b6')); w.appendChild(g);
-      var lw = el('div', 'rk-sk'); st.items.forEach(function (x) { var f = el('div', 'rk-sk-f'); f.appendChild(el('b', '', x.nombre + (x.detalle ? ' · ' + x.detalle : '')));
+      var lw = el('div', 'rk-sk'); st.items.forEach(function (x) { var f = el('div', 'rk-sk-f'); f.appendChild(el('b', '', x.nombre + (x.detalle && x.detalle.toLowerCase() !== String(x.nombre).toLowerCase() ? ' · ' + x.detalle : '')));
         var r = el('span', ''); r.textContent = (x.inicial === null ? '' : 'Inicio ' + x.inicial + ' · ') + 'entró ' + x.ingresos + ' · vendió ' + x.vendidas; f.appendChild(r);
         var q = el('em', x.actual === 0 ? 'ag' : '', x.actual === 0 ? 'Agotado' : 'Quedan ' + x.actual); f.appendChild(q); lw.appendChild(f); }); w.appendChild(lw);
     } else w.appendChild(el('p', 'sub', 'Sin productos con control de stock.'));
-    w.appendChild(el('h4', 'rk-h', 'Dinero del mes'));
+    w.appendChild(el('h4', 'rk-h', 'Ventas de ' + mesTxt(mes)));
     var m = el('div', 'rk-g');
     m.appendChild(tarjeta('Total vendido', clp(ac.cobrado + ac.porCobrar), ac.unidades + ' un. en ' + ac.ventas + ' ventas', '#a78bfa'));
     m.appendChild(tarjeta('Transferencia directa', clp(ac.transferencia), 'llega a la cuenta de Jaime', '#60a5fa'));
     m.appendChild(tarjeta('Efectivo', clp(ac.efectivo), 'se transfiere al cierre', '#22c55e'));
     m.appendChild(tarjeta('Por cobrar', clp(ac.porCobrar), ac.pendienteAnterior ? '+ ' + clp(ac.pendienteAnterior) + ' de meses anteriores' : 'entregado sin pagar', '#ffb454')); w.appendChild(m);
+    if (ac.cobrosAnteriores && ac.cobrosAnteriores.total) w.appendChild(el('p', 'sub', '↩ Además se cobraron este mes ' + clp(ac.cobrosAnteriores.total) + ' de ventas de meses anteriores (no son ventas de este mes).'));
     return w;
   }
   /* Lo pendiente de pago y a qué banda pertenece. */
@@ -239,8 +240,8 @@
   function pintarCatalogo(tipo) {
     var s = $('v-' + tipo); s.textContent = '';
     var lista = (tipo === 'musica' ? datos.musica : datos.bebestibles), cart = CART[tipo], ico = tipo === 'musica' ? '🎸' : '🥤', txt = tipo === 'musica' ? 'Música' : 'Bebestibles';
-    var pt = datos.resumen.porTipo[txt] || { cobrado: 0, porCobrar: 0 };
-    var an = el('div', 'anexo'); an.appendChild(el('b', '', 'Cuenta aparte · no suma al balance')); an.appendChild(el('span', '', ' Cobrado del mes: ' + clp(pt.cobrado) + ' · Por cobrar: ' + clp(pt.porCobrar))); s.appendChild(an);
+    var pt = (datos.resumen.mensual || {})[txt] || { cobrado: 0, porCobrar: 0 };
+    var an = el('div', 'anexo'); an.appendChild(el('b', '', 'Cuenta aparte · no suma al balance')); an.appendChild(el('span', '', ' Vendido en el mes: ' + clp(pt.cobrado + pt.porCobrar) + ' · Por cobrar: ' + clp(pt.porCobrar))); s.appendChild(an);
     var w = el('div', 'pos'), izq = el('div'), der = el('div', 'pos-der'); w.appendChild(izq); w.appendChild(der); s.appendChild(w);
     var bq = el('input', 'pos-bq'); bq.placeholder = 'Buscar producto…'; izq.appendChild(bq);
     var g = el('div', 'pos-grid'); izq.appendChild(g);
@@ -320,9 +321,12 @@
     c1.appendChild(el('p', 'sub', 'Solo cuentan las reservas finalizadas o «No asiste».' + (gn.pendientes ? ' ⏳ ' + gn.pendientes + ' reserva(s) por realizar aún no suman.' : ''))); s.appendChild(c1);
     var c2 = el('div', 'rk-card'); c2.appendChild(paso(2, 'Tienda y bebestibles · cuenta aparte', '#f59e0b'));
     var g2 = el('div', 'rk-g');
-    g2.appendChild(tarjeta('Total vendido', clp(r.cobrado + r.porCobrar), 'tienda + bebestibles', '#a78bfa')); g2.appendChild(tarjeta('Transferencia directa', clp(r.transferencia), 'a la cuenta de Jaime', '#60a5fa'));
-    g2.appendChild(tarjeta('Efectivo', clp(r.efectivo), 'se transfiere al cierre', '#22c55e')); g2.appendChild(tarjeta('Por cobrar', clp(r.porCobrar), r.pendienteTotal > r.porCobrar ? 'pendiente total ' + clp(r.pendienteTotal) : 'entregado sin pagar', '#ffb454')); c2.appendChild(g2);
-    var partes = []; Object.keys(r.porTipo).forEach(function (k) { partes.push(k + ': ' + clp(r.porTipo[k].cobrado)); }); if (partes.length) c2.appendChild(el('p', 'sub', 'Cobrado por área → ' + partes.join(' · ')));
+    var MS = { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, pendienteAnterior: 0, ant: 0 }, porArea = [];
+    Object.keys(r.mensual || {}).forEach(function (k) { var q = r.mensual[k]; MS.cobrado += q.cobrado; MS.efectivo += q.efectivo; MS.transferencia += q.transferencia; MS.porCobrar += q.porCobrar; MS.pendienteAnterior += q.pendienteAnterior; MS.ant += (q.cobrosAnteriores || {}).total || 0; if (q.cobrado + q.porCobrar) porArea.push(k + ': ' + clp(q.cobrado + q.porCobrar)); });
+    g2.appendChild(tarjeta('Total vendido', clp(MS.cobrado + MS.porCobrar), 'ventas de ' + mesTxt(mes), '#a78bfa')); g2.appendChild(tarjeta('Transferencia directa', clp(MS.transferencia), 'a la cuenta de Jaime', '#60a5fa'));
+    g2.appendChild(tarjeta('Efectivo', clp(MS.efectivo), 'se transfiere al cierre', '#22c55e')); g2.appendChild(tarjeta('Por cobrar', clp(MS.porCobrar), MS.pendienteAnterior ? '+ ' + clp(MS.pendienteAnterior) + ' de meses anteriores' : 'entregado sin pagar', '#ffb454')); c2.appendChild(g2);
+    if (MS.ant) c2.appendChild(el('p', 'sub', '↩ Además se cobraron este mes ' + clp(MS.ant) + ' de ventas de meses anteriores (no son ventas de este mes).'));
+    if (porArea.length) c2.appendChild(el('p', 'sub', 'Por área → ' + porArea.join(' · ')));
     s.appendChild(c2);
     if (gn.historial && gn.historial.length) {
       var c3 = el('div', 'rk-card'); c3.appendChild(paso(3, 'Balances de meses cerrados', '#60a5fa'));
