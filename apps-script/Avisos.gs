@@ -63,6 +63,10 @@ function vigilarLimites() {
   var avisos = [];
   try { var q = MailApp.getRemainingDailyQuota(); if (q < 30) avisos.push('Quedan solo ' + q + ' correos disponibles hoy en la cuenta de Google (el tope diario es ~100). Los avisos automáticos podrían dejar de enviarse.'); } catch (e) { /* sin dato */ }
   try {
+    var lim = DriveApp.getStorageLimit(), uso = DriveApp.getStorageUsed();
+    if (lim > 0 && uso / lim >= 0.9) avisos.push('El almacenamiento de Google de la cuenta está al ' + Math.round(uso / lim * 100) + '% (' + (uso / 1073741824).toFixed(1) + ' GB de ' + (lim / 1073741824).toFixed(0) + ' GB). Con el espacio lleno, Drive rechaza archivos nuevos: fallan las subidas de logos y audios y no se hace el respaldo diario. Libera espacio (archivos de audio pesados y copias duplicadas) o amplía el plan en Google One.');
+  } catch (e0) { /* sin dato de almacenamiento */ }
+  try {
     var sh = abrirBd_().getSheetByName('ErroresPortal'), n = sh ? sh.getLastRow() : 0;
     if (n > 1) {
       var desde = Utilities.formatDate(new Date(Date.now() - 24 * 3600000), 'America/Santiago', 'yyyy-MM-dd HH:mm:ss');
