@@ -1291,4 +1291,11 @@ t('venta del mes nuevo registrada antes del cierre: el conteo ya no la tiene y n
   const cs2 = g.admin('adminCrearSocio', 'Colega Stock'), tk2 = cs2.socios.filter((x) => x.nombre === 'Colega Stock')[0].token; const so = g.get({ accion: 'socios', t: tk2 }); assert.ok(so.ok && so.stock && so.stock.bebestible.items.length, 'el colega ve el stock del mes'); assert.ok(so.resumen.mensual, 'y los totales del mes');
 });
 
+t('balance: muestra lo ya agendado para el mes siguiente y los abonos recibidos por adelantado', () => {
+  const act = g.admin('adminResumen').mesActual, c = g.admin('adminResumenContable', 'mes', act);
+  assert.ok(c.sigMes && /^\d{4}-\d{2}$/.test(c.sigMes.mes) && c.sigMes.mes > act, 'mes siguiente'); assert.ok(c.sigMes.n >= 0 && c.sigMes.abonos >= 0 && c.sigMes.saldo >= 0);
+  assert.ok(c.abonosPrevios && c.abonosPrevios.n >= 0);
+  assert.strictEqual(g.admin('adminResumenContable', 'semana', '2026-12-01').sigMes.n, 0, 'en la vista semanal no aplica');
+});
+
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');

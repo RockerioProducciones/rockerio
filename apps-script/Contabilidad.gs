@@ -287,6 +287,7 @@ function resumenContable_(periodo, ref) {
   var noa = { n: 0, horas: 0, cobro: 0, abonoRetenido: 0, porCobrar: 0, lista: [] };
   var anu = { n: 0, retenido: 0, devolver: 0 };
   var proy = { sesiones: 0, monto: 0, horas: 0 };
+  var sigMes = { mes: R.periodo === 'mes' ? mesSiguiente_(R.ref) : '', n: 0, planes: 0, total: 0, abonos: 0, saldo: 0 }, previos = { n: 0, monto: 0 };
   var detalle = [], porDia = {};
   var deudas = [], cortesias = { n: 0, valor: 0, lista: [] }, medios = { Efectivo: 0, Transferencia: 0, Tarjeta: 0, sinRegistrar: 0, porCobrar: 0, abonos: 0 };
   var sr = ss.getSheetByName(HOJAS.reservas), n = sr.getLastRow();
@@ -295,11 +296,16 @@ function resumenContable_(periodo, ref) {
     if (f && r[RES.cobro - 1] === 'POR COBRAR' && [EST.ANULADA, EST.NO_ASISTE].indexOf(estadoNorm_(r[RES.estado - 1])) < 0) {
       deudas.push({ fecha: f, codigo: String(r[RES.codigo - 1]), banda: String(r[RES.banda - 1]), cliente: String(r[RES.contacto - 1]), telefono: String(r[RES.telefono - 1]), estado: estadoNorm_(r[RES.estado - 1]), saldo: Math.max(0, (Number(r[RES.total - 1]) || 0) - (Number(r[RES.abono - 1]) || 0)) });
     }
+    if (R.periodo === 'mes' && f && f > R.hasta && f.slice(0, 7) === mesSiguiente_(R.ref) && estadoNorm_(r[RES.estado - 1]) !== EST.ANULADA) {
+      var tN = Number(r[RES.total - 1]) || 0, aN = String(r[RES.abonoRecibido - 1]).toUpperCase() === 'SI' ? Math.min(Number(r[RES.abono - 1]) || 0, tN) : 0;
+      sigMes.n++; sigMes.total += tN; sigMes.abonos += aN; sigMes.saldo += Math.max(0, tN - aN); if (String(r[RES.plan - 1] || '')) sigMes.planes++;
+    }
     if (!f || f < R.desde || f > R.hasta) return;
     var estado = estadoNorm_(r[RES.estado - 1]), vivoS = /en vivo/i.test(String(r[RES.servicio - 1])), ens = vivoS || /ensayo/i.test(String(r[RES.servicio - 1]));
     var h = Number(r[RES.horas - 1]) || 0, base = Number(r[RES.base - 1]) || 0, ex = Number(r[RES.extrasM - 1]) || 0, vi = Number(r[RES.videoM - 1]) || 0, rw = Number(r[RES.rawM - 1]) || 0;
     var ret = Number(r[RES.retenido - 1]) || 0, dev = Number(r[RES.devolver - 1]) || 0, abono = Number(r[RES.abono - 1]) || 0;
     var recibido = String(r[RES.abonoRecibido - 1]).toUpperCase() === 'SI';
+    if (R.periodo === 'mes' && recibido && abono > 0 && (estado === EST.FINALIZADA || estado === EST.NO_ASISTE) && aFechaIso_(r[RES.creada - 1]) && aFechaIso_(r[RES.creada - 1]) < R.desde) { previos.n++; previos.monto += Math.min(abono, Number(r[RES.total - 1]) || abono); }
     var fila = { fecha: f, codigo: String(r[RES.codigo - 1]), banda: String(r[RES.banda - 1]), cliente: String(r[RES.contacto - 1]), servicio: vivoS ? 'Rockerío en vivo' : (ens ? 'Ensayo' : 'Grabación'), horas: h, estado: estado, base: base, extras: ex, video: vi, raw: rw, total: 0, retenido: ret };
     if (estado === EST.FINALIZADA) {
       var o = ens ? sala : estudio;
@@ -351,7 +357,7 @@ function resumenContable_(periodo, ref) {
   var out = {
     ok: true, periodo: R.periodo, desde: R.desde, hasta: R.hasta, ref: R.ref,
     semAnt: Reglas.sumarDias(R.desde, -7), semSig: Reglas.sumarDias(R.desde, 7),
-    sala: sala, estudio: estudio, arriendos: arr, bruto: bruto, noAsiste: noa, anuladas: anu, proyectado: proy, tarifaNoAsiste: fee,
+    sala: sala, estudio: estudio, arriendos: arr, bruto: bruto, noAsiste: noa, anuladas: anu, proyectado: proy, sigMes: sigMes, abonosPrevios: previos, tarifaNoAsiste: fee,
     musica: salidaTienda(tiendas.musica), bebestibles: salidaTienda(tiendas.bebestible),
     detalle: detalle.sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; }),
     porDia: Object.keys(porDia).sort().map(function (k) { return { fecha: k, total: porDia[k] }; })

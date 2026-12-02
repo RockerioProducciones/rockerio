@@ -930,6 +930,7 @@ function rcMes(d,R){
   g.appendChild(rcCaja('Total de ingresos',clp(d.ingresosBrutos),'sala + estudio + bruto','#a78bfa',true));c1.appendChild(g);
   var ex=[];if(d.arriendos.monto)ex.push('arriendos '+clp(d.arriendos.monto));if(d.noAsiste.n)ex.push(d.noAsiste.n+' «No asiste» ('+clp(d.noAsiste.cobro)+')');
   if(ex.length)c1.appendChild(par('Incluye: '+ex.join(' · ')+'.','color:#b5afa6;font-size:13px;margin:.2rem 0'));
+  var pv=d.abonosPrevios||{n:0,monto:0};if(pv.n)c1.appendChild(par('↩ De este total, '+clp(pv.monto)+' ya los habías recibido como abono en meses anteriores ('+pv.n+' reserva(s) pagadas por adelantado). Cuentan aquí porque la reserva se realizó este mes.','color:#b5afa6;font-size:13px;margin:.3rem 0'));
   if(d.proyectado.sesiones>0)c1.appendChild(par('⏳ '+d.proyectado.sesiones+' reserva(s) ('+clp(d.proyectado.monto)+') aún sin finalizar: no suman todavía.','color:#ffb454;margin:.3rem 0'));
   R.appendChild(c1);
   /* 2 · reparto */
@@ -952,6 +953,11 @@ function rcMes(d,R){
   c3.appendChild(rcDet('🛍️ Tienda de música: ventas y stock',rcStock(d,'musica','Tienda de música','🛍️')));R.appendChild(c3);
   /* 4 · transferencias y cierre */
   R.appendChild(rcCierre(d));
+  /* lo que pasa al mes siguiente */
+  var sg=d.sigMes;if(sg){var c5=el_('div','rc-card');var sn=MESES_N[Number(sg.mes.slice(5,7))-1]+' '+sg.mes.slice(0,4);c5.appendChild(rcPaso('➜','Lo que pasa a '+sn,'Reservas y planes ya agendados. Suman al balance de ese mes cuando se finalicen.','#a78bfa'));
+    if(sg.n){var gg=el_('div','rc-cajas');gg.appendChild(rcCaja('Reservas agendadas',String(sg.n),sg.planes?sg.planes+' de planes mensuales':'','#a78bfa'));gg.appendChild(rcCaja('Valor total',clp(sg.total),'se contará al finalizar','#60a5fa'));gg.appendChild(rcCaja('Abonos ya recibidos',clp(sg.abonos),'no se cuentan de nuevo','#22c55e'));gg.appendChild(rcCaja('Saldo por cobrar',clp(sg.saldo),'se cobra en la sesión','#ffb454'));c5.appendChild(gg)}
+    else c5.appendChild(par('Aún no hay reservas agendadas para '+sn+'.','color:#b5afa6'));
+    c5.appendChild(par('Cada reserva suma en el mes de su fecha, cuando queda «Finalizada» o «No asiste». Lo que pagaron por adelantado no se cuenta dos veces.','color:#b5afa6;font-size:13px;margin:.3rem 0'));R.appendChild(c5)}
 }
 
 /* ---------- Cierre de mes guiado: sala primero, luz y caja, bebestibles/tienda en una línea, transferencias y cierre ---------- */
