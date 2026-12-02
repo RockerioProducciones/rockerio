@@ -4067,6 +4067,12 @@ function mesActual_() { return ahoraChile_().fecha.slice(0, 7); }
 function mesValido_(m) { return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(m || '')); }
 
 /** Datos de ventas para mostrar: resumen del mes + historial de ese mes + todas las pendientes. */
+/** Solo los ingresos de stock del mes elegido (la pantalla no muestra el histórico de meses ya cerrados). */
+function ingresosDelMes_(ing, mes) {
+  var out = {};
+  Object.keys(ing).forEach(function (k) { out[k] = ing[k].filter(function (x) { return String(x.fecha || '').slice(0, 7) === mes; }); });
+  return out;
+}
 function datosVentas_(mes, conStock) {
   mes = mesValido_(mes) ? mes : mesActual_();
   var todas = leerVentas_(), resumen = resumirVentas_(todas, mes);
@@ -4076,7 +4082,7 @@ function datosVentas_(mes, conStock) {
     ventas: todas.filter(function (v) { return (v.cobro || v.fecha).slice(0, 7) === mes || v.fecha.slice(0, 7) === mes; }).slice(0, 300),
     pendientes: todas.filter(function (v) { return v.pago === PAGO.PENDIENTE; }),
     sesiones: sesionesVenta_(),
-    ingresosStock: leerIngresosStock_(),
+    ingresosStock: ingresosDelMes_(leerIngresosStock_(), mes),
     stock: conStock ? { musica: resumenStock_('musica', mes, todas), bebestible: resumenStock_('bebestible', mes, todas) } : undefined
   };
 }

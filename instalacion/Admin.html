@@ -711,6 +711,7 @@ var TIPO_TXT={musica:'Música',bebestible:'Bebestibles'};
 function fotoOk(u){u=u||'';if(/^assets\/[\w\/.\-]+$/.test(u)&&u.indexOf('..')<0)return((ultimo&&ultimo.sitioUrl)||'https://rockerioproducciones.cl').replace(/\/+$/,'')+'/'+u;return /^https:\/\//.test(u)?u:''}
 function pintarCatalogos(d){pos('sec-musica','musica','Tienda de música','🎸',d.productos||[],d);pos('sec-beb','bebestible','Bebestibles','🥤',d.bebestibles||[],d)}
 var HIST_VER={musica:true,bebestible:true};
+function selMesHist(v){var sm=document.createElement('select');sm.title='Mes del historial';(v.resumen.meses||[]).forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=mesTxt(m);if(m===v.resumen.mes)o.selected=true;sm.appendChild(o)});sm.onchange=function(){ejecutar('adminResumen',sm.value)};return sm}
 
 /* Totales globales de un catálogo (stock, efectivo, transferencia, por cobrar…) para revisar con tu colega */
 function tipoDe(txt){return txt==='Bebestible'||/bebest/i.test(txt)?'bebestible':'musica'}
@@ -808,7 +809,7 @@ function pos(id,tipo,titulo,ico,prods,d){
     tbp.appendChild(tbpb);var wrp=el_('div','vt-tabla-w');wrp.appendChild(tbp);var hbp=el_('div','vt-hist');hbp.appendChild(wrp);caja.appendChild(hbp)}
   caja.appendChild(totalesCatalogo(txt,prods,r));
   var hist=v.ventas.filter(function(x){return x.tipo===txt});
-  var hh=el_('div','vt-hist-cab');hh.appendChild(el_('b','','Historial de ventas ('+hist.length+')'));hh.appendChild(btn(HIST_VER[tipo]?'Ocultar historial':'Mostrar historial',function(){HIST_VER[tipo]=!HIST_VER[tipo];pintarCatalogos(ultimo)},'sec'));caja.appendChild(hh);
+  var hh=el_('div','vt-hist-cab');hh.appendChild(el_('b','','Historial de ventas de '+mesTxt(v.resumen.mes)+' ('+hist.length+')'));hh.appendChild(selMesHist(v));hh.appendChild(btn(HIST_VER[tipo]?'Ocultar historial':'Mostrar historial',function(){HIST_VER[tipo]=!HIST_VER[tipo];pintarCatalogos(ultimo)},'sec'));caja.appendChild(hh);
   if(HIST_VER[tipo]){var hb=el_('div','vt-hist');
     if(!hist.length)hb.appendChild(par('Aún no se han registrado ventas. Usa el formulario de arriba para registrar la primera.','color:#b5afa6;text-align:center;padding:14px'));
     if(hist.length){var tb=document.createElement('table');tb.className='vt-tabla';var th=document.createElement('thead'),trh=document.createElement('tr');['Fecha','Producto','Cant.','Total','Medio de pago','Estado','Comprador / comentario','Acción'].forEach(function(h){var c=document.createElement('th');c.textContent=h;trh.appendChild(c)});th.appendChild(trh);tb.appendChild(th);var tbd=document.createElement('tbody');
@@ -821,7 +822,7 @@ function pos(id,tipo,titulo,ico,prods,d){
       tb.appendChild(tbd);var wr=el_('div','vt-tabla-w');wr.appendChild(tb);hb.appendChild(wr)}
     caja.appendChild(hb)}
   /* historial de ingresos de stock: cuándo se agregaron unidades */
-  var ing=((v.ingresosStock||{})[tipo])||[],hs=el_('div','vt-hist-cab');hs.appendChild(el_('b','','Historial de ingresos de stock ('+ing.length+')'));
+  var ing=((v.ingresosStock||{})[tipo])||[],hs=el_('div','vt-hist-cab');hs.appendChild(el_('b','','Ingresos de stock de '+mesTxt(v.resumen.mes)+' ('+ing.length+')'));
   hs.appendChild(btn(HIST_VER['stk'+tipo]?'Ocultar historial':'Mostrar historial',function(){HIST_VER['stk'+tipo]=!HIST_VER['stk'+tipo];pintarCatalogos(ultimo)},'sec'));caja.appendChild(hs);
   if(HIST_VER['stk'+tipo]){var hb2=el_('div','vt-hist');
     if(!ing.length)hb2.appendChild(par('Aún no hay ingresos de stock registrados. Quedan anotados desde ahora cada vez que agregues unidades con «+ Stock» o subas el stock de un producto.','color:#b5afa6;text-align:center;padding:14px'));

@@ -206,7 +206,7 @@
   /* Historial como el del administrador; por tipo (Música/Bebestibles) o de todo el mes (tipo = null). */
   function histVentas(txt, clave) {
     var k = clave || 'todo', lista = datos.ventas.filter(function (x) { return !clave || x.tipo === txt; }), box = el('div', 'vt-hist-box');
-    var cab = el('div', 'vt-hist-cab'); cab.appendChild(el('b', '', 'Historial de ventas (' + lista.length + ')'));
+    var cab = el('div', 'vt-hist-cab'); cab.appendChild(el('b', '', 'Historial de ventas de ' + mesTxt(mes) + ' (' + lista.length + ')'));
     var bt = el('button', 'pb sec', HIST_VER[k] ? 'Ocultar historial' : 'Mostrar historial'); bt.type = 'button';
     bt.onclick = function () { HIST_VER[k] = !HIST_VER[k]; pintar(); }; cab.appendChild(bt); box.appendChild(cab);
     if (HIST_VER[k]) { var h = el('div', 'vt-hist'); if (!lista.length) h.appendChild(el('p', 'sub', 'Sin ventas este mes.')); else h.appendChild(tablaVentas(lista)); box.appendChild(h); }
@@ -215,12 +215,12 @@
   function fechaHoraTxt(f) { var m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/.exec(String(f || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] + (m[4] ? ' ' + m[4] : '') : String(f || ''); }
   function histStock(tipo) {
     var k = 'stk' + tipo, lista = ((datos.ingresosStock || {})[tipo === 'musica' ? 'musica' : 'bebestible']) || [], box = el('div', 'vt-hist-box');
-    var cab = el('div', 'vt-hist-cab'); cab.appendChild(el('b', '', 'Historial de ingresos de stock (' + lista.length + ')'));
+    var cab = el('div', 'vt-hist-cab'); cab.appendChild(el('b', '', 'Ingresos de stock de ' + mesTxt(mes) + ' (' + lista.length + ')'));
     var bt = el('button', 'pb sec', HIST_VER[k] ? 'Ocultar historial' : 'Mostrar historial'); bt.type = 'button';
     bt.onclick = function () { HIST_VER[k] = !HIST_VER[k]; pintar(); }; cab.appendChild(bt); box.appendChild(cab);
     if (HIST_VER[k]) {
       var h = el('div', 'vt-hist');
-      if (!lista.length) h.appendChild(el('p', 'sub', 'Aún no hay ingresos de stock registrados.'));
+      if (!lista.length) h.appendChild(el('p', 'sub', 'Sin ingresos de stock este mes.'));
       else {
         var w = el('div', 'vt-tabla-w'), tb = el('table', 'vt-tabla'), th = el('thead'), trh = el('tr');
         ['Fecha y hora', 'Producto', 'Stock', 'Agregado', 'Origen'].forEach(function (t) { trh.appendChild(el('th', '', t)); });
