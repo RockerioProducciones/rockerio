@@ -270,6 +270,26 @@
     cont.appendChild(c); ir(0);
   }
   /** Infografía: datos destacados con icono. stats = [[icono, valor, etiqueta]]. */
+  /** Collage de fondo: de 1 a 10 fotos. Con varias, cada una ocupa un recuadro chico (se ven nítidas, sin ampliarlas de más); con una sola, se ve completa sobre su propio fondo difuminado. */
+  function collage(host, urls) {
+    urls = (urls || []).filter(function (u) { return typeof u === 'string' && /^(https:\/\/|assets\/)/.test(u) && !/["'()\\\s]/.test(u); }).slice(0, 10);
+    if (!urls.length) return false;
+    var n = urls.length, w = el('div', 'rk-collage rk-c' + (n > 1 ? 'n' : '1')); w.setAttribute('aria-hidden', 'true'); w.style.setProperty('--n', n);
+    if (n === 1) {
+      var fd = el('div', 'rk-c-fondo'); fd.style.backgroundImage = 'url("' + urls[0] + '")'; w.appendChild(fd);
+      var im1 = el('img', 'rk-c-uno'); im1.src = urls[0]; im1.alt = ''; im1.decoding = 'async'; w.appendChild(im1);
+    } else {
+      /* Fotos libres que se funden entre sí: cada una con bordes difuminados, repartidas y algo superpuestas (posición fija según su orden). */
+      urls.forEach(function (u, i) {
+        var t = el('img', 'rk-c-t'), f = (i + .5) / n, a = ((i * 37) % 11) / 11 - .5, ww = 30 + 72 / n, h = 62 + 70 / n;
+        t.src = u; t.alt = ''; t.loading = i < 4 ? 'eager' : 'lazy'; t.decoding = 'async';
+        t.style.cssText = '--x:' + (f * 100).toFixed(1) + '%;--y:' + (50 + (i % 2 ? 16 : -16) + a * 14).toFixed(1) + '%;--w:' + ww.toFixed(1) + '%;--h:' + (h + 40).toFixed(1) + '%;--mx:' + (28 + (i % 2) * 44 + a * 10).toFixed(1) + '%;--my:' + (f * 100).toFixed(1) + '%;--mw:' + Math.min(96, 78 + 6 * (i % 2)) + '%;--mh:' + Math.min(70, 100 / n * 1.7 + 24).toFixed(1) + '%;--d:' + (16 + (i * 5) % 9) + 's;--r:' + ((i * 29) % 7 - 3) + 'deg;z-index:' + (i % 2 ? 1 : 2);
+        w.appendChild(t);
+      });
+    }
+    host.classList.add('rk-fondo'); host.insertBefore(w, host.firstChild); host.style.backgroundImage = 'none'; return true;
+  }
+  function fotosEnsayo() { var ft = sitio.fotos || {}, o = []; ['ensayo-grabado'].concat([2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k) { return 'ensayo-grabado-' + k; })).forEach(function (k) { if (typeof ft[k] === 'string') o.push(ft[k]); }); return o; }
   function infografia(stats) {
     var g = el('div', 'info-stats');
     (stats || []).forEach(function (s) { var t = el('div', 'info-st'); t.appendChild(el('span', 'ic', s[0])); t.appendChild(el('b', '', s[1])); t.appendChild(el('small', '', s[2])); g.appendChild(t); });
@@ -277,8 +297,7 @@
   }
   /** Pestaña «Ensayo grabado»: qué se graba según las horas, datos técnicos, recorrido de la señal y una sesión en vivo para escuchar. */
   function pintarEnsayoGrabado(panel, ir) {
-    var hero = el('div', 'eg-hero'), egf = (sitio.fotos || {})['ensayo-grabado'];
-    if (typeof egf === 'string' && /^https:\/\/[^\s"'()\\]+$/.test(egf)) { hero.className += ' eg-foto'; hero.style.backgroundImage = 'url("' + egf + '")'; }
+    var hero = el('div', 'eg-hero'); if (collage(hero, fotosEnsayo())) hero.className += ' eg-foto';
     hero.appendChild(el('div', 'eg-kick', T('eg.kick', '🎙️ Dentro de tu jornada')));
     hero.appendChild(el('h3', '', T('eg.titulo', 'Parte de tu jornada queda grabada')));
     hero.appendChild(el('p', 'sub', T('eg.sub', 'Desde las 2 horas, una parte de tu jornada se graba en multipista y se mezcla, y te la entregamos al terminar. La grabación va dentro del tiempo que reservas: no se suma.')));
@@ -328,12 +347,12 @@
       if (s.custom) { pintarEnsayoGrabado(panel, mostrar); return; }
       if (s.mics) { // Microfonía: portada baja y el catálogo enseguida (sin textos, datos ni carrusel aparte)
         var pf = (s.fotos || []).filter(function (f) { return f && f.src; })[0], por = el('div', 'mic-portada' + (pf ? '' : ' sin-foto'));
-        if (pf) por.style.backgroundImage = 'url("' + pf.src.replace(/"/g, '') + '")';
+        if (pf) collage(por, (s.fotos || []).map(function (f) { return f && f.src; }));
         var pt = el('div', 'mic-portada-tx'); pt.appendChild(el('span', 'ficha-ico', s.icono || '🎙️')); var pb = el('div'); pb.appendChild(el('h3', '', s.titulo));
         if (s.stats && s.stats[0]) pb.appendChild(el('p', 'sub', s.stats[0][1] + ' ' + s.stats[0][2])); pt.appendChild(pb); por.appendChild(pt); panel.appendChild(por); panel.appendChild($('mics-box')); return;
       }
       var fts = (s.fotos || []).filter(function (f) { return f && f.src; }), hero = el('div', 'ficha-hero' + (fts.length ? '' : ' sin-foto'));
-      if (fts.length) { hero.style.backgroundImage = 'url("' + fts[0].src.replace(/"/g, '') + '")'; hero.tabIndex = 0; hero.setAttribute('role', 'button'); hero.setAttribute('aria-label', 'Ampliar foto de ' + s.titulo); hero.addEventListener('click', function (e) { if (e.target.closest('.info-stats')) return; visor(fts, 0); }); hero.addEventListener('keydown', function (e) { if (e.key === 'Enter') visor(fts, 0); }); }
+      if (fts.length) { collage(hero, fts.map(function (f) { return f.src; })); hero.tabIndex = 0; hero.setAttribute('role', 'button'); hero.setAttribute('aria-label', 'Ampliar foto de ' + s.titulo); hero.addEventListener('click', function (e) { if (e.target.closest('.info-stats')) return; visor(fts, 0); }); hero.addEventListener('keydown', function (e) { if (e.key === 'Enter') visor(fts, 0); }); }
       var cab = el('div', 'ficha-cab'); cab.appendChild(el('span', 'ficha-ico', s.icono || '')); var tx = el('div'); tx.appendChild(el('h3', '', s.titulo)); if (s.resumen) tx.appendChild(el('p', 'sub', s.resumen)); cab.appendChild(tx); hero.appendChild(cab);
       if (s.stats && s.stats.length) hero.appendChild(infografia(s.stats));
       panel.appendChild(hero);

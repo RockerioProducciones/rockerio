@@ -22,7 +22,7 @@ const { sembrar } = require('./demo.js');
       { const cs = await p.locator('.sitio-card b').allInnerTexts(); ok(cs[cs.length - 1] === 'Colaboradores', 'Colaboradores es la última tarjeta'); await p.locator('.sitio-card', { hasText: 'Colaboradores' }).click(); await p.waitForTimeout(300); ok(await p.locator('#colab-form').isVisible(), 'al abrir la tarjeta se edita a los colaboradores'); await p.locator('button', { hasText: 'Todas las secciones' }).click(); await p.waitForTimeout(200); }
       if (await p.locator('.sitio-card', { hasText: 'Ensayo grabado' }).count()) {
         await p.locator('.sitio-card', { hasText: 'Ensayo grabado' }).first().click(); await p.waitForTimeout(500);
-        ok(await p.locator('summary', { hasText: 'Foto de fondo' }).isVisible() && await p.locator('summary', { hasText: 'Textos' }).count() >= 1 && await p.locator('summary', { hasText: 'Sesiones y mezclas' }).isVisible(), 'Ensayo grabado: tiene foto de fondo, textos y sesiones en un solo lugar');
+        ok(await p.locator('summary', { hasText: 'Fotos de fondo' }).isVisible() && await p.locator('summary', { hasText: 'Textos' }).count() >= 1 && await p.locator('summary', { hasText: 'Sesiones y mezclas' }).isVisible(), 'Ensayo grabado: tiene foto de fondo, textos y sesiones en un solo lugar');
         ok(await p.locator('#mzt').count() === 1 && await p.locator('button', { hasText: 'Subir una sesión nueva' }).count() === 1, 'Ensayo grabado: permite subir una sesión nueva');
       } else ok(false, 'falta la sección Ensayo grabado en el editor del sitio');
       await p.click('.area[data-p=tienda]'); await p.waitForTimeout(300);
