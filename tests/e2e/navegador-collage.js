@@ -13,13 +13,14 @@ const { iniciar } = require('./servidor.js'); const { sembrar } = require('./dem
     const ctx = await b.newContext({ viewport: { width: vp[0], height: vp[1] }, isMobile: vp[0] < 500, hasTouch: vp[0] < 900 }); const p = await ctx.newPage();
     await p.route(/fotos\.test/, (r) => r.fulfill({ contentType: 'image/jpeg', body: fs.readFileSync('assets/fotos/' + loc[Number(r.request().url().match(/f(\d+)/)[1]) % loc.length] + '.jpg') }));
     await p.goto('http://localhost:8097/#ficha'); await p.waitForFunction(() => window.RK && window.RK.conectado(), null, { timeout: 15000 }); await p.waitForSelector('.ficha-hero', { timeout: 15000 }); await p.waitForTimeout(900);
-    const c = await p.locator('.ficha-hero .rk-collage').count(), tiles = await p.locator('.ficha-hero .rk-c-t').count();
-    ok(n === 0 ? c === 0 : c === 1 && (n === 1 ? await p.locator('.ficha-hero .rk-c-uno').count() === 1 : tiles === n), `Ensayo grabado con ${n} foto(s) a ${vp[0]}px: ${n ? 'collage correcto' : 'sin collage (fondo liso)'}`);
+    const c = await p.locator('.ficha-panel.rk-escena > .rk-collage').count(), tiles = await p.locator('.ficha-panel > .rk-collage .rk-c-t').count();
+    ok(n === 0 ? c === 0 : c === 1 && (n === 1 ? await p.locator('.ficha-panel > .rk-collage .rk-c-uno').count() === 1 : tiles === n), `Ensayo grabado con ${n} foto(s) a ${vp[0]}px: ${n ? 'collage correcto' : 'sin collage (fondo liso)'}`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `  sin scroll horizontal a ${vp[0]}px`);
     ok(/parte de tu jornada/i.test(await p.locator('.ficha-hero').innerText()) && await p.locator('.ficha-hero .eg-kick').isVisible(), '  el texto sigue visible sobre las fotos');
     ok(await p.locator('.eg-main #ficha-mez').count() === 1 && await p.locator('.eg-side .eg-tabla').count() === 1 && await p.locator('.ficha-hero').count() === 1, '  reproductor al centro; descripción y horas al costado');
     { const bm = await p.locator('.eg-main').boundingBox(), bs = await p.locator('.eg-side').boundingBox(); ok(vp[0] >= 900 ? (bm.x < bs.x && bm.width > bs.width) : bs.y > bm.y, '  distribución correcta a ' + vp[0] + 'px (' + (vp[0] >= 900 ? 'lado a lado' : 'reproductor primero') + ')'); }
-    await p.locator('.ficha-panel').scrollIntoViewIfNeeded(); await p.locator('.ficha-panel').screenshot({ path: `collage-${n}-${vp[0]}.png` });
+    if (n === 10 || n === 3) { await p.evaluate(() => document.querySelector('.ficha-tabs').scrollIntoView()); await p.waitForTimeout(500); await p.screenshot({ path: `collage-${n}-${vp[0]}-a.png` }); await p.mouse.wheel(0, 700); await p.waitForTimeout(600); await p.screenshot({ path: `collage-${n}-${vp[0]}-b.png` });
+      if (n) { const bb = await p.locator('.ficha-panel > .rk-collage').boundingBox(); console.log('  collage bb', JSON.stringify(bb), 'imgs', await p.locator('.ficha-panel > .rk-collage .rk-c-t').evaluateAll((a) => a.map((i) => { const r = i.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]; }))); ok(bb && bb.y < vp[1] * 0.5 && bb.y + bb.height > vp[1] * 0.4, '  el fondo acompaña al bajar (fijo)'); } }
     await ctx.close();
   }
   g.admin('adminGuardarSitio', 'fotos', '{}');

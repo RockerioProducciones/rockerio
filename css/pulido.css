@@ -287,3 +287,20 @@ body.con-vistas[data-vista]:not([data-vista="inicio"]) .menu .tarjeta{padding:.4
 .eg-card+.eg-card,.eg-cols+.eg-card{margin-top:1rem}
 .eg-hero-kick,.ficha-hero .eg-kick{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--oro);margin:0 0 .2rem;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 @media(max-width:899px){.eg-cols{grid-template-columns:1fr}}
+
+/* Escena: collage libre de fondo (fijo al bajar) + tarjetas ordenadas encima, con fondo oscuro para que los textos se lean siempre */
+.rk-escena{position:relative;isolation:isolate}
+.rk-escena>.rk-collage{position:sticky;top:0;bottom:auto;left:0;right:0;width:100%;z-index:-1;border-radius:18px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.rk-escena>.rk-collage::after{background:rgba(0,0,0,.18)}
+.rk-escena .ficha-hero{background:rgba(6,6,6,.28)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.rk-escena .ficha-hero.sin-foto{min-height:0}
+.rk-escena .ficha-hero::before{display:none}
+.rk-escena .ficha-hero .ficha-cab h3,.rk-escena .ficha-hero .ficha-cab .sub,.rk-escena .eg-kick{text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
+.rk-escena .card,.rk-escena .eg-card,.rk-escena .carr-caja,.rk-escena .mic-it,.rk-escena .info-st{background:rgba(8,8,8,.64)!important;backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1)}
+.rk-escena .mic-portada{background:rgba(6,6,6,.5)}
+.rk-escena .mic-portada::before{display:none}
+
+/* Reparto libre e irregular: todas las fotos (de 2 a 10), con tamaños y giros distintos, que se funden entre sí y flotan despacio */
+.rk-cn .rk-c-t{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;aspect-ratio:var(--ar,1.4);transform:translate(-50%,-50%) rotate(var(--r));object-fit:cover;display:block;filter:saturate(1.05) contrast(1.05) brightness(1.02);-webkit-mask-image:var(--mk);mask-image:var(--mk)}
+@keyframes rk-flota{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1.08)}}
+@media(max-width:699px){.rk-cn .rk-c-t{left:var(--mx);top:var(--my);width:var(--mw)}}

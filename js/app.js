@@ -281,18 +281,25 @@
     } else {
       /* Fotos libres que se funden entre sí: reparto irregular (cuadrícula con desorden), tamaños, giros y orden de apilado distintos. Se usan todas, de 2 a 10. Posición fija según el orden de cada foto. */
       var rd = function (i, k) { var x = Math.sin(i * 12.9898 + k * 78.233 + n) * 43758.5453; return x - Math.floor(x); }, mcd = function (x, y) { return y ? mcd(y, x % y) : x; }, salto = Math.max(1, Math.round(n * .618)); while (mcd(salto, n) !== 1) salto++;
-      var cols = n <= 3 ? n : Math.ceil(Math.sqrt(n * 1.9)), filas = Math.ceil(n / cols), mcols = 2, mfilas = Math.ceil(n / 2);
+      var cols = Math.min(n, Math.ceil(Math.sqrt(n * 1.6))), filas = Math.ceil(n / cols), mcols = n < 3 ? 1 : 2, mfilas = Math.ceil(n / mcols);
       urls.forEach(function (u, i) {
         var t = el('img', 'rk-c-t'), c = (i * salto + 1) % n, k = (i + 1) % 2 ? 0 : 1,
           cx = ((c % cols) + .5 + (rd(i, 1) - .5) * .9) / cols * 100, cy = ((Math.floor(c / cols) + .5 + (rd(i, 2) - .5) * .9) / filas) * 100,
           mx = ((c % mcols) + .5 + (rd(i, 3) - .5) * .8) / mcols * 100, my = ((Math.floor(c / mcols) + .5 + (rd(i, 4) - .5) * .8) / mfilas) * 100,
-          tam = .8 + rd(i, 5) * .7, pw = Math.min(70, (100 / cols) * 1.9 * tam), ph = Math.min(120, (100 / filas) * 1.9 * tam), mw = Math.min(88, 100 / mcols * 1.8 * tam), mh = Math.min(70, 100 / mfilas * 1.9 * tam);
+          tam = .85 + rd(i, 5) * .55, pw = Math.min(62, (100 / cols) * 1.75 * tam), ph = 0, mw = Math.min(92, 100 / mcols * 1.7 * tam), mh = 0, ar = (1.15 + rd(i, 11) * .6).toFixed(2);
         t.src = u; t.alt = ''; t.loading = i < 5 ? 'eager' : 'lazy'; t.decoding = 'async';
-        t.style.cssText = '--x:' + cx.toFixed(1) + '%;--y:' + cy.toFixed(1) + '%;--w:' + pw.toFixed(1) + '%;--h:' + ph.toFixed(1) + '%;--mx:' + mx.toFixed(1) + '%;--my:' + my.toFixed(1) + '%;--mw:' + mw.toFixed(1) + '%;--mh:' + mh.toFixed(1) + '%;--d:' + (15 + Math.floor(rd(i, 6) * 12)) + 's;--r:' + ((rd(i, 7) - .5) * 12).toFixed(1) + 'deg;--dx:' + ((rd(i, 8) - .5) * 6).toFixed(1) + '%;--dy:' + ((rd(i, 9) - .5) * 5).toFixed(1) + '%;z-index:' + (1 + Math.floor(rd(i, 10) * 4)) + ';' + (k ? '--mk:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,rgba(0,0,0,.55) 58%,transparent 88%)' : '--mk:radial-gradient(ellipse 46% 56% at 50% 50%,#000 42%,rgba(0,0,0,.5) 66%,transparent 94%)');
+        t.style.cssText = '--x:' + cx.toFixed(1) + '%;--y:' + cy.toFixed(1) + '%;--ar:' + ar + ';--w:' + pw.toFixed(1) + '%;--mx:' + mx.toFixed(1) + '%;--my:' + my.toFixed(1) + '%;--mw:' + mw.toFixed(1) + '%;--d:' + (15 + Math.floor(rd(i, 6) * 12)) + 's;--r:' + ((rd(i, 7) - .5) * 12).toFixed(1) + 'deg;--dx:' + ((rd(i, 8) - .5) * 6).toFixed(1) + '%;--dy:' + ((rd(i, 9) - .5) * 5).toFixed(1) + '%;z-index:' + (1 + Math.floor(rd(i, 10) * 4)) + ';' + (k ? '--mk:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,rgba(0,0,0,.55) 58%,transparent 88%)' : '--mk:radial-gradient(ellipse 46% 56% at 50% 50%,#000 42%,rgba(0,0,0,.5) 66%,transparent 94%)');
         w.appendChild(t);
       });
     }
     host.classList.add('rk-fondo'); host.insertBefore(w, host.firstChild); host.style.backgroundImage = 'none'; return true;
+  }
+  /** Escena: el collage queda de fondo de toda la pestaña (fijo mientras se baja) y las tarjetas van encima, ordenadas y legibles. */
+  function escena(panel, urls) {
+    panel.classList.remove('rk-escena'); var tmp = el('div'); if (!collage(tmp, urls)) return false;
+    var w = tmp.querySelector('.rk-collage'); panel.classList.add('rk-escena'); panel.insertBefore(w, panel.firstChild);
+    function fijar() { if (!w.isConnected) { window.removeEventListener('resize', fijar); return; } var h = Math.min(window.innerHeight, Math.max(240, panel.offsetHeight)); w.style.height = h + 'px'; w.style.marginBottom = (-h) + 'px'; }
+    window.addEventListener('resize', fijar); if (window.ResizeObserver) { try { new ResizeObserver(fijar).observe(panel); } catch (e) { /* sin observador */ } } fijar(); setTimeout(fijar, 400); return true;
   }
   function fotosEnsayo() { var ft = sitio.fotos || {}, o = []; ['ensayo-grabado'].concat([2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k) { return 'ensayo-grabado-' + k; })).forEach(function (k) { if (typeof ft[k] === 'string') o.push(ft[k]); }); return o; }
   function infografia(stats) {
@@ -302,7 +309,7 @@
   }
   /** Pestaña «Ensayo grabado»: qué se graba según las horas, datos técnicos, recorrido de la señal y una sesión en vivo para escuchar. */
   function pintarEnsayoGrabado(panel, ir) {
-    var fe = fotosEnsayo(), hero = el('div', 'ficha-hero' + (fe.length ? '' : ' sin-foto')); collage(hero, fe);
+    var hero = el('div', 'ficha-hero sin-foto');
     var cab0 = el('div', 'ficha-cab'); cab0.appendChild(el('span', 'ficha-ico', '🎙️')); var tx0 = el('div'); tx0.appendChild(el('div', 'eg-kick', T('eg.kick', 'Dentro de tu jornada').replace(/^🎙️\s*/, '')));
     tx0.appendChild(el('h3', '', T('eg.titulo', 'Parte de tu jornada queda grabada')));
     tx0.appendChild(el('p', 'sub', T('eg.sub', 'Desde las 2 horas, una parte de tu jornada se graba en multipista y se mezcla, y te la entregamos al terminar. La grabación va dentro del tiempo que reservas: no se suma.')));
@@ -352,15 +359,15 @@
       fichaTab = id; ['mics-box', 'escucha-box'].forEach(function (k) { var n = document.getElementById(k); if (n) guarda.appendChild(n); }); panel.textContent = '';
       [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-selected', b.getAttribute('data-id') === id ? 'true' : 'false'); });
       var s = secs.filter(function (x) { return x.id === id; })[0]; if (!s) return;
+      escena(panel, s.custom ? fotosEnsayo() : (s.fotos || []).map(function (f) { return f && f.src; }));
       if (s.custom) { pintarEnsayoGrabado(panel, mostrar); return; }
       if (s.mics) { // Microfonía: portada baja y el catálogo enseguida (sin textos, datos ni carrusel aparte)
         var pf = (s.fotos || []).filter(function (f) { return f && f.src; })[0], por = el('div', 'mic-portada' + (pf ? '' : ' sin-foto'));
-        if (pf) collage(por, (s.fotos || []).map(function (f) { return f && f.src; }));
         var pt = el('div', 'mic-portada-tx'); pt.appendChild(el('span', 'ficha-ico', s.icono || '🎙️')); var pb = el('div'); pb.appendChild(el('h3', '', s.titulo));
         if (s.stats && s.stats[0]) pb.appendChild(el('p', 'sub', s.stats[0][1] + ' ' + s.stats[0][2])); pt.appendChild(pb); por.appendChild(pt); panel.appendChild(por); panel.appendChild($('mics-box')); return;
       }
       var fts = (s.fotos || []).filter(function (f) { return f && f.src; }), hero = el('div', 'ficha-hero' + (fts.length ? '' : ' sin-foto'));
-      if (fts.length) { collage(hero, fts.map(function (f) { return f.src; })); hero.tabIndex = 0; hero.setAttribute('role', 'button'); hero.setAttribute('aria-label', 'Ampliar foto de ' + s.titulo); hero.addEventListener('click', function (e) { if (e.target.closest('.info-stats')) return; visor(fts, 0); }); hero.addEventListener('keydown', function (e) { if (e.key === 'Enter') visor(fts, 0); }); }
+      if (fts.length) { hero.tabIndex = 0; hero.setAttribute('role', 'button'); hero.setAttribute('aria-label', 'Ampliar foto de ' + s.titulo); hero.addEventListener('click', function (e) { if (e.target.closest('.info-stats')) return; visor(fts, 0); }); hero.addEventListener('keydown', function (e) { if (e.key === 'Enter') visor(fts, 0); }); }
       var cab = el('div', 'ficha-cab'); cab.appendChild(el('span', 'ficha-ico', s.icono || '')); var tx = el('div'); tx.appendChild(el('h3', '', s.titulo)); if (s.resumen) tx.appendChild(el('p', 'sub', s.resumen)); cab.appendChild(tx); hero.appendChild(cab);
       if (s.stats && s.stats.length) hero.appendChild(infografia(s.stats));
       panel.appendChild(hero);
