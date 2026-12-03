@@ -18,6 +18,8 @@ const { sembrar } = require('./demo.js');
         ok(await p.locator(sel).first().isVisible(), 'área ' + k + ' abre su contenido'); await p.screenshot({ path: 'a-' + k + '.png' });
       }
       await p.click('.area[data-p=contenido]'); await p.waitForTimeout(300);
+      ok(!(await p.locator('#colab-form').isVisible()) && await p.locator('.sitio-card', { hasText: 'Colaboradores' }).count() === 1, 'Colaboradores ya no aparece al inicio: es una tarjeta más, al final');
+      { const cs = await p.locator('.sitio-card b').allInnerTexts(); ok(cs[cs.length - 1] === 'Colaboradores', 'Colaboradores es la última tarjeta'); await p.locator('.sitio-card', { hasText: 'Colaboradores' }).click(); await p.waitForTimeout(300); ok(await p.locator('#colab-form').isVisible(), 'al abrir la tarjeta se edita a los colaboradores'); await p.locator('button', { hasText: 'Todas las secciones' }).click(); await p.waitForTimeout(200); }
       if (await p.locator('.sitio-card', { hasText: 'Ensayo grabado' }).count()) {
         await p.locator('.sitio-card', { hasText: 'Ensayo grabado' }).first().click(); await p.waitForTimeout(500);
         ok(await p.locator('summary', { hasText: 'Foto de fondo' }).isVisible() && await p.locator('summary', { hasText: 'Textos' }).count() >= 1 && await p.locator('summary', { hasText: 'Sesiones y mezclas' }).isVisible(), 'Ensayo grabado: tiene foto de fondo, textos y sesiones en un solo lugar');
