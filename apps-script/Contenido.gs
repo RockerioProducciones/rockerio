@@ -533,6 +533,22 @@ function adminGuardarMezclador(d) {
     return adminResumen();
   });
 }
+/** Cambia dónde se escucha una canción del mezclador: en «Ensayo grabado» (el nombre empieza con «Sesión · ») o en Producción. */
+function adminMoverMezclador(titulo, aEnsayo) {
+  exigirAdmin_();
+  titulo = String(titulo || '');
+  var base = titulo.replace(/^sesi[oó]n\s*[·\-:]?\s*/i, '').trim(), nuevo = aEnsayo ? limpiar_('Sesión · ' + base, 80) : limpiar_(base, 80);
+  if (!base) throw new Error('No se encontró la canción.');
+  return conBloqueo_(function () {
+    var sh = abrirBd_().getSheetByName(HOJAS.muestras), n = sh.getLastRow(), filas = [], existe = false;
+    for (var i = 2; i <= n; i++) { var r = sh.getRange(i, 1, 1, 2).getValues()[0]; if (String(r[1]) !== 'Mezclador') continue; if (String(r[0]) === titulo) filas.push(i); else if (String(r[0]) === nuevo && nuevo !== titulo) existe = true; }
+    if (!filas.length) throw new Error('No se encontró la canción.');
+    if (existe) throw new Error('Ya hay otra canción llamada «' + nuevo + '». Cámbiale el nombre primero.');
+    filas.forEach(function (f) { sh.getRange(f, 1).setValue(textoSeguro_(nuevo)); });
+    limpiarCacheContenido_();
+    return adminResumen();
+  });
+}
 function adminEliminarMezclador(titulo) {
   exigirAdmin_();
   return conBloqueo_(function () {

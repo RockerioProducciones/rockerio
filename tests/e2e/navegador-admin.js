@@ -18,10 +18,11 @@ const { sembrar } = require('./demo.js');
         ok(await p.locator(sel).first().isVisible(), 'área ' + k + ' abre su contenido'); await p.screenshot({ path: 'a-' + k + '.png' });
       }
       await p.click('.area[data-p=contenido]'); await p.waitForTimeout(300);
-      if (await p.locator('.sitio-card', { hasText: 'Ensayo grabado · subir sesión' }).count()) {
-        await p.locator('.sitio-card', { hasText: 'Ensayo grabado · subir sesión' }).click(); await p.waitForTimeout(500);
-        ok(await p.locator('#mzs').isVisible() && await p.locator('#mzs').isChecked() && await p.locator('#mzt').isVisible(), 'atajo «Ensayo grabado · subir sesión»: abre el mezclador con la casilla de ensayo marcada');
-      } else ok(false, 'falta el atajo de ensayo grabado');
+      if (await p.locator('.sitio-card', { hasText: 'Ensayo grabado' }).count()) {
+        await p.locator('.sitio-card', { hasText: 'Ensayo grabado' }).first().click(); await p.waitForTimeout(500);
+        ok(await p.locator('summary', { hasText: 'Foto de fondo' }).isVisible() && await p.locator('summary', { hasText: 'Textos' }).count() >= 1 && await p.locator('summary', { hasText: 'Sesiones y mezclas' }).isVisible(), 'Ensayo grabado: tiene foto de fondo, textos y sesiones en un solo lugar');
+        ok(await p.locator('#mzt').count() === 1 && await p.locator('button', { hasText: 'Subir una sesión nueva' }).count() === 1, 'Ensayo grabado: permite subir una sesión nueva');
+      } else ok(false, 'falta la sección Ensayo grabado en el editor del sitio');
       await p.click('.area[data-p=tienda]'); await p.waitForTimeout(300);
       ok(await p.locator('#sec-musica .vt-cols .vt-der input[type=date]').isVisible() && await p.locator('#sec-musica .vt-der .vt-nota').isVisible(), 'tienda: comentario y fecha de la venta junto al carro');
       await p.fill('#sec-musica .vt-der input[type=date]', '2026-11-01'); ok(/pasado/i.test(await p.locator('#sec-musica .vt-avif').innerText()), 'tienda: avisa que la venta queda en el pasado');
@@ -95,6 +96,7 @@ const { sembrar } = require('./demo.js');
             if (await p.locator('.jnav button', { hasText: /^Semana$/ }).count()) {
               await p.locator('.jnav button', { hasText: /^Semana$/ }).click(); await p.waitForSelector('.sem .sem-r.mv');
               const Jx = g.admin('adminJornadas'); const rv = Jx.reservas.find((r) => r.codigo === cand.codigo); const hrx = Number(rv.horas) || 1, ix = parseInt(rv.inicio, 10);
+              for (let q = 0; q < 6 && !(await p.locator('.sem-d[data-f="' + rv.fecha + '"]').count()); q++) { await p.locator('.jnav button', { hasText: /^›$/ }).click(); await p.waitForTimeout(250); }
               const colOrig = p.locator('.sem-d[data-f="' + rv.fecha + '"]'); await colOrig.scrollIntoViewIfNeeded();
               const tarj = colOrig.locator('.sem-r.mv', { hasText: rv.banda }).first(); const b0 = await tarj.boundingBox();
               const fdest = [1, 2, 3].map((n) => { const d = new Date(rv.fecha + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); }).find((f) => f > Jx.hoy && (Jx.abiertas[f] || []).length && !Jx.reservas.some((o) => o.fecha === f && o.estado !== 'Anulada') && !Jx.bloqueos.some((b) => b.fecha === f));

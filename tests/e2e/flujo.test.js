@@ -1308,4 +1308,17 @@ t('honor: si Drive falla (límite excedido) la banda se registra igual, sin logo
   } finally { g.estado.driveFalla = false; }
 });
 
+t('mezclador: una canción se pasa a «Ensayo grabado» y vuelve a Producción con un botón', () => {
+  const pistas = { 'Batería|En bruto': 'https://example.com/a.mp3', 'Bajo|En bruto': 'https://example.com/b.mp3' };
+  g.admin('adminGuardarMezclador', { titulo: 'Jackmosis - callejero hernan', descripcion: '', pistas });
+  const gr = () => [...new Set(g.admin('adminResumen').muestras.filter((m) => m.tipo === 'Mezclador').map((m) => m.grupo))];
+  assert.ok(gr().includes('Jackmosis - callejero hernan'));
+  g.admin('adminMoverMezclador', 'Jackmosis - callejero hernan', true);
+  assert.ok(gr().includes('Sesión · Jackmosis - callejero hernan') && !gr().includes('Jackmosis - callejero hernan'), JSON.stringify(gr()));
+  assert.strictEqual(g.admin('adminResumen').muestras.filter((m) => m.grupo === 'Sesión · Jackmosis - callejero hernan').length, 2, 'conserva las pistas');
+  g.admin('adminMoverMezclador', 'Sesión · Jackmosis - callejero hernan', false);
+  assert.ok(gr().includes('Jackmosis - callejero hernan') && !gr().some((x) => /^Sesión/.test(x) && /Jackmosis/.test(x)));
+  assert.throws(() => g.admin('adminMoverMezclador', 'No existe', true), /No se encontró/);
+});
+
 console.log('\n' + ok + ' pasos correctos, ' + fallas + ' con falla.');

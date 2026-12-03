@@ -277,7 +277,9 @@
   }
   /** Pestaña «Ensayo grabado»: qué se graba según las horas, datos técnicos, recorrido de la señal y una sesión en vivo para escuchar. */
   function pintarEnsayoGrabado(panel, ir) {
-    var hero = el('div', 'eg-hero'); hero.appendChild(el('div', 'eg-kick', T('eg.kick', '🎙️ Dentro de tu jornada')));
+    var hero = el('div', 'eg-hero'), egf = (sitio.fotos || {})['ensayo-grabado'];
+    if (typeof egf === 'string' && /^https:\/\/[^\s"'()\\]+$/.test(egf)) { hero.className += ' eg-foto'; hero.style.backgroundImage = 'url("' + egf + '")'; }
+    hero.appendChild(el('div', 'eg-kick', T('eg.kick', '🎙️ Dentro de tu jornada')));
     hero.appendChild(el('h3', '', T('eg.titulo', 'Parte de tu jornada queda grabada')));
     hero.appendChild(el('p', 'sub', T('eg.sub', 'Desde las 2 horas, una parte de tu jornada se graba en multipista y se mezcla, y te la entregamos al terminar. La grabación va dentro del tiempo que reservas: no se suma.')));
     hero.appendChild(infografia([['🎚️', 'Multipista', 'cada instrumento en su pista'], ['💿', 'WAV', '24 bits · 48 kHz'], ['🎙️', 'Micrófonos', 'de nivel profesional'], ['🎛️', 'Midas M32', 'consola digital']]));

@@ -50,7 +50,7 @@
 @media(prefers-reduced-motion:reduce){.mz-et.cargando .mz-led{animation:none}}
 
 /* Ensayo grabado (ficha técnica) y aviso en Reservar */
-.eg-hero{padding:1rem 0 .4rem}.eg-kick{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--oro)}
+.eg-hero{padding:1rem 0 .4rem}.eg-hero.eg-foto{position:relative;padding:1.4rem 1rem 1rem;border-radius:18px;overflow:hidden;background:#111 center/cover no-repeat}.eg-hero.eg-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.5));pointer-events:none}.eg-hero.eg-foto>*{position:relative}.eg-kick{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--oro)}
 .eg-tabla{display:grid;gap:.35rem}.eg-fila{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:.5rem;align-items:center;padding:.55rem .7rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);font-size:.92rem}
 .eg-fila.ok{border-color:var(--oro);background:color-mix(in srgb,var(--oro) 9%,transparent)}.eg-cab{border:0;font-size:.75rem;opacity:.7;text-transform:uppercase;letter-spacing:.05em}.eg-gr{font-weight:700}
 .eg-pasos{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;counter-reset:eg}.eg-pasos li{counter-increment:eg;display:grid;gap:.15rem;padding:.2rem 0 .2rem 2.3rem;position:relative}
