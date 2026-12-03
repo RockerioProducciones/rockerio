@@ -23,6 +23,19 @@ const { iniciar } = require('./servidor.js'); const { sembrar } = require('./dem
       if (n) { const bb = await p.locator('.ficha-panel > .rk-collage').boundingBox(); console.log('  collage bb', JSON.stringify(bb), 'imgs', await p.locator('.ficha-panel > .rk-collage .rk-c-t').evaluateAll((a) => a.map((i) => { const r = i.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]; }))); ok(bb && bb.y < vp[1] * 0.5 && bb.y + bb.height > vp[1] * 0.4, '  el fondo acompaña al bajar (fijo)'); } }
     await ctx.close();
   }
+  /* Fondo de collage en todas las secciones (0 a 10 fotos) */
+  { const o = {}; for (const id of ['reservar', 'planes', 'nosotros', 'galeria', 'tienda', 'contacto', 'reglamento', 'opiniones']) for (let i = 0; i < 4; i++) o[i ? `fondo-${id}-${i + 1}` : `fondo-${id}`] = url(i); g.admin('adminGuardarSitio', 'fotos', JSON.stringify(o));
+    for (const vp of [[1280, 800], [390, 844]]) {
+      const ctx = await b.newContext({ viewport: { width: vp[0], height: vp[1] }, isMobile: vp[0] < 500, hasTouch: vp[0] < 900 }); const p = await ctx.newPage();
+      await p.route(/fotos\.test/, (r) => r.fulfill({ contentType: 'image/jpeg', body: fs.readFileSync('assets/fotos/' + loc[Number(r.request().url().match(/f(\d+)/)[1]) % loc.length] + '.jpg') }));
+      for (const id of ['reservar', 'planes', 'nosotros', 'galeria', 'tienda', 'contacto', 'reglamento', 'opiniones']) {
+        await p.goto('http://localhost:8097/#' + id); await p.waitForFunction(() => window.RK && window.RK.conectado(), null, { timeout: 15000 }); await p.waitForTimeout(900);
+        const n4 = await p.locator('#' + id + ' > .rk-collage .rk-c-t').count();
+        ok(n4 === 4 && await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `Sección ${id} a ${vp[0]}px: collage de 4 fotos y sin scroll horizontal`);
+        if (id === 'nosotros' || id === 'planes') await p.screenshot({ path: `sec-${id}-${vp[0]}.png` });
+      }
+      await ctx.close(); }
+  }
   g.admin('adminGuardarSitio', 'fotos', '{}');
   await b.close(); srv.close(); process.exit(fallas ? 1 : 0);
 })();

@@ -41,6 +41,12 @@
       if (typeof ft.portada === 'string' && /^https:\/\/[^\s"'()\\]+$/.test(ft.portada)) { document.documentElement.style.setProperty('--portada-url', 'url("' + ft.portada + '")'); localStorage.setItem('rk-portada', ft.portada); }
       else { document.documentElement.style.removeProperty('--portada-url'); localStorage.removeItem('rk-portada'); }
     } catch (e) { /* queda el collage por defecto */ }
+    try { // fondo de collage (0 a 10 fotos) detrás de cada sección, elegido desde «Sitio web»
+      ['inicio', 'reservar', 'planes', 'nosotros', 'bandas', 'opiniones', 'cotizar', 'colaboradores', 'vivo', 'privacidad', 'reglamento', 'galeria', 'tienda', 'proaudix', 'contacto'].forEach(function (id) {
+        var sec = document.getElementById(id); if (!sec) return; var vie = sec.querySelector(':scope > .rk-collage'); if (vie) vie.remove(); sec.classList.remove('rk-escena');
+        var us = fotosFondo(id); if (us.length) escena(sec, us);
+      });
+    } catch (e) { /* sin fondo de fotos */ }
     if (sitio.ficha && sitio.ficha.length) { fichaDatos = { secciones: sitio.ficha }; pintarFicha(); }
     if (sitio.galeria && sitio.galeria.length) pintarGaleria();
     if (sitio.playlist && sitio.playlist.url) pintarPlaylist();
@@ -301,6 +307,7 @@
     function fijar() { if (!w.isConnected) { window.removeEventListener('resize', fijar); return; } var h = Math.min(window.innerHeight, Math.max(240, panel.offsetHeight)); w.style.height = h + 'px'; w.style.marginBottom = (-h) + 'px'; }
     window.addEventListener('resize', fijar); if (window.ResizeObserver) { try { new ResizeObserver(fijar).observe(panel); } catch (e) { /* sin observador */ } } fijar(); setTimeout(fijar, 400); return true;
   }
+  function fotosFondo(id) { var ft = sitio.fotos || {}, o = []; ['fondo-' + id].concat([2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k) { return 'fondo-' + id + '-' + k; })).forEach(function (k) { if (typeof ft[k] === 'string') o.push(ft[k]); }); return o; }
   function fotosEnsayo() { var ft = sitio.fotos || {}, o = []; ['ensayo-grabado'].concat([2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k) { return 'ensayo-grabado-' + k; })).forEach(function (k) { if (typeof ft[k] === 'string') o.push(ft[k]); }); return o; }
   function infografia(stats) {
     var g = el('div', 'info-stats');

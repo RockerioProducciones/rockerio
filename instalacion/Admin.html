@@ -1426,6 +1426,7 @@ function pintarSitioPanel(){var p=$('sitio-panel'),top=$('sitio-top');if(!ST.dat
   var tx=(ST.datos.sitio.textos)||{},ft=(ST.datos.sitio.fotos)||{};
   var els=sx?[].slice.call(sx.querySelectorAll('[data-ed]')):[],fts=sx?[].slice.call(sx.querySelectorAll('[data-ed-foto]')):[];
   if(sid==='inicio'){var h=ST.doc&&ST.doc.querySelector('.hero');if(h){els=els.concat([].slice.call(h.querySelectorAll('[data-ed]')));fts=fts.concat([].slice.call(h.querySelectorAll('[data-ed-foto]')))}}
+  if(['ensayo','ficha','colab'].indexOf(sid)<0)p.appendChild(cajaFondos('fondo-'+sid,'Se ve detrás de toda la sección «'+tit+'».'));
   if(fts.length){var fc=sCaja('Fotos y logos'),fi=[];
     fts.forEach(function(e){var k=e.getAttribute('data-ed-foto'),row=el_('div','sitio-foto'),im=el_('img');im.alt='';im.src=sUrl(ft[k]||e.getAttribute('src'));row.appendChild(im);
       var col=el_('div','sitio-foto-c');col.appendChild(el_('b','',e.getAttribute('data-ed-l')||k));var cur={v:ft[k]||''};
@@ -1445,18 +1446,22 @@ function pintarSitioPanel(){var p=$('sitio-panel'),top=$('sitio-top');if(!ST.dat
   if(ST.datos.aviso&&!ST.doc)top.appendChild(par('⚠ '+ST.datos.aviso,'color:var(--oro);font-size:13px;margin:.3rem 0'));
   var bar=el_('div','sitio-barra');bar.appendChild(btn('💾 Guardar cambios',guardarSeccion));bar.appendChild(el_('small','','Guarda todo lo de esta sección. Presentación, reglamento y audios tienen su propio botón.'));p.appendChild(bar)}
 
+
+/* Fotos de fondo (0 a 10) de una sección: el sitio arma con ellas un collage libre detrás de la sección */
+function cajaFondos(pre,donde){var ft=(ST.datos.sitio.fotos)||{},K=[pre].concat([2,3,4,5,6,7,8,9,10].map(function(k){return pre+'-'+k})),FS=K.map(function(k){return ft[k]}).filter(Boolean);
+  var fc=sCaja('📷 Fotos de fondo (de 0 a 10)',(donde||'')+' Con varias fotos el sitio arma solo un collage libre; con una sola se ve completa; sin fotos, el fondo liso de siempre. Mejor fotos horizontales del mismo tema.'),gr=el_('div','sitio-collage-ed');fc.appendChild(gr);
+  var cnt=el_('b','',''),add=el_('label','sitio-subir','📷 Agregar fotos'),inp0=el_('input');inp0.type='file';inp0.accept='image/png,image/jpeg,image/webp';inp0.multiple=true;
+  function pintFS(){gr.textContent='';FS.forEach(function(u,i){var c=el_('div','sitio-cell'),im=el_('img');im.alt='';im.src=sUrl(u);c.appendChild(im);var b=el_('div','fila');b.appendChild(btn('↑',function(){mover(FS,i,-1);pintFS()},'sec'));b.appendChild(btn('↓',function(){mover(FS,i,1);pintFS()},'sec'));b.appendChild(btn('✕',function(){FS.splice(i,1);pintFS()},'sec'));c.appendChild(b);gr.appendChild(c)});
+    if(!FS.length)gr.appendChild(par('Sin fotos de fondo.','color:#b5afa6'));cnt.textContent=FS.length+' de 10 fotos';add.style.display=FS.length>=10?'none':''}
+  inp0.onchange=function(){var fs=[].slice.call(inp0.files).slice(0,10-FS.length);inp0.value='';(function sig(){var f=fs.shift();if(!f)return;aviso('Subiendo foto…');redimFoto(f).then(function(b64){RUN.withSuccessHandler(function(u){FS.push(u);pintFS();aviso('Foto subida ✔ (recuerda «Guardar cambios»)');sig()}).withFailureHandler(function(e){aviso(e.message||'No se pudo subir')}).adminSubirImagenSitio({b64:b64,nombre:pre+'-'+(FS.length+1)})}).catch(function(er){aviso(er.message)})})()};
+  add.appendChild(inp0);var bf=el_('div','fila');bf.appendChild(add);bf.appendChild(cnt);fc.appendChild(bf);pintFS();
+  tareaParte('fotos',function(){var o=Object.assign({},ST.datos.sitio.fotos||{});K.forEach(function(k){delete o[k]});FS.slice(0,10).forEach(function(u,i){o[K[i]]=u});return o});
+  return fc}
+
 /* --- Ensayo grabado: foto de fondo, textos y sesiones en un solo lugar --- */
 var EG_TXT=[['eg.kick','Frase pequeña de arriba','🎙️ Dentro de tu jornada'],['eg.titulo','Título','Parte de tu jornada queda grabada'],['eg.sub','Texto de presentación','Desde las 2 horas, una parte de tu jornada se graba en multipista y se mezcla, y te la entregamos al terminar. La grabación va dentro del tiempo que reservas: no se suma.'],['eg.tabla','Título de la tabla de horas','Cómo se reparte tu jornada'],['eg.senal','Título de «cómo se graba»','Cómo se graba tu ensayo'],['eg.vivo','Título de la sesión para escuchar','Escucha una sesión en vivo, pista por pista'],['eg.vivo.sub','Texto bajo ese título','Batería, bajo, guitarras y voces, en bruto, mezclados y masterizados. Una sesión real grabada aquí.'],['eg.cta','Texto del botón','Reservar mi ensayo grabado']];
 function editorEnsayo(){var w=el_('div'),tx=(ST.datos.sitio.textos)||{},ft=(ST.datos.sitio.fotos)||{};
-  /* 1 · fotos de fondo (collage de 1 a 10) */
-  var EGK=['ensayo-grabado'].concat([2,3,4,5,6,7,8,9,10].map(function(k){return'ensayo-grabado-'+k})),fl0=EGK.map(function(k){return ft[k]}).filter(Boolean),FS=fl0.slice();
-  var fc=sCaja('📷 Fotos de fondo (de 1 a 10)','Sube las fotos que quieras: con varias, el sitio arma solo un collage de fondo detrás del título de «Ensayo grabado». Con una sola, se ve completa. Mejor fotos horizontales de un mismo tema (por ejemplo, la sala de control).'),gr=el_('div','sitio-collage-ed');fc.appendChild(gr);
-  function pintFS(){gr.textContent='';FS.forEach(function(u,i){var c=el_('div','sitio-cell'),im=el_('img');im.alt='';im.src=sUrl(u);c.appendChild(im);var b=el_('div','fila');b.appendChild(btn('↑',function(){mover(FS,i,-1);pintFS()},'sec'));b.appendChild(btn('↓',function(){mover(FS,i,1);pintFS()},'sec'));b.appendChild(btn('✕',function(){FS.splice(i,1);pintFS()},'sec'));c.appendChild(b);gr.appendChild(c)});
-    if(!FS.length)gr.appendChild(par('Sin fotos: se ve el fondo liso.','color:#b5afa6'));cnt.textContent=FS.length+' de 10 fotos';add.style.display=FS.length>=10?'none':''}
-  var cnt=el_('b','',''),add=el_('label','sitio-subir','📷 Agregar fotos'),inp0=el_('input');inp0.type='file';inp0.accept='image/png,image/jpeg,image/webp';inp0.multiple=true;
-  inp0.onchange=function(){var fs=[].slice.call(inp0.files).slice(0,10-FS.length);inp0.value='';(function sig(){var f=fs.shift();if(!f)return;aviso('Subiendo foto…');redimFoto(f).then(function(b64){RUN.withSuccessHandler(function(u){FS.push(u);pintFS();aviso('Foto subida ✔ (recuerda «Guardar cambios»)');sig()}).withFailureHandler(function(e){aviso(e.message||'No se pudo subir')}).adminSubirImagenSitio({b64:b64,nombre:'ensayo-grabado-'+(FS.length+1)})}).catch(function(er){aviso(er.message)})})()};
-  add.appendChild(inp0);var bf=el_('div','fila');bf.appendChild(add);bf.appendChild(cnt);fc.appendChild(bf);pintFS();w.appendChild(fc);
-  tareaParte('fotos',function(){var o=Object.assign({},ST.datos.sitio.fotos||{});EGK.forEach(function(k){delete o[k]});FS.slice(0,10).forEach(function(u,i){o[EGK[i]]=u});return o});
+  w.appendChild(cajaFondos('ensayo-grabado','Se ve detrás de toda la pestaña «Ensayo grabado» de la Ficha técnica.'));
   /* 2 · textos */
   var tc=sCaja('✏️ Textos','Cambia lo que quieras. Si dejas un texto igual al original, el sitio usa el original.',true),campos=[];
   EG_TXT.forEach(function(x){var wr=el_('div','sitio-txt');wr.appendChild(el_('label','',x[1]));var t=el_('textarea');t.rows=Math.max(1,Math.min(5,Math.ceil((tx[x[0]]||x[2]).length/70)));t.maxLength=1500;t.value=tx[x[0]]||x[2];t.style.width='100%';wr.appendChild(t);

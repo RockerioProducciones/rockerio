@@ -40,7 +40,7 @@ function limpiarFotosSitio_(o) {
   var out = {}, n = 0;
   Object.keys(o && typeof o === 'object' ? o : {}).forEach(function (k) {
     var c = clave_(k), u = urlImagenSitio_(o[k]);
-    if (c && u && n < 40) { out[c] = u; n++; }
+    if (c && u && n < 200) { out[c] = u; n++; }
   });
   return out;
 }

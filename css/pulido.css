@@ -304,3 +304,14 @@ body.con-vistas[data-vista]:not([data-vista="inicio"]) .menu .tarjeta{padding:.4
 .rk-cn .rk-c-t{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;aspect-ratio:var(--ar,1.4);transform:translate(-50%,-50%) rotate(var(--r));object-fit:cover;display:block;filter:saturate(1.05) contrast(1.05) brightness(1.02);-webkit-mask-image:var(--mk);mask-image:var(--mk)}
 @keyframes rk-flota{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1.08)}}
 @media(max-width:699px){.rk-cn .rk-c-t{left:var(--mx);top:var(--my);width:var(--mw)}}
+
+/* Fondo de collage por sección (0 a 10 fotos): las tarjetas llevan vidrio oscuro para que el texto se lea */
+.sec.rk-escena :is(.caja,.card,.honor-card,.mic-it,.fo-it,.ex-card,.prod-bloque,.reg-lista,.tu-reserva,.plan-cond,.plan-card,.eva-cab,.eva-form){background:rgba(8,8,8,.64)!important;backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1)}
+.rk-escena>:not(.rk-collage){position:relative}
+/* en las secciones con fondo de fotos, el texto suelto se lee siempre: velo más oscuro y sombra en los textos */
+.sec.rk-escena>.rk-collage::after,#inicio.rk-escena>.rk-collage::after{background:rgba(0,0,0,.52)}
+.sec.rk-escena :is(h2,h3,.sub,.nota,p,li,label){text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.7)}
+.sec.rk-escena :is(.card,.caja,.honor-card,.plan-card,.mic-it,.fo-it,.ex-card,.prod-bloque) :is(h2,h3,.sub,.nota,p,li,label){text-shadow:none}
+.sec.rk-escena>.rk-collage::after,#inicio.rk-escena>.rk-collage::after{background:rgba(0,0,0,.68)}
+.sec.rk-escena :is(.sub,.nota,p,li,label):not(.card *):not(.caja *):not(.honor-card *):not(.plan-card *):not(.mic-it *):not(.fo-it *):not(.ex-card *):not(.prod-bloque *){color:#f3ead7}
+.sec.rk-escena .btn,.sec.rk-escena button{text-shadow:none}
