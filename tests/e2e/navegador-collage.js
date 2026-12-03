@@ -12,14 +12,14 @@ const { iniciar } = require('./servidor.js'); const { sembrar } = require('./dem
     poner(n);
     const ctx = await b.newContext({ viewport: { width: vp[0], height: vp[1] }, isMobile: vp[0] < 500, hasTouch: vp[0] < 900 }); const p = await ctx.newPage();
     await p.route(/fotos\.test/, (r) => r.fulfill({ contentType: 'image/jpeg', body: fs.readFileSync('assets/fotos/' + loc[Number(r.request().url().match(/f(\d+)/)[1]) % loc.length] + '.jpg') }));
-    await p.goto('http://localhost:8097/#ficha'); await p.waitForFunction(() => window.RK && window.RK.conectado(), null, { timeout: 15000 }); await p.waitForSelector('.eg-hero', { timeout: 15000 }); await p.waitForTimeout(900);
-    const c = await p.locator('.eg-top .rk-collage').count(), tiles = await p.locator('.eg-top .rk-c-t').count();
-    ok(n === 0 ? c === 0 : c === 1 && (n === 1 ? await p.locator('.eg-top .rk-c-uno').count() === 1 : tiles === n), `Ensayo grabado con ${n} foto(s) a ${vp[0]}px: ${n ? 'collage correcto' : 'sin collage (fondo liso)'}`);
+    await p.goto('http://localhost:8097/#ficha'); await p.waitForFunction(() => window.RK && window.RK.conectado(), null, { timeout: 15000 }); await p.waitForSelector('.ficha-hero', { timeout: 15000 }); await p.waitForTimeout(900);
+    const c = await p.locator('.ficha-hero .rk-collage').count(), tiles = await p.locator('.ficha-hero .rk-c-t').count();
+    ok(n === 0 ? c === 0 : c === 1 && (n === 1 ? await p.locator('.ficha-hero .rk-c-uno').count() === 1 : tiles === n), `Ensayo grabado con ${n} foto(s) a ${vp[0]}px: ${n ? 'collage correcto' : 'sin collage (fondo liso)'}`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `  sin scroll horizontal a ${vp[0]}px`);
-    ok(/Parte de tu jornada/.test(await p.locator('.eg-hero').innerText()) && await p.locator('.eg-hero .eg-kick').isVisible(), '  el texto sigue visible sobre las fotos');
-    ok(await p.locator('.eg-main #ficha-mez').count() === 1 && await p.locator('.eg-side .eg-tabla').count() === 1 && await p.locator('.eg-side .eg-hero').count() === 1, '  reproductor al centro; descripción y horas al costado');
+    ok(/parte de tu jornada/i.test(await p.locator('.ficha-hero').innerText()) && await p.locator('.ficha-hero .eg-kick').isVisible(), '  el texto sigue visible sobre las fotos');
+    ok(await p.locator('.eg-main #ficha-mez').count() === 1 && await p.locator('.eg-side .eg-tabla').count() === 1 && await p.locator('.ficha-hero').count() === 1, '  reproductor al centro; descripción y horas al costado');
     { const bm = await p.locator('.eg-main').boundingBox(), bs = await p.locator('.eg-side').boundingBox(); ok(vp[0] >= 900 ? (bm.x < bs.x && bm.width > bs.width) : bs.y > bm.y, '  distribución correcta a ' + vp[0] + 'px (' + (vp[0] >= 900 ? 'lado a lado' : 'reproductor primero') + ')'); }
-    await p.locator('.eg-top').scrollIntoViewIfNeeded(); await p.locator('.eg-top').screenshot({ path: `collage-${n}-${vp[0]}.png` });
+    await p.locator('.ficha-panel').scrollIntoViewIfNeeded(); await p.locator('.ficha-panel').screenshot({ path: `collage-${n}-${vp[0]}.png` });
     await ctx.close();
   }
   g.admin('adminGuardarSitio', 'fotos', '{}');
