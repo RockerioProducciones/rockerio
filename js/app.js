@@ -279,11 +279,16 @@
       var fd = el('div', 'rk-c-fondo'); fd.style.backgroundImage = 'url("' + urls[0] + '")'; w.appendChild(fd);
       var im1 = el('img', 'rk-c-uno'); im1.src = urls[0]; im1.alt = ''; im1.decoding = 'async'; w.appendChild(im1);
     } else {
-      /* Fotos libres que se funden entre sí: cada una con bordes difuminados, repartidas y algo superpuestas (posición fija según su orden). */
+      /* Fotos libres que se funden entre sí: reparto irregular (cuadrícula con desorden), tamaños, giros y orden de apilado distintos. Se usan todas, de 2 a 10. Posición fija según el orden de cada foto. */
+      var rd = function (i, k) { var x = Math.sin(i * 12.9898 + k * 78.233 + n) * 43758.5453; return x - Math.floor(x); }, mcd = function (x, y) { return y ? mcd(y, x % y) : x; }, salto = Math.max(1, Math.round(n * .618)); while (mcd(salto, n) !== 1) salto++;
+      var cols = n <= 3 ? n : Math.ceil(Math.sqrt(n * 1.9)), filas = Math.ceil(n / cols), mcols = 2, mfilas = Math.ceil(n / 2);
       urls.forEach(function (u, i) {
-        var t = el('img', 'rk-c-t'), f = (i + .5) / n, a = ((i * 37) % 11) / 11 - .5, ww = 30 + 72 / n, h = 62 + 70 / n;
-        t.src = u; t.alt = ''; t.loading = i < 4 ? 'eager' : 'lazy'; t.decoding = 'async';
-        t.style.cssText = '--x:' + (f * 100).toFixed(1) + '%;--y:' + (50 + (i % 2 ? 16 : -16) + a * 14).toFixed(1) + '%;--w:' + ww.toFixed(1) + '%;--h:' + (h + 40).toFixed(1) + '%;--mx:' + (28 + (i % 2) * 44 + a * 10).toFixed(1) + '%;--my:' + (f * 100).toFixed(1) + '%;--mw:' + Math.min(96, 78 + 6 * (i % 2)) + '%;--mh:' + Math.min(70, 100 / n * 1.7 + 24).toFixed(1) + '%;--d:' + (16 + (i * 5) % 9) + 's;--r:' + ((i * 29) % 7 - 3) + 'deg;z-index:' + (i % 2 ? 1 : 2);
+        var t = el('img', 'rk-c-t'), c = (i * salto + 1) % n, k = (i + 1) % 2 ? 0 : 1,
+          cx = ((c % cols) + .5 + (rd(i, 1) - .5) * .9) / cols * 100, cy = ((Math.floor(c / cols) + .5 + (rd(i, 2) - .5) * .9) / filas) * 100,
+          mx = ((c % mcols) + .5 + (rd(i, 3) - .5) * .8) / mcols * 100, my = ((Math.floor(c / mcols) + .5 + (rd(i, 4) - .5) * .8) / mfilas) * 100,
+          tam = .8 + rd(i, 5) * .7, pw = Math.min(70, (100 / cols) * 1.9 * tam), ph = Math.min(120, (100 / filas) * 1.9 * tam), mw = Math.min(88, 100 / mcols * 1.8 * tam), mh = Math.min(70, 100 / mfilas * 1.9 * tam);
+        t.src = u; t.alt = ''; t.loading = i < 5 ? 'eager' : 'lazy'; t.decoding = 'async';
+        t.style.cssText = '--x:' + cx.toFixed(1) + '%;--y:' + cy.toFixed(1) + '%;--w:' + pw.toFixed(1) + '%;--h:' + ph.toFixed(1) + '%;--mx:' + mx.toFixed(1) + '%;--my:' + my.toFixed(1) + '%;--mw:' + mw.toFixed(1) + '%;--mh:' + mh.toFixed(1) + '%;--d:' + (15 + Math.floor(rd(i, 6) * 12)) + 's;--r:' + ((rd(i, 7) - .5) * 12).toFixed(1) + 'deg;--dx:' + ((rd(i, 8) - .5) * 6).toFixed(1) + '%;--dy:' + ((rd(i, 9) - .5) * 5).toFixed(1) + '%;z-index:' + (1 + Math.floor(rd(i, 10) * 4)) + ';' + (k ? '--mk:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,rgba(0,0,0,.55) 58%,transparent 88%)' : '--mk:radial-gradient(ellipse 46% 56% at 50% 50%,#000 42%,rgba(0,0,0,.5) 66%,transparent 94%)');
         w.appendChild(t);
       });
     }
@@ -297,12 +302,13 @@
   }
   /** Pestaña «Ensayo grabado»: qué se graba según las horas, datos técnicos, recorrido de la señal y una sesión en vivo para escuchar. */
   function pintarEnsayoGrabado(panel, ir) {
-    var hero = el('div', 'eg-hero'); if (collage(hero, fotosEnsayo())) hero.className += ' eg-foto';
+    var top = el('div', 'eg-top'), main = el('div', 'eg-main'), side = el('div', 'eg-side'); if (collage(top, fotosEnsayo())) top.className += ' eg-foto';
+    var hero = el('div', 'eg-hero');
     hero.appendChild(el('div', 'eg-kick', T('eg.kick', '🎙️ Dentro de tu jornada')));
     hero.appendChild(el('h3', '', T('eg.titulo', 'Parte de tu jornada queda grabada')));
     hero.appendChild(el('p', 'sub', T('eg.sub', 'Desde las 2 horas, una parte de tu jornada se graba en multipista y se mezcla, y te la entregamos al terminar. La grabación va dentro del tiempo que reservas: no se suma.')));
     hero.appendChild(infografia([['🎚️', 'Multipista', 'cada instrumento en su pista'], ['💿', 'WAV', '24 bits · 48 kHz'], ['🎙️', 'Micrófonos', 'de nivel profesional'], ['🎛️', 'Midas M32', 'consola digital']]));
-    panel.appendChild(hero);
+    side.appendChild(hero);
     /* tabla según las horas (sale de tu configuración, no se escribe a mano) */
     var cl = Object.keys(cfg.escala || {}).map(Number), mx = Math.min(6, Math.max(5, cl.length ? Math.max.apply(null, cl) : 5)), t = el('div', 'eg-tabla'), cab = el('div', 'eg-fila eg-cab');
     ['Reservas', 'Ensayo', 'Grabación (dentro)'].forEach(function (x) { cab.appendChild(el('span', '', x)); }); t.appendChild(cab);
@@ -311,7 +317,7 @@
       f.appendChild(el('b', '', h + (h === 1 ? ' hora' : ' horas'))); f.appendChild(el('span', '', gm ? R.minutosTxt(h * 60 - gm) : R.minutosTxt(h * 60))); f.appendChild(el('span', 'eg-gr', gm ? '🎙️ ' + R.minutosTxt(gm) : 'No incluye')); t.appendChild(f);
     }
     var cj = el('div', 'caja eg-caja'); cj.appendChild(el('h3', '', T('eg.tabla', 'Cómo se reparte tu jornada'))); cj.appendChild(t);
-    cj.appendChild(el('p', 'nota', T('eg.nota', 'Todo ocurre dentro de las horas que reservas. Con más de {horasMax} horas, cada hora extra se graba completa.', { horasMax: mx }))); panel.appendChild(cj);
+    cj.appendChild(el('p', 'nota', T('eg.nota', 'Todo ocurre dentro de las horas que reservas. Con más de {horasMax} horas, cada hora extra se graba completa.', { horasMax: mx }))); side.appendChild(cj);
     /* recorrido de la señal */
     var rc = el('div', 'caja eg-caja'); rc.appendChild(el('h3', '', T('eg.senal', 'Cómo se graba tu ensayo'))); var pasos = el('ol', 'eg-pasos');
     [['Captura', T('eg.s1', 'Micrófonos profesionales en cada instrumento y voz.'), 'microfonos', 'Ver micrófonos'], ['Consola', T('eg.s2', 'Midas M32 y DL32: cada instrumento sale a su propio canal.'), 'control', 'Ver sala de control'], ['Grabación', T('eg.s3', 'LUNA en Mac mini M4, en WAV 24 bits y 48 kHz, multipista.'), 'estacion', 'Ver computador y DAW'], ['Entrega en el acto', T('eg.s4', 'Mezclamos mientras grabamos y te enviamos el WAV mezclado al terminar la jornada.'), '', '']].forEach(function (p) {
@@ -319,13 +325,14 @@
       if (p[2]) { var b = el('button', 'eg-ver', p[3] + ' ›'); b.type = 'button'; b.addEventListener('click', function () { ir(p[2]); var tb = document.querySelector('.ficha-tabs'); if (tb && tb.scrollIntoView) tb.scrollIntoView({ block: 'nearest' }); }); li.appendChild(b); }
       pasos.appendChild(li);
     });
-    rc.appendChild(pasos); panel.appendChild(rc);
+    rc.appendChild(pasos);
     /* sesión en vivo para escuchar */
     var es = el('div', 'caja eg-caja'); es.appendChild(el('h3', '', T('eg.vivo', 'Escucha una sesión en vivo, pista por pista')));
     es.appendChild(el('p', 'sub', T('eg.vivo.sub', 'Batería, bajo, guitarras y voces, en bruto, mezclados y masterizados. Una sesión real grabada aquí.')));
     var mz = el('div', 'comp-ab mezclador'); mz.id = 'ficha-mez'; mz.hidden = true; es.appendChild(mz);
     var vac = el('p', 'nota prod-vacio', T('eg.vivo.vacio', 'Muy pronto: una sesión en vivo grabada aquí.')); vac.id = 'ficha-mez-vacio'; es.appendChild(vac);
-    panel.appendChild(es); RK.pintarSesionFicha();
+    es.className += ' eg-player'; main.appendChild(es); top.appendChild(main); top.appendChild(side); panel.appendChild(top); RK.pintarSesionFicha();
+    panel.appendChild(rc);
     var cta = el('a', 'btn eg-cta', T('eg.cta', 'Reservar mi ensayo grabado')); cta.href = '#reservar'; cta.setAttribute('data-vista', 'reservar'); panel.appendChild(cta);
   }
   var fichaTab = null;

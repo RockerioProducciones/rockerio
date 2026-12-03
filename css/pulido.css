@@ -4,7 +4,6 @@ html{scrollbar-color:var(--borde) transparent;scrollbar-width:thin}
 body{letter-spacing:.005em;text-rendering:optimizeLegibility}
 @keyframes rk-sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes rk-brillo{0%{background-position:-150% 0}100%{background-position:250% 0}}
-@keyframes rk-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:no-preference){
 .hero-in>*{animation:rk-sube .7s cubic-bezier(.2,.7,.2,1) both}
 .hero-in>*:nth-child(2){animation-delay:.08s}.hero-in>*:nth-child(3){animation-delay:.16s}.hero-in>*:nth-child(4){animation-delay:.24s}.hero-in>*:nth-child(5){animation-delay:.32s}
@@ -279,7 +278,25 @@ body.con-vistas[data-vista]:not([data-vista="inicio"]) .menu .tarjeta{padding:.4
 .eg-hero.rk-fondo .eg-kick,.eg-hero.rk-fondo h3,.eg-hero.rk-fondo .sub{text-shadow:0 2px 14px rgba(0,0,0,.9)}
 
 /* Fotos que se funden: bordes difuminados, flotan despacio y se ven continuas, sin cuadrícula */
-.rk-cn .rk-c-t{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-50%) rotate(var(--r));object-fit:cover;display:block;filter:saturate(1) contrast(1.05) brightness(.95);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 38%,rgba(0,0,0,.6) 62%,transparent 92%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 38%,rgba(0,0,0,.6) 62%,transparent 92%)}
 @media(prefers-reduced-motion:no-preference){.rk-cn .rk-c-t{animation:rk-flota var(--d) ease-in-out infinite alternate}}
-@keyframes rk-flota{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}to{transform:translate(calc(-50% + 2.5%),calc(-50% - 2%)) rotate(var(--r)) scale(1.07)}}
-@media(max-width:699px){.rk-cn .rk-c-t{left:var(--mx);top:var(--my);width:var(--mw);height:calc(var(--mh) + 18%)}.mic-portada .rk-c-t:nth-child(n+5){display:none}}
+
+/* Ensayo grabado: el reproductor es el protagonista; al lado, la descripción y la explicación de las horas */
+.eg-top{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1rem;align-items:start;border-radius:18px;padding:0}
+.eg-top.rk-fondo{padding:1rem;overflow:hidden}
+.eg-main{min-width:0;order:1}.eg-side{min-width:0;order:2;display:grid;gap:.8rem}
+.eg-top .eg-caja{margin:0}
+.eg-top .eg-hero{padding:.2rem .2rem 0}
+.eg-top .eg-hero .info-stats{grid-template-columns:repeat(2,1fr);margin-top:.6rem}
+.eg-player{background:rgba(8,8,8,.78);border:1px solid rgba(252,198,49,.35);border-radius:16px;padding:1.1rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.eg-player h3{font-size:1.35rem}
+.eg-side .eg-caja{background:rgba(8,8,8,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media(max-width:899px){.eg-top{grid-template-columns:1fr}.eg-top.rk-fondo{padding:.7rem}}
+
+/* Reparto libre e irregular: todas las fotos (de 2 a 10), con tamaños y giros distintos, que se funden entre sí */
+.rk-cn .rk-c-t{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-50%) rotate(var(--r));object-fit:cover;display:block;filter:saturate(1.02) contrast(1.05) brightness(.95);-webkit-mask-image:var(--mk);mask-image:var(--mk)}
+@media(prefers-reduced-motion:no-preference){.rk-cn .rk-c-t{animation:rk-flota var(--d) ease-in-out infinite alternate}}
+@keyframes rk-flota{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1.08)}}
+@media(max-width:699px){.rk-cn .rk-c-t{left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh)}}
+/* el collage de Ensayo grabado se sale un poco por arriba y por abajo para soltarse de la estructura */
+.eg-top.rk-fondo{overflow:visible}
+.eg-top.rk-fondo>.rk-collage{inset:-34px 0;border-radius:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%)}
