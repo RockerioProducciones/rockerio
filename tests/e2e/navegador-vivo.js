@@ -28,6 +28,8 @@ const { sembrar } = require('./demo.js');
   p = await abrir('disponibilidad.html'); await p.waitForSelector('.dp-cal');
   chk(await p.locator('.dp-sv', { hasText: 'en vivo' }).count() === 1, 'encendido: Disponibilidad muestra la opción');
   await p.locator('.dp-sv', { hasText: 'en vivo' }).click(); await p.waitForTimeout(400);
+  /* si hoy/esta semana no tienen show (p. ej. domingo), se toca el primer día libre del calendario */
+  if (!(await p.locator('.dp-b').count())) { await p.locator('.dp-d.libre, .dp-d.poco').first().click(); await p.waitForTimeout(400); }
   const hs = await p.locator('.dp-b').allInnerTexts();
   chk(hs.length > 0 && hs.every((t) => /19:00 a 23:00/.test(t)), 'solo ofrece el bloque 19:00 a 23:00 (' + hs.length + ' días)');
   chk(/s=vivo/.test(await p.locator('.dp-b').first().getAttribute('href')), 'el enlace lleva s=vivo');
