@@ -1825,17 +1825,21 @@ function adminRapido(nombre, args) {
   return adminJornadas();
 }
 
+/** Filas de Reservas ya leídas durante un adminResumen (evita leer la hoja dos veces); fuera de eso siempre es null. */
+var RESERVAS_MEMO_ = null;
 function adminResumen(mesVentas) {
   exigirAdmin_();
   if (LIGERO_) return { ligero: true };
   if (VENTAS_PARCIAL_) return { parcial: 'ventas', productos: leerProductos_('musica'), bebestibles: leerProductos_('bebestible'), ventas: datosVentas_(mesVentas) };
+  RESERVAS_MEMO_ = null;
   var ss = abrirBd_(), hoy = ahoraChile_().fecha;
   var cfg = getCfg_();
 
   var reservas = [];
   var sr = ss.getSheetByName(HOJAS.reservas), n = sr.getLastRow();
   if (n > 1) {
-    sr.getRange(2, 1, n - 1, ENCABEZADO_RESERVAS.length).getValues().forEach(function (r) {
+    RESERVAS_MEMO_ = sr.getRange(2, 1, n - 1, ENCABEZADO_RESERVAS.length).getValues(); // se lee una sola vez y la comparte leerPlanes_
+    RESERVAS_MEMO_.forEach(function (r) {
       var fecha = aFechaIso_(r[RES.fecha - 1]), estado = estadoNorm_(r[RES.estado - 1]);
       if (!r[RES.codigo - 1]) return;
       if (fecha < hoy && estado !== EST.SIN_ABONO) return;
@@ -1863,7 +1867,7 @@ function adminResumen(mesVentas) {
   reservas.forEach(function (r) { r.enlace = enlaceDe_(cl, r.telefono, r.banda); });
   var pendientes = 0;
   reservas.forEach(function (r) { if (r.estado === EST.SIN_ABONO) pendientes++; });
-  var planes = leerPlanes_();
+  var planes; try { planes = leerPlanes_(); } finally { RESERVAS_MEMO_ = null; }
   var honor = leerHonor_(), resenas = leerResenas_(), solicitudes = leerSolicitudes_();
   return { planes: planes, presentacion: { titulo: cfg.presentacionTitulo, texto: cfg.presentacion }, muestras: leerMuestras_(), honor: honor, resenas: resenas, solicitudes: solicitudes,
     cuenta: { reservas: pendientes, planes: planes.filter(function (x) { return !x.pagado; }).length, honor: honor.filter(function (x) { return x.estado === 'PENDIENTE'; }).length, resenas: resenas.filter(function (x) { return x.estado === 'PENDIENTE'; }).length, solicitudes: solicitudes.filter(function (x) { return x.estado === 'NUEVA'; }).length },
@@ -3605,7 +3609,7 @@ function leerPlanes_() {
   if (n < 2) return out;
   var ses = {}, sr = ss.getSheetByName(HOJAS.reservas), m = sr.getLastRow();
   if (m > 1) {
-    sr.getRange(2, 1, m - 1, ENCABEZADO_RESERVAS.length).getValues().forEach(function (r) {
+    (typeof RESERVAS_MEMO_ !== 'undefined' && RESERVAS_MEMO_ ? RESERVAS_MEMO_ : sr.getRange(2, 1, m - 1, ENCABEZADO_RESERVAS.length).getValues()).forEach(function (r) {
       var pl = String(r[RES.plan - 1]);
       if (!pl) return;
       (ses[pl] = ses[pl] || []).push({ codigo: String(r[RES.codigo - 1]), fecha: aFechaIso_(r[RES.fecha - 1]), inicio: horaCelda_(r[RES.inicio - 1]), fin: horaCelda_(r[RES.fin - 1]), estado: estadoNorm_(r[RES.estado - 1]), sinPago: String(r[RES.pago - 1]) === PAGO_MANUAL });

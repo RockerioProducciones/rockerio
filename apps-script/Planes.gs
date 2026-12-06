@@ -112,7 +112,7 @@ function leerPlanes_() {
   if (n < 2) return out;
   var ses = {}, sr = ss.getSheetByName(HOJAS.reservas), m = sr.getLastRow();
   if (m > 1) {
-    sr.getRange(2, 1, m - 1, ENCABEZADO_RESERVAS.length).getValues().forEach(function (r) {
+    (typeof RESERVAS_MEMO_ !== 'undefined' && RESERVAS_MEMO_ ? RESERVAS_MEMO_ : sr.getRange(2, 1, m - 1, ENCABEZADO_RESERVAS.length).getValues()).forEach(function (r) {
       var pl = String(r[RES.plan - 1]);
       if (!pl) return;
       (ses[pl] = ses[pl] || []).push({ codigo: String(r[RES.codigo - 1]), fecha: aFechaIso_(r[RES.fecha - 1]), inicio: horaCelda_(r[RES.inicio - 1]), fin: horaCelda_(r[RES.fin - 1]), estado: estadoNorm_(r[RES.estado - 1]), sinPago: String(r[RES.pago - 1]) === PAGO_MANUAL });
