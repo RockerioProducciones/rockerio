@@ -373,11 +373,18 @@ function adminGuardarPresentacion(titulo, texto) {
 /* ---------- archivos en Drive: logos de bandas y muestras de audio ---------- */
 var CARPETA_LOGOS = 'Rockerío · Logos de bandas', CARPETA_AUDIOS = 'Rockerío · Muestras de audio';
 
+/** Si hay varias carpetas con el mismo nombre (subidas simultáneas), siempre se usa la más antigua: así no se reparten los archivos. No borra ni mueve nada. */
+function carpetaMasAntigua_(nombre) {
+  var it = DriveApp.getFoldersByName(nombre), mejor = null, t = 0;
+  while (it.hasNext()) { var c = it.next(), d = c.getDateCreated ? c.getDateCreated().getTime() : 0; if (!mejor || d < t) { mejor = c; t = d; } }
+  return mejor;
+}
 function carpetaDrive_(nombre) {
   // el id de la carpeta se recuerda un rato: así cada subida no vuelve a buscarla en Drive
   var cache = CacheService.getScriptCache(), clave = 'carp_' + String(nombre).replace(/[^A-Za-z0-9]/g, '').slice(0, 60);
   try { var id = cache.get(clave); if (id) { var c = DriveApp.getFolderById(id); if (!(c.isTrashed && c.isTrashed())) return c; } } catch (e) { /* se vuelve a buscar */ }
-  var it = DriveApp.getFoldersByName(nombre), f = it.hasNext() ? it.next() : crearCarpeta_(nombre);
+  var f = carpetaMasAntigua_(nombre);
+  if (!f) { crearCarpeta_(nombre); f = carpetaMasAntigua_(nombre); } // si dos subidas simultáneas la crearon a la vez, todas convergen en la más antigua
   try { cache.put(clave, f.getId(), 21600); } catch (e2) { /* sin caché */ }
   return f;
 }
