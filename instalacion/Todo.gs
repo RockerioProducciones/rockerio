@@ -1815,7 +1815,7 @@ function paginaAdmin_() {
 var LIGERO_ = false;
 /** Cuando es true, adminResumen() devuelve solo productos y ventas (acciones de Tienda y Bebestibles: respuesta mucho más rápida). */
 var VENTAS_PARCIAL_ = false;
-var RAPIDAS_ = ['adminFusionarClientes', 'adminCambiarAdicionales', 'adminAgregarAdicional','adminCambiarEstado', 'adminReagendar', 'adminAjustarReserva', 'adminMarcarCobro', 'adminMarcarCortesia', 'adminAjustarRetencion', 'adminGuardarEnlace', 'adminEliminarReserva', 'adminCuadrarReservas', 'adminDesbloquear'];
+var RAPIDAS_ = ['adminFusionarClientes', 'adminCambiarAdicionales', 'adminAmpliarHoras', 'adminAgregarAdicional','adminCambiarEstado', 'adminReagendar', 'adminAjustarReserva', 'adminMarcarCobro', 'adminMarcarCortesia', 'adminAjustarRetencion', 'adminGuardarEnlace', 'adminEliminarReserva', 'adminCuadrarReservas', 'adminDesbloquear'];
 /** Ejecuta una acción sobre reservas y devuelve solo «Reservas y jornadas» (una llamada en vez de dos: se nota mucho menos la espera). */
 function adminRapido(nombre, args) {
   exigirAdmin_();
@@ -2467,6 +2467,82 @@ function adminEliminarCliente(clave, conReservas) {
  */
 var EQUIPOS_ARRIENDO_ = ['Set de platos Kingdo SN8 (B8)', 'Bajo eléctrico Epiphone Thunderbird Pro IV', 'Guitarra eléctrica Squier Stratocaster Vintage Modified ’70', 'Guitarra electroacústica Takamine', 'Pedalera multiefecto para bajo', 'Pedalera multiefecto para guitarra'];
 
+/* ---------- Horas por equipo: cada arriendo puede durar menos que la sesión (se guarda en el comentario: [Horas equipo: Nombre=2; …]) ---------- */
+function horasEquipos_(com) {
+  var m = /\[Horas equipo: ([^\]]*)\]/.exec(String(com || '')), o = {};
+  if (m) m[1].split(';').forEach(function (x) { var p = x.split('='), h = Number(p[1]); if (p[0].trim() && h > 0) o[p[0].trim()] = h; });
+  return o;
+}
+function sinHorasEquipos_(com) { return String(com || '').replace(/\s*\[Horas equipo:[^\]]*\]/g, ''); }
+/** Nombres de los equipos arrendados, tal como quedaron en el comentario («· Equipos: a, b» o «[Arriendos: a; b]»). */
+function equiposDeFila_(com) {
+  var o = [], m = /Equipos: ([^·\[]*)/.exec(String(com || '')), ma = /\[Arriendos: ([^\]]*)\]/.exec(String(com || ''));
+  EQUIPOS_ARRIENDO_.forEach(function (n) { if ((m && m[1].indexOf(n) >= 0) || (ma && ma[1].indexOf(n) >= 0)) o.push(n); });
+  return o;
+}
+/** Cobro de los equipos: en modo «hora», cada uno por sus propias horas (por defecto, las de la sesión). */
+function costoEquipos_(cfg, nombres, horasDe, horasSesion) {
+  var u = Number(cfg.precioExtraEquipo) || 0, t = 0;
+  nombres.forEach(function (n) { t += u * (cfg.extraModo === 'hora' ? Math.max(1, Math.min(horasSesion, Number(horasDe[n]) || horasSesion)) : 1); });
+  return t;
+}
+
+/**
+ * Suma horas a una reserva que se alargó en la sala (p. ej. el cliente se quedó una hora más).
+ * Cobra las horas nuevas al precio del servicio; los equipos arrendados NO se alargan salvo los que indiques en d.equipos.
+ * d = { horas (1-6), equipos: [nombres que también se alargan], forzar }.
+ */
+function adminAmpliarHoras(codigo, d) {
+  exigirAdmin_();
+  d = d || {};
+  var mas = Math.round(Number(d.horas));
+  if (!(mas >= 1 && mas <= 6)) throw new Error('Elige cuántas horas se agregan (de 1 a 6).');
+  return conBloqueo_(function () {
+    var cfg = getCfg_(), rf = ajustarFilaBase_(codigo), sh = rf.sh, f = rf.f, r = sh.getRange(f, 1, 1, ENCABEZADO_RESERVAS.length).getValues()[0];
+    var est = estadoNorm_(r[RES.estado - 1]), srv = String(r[RES.servicio - 1]);
+    if (est === EST.NO_ASISTE || est === EST.ANULADA) throw new Error('Esta reserva está cerrada: no admite más horas.');
+    if (r[RES.cortesia - 1] === 'SI') throw new Error('Es una cortesía: no admite más horas.');
+    if (srv !== ETIQUETA_SERVICIO.ensayo && srv !== ETIQUETA_SERVICIO.grabacion) throw new Error('Solo se amplían horas de sala de ensayo y estudio de grabación.');
+    var fecha = aFechaIso_(r[RES.fecha - 1]), ini = aHora_(r[RES.inicio - 1]), horas = Number(r[RES.horas - 1]) || 0;
+    if (!fecha || ini === null || horas < 1) throw new Error('La reserva no tiene horario válido.');
+    if (ini + horas + mas > 24) throw new Error('La sesión terminaría después de medianoche.');
+    if (!d.forzar) {
+      reservasVigentesEn_(fecha, codigo).forEach(function (x) { if (x.ini < ini + horas + mas && x.fin > ini + horas) throw new Error('CHOQUE: esas horas quedarían sobre la reserva de ' + x.banda + ' (' + Reglas.horaTxt(x.ini) + ' a ' + Reglas.horaTxt(x.fin) + ').'); });
+      var oc = ocupadasRango_(fecha, 1)[fecha] || [];
+      for (var h = ini + horas; h < ini + horas + mas; h++) if (oc.indexOf(h) >= 0) throw new Error('CHOQUE: ' + h + ':00 está bloqueado u ocupado.');
+    }
+    var porHora = srv === ETIQUETA_SERVICIO.grabacion ? cfg.precioGrabacionHora : cfg.precioEnsayoHora, dBase = Math.round(porHora * mas);
+    var com = String(r[RES.comentarios - 1] || ''), hm = horasEquipos_(com), eq = equiposDeFila_(com), quedan = {};
+    (d.equipos || []).forEach(function (n) { quedan[String(n)] = true; });
+    // congela las horas de cada equipo antes de alargar la sesión: solo suben los que se indicaron
+    var dEq = 0, unidad = Number(cfg.precioExtraEquipo) || 0;
+    eq.forEach(function (n) {
+      var hAct = Math.max(1, Math.min(horas, Number(hm[n]) || horas));
+      if (quedan[n]) { hm[n] = hAct + mas; if (cfg.extraModo === 'hora') dEq += unidad * mas; } else hm[n] = hAct;
+    });
+    var partes = []; Object.keys(hm).forEach(function (n) { if (eq.indexOf(n) >= 0) partes.push(n + '=' + hm[n]); });
+    var com2 = sinHorasEquipos_(com).trim() + (partes.length ? ' [Horas equipo: ' + partes.join('; ') + ']' : '');
+    var delta = dBase + dEq, total = (Number(r[RES.total - 1]) || 0) + delta, abono = Number(r[RES.abono - 1]) || 0;
+    sh.getRange(f, RES.horas).setValue(horas + mas);
+    sh.getRange(f, RES.fin).setNumberFormat('@').setValue(Reglas.horaTxt(ini + horas + mas));
+    sh.getRange(f, RES.base).setValue((Number(r[RES.base - 1]) || 0) + dBase);
+    if (dEq) sh.getRange(f, RES.extrasM).setValue((Number(r[RES.extrasM - 1]) || 0) + dEq);
+    sh.getRange(f, RES.comentarios).setValue(textoSeguro_(com2.slice(0, 500)));
+    sh.getRange(f, RES.total).setValue(total); sh.getRange(f, RES.saldo).setValue(Math.max(0, total - abono));
+    if (est === EST.FINALIZADA && delta > 0 && String(r[RES.cobro - 1]) !== 'POR COBRAR') sh.getRange(f, RES.cobro).setValue('POR COBRAR');
+    var orig = null; try { orig = JSON.parse(String(r[RES.original - 1] || '')); } catch (e) { orig = null; }
+    if (orig && typeof orig.t === 'number') {
+      orig.t += delta; orig.b = (Number(orig.b) || 0) + dBase; orig.e = (Number(orig.e) || 0) + dEq;
+      sh.getRange(f, RES.original).setValue(JSON.stringify(orig));
+      if (Number(r[RES.ajuste - 1]) || 0) ajustarFila_(codigo, { descuento: Number(r[RES.ajuste - 1]), nota: String(r[RES.notaAjuste - 1] || '') });
+    }
+    var ev = r[RES.evento - 1] ? obtenerEvento_(getCalendar_(), r[RES.evento - 1]) : null;
+    if (ev) ev.setTime(fechaHora_(fecha, ini), fechaHora_(fecha, ini + horas + mas));
+    registrarCambio_('Horas ampliadas', String(codigo) + ' · ' + String(r[RES.banda - 1]) + ' · +' + mas + ' h (' + horas + ' → ' + (horas + mas) + ') · total ' + Reglas.clp(total), '', '');
+    return { ok: true, total: total, saldo: Math.max(0, total - abono), horas: horas + mas };
+  });
+}
+
 /**
  * Agregar o quitar adicionales de una reserva con un clic (equipos de arriendo, video, material en bruto).
  * d = { equipos: [nombres], video: bool, raw: bool } con el estado FINAL deseado. Ajusta total y saldo (el abono no cambia).
@@ -2484,16 +2560,23 @@ function adminCambiarAdicionales(codigo, d) {
     // equipos de arriendo (solo sala de ensayo)
     if (d.equipos !== undefined) {
       if (!esEnsayo) throw new Error('Los equipos de arriendo se agregan en sala de ensayo y estudio de grabación.');
-      var nuevos = [];
-      (d.equipos || []).forEach(function (n) { n = String(n); if (EQUIPOS_ARRIENDO_.indexOf(n) >= 0 && nuevos.indexOf(n) < 0) nuevos.push(n); });
-      var antes = Number(r[RES.extras - 1]) || 0, unidad = cfg.precioExtraEquipo * (cfg.extraModo === 'hora' ? horas : 1), dEq = (nuevos.length - antes) * unidad;
+      var nuevos = [], hNuevas = {}, comAnt = String(r[RES.comentarios - 1] || ''), hAnt = horasEquipos_(comAnt), eqAnt = equiposDeFila_(comAnt);
+      // cada equipo puede venir como nombre o como {n, h} (horas propias, de 1 a las de la sesión)
+      (d.equipos || []).forEach(function (x) {
+        var n = String(x && typeof x === 'object' ? x.n : x), h = x && typeof x === 'object' ? Math.round(Number(x.h)) : 0;
+        if (EQUIPOS_ARRIENDO_.indexOf(n) < 0 || nuevos.indexOf(n) >= 0) return;
+        nuevos.push(n); hNuevas[n] = h >= 1 ? Math.min(h, horas) : Math.max(1, Math.min(horas, Number(hAnt[n]) || horas));
+      });
+      var antes = Number(r[RES.extras - 1]) || 0, unidad = cfg.precioExtraEquipo * (cfg.extraModo === 'hora' ? horas : 1);
+      var costoAntes = eqAnt.length === antes ? costoEquipos_(cfg, eqAnt, hAnt, horas) : antes * unidad, costoAhora = costoEquipos_(cfg, nuevos, hNuevas, horas), dEq = costoAhora - costoAntes;
       {
-        var com = String(r[RES.comentarios - 1] || '').replace(/\s*\[Arriendos:[^\]]*\]/g, '').replace(/\s*·?\s*Equipos: [^·\[]*/g, '').trim();
-        sh.getRange(f, RES.comentarios).setValue(textoSeguro_((com + (nuevos.length ? ' · Equipos: ' + nuevos.join(', ') : '')).replace(/^\s*·\s*/, '').slice(0, 500)));
+        var com = sinHorasEquipos_(comAnt).replace(/\s*\[Arriendos:[^\]]*\]/g, '').replace(/\s*·?\s*Equipos: [^·\[]*/g, '').trim();
+        var pH = []; nuevos.forEach(function (n) { if (hNuevas[n] !== horas) pH.push(n + '=' + hNuevas[n]); });
+        sh.getRange(f, RES.comentarios).setValue(textoSeguro_((com + (nuevos.length ? ' · Equipos: ' + nuevos.join(', ') : '') + (pH.length ? ' [Horas equipo: ' + pH.join('; ') + ']' : '')).replace(/^\s*·\s*/, '').slice(0, 500)));
         sh.getRange(f, RES.extras).setValue(nuevos.length);
         sh.getRange(f, RES.extrasM).setValue(Math.max(0, (Number(r[RES.extrasM - 1]) || 0) + dEq));
         delta += dEq; r[RES.extrasM - 1] = Math.max(0, (Number(r[RES.extrasM - 1]) || 0) + dEq);
-        if (nuevos.length !== antes) partes.push('equipos ' + antes + ' → ' + nuevos.length);
+        if (nuevos.length !== antes) partes.push('equipos ' + antes + ' → ' + nuevos.length); else if (dEq) partes.push('horas de equipos');
       }
     }
     var orig = null; try { orig = JSON.parse(String(r[RES.original - 1] || '')); } catch (e) { orig = null; }
@@ -2729,7 +2812,7 @@ function adminJornadas() {
   var ocultos = []; try { ocultos = JSON.parse(PropertiesService.getScriptProperties().getProperty('CLIENTES_OCULTOS') || '[]'); } catch (eO) { ocultos = []; }
   var clientes = Object.keys(porTel).filter(function (t) { return ocultos.indexOf(soloDigitos_(t)) < 0; }).map(function (t) { return porTel[t]; }).sort(function (a, b) { return b.jornadas - a.jornadas || (a.banda < b.banda ? -1 : 1); });
   var abiertas = {}; try { var cfgA = getCfg_(); for (var dA = -60; dA < 150; dA++) { var fA = Reglas.sumarDias ? Reglas.sumarDias(hoy, dA) : null; if (fA) abiertas[fA] = Reglas.horasAbiertas(cfgA, fA); } } catch (eA) { abiertas = {}; }
-  return { hoy: hoy, abiertas: abiertas, reservas: reservas, bloqueos: bloqueos, inhabiles: inhabiles, clientes: clientes, similares: agruparSimilares_(cl), estados: ESTADOS, wa: waDatos_(), maxReag: getCfg_().reagendoCambios, vivo: { dias: (Reglas.VIVO_DIAS[getCfg_().vivoDias] || [5, 6]), diasTxt: getCfg_().vivoDias, desde: getCfg_().vivoDesde, hasta: getCfg_().vivoHasta, precio: getCfg_().vivoPrecio }, precios: { raw: getCfg_().precioRaw, video: getCfg_().precioVideo, equipo: getCfg_().precioExtraEquipo, equipoModo: getCfg_().extraModo } };
+  return { hoy: hoy, abiertas: abiertas, reservas: reservas, bloqueos: bloqueos, inhabiles: inhabiles, clientes: clientes, similares: agruparSimilares_(cl), estados: ESTADOS, wa: waDatos_(), maxReag: getCfg_().reagendoCambios, vivo: { dias: (Reglas.VIVO_DIAS[getCfg_().vivoDias] || [5, 6]), diasTxt: getCfg_().vivoDias, desde: getCfg_().vivoDesde, hasta: getCfg_().vivoHasta, precio: getCfg_().vivoPrecio }, precios: { ensayoHora: getCfg_().precioEnsayoHora, grabacionHora: getCfg_().precioGrabacionHora, raw: getCfg_().precioRaw, video: getCfg_().precioVideo, equipo: getCfg_().precioExtraEquipo, equipoModo: getCfg_().extraModo } };
 }
 
 

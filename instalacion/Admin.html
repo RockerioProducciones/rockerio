@@ -162,6 +162,7 @@ body{background:var(--bg)}
 .pend-c{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.7rem .8rem;margin:.35rem 0;border-radius:12px;background:#1c1c1c;border:1px solid #333;border-left:4px solid var(--c,#FCC631)}.pend-c .pi{flex:1;min-width:170px;cursor:pointer}.pend-c .pi b{display:block}.pend-c .pi small{color:#b5afa6}.pend-c select{padding:.45rem}.pend-c button{padding:.55rem .8rem}
 .pend-ok{padding:.9rem;border-radius:12px;background:rgba(74,222,128,.1);color:#4ade80;font-weight:700;margin:.4rem 0}
 .pasos-pago{display:flex;gap:.4rem;margin:.2rem 0 .6rem}.pasos-pago .pp{flex:1;padding:.7rem .4rem;border-radius:12px;border:1px solid #3a3a3a;background:#1c1c1c;color:#ddd;font:700 .9rem Inter,sans-serif;cursor:pointer}.pasos-pago .pp.on{background:#f5b400;border-color:#f5b400;color:#111}
+.ad-hq{display:flex;flex-direction:column;gap:.45rem;margin:.2rem 0 .8rem;padding:.7rem;border:1px solid #333;border-radius:12px;background:#171717}.ad-hq small{color:#aaa}.ad-hq-f{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.9rem}.ad-hq-f select{min-height:40px;padding:.3rem .5rem;border-radius:8px;background:#222;color:#eee;border:1px solid #444;font:inherit}
 .ad-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .7rem}.ad-chips .ad{padding:.5rem .8rem;border-radius:999px;border:1px solid #3a3a3a;background:#1c1c1c;color:#ddd;font:600 .85rem Inter,sans-serif;cursor:pointer}.ad-chips .ad.on{background:rgba(74,222,128,.15);border-color:#4ade80;color:#4ade80}
 #campana{position:relative}#campana i{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;border-radius:9px;background:var(--rojo);color:#fff;font:700 .68rem/18px Inter,sans-serif;text-align:center;font-style:normal;padding:0 4px}
 body .menu-a{display:flex!important;grid-template-columns:none;gap:.35rem;overflow-x:auto;position:sticky;top:0;z-index:6;background:rgba(11,11,12,.94);backdrop-filter:blur(8px);padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--borde);scrollbar-width:none}
@@ -1900,6 +1901,7 @@ function diaJor(f){
    mezclaDia(rs,bq).forEach(function(i){if(i.b)fb(i.b);else fr(i.r)});
   p.appendChild(h);
 }
+function horasEqDe(r){var m=/\[Horas equipo: ([^\]]*)\]/.exec(r.comentarios||''),o={};if(m)m[1].split(';').forEach(function(x){var p=x.split('=');if(p[0].trim()&&+p[1]>0)o[p[0].trim()]=+p[1]});return o}
 function equiposDe(r){var m=/Equipos: ([^·\[]*)/.exec(r.comentarios||''),o=[],ma=/\[Arriendos: ([^\]]*)\]/.exec(r.comentarios||'');if(m){var pre=m[1].split(',').map(function(x){return x.trim()});ARRIENDOS_RM.forEach(function(n){if(pre.indexOf(n.split(':')[0])>=0)o.push(n)})}
   if(ma)ARRIENDOS_RM.forEach(function(n){if(ma[1].indexOf(n.split(':')[0])>=0&&o.indexOf(n)<0)o.push(n)});
   var k=Number(r.extras)||0;ARRIENDOS_RM.forEach(function(n){if(o.length<k&&o.indexOf(n)<0)o.push(n)});return o.slice(0,k)}
@@ -1956,7 +1958,32 @@ function fichaJor(r){
           jrunFicha(r.codigo,'adminCambiarAdicionales',[r.codigo,{equipos:nuevos}],function(x){return (on?'Quitado: ':'Agregado: ')+sn.replace(/ \(.*\)$/,'')+(x?' · nuevo total '+clp(x.total)+' · saldo '+clp(x.saldo):'')})})})});
       chipAd('Video GoPro',!!r.video,P.video,function(){confirmaAd(r,(r.video?-1:1)*(P.video||0),function(){jrunFicha(r.codigo,'adminCambiarAdicionales',[r.codigo,{video:!r.video}],function(x){return (r.video?'Video quitado':'Video agregado')+(x?' · nuevo total '+clp(x.total)+' · saldo '+clp(x.saldo):'')})})});
       chipAd('Material en bruto',!!r.raw,P.raw,function(){confirmaAd(r,(r.raw?-1:1)*(P.raw||0),function(){jrunFicha(r.codigo,'adminCambiarAdicionales',[r.codigo,{raw:!r.raw}],function(x){return (r.raw?'Material quitado':'Material agregado')+(x?' · nuevo total '+clp(x.total)+' · saldo '+clp(x.saldo):'')})})});
-      f.appendChild(ac2)}
+      f.appendChild(ac2);
+      /* Horas propias de cada equipo (p. ej. sesión de 3 h pero el bajo solo 2 h) */
+      if(/ensayo|grab/i.test(r.servicio)&&P.equipoModo==='hora'&&act.length&&r.horas>1){
+        var hq=horasEqDe(r),bx=el_('div','ad-hq');bx.appendChild(el_('small','','Horas de cada equipo (la sesión dura '+r.horas+' h)'));
+        act.forEach(function(n){var sn=n.split(':')[0],cur=Math.min(r.horas,hq[sn]||r.horas),fila=el_('label','ad-hq-f'),sel=document.createElement('select');
+          fila.appendChild(el_('span','',sn.replace(/ \(.*\)$/,'')));
+          for(var k=1;k<=r.horas;k++){var o=document.createElement('option');o.value=k;o.textContent=k+(k===1?' hora':' horas');if(k===cur)o.selected=true;sel.appendChild(o)}
+          sel.onchange=function(){var nh=+sel.value,dl=(nh-cur)*(P.equipo||0);
+            confirmaAd(r,dl,function(){var lista=act.map(function(q){var qs=q.split(':')[0];return qs===sn?{n:qs,h:nh}:{n:qs,h:Math.min(r.horas,hq[qs]||r.horas)}});
+              jrunFicha(r.codigo,'adminCambiarAdicionales',[r.codigo,{equipos:lista}],function(x){return sn.replace(/ \(.*\)$/,'')+': '+nh+(nh===1?' hora':' horas')+(x?' · nuevo total '+clp(x.total)+' · saldo '+clp(x.saldo):'')})});};
+          fila.appendChild(sel);bx.appendChild(fila)});
+        f.appendChild(bx)}
+      /* Horas de más: la sesión se alargó en la sala */
+      if(/ensayo|grab/i.test(r.servicio)&&(r.estado==='Finalizada'||r.estado==='Reservado (sin abono)'||r.estado==='Reservado (con abono)')){
+        var tar=/grab/i.test(r.servicio)?(P.grabacionHora||0):(P.ensayoHora||0),am=el_('div','ad-chips');am.appendChild(el_('small','','Se alargó la sesión · agrega horas'));
+        [1,2,3].forEach(function(n){var b=el_('button','ad','⏱ +'+n+(n===1?' hora':' horas')+' · +'+clp(tar*n));b.type='button';
+          b.onclick=function(){var ex=act.map(function(q){return q.split(':')[0]}),pan=$('amp-pan');if(pan)pan.remove();pan=el_('div','ad-hq');pan.id='amp-pan';
+            pan.appendChild(el_('b','','Agregar '+n+(n===1?' hora':' horas')+' a la sesión ('+r.horas+' → '+(r.horas+n)+' h)'));
+            var sel={};if(ex.length&&P.equipoModo==='hora'){pan.appendChild(el_('small','','Los equipos arrendados NO se alargan, salvo los que marques:'));
+              ex.forEach(function(q){var l=el_('label','ad-hq-f'),c=document.createElement('input');c.type='checkbox';c.onchange=function(){sel[q]=c.checked};l.appendChild(c);l.appendChild(el_('span','',' '+q.replace(/ \(.*\)$/,'')+' · +'+clp((P.equipo||0)*n)));pan.appendChild(l)})}
+            var go=btn('Confirmar',function(){var eqs=Object.keys(sel).filter(function(k){return sel[k]});
+              var dl=tar*n+eqs.length*(P.equipo||0)*n;
+              confirmaAd(r,dl,function(){jrunFicha(r.codigo,'adminAmpliarHoras',[r.codigo,{horas:n,equipos:eqs}],function(x){return '+'+n+(n===1?' hora':' horas')+(x?' · nuevo total '+clp(x.total)+' · saldo '+clp(x.saldo):'')})})},'');
+            pan.appendChild(go);am.parentNode.insertBefore(pan,am.nextSibling)};am.appendChild(b)});
+        f.appendChild(am)}
+    }
   }
   // 3) Acciones principales
   var acc=el_('div','fila');

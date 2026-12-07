@@ -1165,6 +1165,30 @@ t('adicionales: los equipos de arriendo también se agregan en estudio de grabac
   g.admin('adminCambiarAdicionales', r.codigo, { equipos: [] }); assert.strictEqual(ver().total, t0);
 });
 
+t('se alarga la sesión una hora: el bajo (reservado 2 h) NO sube; las horas nuevas cobran al precio del estudio; horas propias por equipo', () => {
+  const dia = habLibre(12, 2, 11), BAJO = 'Bajo eléctrico Epiphone Thunderbird Pro IV';
+  const r = g.post(sol({ servicio: 'grabacion', fecha: dia, inicio: 12, horas: 2, telefono: '56977774444', banda: 'Alarga sin bajo', nombre: 'Tito Lara', correo: 't@p.cl' })); assert.ok(r.ok, JSON.stringify(r));
+  const ver = () => g.admin('adminJornadas').reservas.find((q) => q.codigo === r.codigo), P = g.admin('adminJornadas').precios;
+  g.admin('adminCambiarAdicionales', r.codigo, { equipos: [BAJO] });
+  const t1 = ver().total;
+  g.admin('adminAmpliarHoras', r.codigo, { horas: 1 });
+  let x = ver(); assert.strictEqual(x.horas, 3, 'la sesión pasa a 3 horas'); assert.strictEqual(x.fin, '15:00');
+  assert.strictEqual(x.total - t1, P.grabacionHora, 'solo suma la hora de estudio, el bajo sigue en 2 h');
+  assert.ok(/Horas equipo: [^\]]*=2/.test(x.comentarios), 'queda anotado que el bajo es de 2 h: ' + x.comentarios);
+  // el bajo se baja a 1 hora: baja un cobro de hora de equipo
+  g.admin('adminCambiarAdicionales', r.codigo, { equipos: [{ n: BAJO, h: 1 }] });
+  assert.strictEqual(x.total - ver().total, P.equipo, 'bajo de 2 h → 1 h');
+  // si se alarga otra hora con el bajo incluido, sube la hora de estudio + 1 hora de bajo
+  const t2 = ver().total; g.admin('adminAmpliarHoras', r.codigo, { horas: 1, equipos: [BAJO] });
+  assert.strictEqual(ver().total - t2, P.grabacionHora + P.equipo); assert.strictEqual(ver().horas, 4);
+  // quitar el equipo deja solo estudio
+  g.admin('adminCambiarAdicionales', r.codigo, { equipos: [] }); assert.strictEqual(ver().extras, 0);
+  assert.throws(() => g.admin('adminAmpliarHoras', r.codigo, { horas: 0 }), /horas/);
+  // choque con la reserva siguiente
+  const dia2 = habLibre(10, 2, 12), a = g.post(sol({ fecha: dia2, inicio: 10, horas: 2, telefono: '56977773333', banda: 'Primera', nombre: 'Uno Dos', correo: 'u@p.cl' })), b = g.post(sol({ fecha: dia2, inicio: 12, horas: 1, telefono: '56977772222', banda: 'Segunda', nombre: 'Tres Cuatro', correo: 'tc@p.cl' }));
+  assert.ok(a.ok && b.ok); assert.throws(() => g.admin('adminAmpliarHoras', a.codigo, { horas: 1 }), /CHOQUE/);
+});
+
 t('clientes repetidos: se detectan, avisan al crear y se fusionan pasando sus reservas', () => {
   g.admin('adminGuardarCliente', { clave: '', nombre: 'Sandra', apellido: 'Rios', banda: 'Banda Sismo', telefono: '+56 9 7171 1111' });
   assert.throws(() => g.admin('adminGuardarCliente', { clave: '', nombre: 'Sandra', banda: 'sismo', telefono: '+56 9 7171 2222' }), /SIMILAR/);

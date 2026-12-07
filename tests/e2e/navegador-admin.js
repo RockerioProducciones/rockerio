@@ -121,6 +121,7 @@ const { sembrar } = require('./demo.js');
       await p.locator('.cuad .ev:not(.bloq)').first().click(); await p.waitForSelector('.ficha-j');
       const ft = await p.locator('.ficha-j').innerText(); ok(/WhatsApp/.test(ft) && /Saldo/.test(ft) && /@/.test(ft), 'la ficha de la jornada muestra contacto, correo y montos');
       ok(await p.locator('.ficha-j .pasos-pago .pp').count() === 3, 'estado de pago en tres pasos'); ok(await p.locator('.ficha-j .ad-chips .ad').count() >= 2, 'adicionales con un clic');
+      if (await p.locator('.ficha-j', { hasText: 'Se alargó la sesión' }).count()) { await p.locator('.ficha-j button.ad', { hasText: '+1 hora' }).first().click(); ok(await p.locator('#amp-pan button', { hasText: 'Confirmar' }).count() === 1, 'se puede agregar una hora a la sesión (panel de confirmación)'); }
       await p.screenshot({ path: 'j-ficha-nueva.png' }); await p.evaluate(() => document.querySelectorAll('.ficha-j details').forEach((d) => { d.open = true; }));
       const ft2 = await p.locator('.ficha-j').innerText();
       ok(/Cobro del saldo/.test(ft2) && /Cortesía/.test(ft2), 'la ficha tiene cobro del saldo y cortesía'); ok(await p.locator('.ficha-j .wa-btns button').count() >= 6, 'hay un botón por cada mensaje de WhatsApp');
