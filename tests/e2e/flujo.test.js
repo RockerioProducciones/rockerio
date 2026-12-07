@@ -473,6 +473,14 @@ t('el interruptor de contabilidad formal y régimen se guardan', () => {
 t('reglamento y presentación editables llegan al sitio', () => {
   g.admin('adminGuardarReglamento', 'Regla nueva de prueba'); assert.ok(/Regla nueva/.test(g.get({ accion: 'config' }).config.reglamento));
 });
+t('reglamento: incluye entrega/almacenamiento (60 días), datos, cancelación y pertenencias; el texto recomendado anterior pasa al nuevo y uno propio no se toca', () => {
+  g.admin('adminGuardarReglamento', ''); // vuelve al recomendado
+  const txt = g.get({ accion: 'config' }).config.reglamento;
+  ['60 días', 'carpeta en nuestro Google Drive', 'avance', 'no se exponen, no se comparten con terceros y no se venden', '{devolucionPorHora}', 'revisa que no queden equipos, cables', 'Propiedad de tu música', 'Ley N° 19.496'].forEach((x) => assert.ok(txt.indexOf(x) >= 0, 'falta: ' + x));
+  const R = require('../../js/reglas.js');
+  assert.strictEqual(R.normalizarConfig({ reglamento: 'Texto propio de la dueña' }).reglamento, 'Texto propio de la dueña');
+  assert.strictEqual(R.normalizarConfig({ reglamento: '## Solo almacenamiento\n- 2 meses' }).reglamento, '## Solo almacenamiento\n- 2 meses');
+});
 t('pausar reservas bloquea nuevas reservas', () => {
   const r = g.admin('adminResumen'); g.admin('adminConfigurar', false, r.avisoBanner, r.pagoOnline, r.pagoTransferencia, r.tema, r.sitioUrl, r.contabilidadFormal, r.regimen);
   assert.strictEqual(g.post(sol({ fecha: sumar(f3, 1), inicio: 10, telefono: '56900001111' })).codigo, 'PAUSADO');
