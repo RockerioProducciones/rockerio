@@ -939,6 +939,7 @@ function prepararConfig_(ss) {
     ['repartoSalaJC', d.repartoSalaJC, 'Sala de ensayo: % de Juan Carlos. Junto con repartoSalaJaime debe sumar 100.'],
     ['repartoSalaJaime', d.repartoSalaJaime, 'Sala de ensayo: % de Jaime.'],
     ['repartoEstudioJC', d.repartoEstudioJC, 'Estudio de grabación: % de Juan Carlos. Junto con repartoEstudioEstudio debe sumar 100.'],
+    ['repartoArriendoEstudioJC', d.repartoArriendoEstudioJC, 'Arriendos de equipos del estudio: % de Juan Carlos (el resto es del estudio). Horas y video siguen repartoEstudioJC / repartoEstudioEstudio.'],
     ['repartoEstudioEstudio', d.repartoEstudioEstudio, 'Estudio de grabación: % de Gabriela (el resto es de Juan Carlos).'],
     ['aporteLuzProAudix', d.aporteLuzProAudix, 'Lo que ProAudix aporta cada mes a la boleta de luz (valor por defecto; cada mes se puede cambiar en CostosMes).'],
     ['cajaChicaMensual', d.cajaChicaMensual, 'Caja chica que se aparta cada mes antes de repartir (valor por defecto).'],
@@ -1084,6 +1085,7 @@ function prepararBalance_(ss) {
   }
   var cn = function (clave, def) { return 'IFERROR(VALUE(INDEX(Configuracion!$B:$B,MATCH("' + clave + '",Configuracion!$A:$A,0))),' + def + ')'; };
   var costo = function (col, def) { return '=IFERROR(INDEX(CostosMes!$' + col + ':$' + col + ',MATCH($B$2,CostosMes!$A:$A,0)),' + def + ')'; };
+  var arrEst = 'IF($B$5="SI",' + sf('X', 'Grabación', EST.FINALIZADA) + ',0)'; // arriendos de equipos del estudio (reparto propio)
   var si = function (celda, expr) { return '=IF($B$' + celda + '="SI",' + expr + ',0)'; };
   var filas = [
     /* 1 */ ['Mes (AAAA-MM)', '=YEAR(TODAY())&"-"&TEXT(MONTH(TODAY()),"00")', '← escribe otro mes, por ejemplo 2026-10'],
@@ -1125,8 +1127,8 @@ function prepararBalance_(ss) {
     /* 37 */ ['  Juan Carlos (sala)', '=B36*C37', '=' + cn('repartoSalaJC', 50) + '/100'],
     /* 38 */ ['  Jaime (sala)', '=B36*C38', '=' + cn('repartoSalaJaime', 50) + '/100'],
     /* 39 */ ['Utilidad del estudio', '=B21', 'Total estudio'],
-    /* 40 */ ['  Gabriela (estudio)', '=B39*C40', '=' + cn('repartoEstudioEstudio', 60) + '/100'],
-    /* 41 */ ['  Juan Carlos (estudio, ítem aparte)', '=B39*C41', '=' + cn('repartoEstudioJC', 40) + '/100'],
+    /* 40 */ ['  Gabriela (estudio)', '=(B39-' + arrEst + ')*C40+' + arrEst + '*(1-' + cn('repartoArriendoEstudioJC', 50) + '/100)', '=' + cn('repartoEstudioEstudio', 60) + '/100'],
+    /* 41 */ ['  Juan Carlos (estudio, ítem aparte)', '=(B39-' + arrEst + ')*C41+' + arrEst + '*' + cn('repartoArriendoEstudioJC', 50) + '/100', '=' + cn('repartoEstudioJC', 40) + '/100'],
     /* 42 */ ['Material en bruto (100% Juan Carlos)', '=B22', ''],
     /* 43 */ ['', '', ''],
     /* 44 */ ['TOTAL JUAN CARLOS', '=B37+B41+B42', ''],

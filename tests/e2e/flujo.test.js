@@ -311,6 +311,27 @@ t('balance: una reserva pendiente no cuenta; finalizada suma horas + arriendos +
   assert.ok(det && det.extras > 0 && det.video > 0, 'la reserva trae arriendos y video'); assert.strictEqual(c.estudio.total - a2.estudio.total, det.total, 'estudio suma base + extras + video');
   assert.ok(c.estudio.extras > a2.estudio.extras && c.estudio.video > a2.estudio.video);
 });
+t('editar la reserva de 2 a 3 h: el bajo (2 h) queda en 2 h; arriendos del estudio se reparten 50/50 y el resto 40/60', () => {
+  const BAJO = 'Bajo eléctrico Epiphone Thunderbird Pro IV', GUI = 'Guitarra electroacústica Takamine', hs = habLibre(10, 3, 12), m3 = hs.slice(0, 7), P = g.admin('adminJornadas').precios;
+  const base = { servicio: 'grabacion', fecha: hs, inicio: 10, banda: 'Edita horas', nombre: 'Ed', telefono: '+56 9 7000 0044', estado: 'Reservado (con abono)', pago: 'abono', medio: 'Transferencia' };
+  const r = g.admin('adminReservaManual', Object.assign({}, base, { horas: 2, extras: 1, equipos: [BAJO] })); assert.ok(r.ok, JSON.stringify(r));
+  const calc = (o) => g.admin('adminCalcularReserva', Object.assign({ servicio: 'grabacion', fecha: hs, inicio: 10 }, o));
+  const c0 = calc({ horas: 2, extras: 1 }), c3 = calc({ horas: 3, extras: 1, equipoHoras: { 'Bajo eléctrico Epiphone Thunderbird Pro IV': 2 } }), c3t = calc({ horas: 3, extras: 1 });
+  assert.strictEqual(c3.total - c0.total, P.grabacionHora, 'con el bajo en 2 h solo suma la hora de estudio');
+  assert.strictEqual(c3t.total - c0.total, P.grabacionHora + P.equipo, 'sin indicar horas, el bajo se cobra las 3 h');
+  const e = g.admin('adminReservaManual', Object.assign({}, base, { horas: 3, extras: 1, equipos: [BAJO], equipoHoras: { 'Bajo eléctrico Epiphone Thunderbird Pro IV': 2 }, codigoEditar: r.codigo })); assert.ok(e.ok, JSON.stringify(e));
+  const x = g.admin('adminJornadas').reservas.find((q) => q.codigo === r.codigo); assert.strictEqual(x.horas, 3); assert.strictEqual(x.total, c3.total); assert.ok(/Horas equipo: [^\]]*=2/.test(x.comentarios), x.comentarios);
+  // una guitarra 1 h y el bajo 2 h dentro de 3 h
+  const c4 = calc({ horas: 3, extras: 2, equipoHoras: { a: 1, b: 2 } }), c4b = calc({ horas: 3, extras: 2, equipoHoras: { a: 3, b: 3 } });
+  assert.strictEqual(c4b.total - c4.total, 3 * P.equipo, '3 horas-equipo menos');
+  // reparto: arriendos 50/50, lo demás según el porcentaje del estudio
+  g.admin('adminCambiarEstado', r.codigo, 'Finalizada');
+  const c = g.admin('adminResumenContable', 'mes', m3), mes = c.mes, arr = c.estudio.extras, util = mes.utilidadEstudio;
+  assert.ok(arr > 0 && mes.arriendosEstudio === arr, 'hay arriendos del estudio');
+  assert.ok(Math.abs(mes.estudioJC - ((util - arr) * mes.pct.estudioJC / 100 + arr * mes.pct.arriendoJC / 100)) < 1, 'JC: ingresos 40% + arriendos 50%');
+  assert.ok(Math.abs(mes.estudioJC + mes.estudioEstudio - util) < 1, 'el reparto suma el total del estudio');
+  assert.strictEqual(mes.pct.arriendoJC, 50);
+});
 t('ventas rápidas: el admin recibe solo productos y ventas, cobra y el resultado queda igual que con la respuesta completa', () => {
   const d0 = g.admin('adminResumen'); const fila = d0.bebestibles.find((p) => p.stock !== 0 && p.precio !== '').fila;
   const r = g.admin('adminVentaRapida', 'adminVenderCarrito', ['bebestible', [{ fila, cantidad: 1 }], 'Entregado en sesión (pago pendiente)', 'Banda Rápida', '']);

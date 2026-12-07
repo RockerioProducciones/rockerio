@@ -117,6 +117,7 @@ var ESQUEMA = [
   ['repartoSalaJC', 'Sala: % Juan Carlos', 'num', 'Reparto de ingresos', 'Sala de ensayo. Este % + el de Jaime deben sumar 100.', 100],
   ['repartoSalaJaime', 'Sala: % Jaime', 'num', 'Reparto de ingresos', 'Sala de ensayo. Debe sumar 100 con el de Juan Carlos.', 100],
   ['repartoEstudioJC', 'Estudio: % Juan Carlos (por defecto 40)', 'num', 'Reparto de ingresos', 'Horas de estudio de grabación. Debe sumar 100 con el de Gabriela.', 100],
+  ['repartoArriendoEstudioJC', 'Arriendos del estudio: % Juan Carlos (por defecto 50)', 'num', 'Reparto de ingresos', 'Solo los arriendos de equipos de las sesiones de estudio. El resto va al estudio. Horas y video siguen el reparto de arriba.', 50],
   ['repartoEstudioEstudio', 'Estudio: % Gabriela (por defecto 60)', 'num', 'Reparto de ingresos', 'Horas de estudio de grabación. Debe sumar 100 con el de Juan Carlos.', 100],
   ['aporteLuzProAudix', 'Aporte mensual de ProAudix a la luz', 'pesos', 'Reparto de ingresos', 'Valor por defecto; cada mes puedes cambiarlo en «Costos del mes».'],
   ['cajaChicaMensual', 'Caja chica mensual', 'pesos', 'Reparto de ingresos', 'Valor por defecto; cada mes puedes cambiarlo en «Costos del mes».'],
@@ -182,6 +183,7 @@ function adminGuardarAjustes(datos) {
   Object.keys(datos || {}).forEach(function (k) { if (mapa[k]) salida[k] = validarAjuste_(mapa[k], datos[k]); });
   var get = function (k) { return salida[k] !== undefined ? salida[k] : getCfg_()[k]; };
   if (get('repartoSalaJC') + get('repartoSalaJaime') !== 100) throw new Error('En la sala, los porcentajes de Juan Carlos y Jaime deben sumar 100.');
+  if (get('repartoArriendoEstudioJC') < 0 || get('repartoArriendoEstudioJC') > 100) throw new Error('El reparto de arriendos debe estar entre 0 y 100.');
   if (get('repartoEstudioJC') + get('repartoEstudioEstudio') !== 100) throw new Error('En el estudio, los porcentajes de Juan Carlos y de Gabriela deben sumar 100.');
   if (get('ensayoMinHoras') > get('ensayoMaxHoras') || get('grabacionMinHoras') > get('grabacionMaxHoras')) throw new Error('El mínimo de horas no puede ser mayor que el máximo.');
   if (get('convenienteDesde') >= get('convenienteHasta')) throw new Error('La franja conveniente debe terminar después de la hora en que empieza.');

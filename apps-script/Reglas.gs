@@ -30,6 +30,7 @@ var Reglas = (function () {
     repartoSalaJaime: 50,         // sala de ensayo: % de Jaime
     repartoEstudioJC: 40,         // estudio de grabación: % de Juan Carlos
     repartoEstudioEstudio: 60,    // estudio de grabación: % que queda para el estudio
+    repartoArriendoEstudioJC: 50, // arriendos de equipos del estudio: % de Juan Carlos (el resto es del estudio)
     aporteLuzProAudix: 10000,     // lo que ProAudix pone cada mes de la boleta de luz
     cajaChicaMensual: 20000,      // caja chica que se aparta cada mes antes de repartir
     // Tarifa conveniente: precio por hora más bajo de lunes a viernes dentro de una franja (por defecto 09:00 a 14:00)
@@ -247,7 +248,7 @@ var Reglas = (function () {
     c.proaudixWhatsapp = String(aTexto(raw.proaudixWhatsapp, d.proaudixWhatsapp)).replace(/\D/g, '');
     ['precioEnsayoHora', 'precioGrabacionHora', 'precioExtraEquipo', 'precioVideo', 'precioRaw', 'abonoPorHora',
       'plan8', 'plan12', 'ensayoMinHoras', 'ensayoMaxHoras', 'grabacionMinHoras', 'grabacionMaxHoras', 'addonsMinHoras',
-      'anticipacionMinHoras', 'anticipacionMaxDias', 'planMaxDias', 'minutosReserva', 'horasAnulacion', 'retencionPorHora', 'noAsisteCobroPorHora', 'precioEnsayoConveniente', 'precioGrabacionConveniente', 'convenienteDesde', 'convenienteHasta', 'reagendoSemanas', 'reagendoCambios', 'repartoSalaJC', 'repartoSalaJaime', 'repartoEstudioJC', 'repartoEstudioEstudio', 'aporteLuzProAudix', 'cajaChicaMensual'
+      'repartoArriendoEstudioJC', 'anticipacionMinHoras', 'anticipacionMaxDias', 'planMaxDias', 'minutosReserva', 'horasAnulacion', 'retencionPorHora', 'noAsisteCobroPorHora', 'precioEnsayoConveniente', 'precioGrabacionConveniente', 'convenienteDesde', 'convenienteHasta', 'reagendoSemanas', 'reagendoCambios', 'repartoSalaJC', 'repartoSalaJaime', 'repartoEstudioJC', 'repartoEstudioEstudio', 'aporteLuzProAudix', 'cajaChicaMensual'
     ].forEach(function (k) { c[k] = aNumero(raw[k], d[k]); });
     c.minutosReserva = Math.max(5, Math.min(180, Math.round(c.minutosReserva) || d.minutosReserva));
     c.extraModo = String(aTexto(raw.extraModo, d.extraModo)).toLowerCase() === 'sesion' ? 'sesion' : 'hora';
@@ -332,6 +333,11 @@ var Reglas = (function () {
     if (p.servicio === 'ensayo' || p.servicio === 'grabacion') {
       var n = Math.max(0, Math.min(6, +p.extras || 0));
       extras = n * cfg.precioExtraEquipo * (cfg.extraModo === 'hora' ? horas : 1);
+      // solo desde el admin: cada equipo con sus propias horas (la sesión puede durar más que el arriendo)
+      if (cfg.extraModo === 'hora' && Array.isArray(p.equiposHoras) && p.equiposHoras.length) {
+        var sh = 0; p.equiposHoras.slice(0, 6).forEach(function (h) { sh += Math.max(1, Math.min(horas, Math.round(+h) || horas)); });
+        extras = sh * cfg.precioExtraEquipo;
+      }
     }
     if (videoPermitido(cfg, p.servicio, horas)) video = p.video ? cfg.precioVideo : 0;
     if (addonsPermitidos(cfg, p.servicio, horas)) raw = p.raw ? cfg.precioRaw : 0;

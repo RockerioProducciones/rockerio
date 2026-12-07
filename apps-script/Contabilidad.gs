@@ -376,9 +376,9 @@ function resumenContable_(periodo, ref) {
     out.mes = {
       movSala: mv.ingresoSala - mv.gastoSala, movEstudio: mv.ingresoEstudio - mv.gastoEstudio, boletaIngresada: !!(c && c.luz > 0), luz: luz, aporte: aporte, luzSala: luzSala, caja: caja, otros: otros, notas: c ? c.notas : '',
       utilidadSala: utilSala, salaJC: utilSala * cfg.repartoSalaJC / 100, salaJaime: utilSala * cfg.repartoSalaJaime / 100,
-      utilidadEstudio: utilEst, estudioEstudio: utilEst * cfg.repartoEstudioEstudio / 100, estudioJC: utilEst * cfg.repartoEstudioJC / 100,
+      utilidadEstudio: utilEst, arriendosEstudio: estudio.extras, estudioEstudio: (utilEst - estudio.extras) * cfg.repartoEstudioEstudio / 100 + estudio.extras * (100 - cfg.repartoArriendoEstudioJC) / 100, estudioJC: (utilEst - estudio.extras) * cfg.repartoEstudioJC / 100 + estudio.extras * cfg.repartoArriendoEstudioJC / 100,
       brutoJC: bruto.monto,
-      pct: { salaJC: cfg.repartoSalaJC, salaJaime: cfg.repartoSalaJaime, estudioEstudio: cfg.repartoEstudioEstudio, estudioJC: cfg.repartoEstudioJC }
+      pct: { salaJC: cfg.repartoSalaJC, salaJaime: cfg.repartoSalaJaime, estudioEstudio: cfg.repartoEstudioEstudio, estudioJC: cfg.repartoEstudioJC, arriendoJC: cfg.repartoArriendoEstudioJC, arriendoEstudio: 100 - cfg.repartoArriendoEstudioJC }
     };
     out.mes.totalJC = out.mes.salaJC + out.mes.estudioJC + bruto.monto; out.mes.totalJaime = out.mes.salaJaime; out.mes.totalEstudio = out.mes.estudioEstudio; out.mes.totalGabriela = out.mes.estudioEstudio; out.mes.estudioJCTotal = out.mes.estudioJC;
     out.stock = { bebestible: resumenStock_('bebestible', R.ref), musica: resumenStock_('musica', R.ref) };

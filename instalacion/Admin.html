@@ -945,7 +945,7 @@ function rcMes(d,R){
   if(m.otros)fs.push({t:'− Otros gastos de sala',v:clp(m.otros),sub:1});if(m.movSala)fs.push({t:'± Otros ingresos/gastos de sala',v:clp(m.movSala),sub:1});
   fs.push({t:'Utilidad de la sala',v:clp(m.utilidadSala),tot:1,col:'#22c55e'},{t:'→ Jaime ('+m.pct.salaJaime+'%)',v:clp(m.salaJaime),col:'#60a5fa'},{t:'→ Juan Carlos ('+m.pct.salaJC+'%)',v:clp(m.salaJC),col:'#FCC631'});
   c2.appendChild(el_('h4','rc-h2','🎸 Sala'));c2.appendChild(rcFlujo(fs));
-  var fe=[{t:'Total estudio'+(m.movEstudio?' (± otros '+clp(m.movEstudio)+')':''),v:clp(m.utilidadEstudio),tot:1,col:'#ef4444'},{t:'→ Gabriela ('+m.pct.estudioEstudio+'%)',v:clp(m.estudioEstudio),col:'#f472b6'},{t:'→ Juan Carlos ('+m.pct.estudioJC+'%)',v:clp(m.estudioJC),col:'#FCC631'}];
+  var fe=[{t:'Total estudio'+(m.movEstudio?' (± otros '+clp(m.movEstudio)+')':''),v:clp(m.utilidadEstudio),tot:1,col:'#ef4444'},{t:'→ Gabriela ('+m.pct.estudioEstudio+'%'+(m.arriendosEstudio?' · arriendos '+m.pct.arriendoEstudio+'%':'')+')',v:clp(m.estudioEstudio),col:'#f472b6'},{t:'→ Juan Carlos ('+m.pct.estudioJC+'%'+(m.arriendosEstudio?' · arriendos '+m.pct.arriendoJC+'%':'')+')',v:clp(m.estudioJC),col:'#FCC631'}];
   c2.appendChild(el_('h4','rc-h2','🎛️ Estudio'));c2.appendChild(rcFlujo(fe));
   c2.appendChild(el_('h4','rc-h2','Total para cada uno'));
   var so=el_('div','rc-socios');
@@ -1905,7 +1905,7 @@ function horasEqDe(r){var m=/\[Horas equipo: ([^\]]*)\]/.exec(r.comentarios||'')
 function equiposDe(r){var m=/Equipos: ([^·\[]*)/.exec(r.comentarios||''),o=[],ma=/\[Arriendos: ([^\]]*)\]/.exec(r.comentarios||'');if(m){var pre=m[1].split(',').map(function(x){return x.trim()});ARRIENDOS_RM.forEach(function(n){if(pre.indexOf(n.split(':')[0])>=0)o.push(n)})}
   if(ma)ARRIENDOS_RM.forEach(function(n){if(ma[1].indexOf(n.split(':')[0])>=0&&o.indexOf(n)<0)o.push(n)});
   var k=Number(r.extras)||0;ARRIENDOS_RM.forEach(function(n){if(o.length<k&&o.indexOf(n)<0)o.push(n)});return o.slice(0,k)}
-function editarDe(r){abrirRM({equipos:equiposDe(r),codigo:r.codigo,servicio:/grab|estudio/i.test(r.servicio)?'grabacion':/en vivo/i.test(r.servicio)?'vivo':'ensayo',fecha:r.fecha,inicio:parseInt(r.inicio,10),horas:r.horas,banda:r.banda,nombre:r.contacto,telefono:r.telefono,correo:r.correo,estado:r.estado,total:r.total,extras:r.extras,video:r.video,raw:r.raw})}
+function editarDe(r){var hq0=horasEqDe(r),eqh0={};equiposDe(r).forEach(function(q){var sn=q.split(':')[0];eqh0[sn]=Math.min(r.horas,hq0[sn]||r.horas)});abrirRM({eqh:eqh0,equipos:equiposDe(r),codigo:r.codigo,servicio:/grab|estudio/i.test(r.servicio)?'grabacion':/en vivo/i.test(r.servicio)?'vivo':'ensayo',fecha:r.fecha,inicio:parseInt(r.inicio,10),horas:r.horas,banda:r.banda,nombre:r.contacto,telefono:r.telefono,correo:r.correo,estado:r.estado,total:r.total,extras:r.extras,video:r.video,raw:r.raw})}
 function confirmaAd(r,delta,ok){
   if(r.estado==='Finalizada'&&delta){var pagada=!r.cobro;confirmarSN('Esta reserva ya está finalizada'+(pagada?' y cobrada':'')+'. El total '+(delta>0?'subirá':'bajará')+' '+clp(Math.abs(delta))+(delta>0?(pagada?' y esa diferencia quedará por cobrar.':'.'):'. Si ya cobraste, devuelve la diferencia al cliente.')+' ¿Continuar?',ok,'Sí, cambiar');return}
   ok()}
@@ -2172,7 +2172,7 @@ var RM=null;
 var ARRIENDOS_RM=['Set de platos Kingdo SN8 (B8): Hi-Hat 14” / Crash 16” / Crash 18” / Ride 20”','Bajo eléctrico Epiphone Thunderbird Pro IV','Guitarra eléctrica Squier Stratocaster Vintage Modified ’70','Guitarra electroacústica Takamine','Pedalera multiefecto para bajo','Pedalera multiefecto para guitarra'];
 function pintarDet(box,c){box.textContent='';var t=el_('div','rm-res');function ln(a,v,cl){var p=el_('div',cl||'');p.style.cssText='display:flex;justify-content:space-between;gap:10px';p.appendChild(el_('span','',a));p.appendChild(el_('b','',v));t.appendChild(p)}
   ln('Servicio ('+RM.horas+(RM.horas===1?' hora':' horas')+')',clp(c.base));
-  if(RM.servicio!=='vivo')RM.equipos.forEach(function(n){ln('🎸 '+n.split(':')[0],clp(c.unidadExtra))});
+  if(RM.servicio!=='vivo')RM.equipos.forEach(function(n){ln('🎸 '+n.split(':')[0]+(c.precioEquipo&&/hora/.test(c.extraTxt||'')?' · '+Math.min(RM.horas,RM.eqh[n.split(':')[0]]||RM.horas)+' h':''),clp(c.precioEquipo&&/hora/.test(c.extraTxt||'')?c.precioEquipo*Math.min(RM.horas,RM.eqh[n.split(':')[0]]||RM.horas):c.unidadExtra))});
   if(RM.video)ln('🎥 Video GoPro',c.videoOk?clp(c.video):'no disponible para esta duración');
   if(RM.raw)ln('💾 Material en bruto',c.addons?clp(c.raw):'no disponible para esta duración');
   if(c.horasConveniente)ln('✔ Tarifa conveniente en '+c.horasConveniente+' h','ahorro '+clp(c.ahorro));
@@ -2182,9 +2182,9 @@ function pintarDet(box,c){box.textContent='';var t=el_('div','rm-res');function 
 function ocupHoras(f){var o={};(JOR.reservas||[]).forEach(function(r){if(r.fecha!==f||r.estado==='Anulada'||(RM&&RM.codigo&&r.codigo===RM.codigo))return;var a=parseInt(r.inicio,10),b=a+Number(r.horas);for(var h=a;h<b;h++)o[h]=r.banda});
   (JOR.bloqueos||[]).forEach(function(b){if(b.fecha!==f)return;var a=b.desde===''?0:Number(b.desde),z=b.hasta===''?24:Number(b.hasta);for(var h=a;h<z;h++)o[h]='Bloqueo'});return o}
 /* huella de lo que fija el precio: si cambia al editar, el total se recalcula con las tarifas */
-function pk_(m){return JSON.stringify([m.servicio,m.fecha,m.inicio,m.horas,(m.equipos||[]).length,!!m.video,!!m.raw])}
+function pk_(m){return JSON.stringify([m.servicio,m.fecha,m.inicio,m.horas,(m.equipos||[]).length,JSON.stringify(m.eqh||{}),!!m.video,!!m.raw])}
 function abrirRM(pre){
-  pre=pre||{};RM={codigo:pre.codigo||'',paso:pre.codigo?2:1,servicio:pre.servicio||'',fecha:pre.fecha||'',inicio:pre.inicio===undefined?null:pre.inicio,horas:pre.horas||1,mes:(pre.fecha||JOR.hoy||'').slice(0,7),banda:pre.banda||'',nombre:pre.nombre||'',telefono:pre.telefono||'',correo:pre.correo||'',estado:pre.estado||'Reservado (con abono)',total:pre.total===undefined?'':pre.total,extras:pre.extras||0,equipos:(pre.equipos||[]),video:!!pre.video,raw:!!pre.raw,comentario:'',pago:'completo',medio:'Transferencia'};
+  pre=pre||{};RM={codigo:pre.codigo||'',paso:pre.codigo?2:1,servicio:pre.servicio||'',fecha:pre.fecha||'',inicio:pre.inicio===undefined?null:pre.inicio,horas:pre.horas||1,mes:(pre.fecha||JOR.hoy||'').slice(0,7),banda:pre.banda||'',nombre:pre.nombre||'',telefono:pre.telefono||'',correo:pre.correo||'',estado:pre.estado||'Reservado (con abono)',total:pre.total===undefined?'':pre.total,extras:pre.extras||0,equipos:(pre.equipos||[]),eqh:(pre.eqh||{}),video:!!pre.video,raw:!!pre.raw,comentario:'',pago:'completo',medio:'Transferencia'};
   RM.orig=pre.codigo?pk_(RM):null;
   if(pre.banda)RM.paso=1;pintarRM();
 }
@@ -2236,9 +2236,16 @@ function pintarRM(){
     campo('total','Total en $ (vacío = cálculo automático)','text',false,'Ej. 30000');
     var ex=el_('div','full rm-extras');ex.appendChild(el_('b','','Extras (marca los que se cobran)'));var exl=el_('div','');ex.appendChild(exl);var det=el_('div','full rm-det');
     function ticket(txt,ck0,fn,id){var l=el_('label','ex-fila-ck');var ck=document.createElement('input');ck.type='checkbox';ck.checked=ck0;ck.onchange=function(){fn(ck.checked);pedirCalc()};l.appendChild(ck);l.appendChild(el_('span','',txt));if(id)l.id=id;return l}
-    if(RM.servicio!=='vivo')ARRIENDOS_RM.forEach(function(n){exl.appendChild(ticket('🎸 '+n.split(':')[0]+(n.indexOf(':')>0?' ('+n.split(':')[1].trim()+')':''),RM.equipos.indexOf(n)>=0,function(v){var i=RM.equipos.indexOf(n);if(v&&i<0)RM.equipos.push(n);if(!v&&i>=0)RM.equipos.splice(i,1);RM.extras=RM.equipos.length}))});
-    exl.appendChild(ticket('🎥 Video GoPro Hero 13',RM.video,function(v){RM.video=v}));if(RM.servicio==='ensayo')exl.appendChild(ticket('💾 Material en bruto multitrack',RM.raw,function(v){RM.raw=v}));fm.appendChild(ex);fm.appendChild(det);
-    var tcalc=null;function pedirCalc(){clearTimeout(tcalc);det.textContent='Calculando…';tcalc=setTimeout(function(){RUN.withSuccessHandler(function(c){pintarDet(det,c)}).withFailureHandler(function(){det.textContent=''}).adminCalcularReserva({servicio:RM.servicio,fecha:RM.fecha,inicio:RM.inicio,horas:RM.horas,extras:RM.extras,video:RM.video,raw:RM.raw})},250)}
+    if(RM.servicio!=='vivo')ARRIENDOS_RM.forEach(function(n){exl.appendChild(ticket('🎸 '+n.split(':')[0]+(n.indexOf(':')>0?' ('+n.split(':')[1].trim()+')':''),RM.equipos.indexOf(n)>=0,function(v){var i=RM.equipos.indexOf(n);if(v&&i<0)RM.equipos.push(n);if(!v&&i>=0)RM.equipos.splice(i,1);RM.extras=RM.equipos.length;delete RM.eqh[n.split(':')[0]];pintarHq()}))});
+    exl.appendChild(ticket('🎥 Video GoPro Hero 13',RM.video,function(v){RM.video=v}));if(RM.servicio==='ensayo')exl.appendChild(ticket('💾 Material en bruto multitrack',RM.raw,function(v){RM.raw=v}));fm.appendChild(ex);
+    var hqb=el_('div','full ad-hq');fm.appendChild(hqb);
+    function pintarHq(){hqb.textContent='';if(RM.servicio==='vivo'||!RM.equipos.length||(JOR.precios||{}).equipoModo!=='hora'||RM.horas<2)return;
+      hqb.appendChild(el_('b','','Horas de cada arriendo (la sesión dura '+RM.horas+' h)'));
+      RM.equipos.forEach(function(n){var sn=n.split(':')[0],cur=Math.min(RM.horas,RM.eqh[sn]||RM.horas),l=el_('label','ad-hq-f'),sel=document.createElement('select');l.appendChild(el_('span','',sn.replace(/ \(.*\)$/,'')));
+        for(var k=1;k<=RM.horas;k++){var o=document.createElement('option');o.value=k;o.textContent=k+(k===1?' hora':' horas');if(k===cur)o.selected=true;sel.appendChild(o)}
+        sel.onchange=function(){RM.eqh[sn]=+sel.value;pedirCalc()};l.appendChild(sel);hqb.appendChild(l)})}
+    pintarHq();fm.appendChild(det);
+    var tcalc=null;function pedirCalc(){clearTimeout(tcalc);det.textContent='Calculando…';tcalc=setTimeout(function(){RUN.withSuccessHandler(function(c){pintarDet(det,c)}).withFailureHandler(function(){det.textContent=''}).adminCalcularReserva({servicio:RM.servicio,fecha:RM.fecha,inicio:RM.inicio,horas:RM.horas,extras:RM.extras,equipoHoras:eqhRM(),video:RM.video,raw:RM.raw})},250)}
     pedirCalc();
     campo('comentario','Comentarios','text',true);c.appendChild(fm);
     acc.appendChild(btn('Continuar ›',function(){if(!RM.banda.trim()||!RM.nombre.trim()||!RM.telefono.trim()){aviso('Completa banda, nombre y teléfono.');return}RM.paso=4;pintarRM()}));
@@ -2248,8 +2255,9 @@ function pintarRM(){
   }
   f.appendChild(acc);d.appendChild(f);
 }
+function eqhRM(){var o={};(RM.equipos||[]).forEach(function(n){var sn=n.split(':')[0];o[sn]=Math.min(RM.horas,RM.eqh[sn]||RM.horas)});return o}
 function guardarRM(forzar){
-  var p={servicio:RM.servicio,fecha:RM.fecha,inicio:RM.inicio,horas:RM.horas,banda:RM.banda,nombre:RM.nombre,telefono:RM.telefono,correo:RM.correo,estado:RM.estado,total:(RM.codigo&&RM.orig&&pk_(RM)!==RM.orig)?'':RM.total,pago:RM.codigo?'':RM.pago,abono:RM.codigo?'':RM.abono,medio:RM.medio,extras:RM.extras,equipos:RM.equipos,video:RM.video,raw:RM.raw,comentario:RM.comentario,forzar:!!forzar,codigoEditar:RM.codigo||''};
+  var p={servicio:RM.servicio,fecha:RM.fecha,inicio:RM.inicio,horas:RM.horas,banda:RM.banda,nombre:RM.nombre,telefono:RM.telefono,correo:RM.correo,estado:RM.estado,total:(RM.codigo&&RM.orig&&pk_(RM)!==RM.orig)?'':RM.total,pago:RM.codigo?'':RM.pago,abono:RM.codigo?'':RM.abono,medio:RM.medio,extras:RM.extras,equipos:RM.equipos,equipoHoras:eqhRM(),video:RM.video,raw:RM.raw,comentario:RM.comentario,forzar:!!forzar,codigoEditar:RM.codigo||''};
   RUN.withSuccessHandler(function(r){$('jdet').hidden=true;aviso('Reserva '+r.codigo+(RM.codigo?' actualizada':' guardada')+(RM.codigo&&r.total!==undefined?' · total '+clp(r.total):'')+(r.desplazadas&&r.desplazadas.length?' · Se liberó el horario de una reserva sin abono: '+r.desplazadas.join(', ')+'. Avísales por WhatsApp.':''));jsel=RM.fecha;jmes=RM.fecha.slice(0,7);cargarJor()}).withFailureHandler(function(e){
     var m=e.message||'Error';if(/CHOQUE/.test(m)){if(confirm(m.replace(/^.*CHOQUE:\s*/,'')+'\n\n¿Guardar igual?'))guardarRM(true)}else aviso(m)}).adminReservaManual(p);
 }

@@ -33,6 +33,7 @@ var Reglas = (function () {
     repartoSalaJaime: 50,         // sala de ensayo: % de Jaime
     repartoEstudioJC: 40,         // estudio de grabación: % de Juan Carlos
     repartoEstudioEstudio: 60,    // estudio de grabación: % que queda para el estudio
+    repartoArriendoEstudioJC: 50, // arriendos de equipos del estudio: % de Juan Carlos (el resto es del estudio)
     aporteLuzProAudix: 10000,     // lo que ProAudix pone cada mes de la boleta de luz
     cajaChicaMensual: 20000,      // caja chica que se aparta cada mes antes de repartir
     // Tarifa conveniente: precio por hora más bajo de lunes a viernes dentro de una franja (por defecto 09:00 a 14:00)
@@ -250,7 +251,7 @@ var Reglas = (function () {
     c.proaudixWhatsapp = String(aTexto(raw.proaudixWhatsapp, d.proaudixWhatsapp)).replace(/\D/g, '');
     ['precioEnsayoHora', 'precioGrabacionHora', 'precioExtraEquipo', 'precioVideo', 'precioRaw', 'abonoPorHora',
       'plan8', 'plan12', 'ensayoMinHoras', 'ensayoMaxHoras', 'grabacionMinHoras', 'grabacionMaxHoras', 'addonsMinHoras',
-      'anticipacionMinHoras', 'anticipacionMaxDias', 'planMaxDias', 'minutosReserva', 'horasAnulacion', 'retencionPorHora', 'noAsisteCobroPorHora', 'precioEnsayoConveniente', 'precioGrabacionConveniente', 'convenienteDesde', 'convenienteHasta', 'reagendoSemanas', 'reagendoCambios', 'repartoSalaJC', 'repartoSalaJaime', 'repartoEstudioJC', 'repartoEstudioEstudio', 'aporteLuzProAudix', 'cajaChicaMensual'
+      'repartoArriendoEstudioJC', 'anticipacionMinHoras', 'anticipacionMaxDias', 'planMaxDias', 'minutosReserva', 'horasAnulacion', 'retencionPorHora', 'noAsisteCobroPorHora', 'precioEnsayoConveniente', 'precioGrabacionConveniente', 'convenienteDesde', 'convenienteHasta', 'reagendoSemanas', 'reagendoCambios', 'repartoSalaJC', 'repartoSalaJaime', 'repartoEstudioJC', 'repartoEstudioEstudio', 'aporteLuzProAudix', 'cajaChicaMensual'
     ].forEach(function (k) { c[k] = aNumero(raw[k], d[k]); });
     c.minutosReserva = Math.max(5, Math.min(180, Math.round(c.minutosReserva) || d.minutosReserva));
     c.extraModo = String(aTexto(raw.extraModo, d.extraModo)).toLowerCase() === 'sesion' ? 'sesion' : 'hora';
@@ -335,6 +336,11 @@ var Reglas = (function () {
     if (p.servicio === 'ensayo' || p.servicio === 'grabacion') {
       var n = Math.max(0, Math.min(6, +p.extras || 0));
       extras = n * cfg.precioExtraEquipo * (cfg.extraModo === 'hora' ? horas : 1);
+      // solo desde el admin: cada equipo con sus propias horas (la sesión puede durar más que el arriendo)
+      if (cfg.extraModo === 'hora' && Array.isArray(p.equiposHoras) && p.equiposHoras.length) {
+        var sh = 0; p.equiposHoras.slice(0, 6).forEach(function (h) { sh += Math.max(1, Math.min(horas, Math.round(+h) || horas)); });
+        extras = sh * cfg.precioExtraEquipo;
+      }
     }
     if (videoPermitido(cfg, p.servicio, horas)) video = p.video ? cfg.precioVideo : 0;
     if (addonsPermitidos(cfg, p.servicio, horas)) raw = p.raw ? cfg.precioRaw : 0;
@@ -1571,6 +1577,7 @@ function prepararConfig_(ss) {
     ['repartoSalaJC', d.repartoSalaJC, 'Sala de ensayo: % de Juan Carlos. Junto con repartoSalaJaime debe sumar 100.'],
     ['repartoSalaJaime', d.repartoSalaJaime, 'Sala de ensayo: % de Jaime.'],
     ['repartoEstudioJC', d.repartoEstudioJC, 'Estudio de grabación: % de Juan Carlos. Junto con repartoEstudioEstudio debe sumar 100.'],
+    ['repartoArriendoEstudioJC', d.repartoArriendoEstudioJC, 'Arriendos de equipos del estudio: % de Juan Carlos (el resto es del estudio). Horas y video siguen repartoEstudioJC / repartoEstudioEstudio.'],
     ['repartoEstudioEstudio', d.repartoEstudioEstudio, 'Estudio de grabación: % de Gabriela (el resto es de Juan Carlos).'],
     ['aporteLuzProAudix', d.aporteLuzProAudix, 'Lo que ProAudix aporta cada mes a la boleta de luz (valor por defecto; cada mes se puede cambiar en CostosMes).'],
     ['cajaChicaMensual', d.cajaChicaMensual, 'Caja chica que se aparta cada mes antes de repartir (valor por defecto).'],
@@ -1716,6 +1723,7 @@ function prepararBalance_(ss) {
   }
   var cn = function (clave, def) { return 'IFERROR(VALUE(INDEX(Configuracion!$B:$B,MATCH("' + clave + '",Configuracion!$A:$A,0))),' + def + ')'; };
   var costo = function (col, def) { return '=IFERROR(INDEX(CostosMes!$' + col + ':$' + col + ',MATCH($B$2,CostosMes!$A:$A,0)),' + def + ')'; };
+  var arrEst = 'IF($B$5="SI",' + sf('X', 'Grabación', EST.FINALIZADA) + ',0)'; // arriendos de equipos del estudio (reparto propio)
   var si = function (celda, expr) { return '=IF($B$' + celda + '="SI",' + expr + ',0)'; };
   var filas = [
     /* 1 */ ['Mes (AAAA-MM)', '=YEAR(TODAY())&"-"&TEXT(MONTH(TODAY()),"00")', '← escribe otro mes, por ejemplo 2026-10'],
@@ -1757,8 +1765,8 @@ function prepararBalance_(ss) {
     /* 37 */ ['  Juan Carlos (sala)', '=B36*C37', '=' + cn('repartoSalaJC', 50) + '/100'],
     /* 38 */ ['  Jaime (sala)', '=B36*C38', '=' + cn('repartoSalaJaime', 50) + '/100'],
     /* 39 */ ['Utilidad del estudio', '=B21', 'Total estudio'],
-    /* 40 */ ['  Gabriela (estudio)', '=B39*C40', '=' + cn('repartoEstudioEstudio', 60) + '/100'],
-    /* 41 */ ['  Juan Carlos (estudio, ítem aparte)', '=B39*C41', '=' + cn('repartoEstudioJC', 40) + '/100'],
+    /* 40 */ ['  Gabriela (estudio)', '=(B39-' + arrEst + ')*C40+' + arrEst + '*(1-' + cn('repartoArriendoEstudioJC', 50) + '/100)', '=' + cn('repartoEstudioEstudio', 60) + '/100'],
+    /* 41 */ ['  Juan Carlos (estudio, ítem aparte)', '=(B39-' + arrEst + ')*C41+' + arrEst + '*' + cn('repartoArriendoEstudioJC', 50) + '/100', '=' + cn('repartoEstudioJC', 40) + '/100'],
     /* 42 */ ['Material en bruto (100% Juan Carlos)', '=B22', ''],
     /* 43 */ ['', '', ''],
     /* 44 */ ['TOTAL JUAN CARLOS', '=B37+B41+B42', ''],
@@ -2639,8 +2647,9 @@ function adminCalcularReserva(p) {
   var cfg = getCfg_(), servicio = p.servicio === 'grabacion' ? 'grabacion' : (p.servicio === 'vivo' ? 'vivo' : 'ensayo'), horas = Math.max(1, Math.min(24, Number(p.horas) || 1));
   if (servicio === 'vivo') horas = cfg.vivoHasta - cfg.vivoDesde;
   var n = servicio !== 'vivo' ? Math.max(0, Math.min(6, Number(p.extras) || 0)) : 0;
-  var c = Reglas.calcularPrecio(cfg, { servicio: servicio, fecha: String(p.fecha || ''), inicio: Number(p.inicio) || 0, horas: horas, extras: n, video: !!p.video, raw: !!p.raw });
-  c.unidadExtra = cfg.precioExtraEquipo * (cfg.extraModo === 'hora' ? horas : 1); c.precioVideo = cfg.precioVideo; c.precioRaw = cfg.precioRaw; c.addons = !!Reglas.addonsPermitidos(cfg, servicio, horas); c.videoOk = !!Reglas.videoPermitido(cfg, servicio, horas);
+  var eh = servicio !== 'vivo' && p.equipoHoras && typeof p.equipoHoras === 'object' ? Object.keys(p.equipoHoras).slice(0, n || 6).map(function (k) { return p.equipoHoras[k]; }) : null;
+  var c = Reglas.calcularPrecio(cfg, { servicio: servicio, fecha: String(p.fecha || ''), inicio: Number(p.inicio) || 0, horas: horas, extras: n, equiposHoras: eh && eh.length === n ? eh : null, video: !!p.video, raw: !!p.raw });
+  c.unidadExtra = cfg.precioExtraEquipo * (cfg.extraModo === 'hora' ? horas : 1); c.precioEquipo = cfg.precioExtraEquipo; c.precioVideo = cfg.precioVideo; c.precioRaw = cfg.precioRaw; c.addons = !!Reglas.addonsPermitidos(cfg, servicio, horas); c.videoOk = !!Reglas.videoPermitido(cfg, servicio, horas);
   c.extraTxt = cfg.extraModo === 'hora' ? 'por hora c/u' : 'por sesión c/u'; c.abonoHora = cfg.abonoPorHora;
   return c;
 }
@@ -2669,7 +2678,10 @@ function adminReservaManual(p) {
   if (pago === 'completo' && MEDIOS_PAGO.indexOf(medioPago) < 0) throw new Error('Elige el medio de pago.');
   var equipos = (Array.isArray(p.equipos) ? p.equipos : []).map(function (x) { return limpiar_(x, 120); }).filter(Boolean).slice(0, 6);
   var extras = servicio !== 'vivo' ? Math.max(0, Math.min(6, equipos.length || Number(p.extras) || 0)) : 0;
-  var d = { servicio: servicio, fecha: fecha, inicio: inicio, horas: horas, extras: extras, video: !!p.video, raw: !!p.raw };
+  // horas propias de cada equipo (por defecto, las de la sesión)
+  var hEq = {}, eqCorto = equipos.map(function (x) { return x.split(':')[0]; });
+  eqCorto.forEach(function (n) { var h = Math.round(Number(p.equipoHoras && p.equipoHoras[n])); hEq[n] = h >= 1 ? Math.min(h, horas) : horas; });
+  var d = { servicio: servicio, fecha: fecha, inicio: inicio, horas: horas, extras: extras, equiposHoras: servicio !== 'vivo' && eqCorto.length === extras ? eqCorto.map(function (n) { return hEq[n]; }) : null, video: !!p.video, raw: !!p.raw };
   var c = Reglas.calcularPrecio(cfg, d);
   var total = c.total, abono = c.abono;
   if (p.total !== undefined && p.total !== null && String(p.total).trim() !== '') {
@@ -2733,7 +2745,7 @@ function adminReservaManual(p) {
     fila[RES.banda - 1] = textoSeguro_(banda); fila[RES.contacto - 1] = textoSeguro_(nombre); fila[RES.telefono - 1] = tel; fila[RES.correo - 1] = textoSeguro_(correo);
     fila[RES.extras - 1] = extras; fila[RES.video - 1] = d.video ? 'SI' : 'NO'; fila[RES.raw - 1] = d.raw ? 'SI' : 'NO';
     fila[RES.total - 1] = total; fila[RES.abono - 1] = abono; fila[RES.saldo - 1] = total - abono;
-    fila[RES.zurdo - 1] = 'NO'; fila[RES.voces - 1] = 0; fila[RES.comentarios - 1] = textoSeguro_('Reserva manual' + (equipos.length && servicio !== 'vivo' ? ' · Equipos: ' + equipos.map(function (x) { return x.split(':')[0]; }).join(', ') : '') + (p.comentario ? ' · ' + limpiar_(p.comentario, 300) : ''));
+    fila[RES.zurdo - 1] = 'NO'; fila[RES.voces - 1] = 0; fila[RES.comentarios - 1] = textoSeguro_('Reserva manual' + (equipos.length && servicio !== 'vivo' ? ' · Equipos: ' + equipos.map(function (x) { return x.split(':')[0]; }).join(', ') : '') + (function () { var pH = []; eqCorto.forEach(function (n) { if (hEq[n] !== horas) pH.push(n + '=' + hEq[n]); }); return servicio !== 'vivo' && pH.length ? ' [Horas equipo: ' + pH.join('; ') + ']' : ''; })() + (p.comentario ? ' · ' + limpiar_(p.comentario, 300) : ''));
     fila[RES.evento - 1] = evento.getId();
     var mm = { b: c.base, e: c.extras, v: c.video, r: c.raw }, dManual = c.total - total;
     if (dManual !== 0) { mm = repartirDescuento_({ b: c.base, e: c.extras, v: c.video, r: c.raw }, dManual); fila[RES.ajuste - 1] = dManual; fila[RES.notaAjuste - 1] = 'Total ingresado a mano'; fila[RES.original - 1] = JSON.stringify({ b: c.base, e: c.extras, v: c.video, r: c.raw, t: c.total }); }
@@ -5117,9 +5129,9 @@ function resumenContable_(periodo, ref) {
     out.mes = {
       movSala: mv.ingresoSala - mv.gastoSala, movEstudio: mv.ingresoEstudio - mv.gastoEstudio, boletaIngresada: !!(c && c.luz > 0), luz: luz, aporte: aporte, luzSala: luzSala, caja: caja, otros: otros, notas: c ? c.notas : '',
       utilidadSala: utilSala, salaJC: utilSala * cfg.repartoSalaJC / 100, salaJaime: utilSala * cfg.repartoSalaJaime / 100,
-      utilidadEstudio: utilEst, estudioEstudio: utilEst * cfg.repartoEstudioEstudio / 100, estudioJC: utilEst * cfg.repartoEstudioJC / 100,
+      utilidadEstudio: utilEst, arriendosEstudio: estudio.extras, estudioEstudio: (utilEst - estudio.extras) * cfg.repartoEstudioEstudio / 100 + estudio.extras * (100 - cfg.repartoArriendoEstudioJC) / 100, estudioJC: (utilEst - estudio.extras) * cfg.repartoEstudioJC / 100 + estudio.extras * cfg.repartoArriendoEstudioJC / 100,
       brutoJC: bruto.monto,
-      pct: { salaJC: cfg.repartoSalaJC, salaJaime: cfg.repartoSalaJaime, estudioEstudio: cfg.repartoEstudioEstudio, estudioJC: cfg.repartoEstudioJC }
+      pct: { salaJC: cfg.repartoSalaJC, salaJaime: cfg.repartoSalaJaime, estudioEstudio: cfg.repartoEstudioEstudio, estudioJC: cfg.repartoEstudioJC, arriendoJC: cfg.repartoArriendoEstudioJC, arriendoEstudio: 100 - cfg.repartoArriendoEstudioJC }
     };
     out.mes.totalJC = out.mes.salaJC + out.mes.estudioJC + bruto.monto; out.mes.totalJaime = out.mes.salaJaime; out.mes.totalEstudio = out.mes.estudioEstudio; out.mes.totalGabriela = out.mes.estudioEstudio; out.mes.estudioJCTotal = out.mes.estudioJC;
     out.stock = { bebestible: resumenStock_('bebestible', R.ref), musica: resumenStock_('musica', R.ref) };
@@ -5252,6 +5264,7 @@ var ESQUEMA = [
   ['repartoSalaJC', 'Sala: % Juan Carlos', 'num', 'Reparto de ingresos', 'Sala de ensayo. Este % + el de Jaime deben sumar 100.', 100],
   ['repartoSalaJaime', 'Sala: % Jaime', 'num', 'Reparto de ingresos', 'Sala de ensayo. Debe sumar 100 con el de Juan Carlos.', 100],
   ['repartoEstudioJC', 'Estudio: % Juan Carlos (por defecto 40)', 'num', 'Reparto de ingresos', 'Horas de estudio de grabación. Debe sumar 100 con el de Gabriela.', 100],
+  ['repartoArriendoEstudioJC', 'Arriendos del estudio: % Juan Carlos (por defecto 50)', 'num', 'Reparto de ingresos', 'Solo los arriendos de equipos de las sesiones de estudio. El resto va al estudio. Horas y video siguen el reparto de arriba.', 50],
   ['repartoEstudioEstudio', 'Estudio: % Gabriela (por defecto 60)', 'num', 'Reparto de ingresos', 'Horas de estudio de grabación. Debe sumar 100 con el de Juan Carlos.', 100],
   ['aporteLuzProAudix', 'Aporte mensual de ProAudix a la luz', 'pesos', 'Reparto de ingresos', 'Valor por defecto; cada mes puedes cambiarlo en «Costos del mes».'],
   ['cajaChicaMensual', 'Caja chica mensual', 'pesos', 'Reparto de ingresos', 'Valor por defecto; cada mes puedes cambiarlo en «Costos del mes».'],
@@ -5317,6 +5330,7 @@ function adminGuardarAjustes(datos) {
   Object.keys(datos || {}).forEach(function (k) { if (mapa[k]) salida[k] = validarAjuste_(mapa[k], datos[k]); });
   var get = function (k) { return salida[k] !== undefined ? salida[k] : getCfg_()[k]; };
   if (get('repartoSalaJC') + get('repartoSalaJaime') !== 100) throw new Error('En la sala, los porcentajes de Juan Carlos y Jaime deben sumar 100.');
+  if (get('repartoArriendoEstudioJC') < 0 || get('repartoArriendoEstudioJC') > 100) throw new Error('El reparto de arriendos debe estar entre 0 y 100.');
   if (get('repartoEstudioJC') + get('repartoEstudioEstudio') !== 100) throw new Error('En el estudio, los porcentajes de Juan Carlos y de Gabriela deben sumar 100.');
   if (get('ensayoMinHoras') > get('ensayoMaxHoras') || get('grabacionMinHoras') > get('grabacionMaxHoras')) throw new Error('El mínimo de horas no puede ser mayor que el máximo.');
   if (get('convenienteDesde') >= get('convenienteHasta')) throw new Error('La franja conveniente debe terminar después de la hora en que empieza.');
