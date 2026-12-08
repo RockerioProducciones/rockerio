@@ -257,7 +257,7 @@ body.con-vistas[data-vista]:not([data-vista="inicio"]) .menu .tarjeta{padding:.4
 .honor-ico{width:56px!important;height:56px!important;font-size:1.8rem!important;border-radius:16px!important;background:color-mix(in srgb,var(--oro) 10%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--oro) 25%,transparent)}
 .honor-card{position:relative;overflow:hidden;padding:1.2rem!important;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--panel)!important}
 .honor-card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--oro),var(--rojo));opacity:.85}
-.honor-card img.logo{width:72px!important;height:72px!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.honor-card img.logo{width:72px!important;height:72px!important;object-fit:contain!important;padding:5px!important;box-sizing:border-box!important;background:#0c0c0c!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .honor-card h3{font-size:1.15rem!important}
 .honor-invita{border-radius:20px!important;border:1px solid var(--oro)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--oro) 8%,transparent),0 14px 40px rgba(0,0,0,.4)}
 .honor-pasos li{border-radius:12px}
