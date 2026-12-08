@@ -34,7 +34,7 @@
 
   /* ---------- comparador A/B/C: la misma canción en bruto, mezclada y masterizada ---------- */
   var ETAPAS = [
-    ['01. RAW', 'Toma directa sin procesar', 'Dinámica seca, frecuencias sin ecualizar, balance plano de microfonía.', 'En bruto'],
+    ['01. EN BRUTO', 'Toma directa sin procesar', 'Dinámica seca, frecuencias sin ecualizar, balance plano de microfonía.', 'En bruto'],
     ['02. MIX', 'Mezcla y panning pro', 'Apertura estéreo, EQ correctiva, gating de batería y saturación cálida.', 'Mezclada'],
     ['03. MASTER (-14 LUFS)', 'Master comercial para streaming', 'Compresión de bus analógica SSL, pegada, brillo analógico y volumen estándar comercial.', 'Masterizada']
   ];

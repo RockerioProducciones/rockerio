@@ -7,7 +7,7 @@
   var ICO = { 'Batería': '🥁', 'Bajo': '🎸', 'Guitarras': '🎸', 'Voces': '🎤', 'Otros': '🎹', 'Completa': '🎵' };
   var FULL = 'Completa', ALIAS_FULL = /^(canci[oó]n( completa)?|completa|tema( completo)?|mezcla completa|full)$/i;
   var ETAPAS = [
-    ['En bruto', 'RAW', 'Sin procesar: tal como entra al micrófono.'],
+    ['En bruto', 'EN BRUTO', 'Sin procesar: tal como entra al micrófono.'],
     ['Mezcla', 'MIX', 'Cada pista con su EQ, compresión, panning y efectos.'],
     ['Master', 'MASTER', 'Con la cadena de master: pegada, brillo y volumen comercial.']
   ];
@@ -34,7 +34,7 @@
   }
 
   var TXT_ETAPA = {
-    'En bruto': 'RAW · Así entra al micrófono: sin EQ, sin compresión, sin efectos. Es la materia prima.',
+    'En bruto': 'EN BRUTO · Así entra al micrófono: sin EQ, sin compresión, sin efectos. Es la materia prima.',
     'Mezcla': 'MIX · La mezcla da forma: el EQ limpia, la compresión controla la dinámica, el panning ubica cada pista y los efectos dan espacio.',
     'Master': 'MASTER · El pulido final: cohesión, brillo y volumen comercial para que suene bien en cualquier parlante o plataforma.'
   };
@@ -133,7 +133,7 @@
         [['pistas', 'PISTAS', 'Cada instrumento por separado: solo, silencio y mezcla.'], ['completa', 'CANCIÓN COMPLETA', 'La canción entera, sin separar los instrumentos.']].forEach(function (m) {
           var b = el('button', 'mz-et'); b.type = 'button'; b.setAttribute('data-m', m[0]); b.setAttribute('aria-pressed', 'false'); b.title = m[2];
           b.appendChild(el('i', 'mz-led')); b.appendChild(el('span', '', m[1]));
-          b.addEventListener('click', function () { modo = m[0]; aplicar(); globo(m[0] === 'completa' ? 'CANCIÓN COMPLETA · Suena la versión entera; cambia entre RAW, MIX y MASTER para comparar.' : 'PISTAS · Cada instrumento por separado: usa S para solo y M para silenciar.'); }); ui.modo.appendChild(b);
+          b.addEventListener('click', function () { modo = m[0]; aplicar(); globo(m[0] === 'completa' ? 'CANCIÓN COMPLETA · Suena la versión entera; cambia entre EN BRUTO, MIX y MASTER para comparar.' : 'PISTAS · Cada instrumento por separado: usa S para solo y M para silenciar.'); }); ui.modo.appendChild(b);
         });
       }
       top.appendChild(ui.play); top.appendChild(rel); top.appendChild(tit); if (ui.modo) top.appendChild(ui.modo); top.appendChild(ui.et); daw.appendChild(top);
@@ -165,7 +165,7 @@
       rs.addEventListener('click', function () { mute = {}; solo = {}; aplicar(false); globo('Todas las pistas activas: así suena el conjunto.'); }); pie.appendChild(rs);
       pie.appendChild(el('small', 'nota', 'S = solo · M = silenciar · toca la onda para saltar.'));
       daw.appendChild(pie); cont.appendChild(daw);
-      aplicar(); mostrarPos(); globo('Toca ▶ y cambia entre RAW, MIX y MASTER mientras suena. Con S escuchas una pista sola.');
+      aplicar(); mostrarPos(); globo('Toca ▶ y cambia entre EN BRUTO, MIX y MASTER mientras suena. Con S escuchas una pista sola.');
       var tmr = 0; window.addEventListener('resize', function () { clearTimeout(tmr); tmr = setTimeout(pintarOndas, 150); });
     }
 

@@ -21,7 +21,7 @@ function wav(freq, seg, rate) { // WAV mono 16 bits en base64
   chk(await p.locator('#comparador .comp-et').count() === 3, 'el comparador muestra las 3 tarjetas');
   await p.locator('#comparador .comp-et').nth(0).click(); await p.waitForSelector('#comparador .comp-ctl', { timeout: 8000 });
   chk(peds.length === 3, 'se cargan las 3 versiones: ' + peds.join(','));
-  chk((await p.locator('#comparador .comp-ctl .mz-play').textContent()).trim() === '⏸', 'suena de inmediato al tocar RAW');
+  chk((await p.locator('#comparador .comp-ctl .mz-play').textContent()).trim() === '⏸', 'suena de inmediato al tocar EN BRUTO');
   await p.waitForTimeout(1200);
   const t1 = await p.locator('#comparador .comp-tm').textContent();
   await p.locator('#comparador .comp-et').nth(1).click(); await p.waitForTimeout(150);
