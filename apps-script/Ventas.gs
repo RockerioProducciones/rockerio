@@ -716,3 +716,15 @@ function adminCerrarMes(mes) {
   if (falta.length) throw new Error('Antes de cerrar, marca como hechas estas transferencias: ' + falta.join(', ') + '.');
   return conBloqueo_(function () { cerrarMes_(mes); marcarTransf_(mes, 'CERRADO', true, 0); return adminResumen(); });
 }
+
+/** Cuando se corrige el nombre de la banda de una reserva, lo consumido (tienda y bebestibles) sigue ligado por el código de la reserva
+ *  y además muestra el nombre nuevo. Solo cambia el texto del cliente de las ventas de ESA reserva; nada más. */
+function renombrarClienteVentas_(codigo, banda) {
+  if (!codigo) return 0;
+  var sh = abrirBd_().getSheetByName(HOJAS.ventas), n = sh.getLastRow();
+  if (n < 2) return 0;
+  var rg = sh.getRange(2, VT.reserva, n - 1, 2), v = rg.getValues(), nuevo = textoSeguro_(banda), cambios = 0;
+  v.forEach(function (x) { if (String(x[0]) === String(codigo) && String(x[1]) !== nuevo) { x[1] = nuevo; cambios++; } });
+  if (cambios) rg.setValues(v);
+  return cambios;
+}

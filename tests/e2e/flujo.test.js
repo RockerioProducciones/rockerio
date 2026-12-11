@@ -288,6 +288,11 @@ t('ventas asociadas a la reserva en curso: cada pedido va a UNA reserva y los in
   const filaB = d0.bebestibles.find((p) => p.stock !== 0 && p.precio !== '').fila, filaM = d0.productos.find((p) => p.stock !== 0 && p.precio !== '').fila;
   const v1 = g.admin('adminVentaRapida', 'adminVenderCarrito', ['bebestible', [{ fila: filaB, cantidad: 2 }], 'Venta efectivo', '', '', rA.codigo]);
   assert.ok(v1.ventas.ventas.find((x) => x.id === v1.idsVenta[0] && x.reserva === rA.codigo && x.cliente === 'Banda Ahora'), 'queda ligada a la reserva');
+  // corregir el nombre de la banda: lo consumido sigue ligado a la reserva y muestra el nombre nuevo
+  g.admin('adminReservaManual', { servicio: 'ensayo', fecha: ah.fecha, inicio: ini, horas: 2, banda: 'Banda Renombrada', nombre: 'Cli Banda Ahora', telefono: '+56 9 7000 0001', estado: 'Reservado (con abono)', pago: 'completo', medio: 'Transferencia', codigoEditar: rA.codigo });
+  const vR = g.admin('adminResumen').ventas.ventas.filter((x) => x.reserva === rA.codigo);
+  assert.ok(vR.length >= 1 && vR.every((x) => x.cliente === 'Banda Renombrada'), 'las ventas de la reserva muestran el nombre corregido');
+  g.admin('adminReservaManual', { servicio: 'ensayo', fecha: ah.fecha, inicio: ini, horas: 2, banda: 'Banda Ahora', nombre: 'Cli Banda Ahora', telefono: '+56 9 7000 0001', estado: 'Reservado (con abono)', pago: 'completo', medio: 'Transferencia', codigoEditar: rA.codigo }); // vuelve al nombre original para el resto de la prueba
   if (rB && rB.codigo) g.admin('adminVentaRapida', 'adminVenderCarrito', ['musica', [{ fila: filaM, cantidad: 1 }], 'Venta transferencia', '', '', rB.codigo]);
   g.admin('adminVentaRapida', 'adminVenderCarrito', ['bebestible', [{ fila: filaB, cantidad: 1 }], 'Venta efectivo', '', '', '']); // venta suelta
   assert.throws(() => g.admin('adminVentaRapida', 'adminVenderCarrito', ['bebestible', [{ fila: filaB, cantidad: 1 }], 'Venta efectivo', '', '', 'RP-NO-EXISTE']), /reserva/i);

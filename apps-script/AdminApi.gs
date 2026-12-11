@@ -963,6 +963,7 @@ function adminReservaManual(p) {
     if (estado !== EST.SIN_ABONO) sincronizarEstado_(sh, f);
     if (pago === 'completo' && !p.codigoEditar) { sh.getRange(f, RES.cobro, 1, 2).setValues([['', medioPago]]); sh.getRange(f, RES.fechaPago).setValue(fechaHora_(ahoraChile_().fecha, 0)); }
     registrarCliente_({ telefono: tel, correo: correo, banda: banda, nombre: nombre });
+    if (p.codigoEditar) renombrarClienteVentas_(codigo, banda);
     return { ok: true, codigo: codigo, desplazadas: desplazadas, total: total, abono: abono };
   });
 }
