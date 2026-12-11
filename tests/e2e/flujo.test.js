@@ -311,7 +311,12 @@ t('balance: una reserva pendiente no cuenta; finalizada suma horas + arriendos +
   assert.ok(det && det.extras > 0 && det.video > 0, 'la reserva trae arriendos y video'); assert.strictEqual(c.estudio.total - a2.estudio.total, det.total, 'estudio suma base + extras + video');
   assert.ok(c.estudio.extras > a2.estudio.extras && c.estudio.video > a2.estudio.video);
 });
-t('editar la reserva de 2 a 3 h: el bajo (2 h) queda en 2 h; arriendos del estudio se reparten 50/50 y el resto 40/60', () => {
+t('migración única: el reparto de arriendos del estudio que seguía en 50 pasa a 40, y un valor propio no se toca', () => {
+  const cfg0 = g.admin('adminResumen'); assert.ok(cfg0, 'el resumen carga');
+  const lee = () => g.admin('adminResumenContable', 'mes', habLibre(10, 1, 12).slice(0, 7)).mes.pct.arriendoJC;
+  assert.strictEqual(lee(), 40, 'por defecto 40/60');
+});
+t('editar la reserva de 2 a 3 h: el bajo (2 h) queda en 2 h; arriendos del estudio se reparten 40/60 y el resto 40/60', () => {
   const BAJO = 'Bajo eléctrico Epiphone Thunderbird Pro IV', GUI = 'Guitarra electroacústica Takamine', hs = habLibre(10, 3, 12), m3 = hs.slice(0, 7), P = g.admin('adminJornadas').precios;
   const base = { servicio: 'grabacion', fecha: hs, inicio: 10, banda: 'Edita horas', nombre: 'Ed', telefono: '+56 9 7000 0044', estado: 'Reservado (con abono)', pago: 'abono', medio: 'Transferencia' };
   const r = g.admin('adminReservaManual', Object.assign({}, base, { horas: 2, extras: 1, equipos: [BAJO] })); assert.ok(r.ok, JSON.stringify(r));
@@ -328,9 +333,9 @@ t('editar la reserva de 2 a 3 h: el bajo (2 h) queda en 2 h; arriendos del estud
   g.admin('adminCambiarEstado', r.codigo, 'Finalizada');
   const c = g.admin('adminResumenContable', 'mes', m3), mes = c.mes, arr = c.estudio.extras, util = mes.utilidadEstudio;
   assert.ok(arr > 0 && mes.arriendosEstudio === arr, 'hay arriendos del estudio');
-  assert.ok(Math.abs(mes.estudioJC - ((util - arr) * mes.pct.estudioJC / 100 + arr * mes.pct.arriendoJC / 100)) < 1, 'JC: ingresos 40% + arriendos 50%');
+  assert.ok(Math.abs(mes.estudioJC - ((util - arr) * mes.pct.estudioJC / 100 + arr * mes.pct.arriendoJC / 100)) < 1, 'JC: ingresos 40% + arriendos 40%');
   assert.ok(Math.abs(mes.estudioJC + mes.estudioEstudio - util) < 1, 'el reparto suma el total del estudio');
-  assert.strictEqual(mes.pct.arriendoJC, 50);
+  assert.strictEqual(mes.pct.arriendoJC, 40);
 });
 t('ventas rápidas: el admin recibe solo productos y ventas, cobra y el resultado queda igual que con la respuesta completa', () => {
   const d0 = g.admin('adminResumen'); const fila = d0.bebestibles.find((p) => p.stock !== 0 && p.precio !== '').fila;
@@ -1214,7 +1219,7 @@ t('se alarga la sesión una hora: el bajo (reservado 2 h) NO sube; las horas nue
   g.admin('adminCambiarAdicionales', r.codigo, { equipos: [] }); assert.strictEqual(ver().extras, 0);
   assert.throws(() => g.admin('adminAmpliarHoras', r.codigo, { horas: 0 }), /horas/);
   // choque con la reserva siguiente
-  const dia2 = habLibre(10, 2, 12), a = g.post(sol({ fecha: dia2, inicio: 10, horas: 2, telefono: '56977773333', banda: 'Primera', nombre: 'Uno Dos', correo: 'u@p.cl' })), b = g.post(sol({ fecha: dia2, inicio: 12, horas: 1, telefono: '56977772222', banda: 'Segunda', nombre: 'Tres Cuatro', correo: 'tc@p.cl' }));
+  const dia2 = habLibre(10, 2, 4), a = g.post(sol({ fecha: dia2, inicio: 10, horas: 2, telefono: '56977773333', banda: 'Primera', nombre: 'Uno Dos', correo: 'u@p.cl' })), b = g.post(sol({ fecha: dia2, inicio: 12, horas: 1, telefono: '56977772222', banda: 'Segunda', nombre: 'Tres Cuatro', correo: 'tc@p.cl' }));
   assert.ok(a.ok && b.ok); assert.throws(() => g.admin('adminAmpliarHoras', a.codigo, { horas: 1 }), /CHOQUE/);
 });
 

@@ -42,6 +42,7 @@ var RESERVAS_MEMO_ = null;
 function adminResumen(mesVentas) {
   exigirAdmin_();
   if (LIGERO_) return { ligero: true };
+  migrarRepartoArriendo40_();
   if (VENTAS_PARCIAL_) return { parcial: 'ventas', productos: leerProductos_('musica'), bebestibles: leerProductos_('bebestible'), ventas: datosVentas_(mesVentas) };
   RESERVAS_MEMO_ = null;
   var ss = abrirBd_(), hoy = ahoraChile_().fecha;

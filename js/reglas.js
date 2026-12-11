@@ -30,7 +30,7 @@ var Reglas = (function () {
     repartoSalaJaime: 50,         // sala de ensayo: % de Jaime
     repartoEstudioJC: 40,         // estudio de grabación: % de Juan Carlos
     repartoEstudioEstudio: 60,    // estudio de grabación: % que queda para el estudio
-    repartoArriendoEstudioJC: 50, // arriendos de equipos del estudio: % de Juan Carlos (el resto es del estudio)
+    repartoArriendoEstudioJC: 40, // arriendos de equipos del estudio: % de Juan Carlos (el resto es del estudio)
     aporteLuzProAudix: 10000,     // lo que ProAudix pone cada mes de la boleta de luz
     cajaChicaMensual: 20000,      // caja chica que se aparta cada mes antes de repartir
     // Tarifa conveniente: precio por hora más bajo de lunes a viernes dentro de una franja (por defecto 09:00 a 14:00)

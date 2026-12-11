@@ -33,7 +33,7 @@ var Reglas = (function () {
     repartoSalaJaime: 50,         // sala de ensayo: % de Jaime
     repartoEstudioJC: 40,         // estudio de grabación: % de Juan Carlos
     repartoEstudioEstudio: 60,    // estudio de grabación: % que queda para el estudio
-    repartoArriendoEstudioJC: 50, // arriendos de equipos del estudio: % de Juan Carlos (el resto es del estudio)
+    repartoArriendoEstudioJC: 40, // arriendos de equipos del estudio: % de Juan Carlos (el resto es del estudio)
     aporteLuzProAudix: 10000,     // lo que ProAudix pone cada mes de la boleta de luz
     cajaChicaMensual: 20000,      // caja chica que se aparta cada mes antes de repartir
     // Tarifa conveniente: precio por hora más bajo de lunes a viernes dentro de una franja (por defecto 09:00 a 14:00)
@@ -1769,8 +1769,8 @@ function prepararBalance_(ss) {
     /* 37 */ ['  Juan Carlos (sala)', '=B36*C37', '=' + cn('repartoSalaJC', 50) + '/100'],
     /* 38 */ ['  Jaime (sala)', '=B36*C38', '=' + cn('repartoSalaJaime', 50) + '/100'],
     /* 39 */ ['Utilidad del estudio', '=B21', 'Total estudio'],
-    /* 40 */ ['  Gabriela (estudio)', '=(B39-' + arrEst + ')*C40+' + arrEst + '*(1-' + cn('repartoArriendoEstudioJC', 50) + '/100)', '=' + cn('repartoEstudioEstudio', 60) + '/100'],
-    /* 41 */ ['  Juan Carlos (estudio, ítem aparte)', '=(B39-' + arrEst + ')*C41+' + arrEst + '*' + cn('repartoArriendoEstudioJC', 50) + '/100', '=' + cn('repartoEstudioJC', 40) + '/100'],
+    /* 40 */ ['  Gabriela (estudio)', '=(B39-' + arrEst + ')*C40+' + arrEst + '*(1-' + cn('repartoArriendoEstudioJC', 40) + '/100)', '=' + cn('repartoEstudioEstudio', 60) + '/100'],
+    /* 41 */ ['  Juan Carlos (estudio, ítem aparte)', '=(B39-' + arrEst + ')*C41+' + arrEst + '*' + cn('repartoArriendoEstudioJC', 40) + '/100', '=' + cn('repartoEstudioJC', 40) + '/100'],
     /* 42 */ ['Material en bruto (100% Juan Carlos)', '=B22', ''],
     /* 43 */ ['', '', ''],
     /* 44 */ ['TOTAL JUAN CARLOS', '=B37+B41+B42', ''],
@@ -1842,6 +1842,7 @@ var RESERVAS_MEMO_ = null;
 function adminResumen(mesVentas) {
   exigirAdmin_();
   if (LIGERO_) return { ligero: true };
+  migrarRepartoArriendo40_();
   if (VENTAS_PARCIAL_) return { parcial: 'ventas', productos: leerProductos_('musica'), bebestibles: leerProductos_('bebestible'), ventas: datosVentas_(mesVentas) };
   RESERVAS_MEMO_ = null;
   var ss = abrirBd_(), hoy = ahoraChile_().fecha;
@@ -5268,7 +5269,7 @@ var ESQUEMA = [
   ['repartoSalaJC', 'Sala: % Juan Carlos', 'num', 'Reparto de ingresos', 'Sala de ensayo. Este % + el de Jaime deben sumar 100.', 100],
   ['repartoSalaJaime', 'Sala: % Jaime', 'num', 'Reparto de ingresos', 'Sala de ensayo. Debe sumar 100 con el de Juan Carlos.', 100],
   ['repartoEstudioJC', 'Estudio: % Juan Carlos (por defecto 40)', 'num', 'Reparto de ingresos', 'Horas de estudio de grabación. Debe sumar 100 con el de Gabriela.', 100],
-  ['repartoArriendoEstudioJC', 'Arriendos del estudio: % Juan Carlos (por defecto 50)', 'num', 'Reparto de ingresos', 'Solo los arriendos de equipos de las sesiones de estudio. El resto va al estudio. Horas y video siguen el reparto de arriba.', 50],
+  ['repartoArriendoEstudioJC', 'Arriendos del estudio: % Juan Carlos (por defecto 40)', 'num', 'Reparto de ingresos', 'Solo los arriendos de equipos de las sesiones de estudio. El resto va al estudio. Horas y video siguen el reparto de arriba.', 40],
   ['repartoEstudioEstudio', 'Estudio: % Gabriela (por defecto 60)', 'num', 'Reparto de ingresos', 'Horas de estudio de grabación. Debe sumar 100 con el de Juan Carlos.', 100],
   ['aporteLuzProAudix', 'Aporte mensual de ProAudix a la luz', 'pesos', 'Reparto de ingresos', 'Valor por defecto; cada mes puedes cambiarlo en «Costos del mes».'],
   ['cajaChicaMensual', 'Caja chica mensual', 'pesos', 'Reparto de ingresos', 'Valor por defecto; cada mes puedes cambiarlo en «Costos del mes».'],
@@ -5393,6 +5394,20 @@ function adminGuardarIngresos(valores) {
     SpreadsheetApp.flush();
     return adminResumen();
   });
+}
+
+/**
+ * Una sola vez: el reparto de arriendos del estudio pasa de 50/50 (valor anterior) a 40% Juan Carlos / 60% estudio.
+ * Solo cambia el valor si sigue en 50 (el anterior por defecto); si ya lo cambiaste a otro número, no se toca.
+ */
+function migrarRepartoArriendo40_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('MIG_ARRIENDO_40')) return;
+  try {
+    var raw = leerConfigCruda_(), v = raw.repartoArriendoEstudioJC;
+    if (v === undefined || v === '' || Number(v) === 50) ponerConfig_({ repartoArriendoEstudioJC: 40 });
+    props.setProperty('MIG_ARRIENDO_40', String(Date.now()));
+  } catch (e) { console.error('Migración del reparto de arriendos: ' + e); }
 }
 
 /* ===== WhatsApp ===== */

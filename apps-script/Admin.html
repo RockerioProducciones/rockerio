@@ -285,6 +285,7 @@ section{border-top:1px solid var(--borde);border-radius:14px;background:var(--pa
 .cf-tabs button{flex:0 0 auto;border-radius:999px;background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--borde);padding:9px 14px;font-size:14px;font-weight:600;white-space:nowrap;min-height:40px}
 .cf-tabs button.on{background:var(--oro);color:#111;border-color:transparent}
 .cf-pane{display:none}.cf-pane.on{display:block}
+.mn{border:1px solid var(--borde);border-radius:14px;margin:0 0 10px;background:rgba(0,0,0,.18)}.mn summary{padding:14px;font-weight:700;cursor:pointer;min-height:44px;list-style:none}.mn summary::-webkit-details-marker{display:none}.mn[open] summary{color:var(--oro)}.mn ul{margin:0;padding:0 16px 14px 34px;line-height:1.55;font-size:15px}.mn li{margin:.35em 0}
 .cfc{border:1px solid var(--borde);border-radius:14px;padding:14px 14px 10px;margin:0 0 14px;background:rgba(0,0,0,.18)}
 .cfc>h3{margin:0 0 10px;font-size:16px;color:var(--oro);display:flex;align-items:center;gap:8px}
 .cfc .cfg-intro{color:var(--mut);font-size:13px;margin:-4px 0 10px}
@@ -453,7 +454,7 @@ section.tab-off{display:none!important}
 <input id="prt" placeholder="Título (ej. Mi enfoque)" maxlength="80"><textarea id="prx" rows="8" maxlength="3000" placeholder="Tu visión y enfoque técnico y artístico. Separa los párrafos con una línea en blanco. Vacío = la sección no se muestra en el sitio."></textarea>
 <div><button id="prg">Guardar presentación</button></div></div></section>
 <section id="sec-cfg"><h2>Configuración</h2>
-<div class="cf-tabs" id="cf-tabs"><button type="button" class="on" data-cf="apariencia">🎨 Apariencia</button><button type="button" data-cf="negocio">🏪 Negocio y precios</button><button type="button" data-cf="reservas">📅 Reservas y horarios</button><button type="button" data-cf="pagos">💳 Pagos y balance</button><button type="button" data-cf="funciones">⚙️ Funciones y avisos</button></div>
+<div class="cf-tabs" id="cf-tabs"><button type="button" class="on" data-cf="apariencia">🎨 Apariencia</button><button type="button" data-cf="negocio">🏪 Negocio y precios</button><button type="button" data-cf="reservas">📅 Reservas y horarios</button><button type="button" data-cf="pagos">💳 Pagos y balance</button><button type="button" data-cf="funciones">⚙️ Funciones y avisos</button><button type="button" data-cf="manual">📖 Manual</button></div>
 <div id="cfg-w">
 <div class="cf-pane on" data-cf="apariencia"><div class="cfc"><h3>🌐 Tema del sitio (lo que ven los clientes)</h3><div style="color:#b5afa6;font-size:13px;margin-bottom:6px">Cada tema cambia colores, tipografía y formas completas. Se aplica a la web pública en pocos minutos y reemplaza la elección anterior de los visitantes (ellos igual pueden cambiarlo con el selector de su pantalla).</div><div id="temas-sw" class="temas-sw"></div></div><div class="cfc"><h3>🖥️ Tema de este portal (administración)</h3><div style="color:#b5afa6;font-size:13px;margin-bottom:6px">Independiente del sitio: se aplica aquí al instante.</div><div id="temas-admin-sw" class="temas-sw"></div>
 </div><div id="cfg-apariencia"></div><div class="cfc"><h3>📷 Foto de portada del sitio</h3><p style="color:#b5afa6;margin:0 0 .5em">Es la imagen grande de fondo que ven todos al entrar al sitio. Sube una foto horizontal (mejor si es nítida y no muy clara, para que se lea el texto) y presiona «Guardar foto de portada». Se actualiza en unos minutos. «Volver a la original» deja la foto de siempre.</p><div id="fp-box"></div>
@@ -467,6 +468,44 @@ section.tab-off{display:none!important}
 <div class="cf-pane" data-cf="pagos"><div id="cfg-pagos"></div><div class="cfc"><h3>📊 Qué ingresos entran al balance</h3>
 <div id="ingr" class="fila"></div><div class="fila" style="margin-top:8px"><button id="ing">Guardar</button></div></div></div>
 <div class="cf-pane" data-cf="funciones"><div id="cfg-funciones"></div></div>
+<div class="cf-pane" data-cf="manual"><div id="cfg-manual">
+<div class="cfc"><h3>📖 Manual de uso</h3><p style="color:#b5afa6;margin:0">Guía rápida del portal, pensada para el celular. Toca cada título para abrirlo.</p></div>
+<details class="mn"><summary>📅 Día a día: reservas y cobros</summary><ul>
+<li><b>Reserva nueva del sitio:</b> llega como «Reservado (sin abono)». Cuando entra el abono, cámbiala a «Con abono ✔». El horario queda guardado según lo que tengas en Configuración → Reservas (liberar solo o mantener hasta que tú decidas).</li>
+<li><b>Reserva manual:</b> el botón «+ Reserva manual» crea una reserva sin las restricciones de horario del sitio. Si choca con otra, te avisa antes de guardar.</li>
+<li><b>Se alargó la sesión:</b> abre la ficha de la reserva y usa «Se alargó la sesión · agrega horas» (+1, +2 o +3 h). Cobra cada hora nueva al precio de la hora del servicio. Los equipos arrendados no suben de horas, salvo los que marques.</li>
+<li><b>Horas de cada equipo:</b> en la ficha («Horas de cada equipo») y al editar la reserva puedes decir cuántas horas se usó cada arriendo (por ejemplo, 3 h de estudio y el bajo solo 2 h). El total se recalcula solo.</li>
+<li><b>Bloquear agenda:</b> «🔒 Bloquear agenda / personal» cierra un horario para que nadie lo reserve.</li>
+<li><b>Exportar PDF:</b> en la vista de jornada, «📄 Exportar PDF».</li>
+</ul></details>
+<details class="mn"><summary>💬 WhatsApp a las bandas</summary><ul>
+<li>Cada botón de WhatsApp abre la conversación con el mensaje ya escrito: solo revisa y envía.</li>
+<li>Los textos (recordatorio, confirmación, cobro de abono, gracias, reseña, material, plan) se editan en Configuración → Funciones y avisos.</li>
+<li>El envío automático por la API de Meta está apagado; requiere cuenta de WhatsApp Business.</li>
+</ul></details>
+<details class="mn"><summary>💰 Contabilidad y reparto</summary><ul>
+<li><b>Sala de ensayo:</b> 50% Juan Carlos / 50% Jaime, extras incluidos.</li>
+<li><b>Estudio de grabación:</b> horas y video 40% Juan Carlos / 60% estudio.</li>
+<li><b>Arriendos y extras del estudio:</b> 40% Juan Carlos / 60% estudio.</li>
+<li><b>Material en bruto:</b> 100% de Juan Carlos, tanto en la sala como en el estudio; no entra al reparto.</li>
+<li>Los porcentajes se cambian en Configuración → Pagos y balance → Reparto de ingresos.</li>
+<li><b>Los ingresos no se mezclan:</b> reservas, tienda de música y bebestibles se llevan por separado.</li>
+<li><b>Cierre del mes:</b> usa el cierre guiado. Un mes cerrado queda guardado tal cual y no cambia aunque después modifiques porcentajes.</li>
+</ul></details>
+<details class="mn"><summary>🌐 Contenido del sitio</summary><ul>
+<li><b>Editor del sitio web:</b> textos, fotos, audios de la ficha técnica, cuadro de honor y redes.</li>
+<li><b>Reglamento:</b> se edita en Configuración. Si quieres volver al texto recomendado, usa «cargar texto recomendado» y guarda.</li>
+<li><b>Tema del sitio:</b> Configuración → Apariencia. Se aplica a todos en unos minutos.</li>
+<li><b>Fechas y precios:</b> las publicaciones públicas no muestran precios.</li>
+</ul></details>
+<details class="mn"><summary>🛟 Si algo falla</summary><ul>
+<li>El sistema hace un <b>respaldo automático cada noche (03:00)</b> y guarda los últimos 5.</li>
+<li>Te llega un correo si falla el respaldo o si el uso del correo de Google se acerca al límite.</li>
+<li>Si un cambio no se ve en el sitio, espera 2 a 5 minutos y recarga. En el iPhone, cierra y abre la página.</li>
+<li>Si el portal no abre o muestra errores, revisa la guía de rescate (archivo RESCATE.md del repositorio de GitHub) y escríbeme: no borres datos de la hoja.</li>
+<li>Nunca compartas contraseñas ni tokens (por ejemplo el de Mercado Pago) por chat.</li>
+</ul></details>
+</div></div>
 <div class="cf-guardar"><span>Los cambios se aplican al sitio en un par de minutos.</span><button id="ajg">Guardar configuración</button></div>
 </div></section>
 <section><h2>Agregar banda al cuadro de honor</h2><p style="color:#b5afa6;margin:0 0 8px">Para sumar una banda tú mismo, sin esperar el formulario. Queda aprobada y visible al guardar.</p><div id="honor-add" class="fila"></div></section>
@@ -667,7 +706,7 @@ function pintarAjustes(d){aplicarColores(d.ajustes);pintarTemas(d);pintarFotosEx
   var g=$('ingr');g.textContent='';
   (d.ingresos||[]).forEach(function(x){var l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=x.valor;l.appendChild(c);l.appendChild(document.createTextNode(' '+x.etiqueta));l.style.marginRight='14px';g.appendChild(l)});
 }
-[].forEach.call(document.querySelectorAll('#cf-tabs button'),function(b){b.onclick=function(){var k=b.getAttribute('data-cf');[].forEach.call(document.querySelectorAll('#cf-tabs button'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('.cf-pane'),function(x){x.classList.toggle('on',x.getAttribute('data-cf')===k)});try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
+[].forEach.call(document.querySelectorAll('#cf-tabs button'),function(b){b.onclick=function(){var k=b.getAttribute('data-cf');var gb=document.querySelector('.cf-guardar');if(gb)gb.style.display=k==='manual'?'none':'';[].forEach.call(document.querySelectorAll('#cf-tabs button'),function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('.cf-pane'),function(x){x.classList.toggle('on',x.getAttribute('data-cf')===k)});try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
 $('ajg').onclick=function(){var o=cambiados($('cfg-w'));if(!Object.keys(o).length){aviso('No hay cambios que guardar.');return}ejecutar('adminGuardarAjustes',o);aviso('Guardando…')};
 $('hog').onclick=function(){var f=[];for(var k=0;k<7;k++)f.push({b1:document.querySelector('[data-h="'+k+'b1"]').value,b2:document.querySelector('[data-h="'+k+'b2"]').value});ejecutar('adminGuardarHorarios',f);aviso('Guardando…')};
 $('ing').onclick=function(){ejecutar('adminGuardarIngresos',[].map.call(document.querySelectorAll('#ingr input'),function(c){return c.checked}));aviso('Guardando…')};

@@ -117,7 +117,7 @@ var ESQUEMA = [
   ['repartoSalaJC', 'Sala: % Juan Carlos', 'num', 'Reparto de ingresos', 'Sala de ensayo. Este % + el de Jaime deben sumar 100.', 100],
   ['repartoSalaJaime', 'Sala: % Jaime', 'num', 'Reparto de ingresos', 'Sala de ensayo. Debe sumar 100 con el de Juan Carlos.', 100],
   ['repartoEstudioJC', 'Estudio: % Juan Carlos (por defecto 40)', 'num', 'Reparto de ingresos', 'Horas de estudio de grabación. Debe sumar 100 con el de Gabriela.', 100],
-  ['repartoArriendoEstudioJC', 'Arriendos del estudio: % Juan Carlos (por defecto 50)', 'num', 'Reparto de ingresos', 'Solo los arriendos de equipos de las sesiones de estudio. El resto va al estudio. Horas y video siguen el reparto de arriba.', 50],
+  ['repartoArriendoEstudioJC', 'Arriendos del estudio: % Juan Carlos (por defecto 40)', 'num', 'Reparto de ingresos', 'Solo los arriendos de equipos de las sesiones de estudio. El resto va al estudio. Horas y video siguen el reparto de arriba.', 40],
   ['repartoEstudioEstudio', 'Estudio: % Gabriela (por defecto 60)', 'num', 'Reparto de ingresos', 'Horas de estudio de grabación. Debe sumar 100 con el de Juan Carlos.', 100],
   ['aporteLuzProAudix', 'Aporte mensual de ProAudix a la luz', 'pesos', 'Reparto de ingresos', 'Valor por defecto; cada mes puedes cambiarlo en «Costos del mes».'],
   ['cajaChicaMensual', 'Caja chica mensual', 'pesos', 'Reparto de ingresos', 'Valor por defecto; cada mes puedes cambiarlo en «Costos del mes».'],
@@ -242,4 +242,18 @@ function adminGuardarIngresos(valores) {
     SpreadsheetApp.flush();
     return adminResumen();
   });
+}
+
+/**
+ * Una sola vez: el reparto de arriendos del estudio pasa de 50/50 (valor anterior) a 40% Juan Carlos / 60% estudio.
+ * Solo cambia el valor si sigue en 50 (el anterior por defecto); si ya lo cambiaste a otro número, no se toca.
+ */
+function migrarRepartoArriendo40_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('MIG_ARRIENDO_40')) return;
+  try {
+    var raw = leerConfigCruda_(), v = raw.repartoArriendoEstudioJC;
+    if (v === undefined || v === '' || Number(v) === 50) ponerConfig_({ repartoArriendoEstudioJC: 40 });
+    props.setProperty('MIG_ARRIENDO_40', String(Date.now()));
+  } catch (e) { console.error('Migración del reparto de arriendos: ' + e); }
 }
