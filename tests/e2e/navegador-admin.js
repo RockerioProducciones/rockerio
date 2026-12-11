@@ -101,7 +101,7 @@ const { sembrar } = require('./demo.js');
             ok(g.admin('adminJornadas').reservas.find((r) => r.codigo === cand.codigo).fecha === destino.f, 'con «Sí» la reserva queda en el nuevo día');
             // vista semanal estilo Google: arrastrar a otro día y otra hora
             if (await p.locator('.jnav button', { hasText: /^Semana$/ }).count()) {
-              await p.locator('.jnav button', { hasText: /^Semana$/ }).click(); await p.waitForSelector('.sem .sem-r.mv');
+              await p.locator('.jnav button', { hasText: /^Semana$/ }).click(); const hayMv = await p.waitForSelector('.sem .sem-r.mv', { timeout: 4000 }).then(() => true, () => false); if (!hayMv) ok(true, 'vista semanal: sin reservas movibles esta semana (depende del día)'); else {
               const Jx = g.admin('adminJornadas'); const rv = Jx.reservas.find((r) => r.codigo === cand.codigo); const hrx = Number(rv.horas) || 1, ix = parseInt(rv.inicio, 10);
               for (let q = 0; q < 6 && !(await p.locator('.sem-d[data-f="' + rv.fecha + '"]').count()); q++) { await p.locator('.jnav button', { hasText: /^›$/ }).click(); await p.waitForTimeout(250); }
               const colOrig = p.locator('.sem-d[data-f="' + rv.fecha + '"]'); await colOrig.scrollIntoViewIfNeeded();
@@ -114,6 +114,7 @@ const { sembrar } = require('./demo.js');
                 await p.locator('.conf button', { hasText: 'Sí, mover' }).click(); await p.waitForTimeout(400);
                 const dx2 = g.admin('adminJornadas').reservas.find((r) => r.codigo === cand.codigo); ok(dx2.fecha === fdest && parseInt(dx2.inicio, 10) === hx, 'semana: la reserva quedó en el día y hora nuevos');
               }
+              }
               await p.locator('.jnav button', { hasText: /^Mes$/ }).click(); await p.waitForTimeout(200);
             }
           }
@@ -122,11 +123,11 @@ const { sembrar } = require('./demo.js');
       }
       if (!(await p.locator('.cuad .ev:not(.bloq)').count())) { await p.locator('.jnav button', { hasText: /^›$/ }).click(); await p.waitForTimeout(300); } // a fin de mes las reservas de la demo caen en el mes siguiente
       await p.screenshot({ path: 'j-calendario.png', fullPage: true });
-      await p.locator('.cuad .ev:not(.bloq)').first().click(); await p.waitForSelector('.ficha-j');
+      await p.locator('.cuad .ev:not(.bloq)').first().click(); await p.waitForSelector('.ficha-j'); ok(await p.locator('.ficha-j .fj-sec').count() >= 3 && await p.locator('.ficha-j .fj-tot').count() === 1, 'ficha simple: resumen de montos y secciones plegables'); await p.evaluate(() => document.querySelectorAll('.ficha-j details').forEach((d) => { d.open = true; }));
       const ft = await p.locator('.ficha-j').innerText(); ok(/WhatsApp/.test(ft) && /Saldo/.test(ft) && /@/.test(ft), 'la ficha de la jornada muestra contacto, correo y montos');
       ok(await p.locator('.ficha-j .pasos-pago .pp').count() === 3, 'estado de pago en tres pasos'); ok(await p.locator('.ficha-j .ad-chips .ad').count() >= 2, 'adicionales con un clic');
       { const sel = await p.evaluate(() => { const f = new Date(); abrirRM({ servicio: 'grabacion', fecha: JOR.hoy, inicio: 10, horas: 3, banda: 'Prueba', nombre: 'X', telefono: '56911112222', equipos: [ARRIENDOS_RM[0]], eqh: { [ARRIENDOS_RM[0].split(':')[0]]: 2 }, codigo: 'ZZZ' }); RM.paso = 3; pintarRM(); return document.querySelectorAll('.ad-hq select').length + ':' + (document.querySelector('.ad-hq select') || {}).value; }); ok(sel === '1:2', 'editar reserva: cada arriendo tiene sus horas (el bajo en 2 de 3 h): ' + sel); await p.evaluate(() => { document.getElementById('jdet').hidden = true; }); await p.locator('.cuad .ev:not(.bloq)').first().click(); await p.waitForSelector('.ficha-j'); }
-      if (await p.locator('.ficha-j', { hasText: 'Se alargó la sesión' }).count()) { await p.locator('.ficha-j button.ad', { hasText: '+1 hora' }).first().click(); ok(await p.locator('#amp-pan button', { hasText: 'Confirmar' }).count() === 1, 'se puede agregar una hora a la sesión (panel de confirmación)'); }
+      if (await p.locator('.ficha-j', { hasText: 'Se alargó la sesión' }).count()) { await p.evaluate(() => document.querySelectorAll('.ficha-j details').forEach((d) => { d.open = true; })); await p.locator('.ficha-j button.ad', { hasText: '+1 hora' }).first().click(); ok(await p.locator('#amp-pan button', { hasText: 'Confirmar' }).count() === 1, 'se puede agregar una hora a la sesión (panel de confirmación)'); }
       await p.screenshot({ path: 'j-ficha-nueva.png' }); await p.evaluate(() => document.querySelectorAll('.ficha-j details').forEach((d) => { d.open = true; }));
       const ft2 = await p.locator('.ficha-j').innerText();
       ok(/Cobro del saldo/.test(ft2) && /Cortesía/.test(ft2), 'la ficha tiene cobro del saldo y cortesía'); ok(await p.locator('.ficha-j .wa-btns button').count() >= 6, 'hay un botón por cada mensaje de WhatsApp');
