@@ -128,9 +128,9 @@ summary{cursor:pointer;font-weight:700;padding:4px 0}
 .jdet[hidden]{display:none}
 .ficha-j{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--borde);border-top:4px solid var(--c,var(--oro));border-radius:14px;max-width:640px;width:100%;padding:1.1rem;animation:entra .2s both}
 .fj-tot{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.2rem 0 .6rem}.fj-tot>div{background:rgba(0,0,0,.25);border:1px solid var(--borde);border-radius:12px;padding:.5rem .6rem;text-align:center}.fj-tot small{display:block;color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}.fj-tot b{font-size:1.15rem;font-variant-numeric:tabular-nums}
-.fj-acc{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:.5rem;margin:.5rem 0}.fj-acc button{min-height:46px}
+.fj-acc{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:.5rem;margin:.5rem 0}.fj-acc button,.fj-acc a{min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box}
 .fj-sec{border:1px solid var(--borde);border-radius:12px;margin:.5rem 0;background:rgba(0,0,0,.18)}.fj-sec>summary{padding:.85rem .9rem;font-weight:700;min-height:44px;cursor:pointer;list-style:none;display:flex;align-items:center}.fj-sec>summary::-webkit-details-marker{display:none}.fj-sec>summary::after{content:'›';margin-left:auto;font-size:1.3rem;transition:transform .15s}.fj-sec[open]>summary{color:var(--c,var(--oro))}.fj-sec[open]>summary::after{transform:rotate(90deg)}
-.fj-cu{padding:0 .8rem .8rem}.fj-h{display:block;color:var(--mut);margin:.1rem 0 .5rem}.fj-cerrar{width:100%;margin-top:.6rem;min-height:46px}
+.fj-acc a.sec{background:#46433f;color:var(--txt);border-radius:12px;font-weight:700;padding:.6rem .8rem}.fj-cu{padding:0 .8rem .8rem}.fj-h{display:block;color:var(--mut);margin:.1rem 0 .5rem}.fj-cerrar{width:100%;margin-top:.6rem;min-height:46px}
 .ficha-j h3{font-size:1.3rem;color:var(--c,var(--oro));margin:0}
 .ficha-j .sub{color:var(--mut);margin:.1rem 0 .7rem}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;margin:.6rem 0}
@@ -1971,10 +1971,11 @@ function formTransfTienda(r){
   var acc=el_('div','fila');acc.appendChild(btn('Guardar',function(){RUN.withSuccessHandler(function(x){if(ultimo)ultimo.transfTienda=x.transfTienda;aviso('Datos guardados ✔');if(r)fichaJor(r);else d.hidden=true}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminGuardarTransfTienda(ta.value)}));
   acc.appendChild(btn('Cancelar',function(){if(r)fichaJor(r);else d.hidden=true},'sec'));f.appendChild(acc);d.appendChild(f)}
 function jrunFicha(codigo,fn,args,msg){RUN.withSuccessHandler(function(J){JOR=J;if(!jmes)jmes=J.hoy.slice(0,7);pintarJor();RES_VIEJO=true;clearTimeout(RES_T);RES_T=setTimeout(refrescarResumen,12000);var n=(J.reservas||[]).filter(function(x){return x.codigo===codigo})[0];if(n)fichaJor(n);if(msg)aviso(typeof msg==='function'?msg(n):msg)}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminRapido(fn,args)}
+function secFj(t,ab){var dt=el_('details','fj-sec');if(ab)dt.open=true;dt.appendChild(el_('summary','',t));var cu=el_('div','fj-cu');dt.appendChild(cu);cu._d=dt;return cu}
 function fichaJor(r){
   var d=$('jdet');d.textContent='';d.hidden=false;cierraFuera(d);
   var cerrada=r.estado==='No asiste'||r.estado==='Anulada';
-  var X=null;function sec(t){var dt=el_('details','fj-sec');dt.appendChild(el_('summary','',t));var cu=el_('div','fj-cu');dt.appendChild(cu);cu._d=dt;return cu}
+  var X=null;var sec=secFj;
   var f=el_('div','ficha-j');f.style.setProperty('--c',({sin:'#FCC631',con:'#4ade80',fin:'#60a5fa',noa:'#f472b6',anu:'#8a8581'})[CLASE_EST[r.estado]||'sin']);
   f.appendChild(el_('h3','',r.banda));f.appendChild(el_('div','sub',r.codigo+' · '+r.servicio+(r.plan?' · Plan '+r.plan:'')));
   var kv=el_('dl','kv'),kv2=el_('dl','kv');function fila(k,v){if(v===''||v===null||v===undefined)return;kv.appendChild(el_('dt','',k));kv.appendChild(el_('dd','',String(v)))}function fila2(k,v){if(v===''||v===null||v===undefined)return;kv2.appendChild(el_('dt','',k));kv2.appendChild(el_('dd','',String(v)))}
@@ -2037,7 +2038,7 @@ function fichaJor(r){
   if(r.estado==='Reservado (sin abono)'||r.estado==='Reservado (con abono)')acc.appendChild(btn('📅 Reagendar',function(){formReag(r)},'sec'));
   if(cerrada)acc.appendChild(btn('Editar retención',function(){formRetencion(r)},'sec'));
   if(r.reag)acc.appendChild(el_('span','chip',('Reagendada '+r.reag+'/'+(JOR.maxReag||2))));
-  if(cliPor(r.telefono))acc.appendChild(btn('👤 Cliente',function(){d.hidden=true;fichaCli(cliPor(r.telefono))},'sec'));f.appendChild(acc);
+  if(cliPor(r.telefono))acc.appendChild(btn('👤 Historial',function(){d.hidden=true;fichaCli(cliPor(r.telefono))},'sec'));f.appendChild(acc);
   // 4) Lo menos usado, plegado
   var M=sec('💬 Mensajes y material');
   var cons=((ultimo&&ultimo.ventas&&ultimo.ventas.ventas)||[]).filter(function(v){return v.reserva===r.codigo&&v.pago!=='Anulada'});
@@ -2048,7 +2049,7 @@ function fichaJor(r){
     fw.appendChild(btn('📲 Enviar detalle por WhatsApp',function(){enviarConsumosWa(r,cons,pp2)}));
     fw.appendChild(btn('✎ Datos de transferencia',function(){formTransfTienda(r)},'sec'));cb.appendChild(fw);M.appendChild(cb)}
   M.appendChild(waBotones(r));
-  var D=sec('👤 Datos y contacto');D.appendChild(kv2);D.appendChild(el_('small','fj-h','Para corregir un dato de ESTA reserva (nombre, teléfono, correo, comentario) usa «Editar». Para corregir la ficha del cliente, usa «Cliente».'));
+  var D=sec('👤 Datos y contacto');D.appendChild(kv2);D.appendChild(el_('small','fj-h','Para corregir un dato mal escrito (banda, nombre, teléfono, correo o comentario) usa «✏️ Editar»; el cambio queda en esta reserva. «👤 Historial» muestra todas las reservas de este cliente.'));
   var mas=sec('💵 Cobro, valor y más');
   if(!cerrada){var ml=el_('div','fila');ml.appendChild(btn('Cambiar valor / comentario',function(){formAjuste(r,false)},'sec'));mas.appendChild(ml)}
   var bc=bloqueCobro(r,d);if(bc)mas.appendChild(bc);
@@ -2209,10 +2210,13 @@ function fichaCli(x){
   var f=el_('div','ficha-j');f.appendChild(el_('h3','',x.banda||'(sin banda)'));f.appendChild(el_('div','sub',x.contacto+' · +'+x.telefono+(x.correo?' · '+x.correo:'')));
   var tot=el_('div','tot');[['Jornadas',x.jornadas],['Finalizadas',x.finalizadas],['Gastado',clp(x.gastado)]].forEach(function(y){var e=el_('div');e.appendChild(el_('b','',y[1]));e.appendChild(document.createTextNode(' '+y[0]));tot.appendChild(e)});f.appendChild(tot);
   var rs=(JOR.reservas||[]).filter(function(r){return r.telefono===x.telefono});
-  rs.forEach(function(r){var l=el_('div','fila');l.style.margin='4px 0';var c=chipEv(r);c.style.width='auto';c.style.flex='1';c.onclick=function(){fichaJor(r)};l.appendChild(el_('span','',r.fecha));l.appendChild(c);l.appendChild(el_('span','',clp(r.total)));f.appendChild(l)});
-  if(!/^MAN-/.test(x.telefono)){f.appendChild(el_('h5','','Enviar por WhatsApp'));f.appendChild(waBotones({contacto:x.contacto,banda:x.banda,telefono:x.telefono,enlace:x.enlace},['msgDescarga','msgResena','msgHonor','msgGracias']))}
-  var acc=el_('div','fila');acc.style.marginTop='8px';var a=el_('a','',' Escribir por WhatsApp');a.href='https://wa.me/'+telWa(x.telefono);a.target='_blank';a.rel='noopener';a.style.color='#FCC631';acc.appendChild(a);
-  if(x.enlace){var m=el_('a','','Carpeta de material');m.href=x.enlace;m.target='_blank';m.rel='noopener';m.style.color='#FCC631';acc.appendChild(m)}acc.appendChild(btn('Cerrar',function(){d.hidden=true},'sec'));f.appendChild(acc);d.appendChild(f);
+  var SR=secFj('📅 Reservas ('+rs.length+')',true);
+  rs.forEach(function(r){var l=el_('div','fila');l.style.margin='4px 0';var c=chipEv(r);c.style.width='auto';c.style.flex='1';c.onclick=function(){fichaJor(r)};l.appendChild(el_('span','',r.fecha));l.appendChild(c);l.appendChild(el_('span','',clp(r.total)));SR.appendChild(l)});
+  f.appendChild(SR._d);
+  var acc=el_('div','fila fj-acc');if(!/^MAN-/.test(x.telefono)){var a=el_('a','sec','💬 WhatsApp');a.href='https://wa.me/'+telWa(x.telefono);a.target='_blank';a.rel='noopener';acc.appendChild(a)}
+  if(x.enlace){var m=el_('a','sec','📁 Carpeta de material');m.href=x.enlace;m.target='_blank';m.rel='noopener';acc.appendChild(m)}f.appendChild(acc);
+  if(!/^MAN-/.test(x.telefono)){var SW=secFj('💬 Mensajes y material');SW.appendChild(waBotones({contacto:x.contacto,banda:x.banda,telefono:x.telefono,enlace:x.enlace},['msgDescarga','msgResena','msgHonor','msgGracias']));f.appendChild(SW._d)}
+  var cl=btn('Cerrar',function(){d.hidden=true},'sec');cl.className+=' fj-cerrar';f.appendChild(cl);d.appendChild(f);
 }
 
 /* ---------- Reserva manual (mismo método que el sitio de clientes, pero sin restricción de horario) ---------- */
