@@ -1843,6 +1843,7 @@ function adminResumen(mesVentas) {
   exigirAdmin_();
   if (LIGERO_) return { ligero: true };
   migrarRepartoArriendo40_();
+  migrarNoLiberarSola_();
   if (VENTAS_PARCIAL_) return { parcial: 'ventas', productos: leerProductos_('musica'), bebestibles: leerProductos_('bebestible'), ventas: datosVentas_(mesVentas) };
   RESERVAS_MEMO_ = null;
   var ss = abrirBd_(), hoy = ahoraChile_().fecha;
@@ -5408,6 +5409,20 @@ function migrarRepartoArriendo40_() {
     if (v === undefined || v === '' || Number(v) === 50) ponerConfig_({ repartoArriendoEstudioJC: 40 });
     props.setProperty('MIG_ARRIENDO_40', String(Date.now()));
   } catch (e) { console.error('Migración del reparto de arriendos: ' + e); }
+}
+
+/**
+ * Una sola vez: ninguna reserva se libera ni se anula sola. Si «Liberar sola la reserva sin abono» estaba en SI,
+ * pasa a NO. Después puedes volver a activarla en Configuración si algún día lo quieres; no se vuelve a tocar.
+ */
+function migrarNoLiberarSola_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('MIG_NO_LIBERAR_SOLA')) return;
+  try {
+    var v = String(leerConfigCruda_().liberarSolo || '').trim().toUpperCase();
+    if (v === 'SI' || v === 'SÍ' || v === 'TRUE') ponerConfig_({ liberarSolo: 'NO' });
+    props.setProperty('MIG_NO_LIBERAR_SOLA', String(Date.now()));
+  } catch (e) { console.error('Migración de liberación automática: ' + e); }
 }
 
 /* ===== WhatsApp ===== */

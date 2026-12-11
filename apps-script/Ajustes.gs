@@ -257,3 +257,17 @@ function migrarRepartoArriendo40_() {
     props.setProperty('MIG_ARRIENDO_40', String(Date.now()));
   } catch (e) { console.error('Migración del reparto de arriendos: ' + e); }
 }
+
+/**
+ * Una sola vez: ninguna reserva se libera ni se anula sola. Si «Liberar sola la reserva sin abono» estaba en SI,
+ * pasa a NO. Después puedes volver a activarla en Configuración si algún día lo quieres; no se vuelve a tocar.
+ */
+function migrarNoLiberarSola_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('MIG_NO_LIBERAR_SOLA')) return;
+  try {
+    var v = String(leerConfigCruda_().liberarSolo || '').trim().toUpperCase();
+    if (v === 'SI' || v === 'SÍ' || v === 'TRUE') ponerConfig_({ liberarSolo: 'NO' });
+    props.setProperty('MIG_NO_LIBERAR_SOLA', String(Date.now()));
+  } catch (e) { console.error('Migración de liberación automática: ' + e); }
+}
