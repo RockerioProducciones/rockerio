@@ -1994,7 +1994,6 @@ function fichaJor(r){
         if(r.estado==='Finalizada'){confirmarSN('Esta reserva está finalizada. ¿Volver a «'+x[0]+'»?',function(){jrun('adminCambiarEstado',r.codigo,x[1]);d.hidden=true},'Sí, cambiar');return}
         jrun('adminCambiarEstado',r.codigo,x[1]);d.hidden=true;aviso('Reserva: '+x[0]+' ✔')};pp.appendChild(b)});
     f.appendChild(el_('h5','','Pago'));f.appendChild(pp);
-    if(r.estado==='Reservado (sin abono)'){var mh=el_('div','fila');mh.appendChild(btn('🔒 Mantener el horario (no se libera)',function(){confirmarSN('¿Mantener el horario de '+r.banda+'? Se guarda 12 horas más mientras confirmas el abono.',function(){jrun('adminMantenerHorario',r.codigo);d.hidden=true},'Sí, mantener')},'sec'));f.appendChild(mh)}
     // 2) Adicionales: un clic para agregar o quitar
     if(!r.cortesia){
       X=sec('➕ Extras y horas');X.appendChild(el_('small','fj-h','Toca un extra para agregarlo o quitarlo'));var ac2=el_('div','ad-chips');
