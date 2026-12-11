@@ -128,7 +128,6 @@
     ev.forEach(function (x) { var e = el('div', 'ag-it'); e.style.setProperty('--c', colorEv(x)); e.appendChild(el('b', '', x.inicio + (x.fin ? ' – ' + x.fin : ''))); e.appendChild(el('span', '', x.banda + ' · ' + x.servicio)); var mk2 = marcaEv(x); if (mk2) e.appendChild(el('i', 'mk mk-s ' + mk2[0], mk2[1])); e.appendChild(el('span', 'st', x.estado)); det.appendChild(e); });
     s.appendChild(det);
   }
-  function pasoDoble(b, fn) { var t = b.textContent; b.onclick = function () { if (b.textContent !== t) { fn(); return; } b.textContent = '¿Confirmar?'; setTimeout(function () { b.textContent = t; }, 4000); }; }
   var CART = { musica: {}, bebestible: {} }, PAGO_SEL = { musica: '', bebestible: '' }, NOTA = { musica: '', bebestible: '' }, RES_SEL = { musica: '', bebestible: '' };
   function horaCL() { try { var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':'); return Number(p[0]) + Number(p[1]) / 60; } catch (e) { var n = new Date(); return n.getHours() + n.getMinutes() / 60; } }
   function hDec(s) { var m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? Number(m[1]) + Number(m[2]) / 60 : 0; }

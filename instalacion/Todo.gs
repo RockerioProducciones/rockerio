@@ -3081,12 +3081,6 @@ function limiteGlobal_(clave, max) {
   return n > max;
 }
 
-function clienteExiste_(tel) {
-  var sh = abrirBd_().getSheetByName(HOJAS.clientes);
-  if (sh.getLastRow() < 2) return false;
-  var h = sh.createTextFinder(tel).matchEntireCell(true).findNext();
-  return !!h && h.getColumn() === 1;
-}
 
 function filaPorTexto_(sh, texto, columna) {
   if (sh.getLastRow() < 2) return 0;

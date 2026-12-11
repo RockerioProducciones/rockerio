@@ -68,7 +68,7 @@ Solo cuando recibas un `Todo.gs` o `Admin.html` nuevo:
 
 **Lo que la simulación no puede comprobar:** el comportamiento real de Google (permisos, cuotas, límites de correo), el envío real por la API de WhatsApp de Meta y el cálculo de las fórmulas del Balance (esto último se verificó aparte en LibreOffice). Por eso conviene hacer la lista de la sección 5 en la instalación real.
 
-## 6. Salir en vivo HOY (agenda funcionando en ~45 minutos)
+## 7. Salir en vivo HOY (agenda funcionando en ~45 minutos)
 
 Prioridad: que los clientes ya puedan reservar. Lo demás (dominio, fotos, extras) viene después.
 
@@ -110,3 +110,14 @@ Prioridad: que los clientes ya puedan reservar. Lo demás (dominio, fotos, extra
 4. En el portal → Configuración → Pagos: «Pago con Mercado Pago» = SI. Opcional: comisión estimada (%).
 
 Cuando el cliente paga, la reserva pasa sola a «con abono» y la comisión que cobra Mercado Pago se anota como **gasto** (Sala o Estudio) en Movimientos, así el balance mensual refleja lo que realmente entra. Si Mercado Pago informa la comisión real se usa esa; si no, la estimada. Si un pago llega con el horario ya liberado, te llega un aviso para reagendar o devolver.
+
+
+## Uso diario: el Manual está dentro del portal
+En el portal, **Configuración → 📖 Manual** explica el día a día (reservas, «+1 hora», horas de cada equipo, WhatsApp), el reparto contable y el cierre del mes. Se mantiene junto al código: cada vez que cambie una función, se actualiza ese texto en `apps-script/Admin.html`.
+
+## Reglas que no se rompen (resumen para quien mantenga el código)
+- Ninguna reserva se libera ni se anula sola: solo se anula o elimina a mano. Un ajuste único (`migrarNoLiberarSola_`) deja «liberar sola» en NO.
+- Reparto: sala 50/50 con el colega; estudio (horas y video) 40% Juan Carlos / 60% estudio; arriendos y extras del estudio 40/60 (ajuste `repartoArriendoEstudioJC`); material en bruto 100% Juan Carlos. Los meses cerrados no cambian.
+- La ficha de reserva usa siempre el color oficial del servicio (`--k-ens`, `--k-est`, `--k-p8`, `--k-p12`, `--k-vivo`); el estado va en una etiqueta aparte.
+- Al corregir el nombre de la banda de una reserva, lo consumido (tienda y bebestibles) ligado a ese código se actualiza (`renombrarClienteVentas_`).
+- `js/reglas.js` y `apps-script/Reglas.gs` deben ser idénticos (`diff` sin diferencias) y `instalacion/Todo.gs` se regenera con `bash scripts/empaquetar.sh`.

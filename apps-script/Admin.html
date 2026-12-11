@@ -761,7 +761,6 @@ var HIST_VER={musica:true,bebestible:true};
 function selMesHist(v){var sm=document.createElement('select');sm.title='Mes del historial';(v.resumen.meses||[]).forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=mesTxt(m);if(m===v.resumen.mes)o.selected=true;sm.appendChild(o)});sm.onchange=function(){ejecutar('adminResumen',sm.value)};return sm}
 
 /* Totales globales de un catálogo (stock, efectivo, transferencia, por cobrar…) para revisar con tu colega */
-function tipoDe(txt){return txt==='Bebestible'||/bebest/i.test(txt)?'bebestible':'musica'}
 function totalesCatalogo(txt,prods,r){
   var ac=(r.mensual||{})[txt]||{cobrado:0,efectivo:0,transferencia:0,porCobrar:0,unidades:0,ventas:0,pendienteAnterior:0,cobrosAnteriores:{efectivo:0,transferencia:0,total:0}};
   var uds=0,val=0,sin=0,agot=0;(prods||[]).forEach(function(p){if(typeof p.stock==='number'){uds+=p.stock;val+=p.stock*(Number(p.precio)||0);if(p.stock===0)agot++}else sin++});
@@ -925,7 +924,6 @@ function cargarRC(){$('rc-box').textContent='Cargando resumen…';RUN.withSucces
 function fechaCorta(f){return f.slice(8)+'/'+f.slice(5,7)+'/'+f.slice(0,4)}
 function rcTabla(cols,filas,tot){var t=el_('table','rc-t'),h=el_('tr');cols.forEach(function(c,i){var e=el_('th',i?'n':'',c);h.appendChild(e)});t.appendChild(h);
   filas.forEach(function(f){var tr=el_('tr',f.tot?'rc-tot':'');f.c.forEach(function(x,i){tr.appendChild(td(x,i?'n':''))});t.appendChild(tr)});return t}
-function rcKpi(t,v,col){var k=el_('div','rc-k');k.style.setProperty('--k',col||'#FCC631');k.appendChild(el_('small','',t));k.appendChild(el_('b','',v));return k}
 var RC_TAB='res';
 function rcCaja(t,v,sub,col,grande){var k=el_('div','rc-c'+(grande?' g':''));k.style.setProperty('--k',col||'#FCC631');k.appendChild(el_('small','',t));k.appendChild(el_('b','',v));if(sub)k.appendChild(el_('span','',sub));return k}
 function rcDet(titulo,hijo,abierto){var d=document.createElement('details');d.className='rc-d';if(abierto)d.open=true;d.appendChild(el_('summary','',titulo));d.appendChild(hijo);return d}
@@ -1879,52 +1877,12 @@ function formBloq(fecha){
   var acc=el_('div','fila');acc.style.marginTop='10px';acc.appendChild(btn('🔒 Bloquear',function(){RUN.withSuccessHandler(function(rr){d.hidden=true;pintar(rr);cargarJor();aviso('Bloqueo guardado ✔')}).withFailureHandler(function(e){aviso(e.message||'Error')}).adminBloquear(i1.value,s1.value,s2.value,i3.value)}));acc.appendChild(btn('Cancelar',function(){d.hidden=true},'sec'));f.appendChild(acc);d.appendChild(f);
 }
 function R_fecha(f){var d=new Date(f+'T12:00:00Z'),n=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];return n[d.getUTCDay()].replace(/^./,function(c){return c.toUpperCase()})+' '+fechaCorta(f)}
-function mostrarSlots(h,r,f){var o=document.getElementById('jslots');if(o)o.remove();var hr=Number(r.horas)||1,ini=parseInt(r.inicio,10),lb=libresPara(f,hr,r.codigo).filter(function(x){return x!==ini&&dentroHorario(f,x,hr)});
-  var w=el_('div','slots');w.id='jslots';w.appendChild(el_('div','slots-t',lb.length?'Suelta aquí para cambiar la hora de inicio (solo horas libres):':'No hay otra hora libre este día para esta reserva.'));
-  var fl=el_('div','slots-f');lb.forEach(function(x){var b=el_('div','slot',x+':00');b.ondragover=function(ev){ev.preventDefault();b.classList.add('on')};b.ondragleave=function(){b.classList.remove('on')};b.ondrop=function(ev){ev.preventDefault();b.classList.remove('on');horaEn(r,f,x)};fl.appendChild(b)});w.appendChild(fl);h.insertBefore(w,h.firstChild.nextSibling)}
 function dentroHorario(f,x,hr){var ab=(JOR.abiertas||{})[f];if(!ab)return true;for(var k=x;k<x+hr;k++)if(ab.indexOf(k)<0)return false;return true}
 function horaEn(r,f,ini){ARR=null;var hr=Number(r.horas)||1,sl=document.getElementById('jslots');if(sl)sl.remove();
   if(libresPara(f,hr,r.codigo).indexOf(ini)<0){aviso('Ese horario ya no está libre.');return}
   var max=JOR.maxReag||2,lim=(r.reag||0)>=max;
   function ir(exc){RUN.withSuccessHandler(function(rr){pintar(rr);cargarJor();aviso('Reserva movida ✔')}).withFailureHandler(function(e){var m=e.message||'Error';if(/LIMITE/.test(m)&&!exc)confirmarSN(m.replace(/^.*LIMITE:\s*/,'')+' ¿Hacer una excepción y mover igual?',function(){ir(true)},'Sí, hacer excepción');else aviso(m.replace(/^.*(CHOQUE|LIMITE|FUERA_HORARIO|FECHA):\s*/,''))}).adminReagendar(r.codigo,f,ini,!!exc)}
   confirmarSN('¿Mover la reserva de '+r.banda+' del '+r.fechaTxt+', '+r.inicio+'–'+r.fin+', a '+(f===r.fecha?'las ':'el '+R_fecha(f)+', ')+ini+':00–'+(ini+hr)+':00?'+(lim?' (ya usó sus reagendamientos: será una excepción)':''),function(){ir(lim)},'Sí, mover')}
-var TLH=44;
-function tlDia(h,f){
-  if(vistaSem())return;
-  var ab=(JOR.abiertas||{})[f]||null,rs=deDia(f).filter(function(r){return r.estado!=='Anulada'}),ini=24,fin=0;
-  if(ab&&ab.length){ini=Math.min.apply(null,ab);fin=Math.max.apply(null,ab)+1}
-  rs.forEach(function(r){var a=parseInt(r.inicio,10);ini=Math.min(ini,a);fin=Math.max(fin,a+(Number(r.horas)||1))});
-  if(ini>=fin)return;
-  var mov=window.innerWidth>=700,w=el_('div','tl');
-  w.appendChild(el_('div','tl-t',mov?'Vista por horas · arrastra una reserva hacia arriba o abajo para cambiarle la hora; arrástrala sobre otro día del calendario para cambiarla de día.':'Vista por horas'));
-  var cu=el_('div','tl-c');cu.style.height=((fin-ini)*TLH)+'px';
-  for(var hh=ini;hh<fin;hh++){var rw=el_('div','tl-h'+(ab&&ab.indexOf(hh)<0?' cerr':''),'');rw.style.top=((hh-ini)*TLH)+'px';rw.appendChild(el_('span','',hh+':00'));cu.appendChild(rw)}
-  var dia=(JOR.inhabiles||[]).some(function(x){return x.fecha===f});
-  var bl=[];(JOR.bloqueos||[]).forEach(function(b){if(b.fecha===f)bl.push([b.desde===''?0:Number(b.desde),b.hasta===''?24:Number(b.hasta),b.motivo||'Bloqueo'])});if(dia)bl.push([0,24,'Día inhabilitado']);
-  bl.forEach(function(b){var a=Math.max(b[0],ini),z=Math.min(b[1],fin);if(z<=a)return;var d=el_('div','tl-b','🔒 '+b[2]);d.style.top=((a-ini)*TLH)+'px';d.style.height=((z-a)*TLH-2)+'px';cu.appendChild(d)});
-  rs.forEach(function(r){
-    var a=parseInt(r.inicio,10),hr=Number(r.horas)||1,vig=r.estado==='Reservado (sin abono)'||r.estado==='Reservado (con abono)',cl=claseServ(r);
-    var c=el_('div','tl-r'+(r.estado==='Reservado (sin abono)'?' sin':'')+(vig&&mov?' mv':''));c.style.setProperty('--c','var(--k-'+cl+')');
-    c.style.top=((a-ini)*TLH)+'px';c.style.height=(hr*TLH-2)+'px';
-    var et=el_('b','',r.inicio+'–'+r.fin);c.appendChild(et);c.appendChild(document.createTextNode(' '+r.banda+(r.contacto?' · '+r.contacto:'')+' · '+r.servicio));
-    if(!vig||!mov){c.onclick=function(){fichaJor(r)};cu.appendChild(c);return}
-    var st=null,libres=libresPara(f,hr,r.codigo).filter(function(x){return dentroHorario(f,x,hr)}),nuevo=a,sobre=null,mv=false;
-    function mark(fc){if(sobre===fc)return;[].forEach.call(document.querySelectorAll('.dia.arr-s'),function(x){x.classList.remove('arr-s')});sobre=fc;if(fc){var cc=document.querySelector('.cuad .dia[data-f="'+fc+'"]');if(cc)cc.classList.add('arr-s')}}
-    c.onpointerdown=function(ev){if(ev.button>0)return;st={y:ev.clientY};mv=false;try{c.setPointerCapture(ev.pointerId)}catch(e){}c.classList.add('arrastrando')};
-    c.onpointermove=function(ev){if(!st)return;var dy=ev.clientY-st.y;if(Math.abs(dy)>4)mv=true;if(!mv)return;
-      var el=document.elementFromPoint(ev.clientX,ev.clientY),dc=el&&el.closest?el.closest('.cuad .dia[data-f]'):null,fc=dc&&dc.dataset.f!==f?dc.dataset.f:null;mark(fc);
-      if(fc){c.style.top=((a-ini)*TLH)+'px';et.textContent='→ '+fc.split('-').reverse().join('/')+' · '+r.inicio+'–'+r.fin;c.classList.remove('mala');c.classList.add('buena');nuevo=a;return}
-      var n=Math.round((a-ini)+dy/TLH);n=Math.max(0,Math.min(fin-ini-hr,n));nuevo=ini+n;c.style.top=(n*TLH)+'px';
-      var ok=nuevo===a||libres.indexOf(nuevo)>=0;c.classList.toggle('buena',ok&&nuevo!==a);c.classList.toggle('mala',!ok);et.textContent=nuevo+':00–'+(nuevo+hr)+':00'+(ok?'':' · no disponible')};
-    c.onpointerup=function(ev){if(!st)return;st=null;c.classList.remove('arrastrando');try{c.releasePointerCapture(ev.pointerId)}catch(e){}var fc=sobre;mark(null);
-      if(!mv){fichaJor(r);return}
-      if(fc){ARR=r;diaJor(f);soltarEn(fc);return}
-      if(nuevo===a){diaJor(f);return}
-      if(libres.indexOf(nuevo)<0){aviso('Ese horario no está libre o está fuera del horario de atención.');diaJor(f);return}
-      diaJor(f);horaEn(r,f,nuevo)};
-    c.onpointercancel=function(){st=null;mark(null);diaJor(f)};
-    cu.appendChild(c)});
-  w.appendChild(cu);h.insertBefore(w,h.firstChild.nextSibling)}
 function diaJor(f){
   var p=$('jdia');if(!p)return;p.textContent='';var rs=deDia(f).filter(filtrado),bq=bloqDia(f);
   var h=el_('div','agenda-d');var cab=el_('div','dia-cab');cab.appendChild(el_('h4','',R_fecha(f)));cab.appendChild(el_('span','selinfo',rs.length+(rs.length===1?' sesión':' sesiones')));cab.appendChild(btn('＋ Agendar',function(){abrirRM({fecha:f})},'sec'));cab.appendChild(btn('🔒 Bloquear',function(){formBloq(f)},'sec'));h.appendChild(cab);
