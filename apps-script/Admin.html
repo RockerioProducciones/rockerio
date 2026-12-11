@@ -127,8 +127,8 @@ summary{cursor:pointer;font-weight:700;padding:4px 0}
 .jdet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
 .jdet[hidden]{display:none}
 .ficha-j{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--borde);border-top:4px solid var(--c,var(--oro));border-radius:14px;max-width:640px;width:100%;padding:1.1rem;animation:entra .2s both}
-.fj-tot{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.2rem 0 .6rem}.fj-tot>div{background:rgba(0,0,0,.25);border:1px solid var(--borde);border-radius:12px;padding:.5rem .6rem;text-align:center}.fj-tot small{display:block;color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}.fj-tot b{font-size:1.15rem;font-variant-numeric:tabular-nums}
-.fj-acc{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:.5rem;margin:.5rem 0}.fj-acc button,.fj-acc a{min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box}
+.fj-est{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.12rem .7rem;font-size:.8rem;font-weight:700;margin:.1rem 0 .7rem}.fj-tot{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.2rem 0 .6rem}.fj-tot>div{background:rgba(0,0,0,.25);border:1px solid var(--borde);border-radius:12px;padding:.5rem .6rem;text-align:center}.fj-tot small{display:block;color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}.fj-tot b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.fj-acc{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:.5rem;margin:.5rem 0}.fj-acc button,.fj-acc a{white-space:nowrap;padding-left:.4rem;padding-right:.4rem;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box}
 .fj-sec{border:1px solid var(--borde);border-radius:12px;margin:.5rem 0;background:rgba(0,0,0,.18)}.fj-sec>summary{padding:.85rem .9rem;font-weight:700;min-height:44px;cursor:pointer;list-style:none;display:flex;align-items:center}.fj-sec>summary::-webkit-details-marker{display:none}.fj-sec>summary::after{content:'›';margin-left:auto;font-size:1.3rem;transition:transform .15s}.fj-sec[open]>summary{color:var(--c,var(--oro))}.fj-sec[open]>summary::after{transform:rotate(90deg)}
 .fj-acc a.sec{background:#46433f;color:var(--txt);border-radius:12px;font-weight:700;padding:.6rem .8rem}.fj-cu{padding:0 .8rem .8rem}.fj-h{display:block;color:var(--mut);margin:.1rem 0 .5rem}.fj-cerrar{width:100%;margin-top:.6rem;min-height:46px}
 .ficha-j h3{font-size:1.3rem;color:var(--c,var(--oro));margin:0}
@@ -1976,8 +1976,9 @@ function fichaJor(r){
   var d=$('jdet');d.textContent='';d.hidden=false;cierraFuera(d);
   var cerrada=r.estado==='No asiste'||r.estado==='Anulada';
   var X=null;var sec=secFj;
-  var f=el_('div','ficha-j');f.style.setProperty('--c',({sin:'#FCC631',con:'#4ade80',fin:'#60a5fa',noa:'#f472b6',anu:'#8a8581'})[CLASE_EST[r.estado]||'sin']);
+  var f=el_('div','ficha-j');f.style.setProperty('--c','var(--k-'+claseServ(r)+')'); /* el color de la ficha es siempre el del servicio (sala, estudio, plan 8 h, plan 12 h, en vivo) */
   f.appendChild(el_('h3','',r.banda));f.appendChild(el_('div','sub',r.codigo+' · '+r.servicio+(r.plan?' · Plan '+r.plan:'')));
+  var ep=el_('span','fj-est',r.estado);ep.style.color=({sin:'#FCC631',con:'#4ade80',fin:'#60a5fa',noa:'#f472b6',anu:'#8a8581'})[CLASE_EST[r.estado]||'sin'];f.appendChild(ep);
   var kv=el_('dl','kv'),kv2=el_('dl','kv');function fila(k,v){if(v===''||v===null||v===undefined)return;kv.appendChild(el_('dt','',k));kv.appendChild(el_('dd','',String(v)))}function fila2(k,v){if(v===''||v===null||v===undefined)return;kv2.appendChild(el_('dt','',k));kv2.appendChild(el_('dd','',String(v)))}
   fila('Día',r.fechaTxt);fila('Horario',r.inicio+' a '+r.fin+' ('+r.horas+(r.horas===1?' hora':' horas')+')');fila2('Contacto',r.contacto);fila2('Historial',reincTxt(r.telefono));fila2('WhatsApp','+'+r.telefono);fila2('Correo',r.correo);
   if(r.estado==='No asiste'){fila('Cobro','Reserva cerrada · retención del abono '+clp(r.retenido)+' (entra al balance)');fila('Valor original de la reserva',clp(r.total))}
