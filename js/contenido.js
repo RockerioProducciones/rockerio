@@ -27,6 +27,25 @@
     b.addEventListener('click', function () { d.replaceChild(reproductor(item.enlace), b); });
     d.appendChild(b); return d;
   }
+  /* Hoja con la información completa de una banda: todas las tarjetas conservan el mismo tamaño. */
+  var hoja = null;
+  function hojaBanda(k, cab, det) {
+    if (!hoja) {
+      hoja = el('div', 'hc-modal'); hoja.hidden = true; hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-modal', 'true');
+      var h = el('div', 'hc-hoja'), x = el('button', 'hc-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar');
+      h.appendChild(x); h.appendChild(el('div', 'hc-mcab')); h.appendChild(el('div', 'hc-mcuerpo')); hoja.appendChild(h); document.body.appendChild(hoja);
+      hoja.addEventListener('click', function (e) { if (e.target === hoja || e.target === x) cerrarBanda(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !hoja.hidden) cerrarBanda(); });
+    }
+    hoja._o = { k: k, det: det };
+    var mc = hoja.querySelector('.hc-mcab'), cu = hoja.querySelector('.hc-mcuerpo'); mc.textContent = ''; cu.textContent = '';
+    mc.appendChild(cab.cloneNode(true)); det.hidden = false; cu.appendChild(det);
+    hoja.hidden = false; document.documentElement.classList.add('hc-abierto');
+  }
+  function cerrarBanda() {
+    if (!hoja || hoja.hidden) return; var o = hoja._o; if (o) { o.det.hidden = true; o.k.appendChild(o.det); }
+    hoja.hidden = true; document.documentElement.classList.remove('hc-abierto');
+  }
   function tarjeta(g, abierta) {
     var c = el('details', 'card'); var s = el('summary', '', g.grupo);
     if (g.descripcion) s.appendChild(el('small', '', g.descripcion));
@@ -230,10 +249,10 @@
         if (b) { d.appendChild(b); k.appendChild(d); } }
       /* Vista general: logo + nombre + reseña breve; al tocar la banda se despliega el resto (formación, redes y último trabajo). */
       var det = el('div', 'hc-det'); while (k.children.length > 1) det.appendChild(k.children[1]);
-      var rs = el('p', 'hc-res', h.resena), bt = el('button', 'hc-btn', 'Ver más ▾'); bt.type = 'button'; bt.setAttribute('aria-expanded', 'false');
+      var rs = el('p', 'hc-res', h.resena), bt = el('button', 'hc-btn', 'Ver más ›'); bt.type = 'button';
       det.hidden = true; k.classList.add('hc'); k.appendChild(rs); k.appendChild(bt); k.appendChild(det);
-      function alternar() { var ab = !k.classList.contains('abierta'); k.classList.toggle('abierta', ab); det.hidden = !ab; bt.textContent = ab ? 'Ver menos ▴' : 'Ver más ▾'; bt.setAttribute('aria-expanded', ab ? 'true' : 'false'); if (ab && k.scrollIntoView) setTimeout(function () { try { k.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* sin scroll suave */ } }, 60); }
-      k.addEventListener('click', function (e) { if (det.contains(e.target)) return; alternar(); });
+      function abrirBanda() { hojaBanda(k, cab, det); }
+      k.addEventListener('click', function (e) { if (det.contains(e.target)) return; abrirBanda(); });
       $('honor').appendChild(k);
     });
     /* Vista previa bajo la firma de «Sobre mí»: logos de las bandas del cuadro de honor, con enlace a la sección completa. */

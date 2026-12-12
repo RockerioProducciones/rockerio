@@ -109,14 +109,77 @@ html[data-tema="rockerio"] body{background:radial-gradient(1200px 520px at 50% -
 .honor-card.hc .chip-genero{font-size:.7rem}
 .hc-res{margin:0;font-size:.8rem;line-height:1.35;color:var(--mut,#c4beb5);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
 .hc-btn{align-self:center;background:none!important;border:0!important;box-shadow:none!important;color:var(--oro);font-weight:700;font-size:.8rem;padding:.2rem .5rem;min-height:32px;cursor:pointer}
-.honor-card.hc.abierta{grid-column:1/-1;cursor:default}
-.honor-card.hc.abierta .honor-cab2{flex-direction:row;text-align:left;gap:.8rem}
-.honor-card.hc.abierta .hc-res{display:none}
-.honor-card.hc.abierta h3{font-size:1.15rem!important}
-.honor-card.hc.abierta img.logo{width:72px!important;height:72px!important}
 .hc-det{margin-top:.4rem;text-align:left}
 .hc-det[hidden]{display:none}
 .hc-det p{font-size:.92rem;line-height:1.5}
-#honor.honor-grid{grid-auto-flow:row dense}
+#honor.honor-grid{align-items:stretch}
 .honor-card.hc .hc-det{order:2}.honor-card.hc .hc-btn{order:3}
-.honor-card.hc.abierta .hc-btn{align-self:flex-start;padding-left:0}
+
+/* ───────── Reglamento plegable ───────── */
+.reglamento h3.rg-t{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.5rem 0 0!important;padding:.65rem .2rem;border-bottom:1px solid var(--borde);font-size:1rem}
+.reglamento h3.rg-t::after{content:"▾";color:var(--oro);transition:transform .2s}
+.reglamento h3.rg-t.abierto::after{transform:rotate(180deg)}
+.reglamento h3.rg-t:not(.abierto)+.rg-cuerpo{display:none}
+.rg-cuerpo{padding:.4rem .2rem .6rem}
+
+/* ───────── Tienda: más productos por pantalla ───────── */
+#tienda .tienda-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+@media(min-width:640px){#tienda .tienda-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px}}
+@media(min-width:1000px){#tienda .tienda-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+#tienda .tienda-grid .prod{padding:.5rem;gap:.2rem;border-radius:14px}
+#tienda .prod-fotobox{aspect-ratio:1/1}
+#tienda .prod-cat{font-size:.62rem;margin-top:.15rem}
+#tienda .prod-nom{font-size:.84rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#tienda .prod-det{font-size:.72rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:0}
+#tienda .prod-pie{flex-direction:column;align-items:stretch;gap:.35rem;margin-top:.25rem}
+#tienda .prod-pie .pr{font-size:.98rem}
+#tienda .prod-wsp{font-size:.72rem;padding:.45rem .3rem;min-height:36px;display:grid;place-items:center}
+
+/* ───────── Planes mensuales: 8 h a la izquierda y 12 h a la derecha, lado a lado ───────── */
+#plan-cards.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;align-items:stretch}
+#plan-cards>.plan-card{padding:.8rem .65rem!important;display:flex;flex-direction:column}
+#plan-cards .plan-badge{font-size:.62rem;padding:.15rem .45rem}
+#plan-cards h3{font-size:1rem;line-height:1.15}
+#plan-cards .tr-monto{font-size:1.25rem;margin:.1rem 0}
+#plan-cards ul{margin:.5rem 0!important;padding-left:0}
+#plan-cards li{font-size:.76rem;line-height:1.3}
+#plan-cards .nota{font-size:.74rem}
+#plan-cards .btn{margin-top:auto;font-size:.82rem;padding:.7rem .4rem;min-height:44px}
+@media(min-width:700px){#plan-cards.plan-grid{gap:16px}#plan-cards>.plan-card{padding:1.3rem 1.4rem!important}#plan-cards li{font-size:.9rem}#plan-cards .btn{font-size:1rem}#plan-cards h3{font-size:1.3rem}}
+
+/* ───────── Menos desplazamiento en el celular ───────── */
+@media(max-width:600px){
+  .sec{padding-top:1rem!important;padding-bottom:1rem!important}
+  .sec>h2{margin-bottom:.35rem}
+  .sec>.sub{margin-top:.2rem;margin-bottom:.7rem;font-size:.92rem;line-height:1.4}
+  .caja,.card{padding:.85rem!important}
+  #bandas .honor-wrap .caja{padding:.75rem!important}
+}
+
+/* Tarjetas de banda: todas del mismo porte */
+.honor-card.hc{min-height:236px;justify-content:flex-start}
+.hc-res{min-height:calc(3 * 1.35em)}
+.hc-btn{margin-top:auto}
+.honor-card.hc .honor-cab2{min-height:118px;justify-content:flex-start}
+.honor-card.hc h3{min-height:2.3em;display:flex;align-items:center;justify-content:center}
+.honor-card.hc .honor-cab2>div{display:flex;flex-direction:column;align-items:center}
+/* Hoja de información de la banda */
+.hc-modal{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
+.hc-modal[hidden]{display:none}
+.hc-hoja{position:relative;width:100%;max-width:640px;max-height:88vh;overflow:auto;background:var(--panel,#141413);border:1px solid rgba(252,198,49,.35);border-radius:22px 22px 0 0;padding:1.1rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+@media(min-width:700px){.hc-modal{align-items:center}.hc-hoja{border-radius:22px;max-height:84vh}}
+.hc-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;padding:0;background:rgba(255,255,255,.08)!important;color:var(--txt)!important;border:1px solid var(--borde)!important;box-shadow:none!important;font-size:1rem;cursor:pointer}
+.hc-mcab .honor-cab2{display:flex;flex-direction:row;gap:.8rem;align-items:center;text-align:left;margin:0 2.5rem .6rem 0}
+.hc-mcab img.logo{width:72px;height:72px;object-fit:contain;border-radius:14px;background:#000;border:1px solid var(--borde)}
+.hc-mcab h3{font-size:1.2rem;margin:0;color:var(--oro)}
+.hc-mcuerpo .hc-det{margin:0}
+html.hc-abierto{overflow:hidden}
+
+/* Tienda: todos los productos del mismo porte */
+#tienda .tienda-grid{align-items:stretch}
+#tienda .prod-nom{min-height:2.4em}
+#tienda .prod-det{min-height:2.6em;flex:1}
+#tienda .prod-fotobox{aspect-ratio:1/1;width:100%}
+#tienda .prod-fotobox{aspect-ratio:4/3}
+#plan-cards .plan-badge{min-height:2.7em;display:flex;align-items:center;border-radius:12px}
+#plan-cards .nota{margin-top:auto}
