@@ -195,3 +195,26 @@ html.hc-abierto{overflow:hidden}
 .honor-card.hc .hc-res{color:#e9e3d8;text-shadow:0 1px 6px rgba(0,0,0,.85);font-size:.82rem}
 .honor-card.hc .hc-btn{background:rgba(252,198,49,.14)!important;border:1px solid rgba(252,198,49,.4)!important;border-radius:999px;padding:.25rem .9rem;margin-top:auto}
 @media(hover:hover){.honor-card.hc:hover>.hc-fondo{opacity:.5}}
+
+/* ───────── Cuadro de honor: logo a la izquierda, descripción a la derecha ───────── */
+#honor.honor-grid{grid-template-columns:1fr!important;gap:10px}
+@media(min-width:600px){#honor.honor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:900px){#honor.honor-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:1200px){#honor.honor-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px}}
+.honor-card.hc{display:grid!important;grid-template-columns:42% minmax(0,1fr);gap:0;padding:0!important;min-height:178px;align-items:stretch}
+.honor-card.hc>.hc-fondo{opacity:.4}
+.hc-logo{position:relative;display:grid;place-items:center;padding:.6rem;background:rgba(0,0,0,.38);border-right:1px solid rgba(255,255,255,.08);overflow:hidden}
+.hc-limg{width:100%;height:100%;max-height:150px;object-fit:contain!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));border-radius:10px}
+.hc-ini{font-family:Oswald,Impact,sans-serif;font-size:3.4rem;color:var(--oro);opacity:.85;line-height:1}
+.hc-txt{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;padding:.75rem .8rem;min-width:0;text-align:left}
+.hc-nom{font-size:1.05rem!important;margin:0;line-height:1.15;color:var(--oro);text-align:left;min-height:0!important;display:block!important;overflow-wrap:anywhere}
+.honor-card.hc .chip-genero{font-size:.68rem;max-width:100%}
+.hc-res{text-align:left!important;font-size:.8rem!important;-webkit-line-clamp:4!important;min-height:0!important;flex:1}
+.hc-acc{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;width:100%}
+.hc-ult,.hc-btn{font-size:.74rem;font-weight:700;border-radius:999px;padding:.3rem .7rem;min-height:32px;cursor:pointer;margin:0!important;white-space:nowrap}
+.hc-ult{background:var(--oro)!important;color:#0a0a09!important;border:0!important}
+.hc-btn{background:rgba(252,198,49,.14)!important;color:var(--oro)!important;border:1px solid rgba(252,198,49,.4)!important}
+@media(min-width:1200px){.honor-card.hc{grid-template-columns:40% minmax(0,1fr)}.hc-txt{padding:.7rem .7rem}.hc-res{-webkit-line-clamp:5!important}}
+.hc-logo{padding:.4rem}
+.hc-limg{max-height:none!important;height:auto!important;max-height:170px!important;aspect-ratio:auto}
+@media(min-width:1200px){.honor-card.hc{grid-template-columns:44% minmax(0,1fr)}}

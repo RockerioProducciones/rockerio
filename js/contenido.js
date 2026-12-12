@@ -29,7 +29,7 @@
   }
   /* Hoja con la información completa de una banda: todas las tarjetas conservan el mismo tamaño. */
   var hoja = null;
-  function hojaBanda(k, cab, det) {
+  function hojaBanda(k, cab, det, reproducir) {
     if (!hoja) {
       hoja = el('div', 'hc-modal'); hoja.hidden = true; hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-modal', 'true');
       var h = el('div', 'hc-hoja'), x = el('button', 'hc-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar');
@@ -41,6 +41,7 @@
     var mc = hoja.querySelector('.hc-mcab'), cu = hoja.querySelector('.hc-mcuerpo'); mc.textContent = ''; cu.textContent = '';
     mc.appendChild(cab.cloneNode(true)); det.hidden = false; cu.appendChild(det);
     hoja.hidden = false; document.documentElement.classList.add('hc-abierto');
+    if (reproducir) { var pb = det.querySelector('.muestra button'); if (pb) pb.click(); }
   }
   function cerrarBanda() {
     if (!hoja || hoja.hidden) return; var o = hoja._o; if (o) { o.det.hidden = true; o.k.appendChild(o.det); }
@@ -251,8 +252,19 @@
       var det = el('div', 'hc-det'); while (k.children.length > 1) det.appendChild(k.children[1]);
       var rs = el('p', 'hc-res', h.resena), bt = el('button', 'hc-btn', 'Ver más ›'); bt.type = 'button';
       if (/^https:\/\//.test(h.logo)) { var fd = el('img', 'hc-fondo'); fd.src = h.logo; fd.alt = ''; fd.loading = 'lazy'; fd.referrerPolicy = 'no-referrer'; fd.setAttribute('aria-hidden', 'true'); fd.addEventListener('error', function () { fd.remove(); }); k.insertBefore(fd, k.firstChild); }
-      det.hidden = true; k.classList.add('hc'); k.appendChild(rs); k.appendChild(bt); k.appendChild(det);
+      det.hidden = true; k.classList.add('hc'); k.removeChild(cab);
+      /* Izquierda: logo (se acomoda solo, sea cuadrado, largo o solo texto); derecha: nombre, género, reseña y accesos. */
+      var lg = el('div', 'hc-logo');
+      if (/^https:\/\//.test(h.logo)) { var li = el('img', 'hc-limg'); li.src = h.logo; li.alt = 'Logo de ' + h.banda; li.loading = 'lazy'; li.referrerPolicy = 'no-referrer'; li.addEventListener('error', function () { li.remove(); lg.appendChild(el('span', 'hc-ini', (h.banda || '?').charAt(0).toUpperCase())); }); lg.appendChild(li); }
+      else lg.appendChild(el('span', 'hc-ini', (h.banda || '?').charAt(0).toUpperCase()));
+      var tx = el('div', 'hc-txt'); tx.appendChild(el('h3', 'hc-nom', h.banda)); if (h.genero) tx.appendChild(el('span', 'chip-genero', h.genero));
+      tx.appendChild(rs);
+      var acc = el('div', 'hc-acc');
+      if (det.querySelector('.muestra')) { var ub = el('button', 'hc-ult', '▶ Último trabajo'); ub.type = 'button'; ub.addEventListener('click', function (e) { e.stopPropagation(); hojaBanda(k, cab, det, true); }); acc.appendChild(ub); }
+      acc.appendChild(bt); tx.appendChild(acc);
+      k.appendChild(lg); k.appendChild(tx); k.appendChild(det);
       function abrirBanda() { hojaBanda(k, cab, det); }
+      bt.addEventListener('click', function (e) { e.stopPropagation(); abrirBanda(); });
       k.addEventListener('click', function (e) { if (det.contains(e.target)) return; abrirBanda(); });
       $('honor').appendChild(k);
     });
