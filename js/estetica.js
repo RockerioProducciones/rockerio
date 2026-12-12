@@ -28,4 +28,23 @@
     if (hb && av && hb.parentNode && hb.parentNode.parentNode === av.parentNode) hb.parentNode.parentNode.insertBefore(av, hb.parentNode.nextSibling);
     poner(); setInterval(poner, 800);
   })();
+
+  /* Reglamento: cada título se despliega al tocarlo (el texto completo sigue ahí; solo se evita el scroll larguísimo). */
+  (function () {
+    var rg = document.getElementById('reglamento-in'); if (!rg) return;
+    function armar() {
+      if (rg.querySelector('.rg-cuerpo')) return;
+      var hs = [].slice.call(rg.querySelectorAll(':scope > h3')); if (hs.length < 2) return;
+      hs.forEach(function (h, k) {
+        var c = document.createElement('div'); c.className = 'rg-cuerpo';
+        while (h.nextSibling && h.nextSibling.tagName !== 'H3') c.appendChild(h.nextSibling);
+        h.parentNode.insertBefore(c, h.nextSibling); h.classList.add('rg-t'); if (k === 0) h.classList.add('abierto');
+        h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0'); h.setAttribute('aria-expanded', k === 0 ? 'true' : 'false');
+      });
+    }
+    function alt(e) { var h = e.target.closest && e.target.closest('h3.rg-t'); if (!h) return; if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); h.setAttribute('aria-expanded', h.classList.toggle('abierto') ? 'true' : 'false'); }
+    document.addEventListener('click', alt); document.addEventListener('keydown', alt);
+    try { new MutationObserver(armar).observe(rg, { childList: true }); } catch (e) { /* sin soporte: se ve todo abierto */ }
+    armar();
+  })();
 })();
