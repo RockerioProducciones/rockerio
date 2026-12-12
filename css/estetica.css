@@ -183,3 +183,15 @@ html.hc-abierto{overflow:hidden}
 #tienda .prod-fotobox{aspect-ratio:4/3}
 #plan-cards .plan-badge{min-height:2.7em;display:flex;align-items:center;border-radius:12px}
 #plan-cards .nota{margin-top:auto}
+
+/* Cuadro de honor: el logo de cada banda, grande y difuminado de fondo en su propio recuadro */
+.honor-card.hc{position:relative;overflow:hidden;isolation:isolate;min-height:272px;padding:1rem .8rem .7rem!important;background-color:rgba(10,10,9,.92)}
+.honor-card.hc>.hc-fondo{position:absolute;inset:-18%;width:136%;height:136%;object-fit:cover;filter:blur(22px) saturate(1.3);opacity:.34;z-index:-2;pointer-events:none;transform:scale(1.05)}
+.honor-card.hc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,8,.25) 0%,rgba(8,8,8,.62) 55%,rgba(8,8,8,.86) 100%)}
+.honor-card.hc::after{display:none!important}
+.honor-card.hc img.logo{width:92px!important;height:92px!important;object-fit:contain;border-radius:18px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16);padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.honor-card.hc .honor-cab2{min-height:150px}
+.honor-card.hc h3{font-size:1.08rem!important;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.honor-card.hc .hc-res{color:#e9e3d8;text-shadow:0 1px 6px rgba(0,0,0,.85);font-size:.82rem}
+.honor-card.hc .hc-btn{background:rgba(252,198,49,.14)!important;border:1px solid rgba(252,198,49,.4)!important;border-radius:999px;padding:.25rem .9rem;margin-top:auto}
+@media(hover:hover){.honor-card.hc:hover>.hc-fondo{opacity:.5}}

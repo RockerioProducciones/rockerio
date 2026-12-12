@@ -250,6 +250,7 @@
       /* Vista general: logo + nombre + reseña breve; al tocar la banda se despliega el resto (formación, redes y último trabajo). */
       var det = el('div', 'hc-det'); while (k.children.length > 1) det.appendChild(k.children[1]);
       var rs = el('p', 'hc-res', h.resena), bt = el('button', 'hc-btn', 'Ver más ›'); bt.type = 'button';
+      if (/^https:\/\//.test(h.logo)) { var fd = el('img', 'hc-fondo'); fd.src = h.logo; fd.alt = ''; fd.loading = 'lazy'; fd.referrerPolicy = 'no-referrer'; fd.setAttribute('aria-hidden', 'true'); fd.addEventListener('error', function () { fd.remove(); }); k.insertBefore(fd, k.firstChild); }
       det.hidden = true; k.classList.add('hc'); k.appendChild(rs); k.appendChild(bt); k.appendChild(det);
       function abrirBanda() { hojaBanda(k, cab, det); }
       k.addEventListener('click', function (e) { if (det.contains(e.target)) return; abrirBanda(); });
