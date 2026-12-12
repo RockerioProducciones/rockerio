@@ -97,3 +97,26 @@ html[data-tema="rockerio"] body{background:radial-gradient(1200px 520px at 50% -
 .wizard #servicios .opcion:has(input:checked)::before{background:currentColor;-webkit-text-fill-color:#0a0a09}
 .srv-desc{margin:.65rem 0 .2rem;padding:.65rem .85rem;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--borde);font-size:.9rem;line-height:1.4;color:var(--txt)}
 @media(max-width:360px){.wizard #servicios .opcion b{font-size:.82rem!important}}
+
+/* ───────── Cuadro de honor: vista general de todas las bandas (logo + reseña breve); al tocar una se despliega ───────── */
+#honor.honor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;align-items:start}
+@media(min-width:640px){#honor.honor-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}}
+@media(min-width:1000px){#honor.honor-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.honor-card.hc{cursor:pointer;padding:.8rem!important;display:flex;flex-direction:column;gap:.35rem}
+.honor-card.hc .honor-cab2{flex-direction:column;text-align:center;gap:.45rem;margin:0}
+.honor-card.hc img.logo{width:64px!important;height:64px!important}
+.honor-card.hc h3{font-size:.98rem!important;margin:0;line-height:1.15;overflow-wrap:anywhere}
+.honor-card.hc .chip-genero{font-size:.7rem}
+.hc-res{margin:0;font-size:.8rem;line-height:1.35;color:var(--mut,#c4beb5);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
+.hc-btn{align-self:center;background:none!important;border:0!important;box-shadow:none!important;color:var(--oro);font-weight:700;font-size:.8rem;padding:.2rem .5rem;min-height:32px;cursor:pointer}
+.honor-card.hc.abierta{grid-column:1/-1;cursor:default}
+.honor-card.hc.abierta .honor-cab2{flex-direction:row;text-align:left;gap:.8rem}
+.honor-card.hc.abierta .hc-res{display:none}
+.honor-card.hc.abierta h3{font-size:1.15rem!important}
+.honor-card.hc.abierta img.logo{width:72px!important;height:72px!important}
+.hc-det{margin-top:.4rem;text-align:left}
+.hc-det[hidden]{display:none}
+.hc-det p{font-size:.92rem;line-height:1.5}
+#honor.honor-grid{grid-auto-flow:row dense}
+.honor-card.hc .hc-det{order:2}.honor-card.hc .hc-btn{order:3}
+.honor-card.hc.abierta .hc-btn{align-self:flex-start;padding-left:0}

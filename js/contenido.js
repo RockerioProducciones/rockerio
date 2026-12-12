@@ -228,6 +228,12 @@
         if (vid) { b = el('button', 'btn chico', '▶ Último trabajo'); b.type = 'button'; b.addEventListener('click', function () { d.replaceChild(marco('https://www.youtube-nocookie.com/embed/' + vid[1], 'yt'), b); }); }
         else if (/^https:\/\//.test(h.ultimo)) { b = el('a', 'btn chico', '▶ Último trabajo'); b.href = h.ultimo; b.target = '_blank'; b.rel = 'noopener nofollow'; }
         if (b) { d.appendChild(b); k.appendChild(d); } }
+      /* Vista general: logo + nombre + reseña breve; al tocar la banda se despliega el resto (formación, redes y último trabajo). */
+      var det = el('div', 'hc-det'); while (k.children.length > 1) det.appendChild(k.children[1]);
+      var rs = el('p', 'hc-res', h.resena), bt = el('button', 'hc-btn', 'Ver más ▾'); bt.type = 'button'; bt.setAttribute('aria-expanded', 'false');
+      det.hidden = true; k.classList.add('hc'); k.appendChild(rs); k.appendChild(bt); k.appendChild(det);
+      function alternar() { var ab = !k.classList.contains('abierta'); k.classList.toggle('abierta', ab); det.hidden = !ab; bt.textContent = ab ? 'Ver menos ▴' : 'Ver más ▾'; bt.setAttribute('aria-expanded', ab ? 'true' : 'false'); if (ab && k.scrollIntoView) setTimeout(function () { try { k.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* sin scroll suave */ } }, 60); }
+      k.addEventListener('click', function (e) { if (det.contains(e.target)) return; alternar(); });
       $('honor').appendChild(k);
     });
     /* Vista previa bajo la firma de «Sobre mí»: logos de las bandas del cuadro de honor, con enlace a la sección completa. */
