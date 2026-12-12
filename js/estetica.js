@@ -23,6 +23,9 @@
       var t = d ? d.textContent : ''; if (p.textContent !== t) p.textContent = t; p.hidden = !t;
     }
     ['change', 'click'].forEach(function (e) { cont.addEventListener(e, function () { setTimeout(poner, 0); }); });
+    /* Las horas (parten en 2) van antes del aviso de grabación incluida, para elegirlas sin bajar la pantalla. */
+    var hb = document.getElementById('horas-btns'), av = document.getElementById('aviso-incl');
+    if (hb && av && hb.parentNode && hb.parentNode.parentNode === av.parentNode) hb.parentNode.parentNode.insertBefore(av, hb.parentNode.nextSibling);
     poner(); setInterval(poner, 800);
   })();
 })();
