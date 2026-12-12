@@ -218,3 +218,14 @@ html.hc-abierto{overflow:hidden}
 .hc-logo{padding:.4rem}
 .hc-limg{max-height:none!important;height:auto!important;max-height:170px!important;aspect-ratio:auto}
 @media(min-width:1200px){.honor-card.hc{grid-template-columns:44% minmax(0,1fr)}}
+
+/* Tienda: la foto de cada producto, difuminada de fondo en su propio recuadro */
+#tienda .tienda-grid .prod{position:relative;overflow:hidden;isolation:isolate;background-color:rgba(10,10,9,.92)}
+#tienda .prod>.prod-fondo{position:absolute;inset:-18%;width:136%;height:136%;object-fit:cover;filter:blur(20px) saturate(1.5);opacity:.55;z-index:-2;pointer-events:none}
+#tienda .tienda-grid .prod::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,8,.2) 0%,rgba(8,8,8,.6) 55%,rgba(8,8,8,.85) 100%)}
+#tienda .tienda-grid .prod::after{display:none!important}
+#tienda .prod-fotobox{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1)}
+#tienda .prod-foto{object-fit:contain!important;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
+#tienda .prod-nom,#tienda .prod-det{text-shadow:0 1px 6px rgba(0,0,0,.85)}
+#tienda .prod-det{color:#e2dccf}
+@media(hover:hover){#tienda .tienda-grid .prod:hover>.prod-fondo{opacity:.55}}
