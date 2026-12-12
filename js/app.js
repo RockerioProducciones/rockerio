@@ -462,6 +462,7 @@
       var agotado = p.stock === 0, f = el('div', 'prod' + (agotado ? ' agotado' : '') + (p.foto ? ' con-foto' : ''));
       var fo = el('div', 'prod-fotobox');
       if (p.foto) { var im = el('img', 'prod-foto'); im.src = p.foto; im.alt = p.nombre; im.loading = 'lazy'; fo.appendChild(im); } else fo.appendChild(el('span', 'prod-sinfoto', '🎸'));
+      if (p.foto) { var fd = el('img', 'prod-fondo'); fd.src = p.foto; fd.alt = ''; fd.loading = 'lazy'; fd.setAttribute('aria-hidden', 'true'); fd.addEventListener('error', function () { fd.remove(); }); f.appendChild(fd); }
       f.appendChild(fo);
       f.appendChild(el('div', 'prod-cat', p.categoria || 'Insumos'));
       f.appendChild(el('h4', 'prod-nom', p.nombre));
