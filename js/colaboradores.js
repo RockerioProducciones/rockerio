@@ -27,7 +27,7 @@
     var vid = /v=([\w-]{11})$/.exec(c.video || '');
     if (vid) {
       var v = el('div', 'muestra'), bv = el('button', 'btn chico', '▶ Ver video'); bv.type = 'button';
-      bv.addEventListener('click', function () { var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + vid[1]; f.className = 'yt'; f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media'; f.setAttribute('referrerpolicy', 'no-referrer'); v.replaceChild(f, bv); });
+      bv.addEventListener('click', function () { var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + vid[1]; f.className = 'yt'; f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media'; f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); f.allowFullscreen = true; v.replaceChild(f, bv); });
       v.appendChild(bv); k.appendChild(v);
     } else if (/^https:\/\/\S+$/.test(c.video || '')) { var lv = el('a', 'btn chico', '▶ Ver video'); lv.href = c.video; lv.target = '_blank'; lv.rel = 'noopener nofollow'; k.appendChild(lv); }
     if (c.redes && c.redes.length) {
