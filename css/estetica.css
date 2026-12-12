@@ -74,3 +74,26 @@ html[data-tema="rockerio"] body{background:radial-gradient(1200px 520px at 50% -
 
 /* Barra superior y pestañas: vidrio oscuro */
 :is(header,.top,.hbtn,.vista-barra,.wiz-barra){backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px)}
+
+/* Mini reproductor de video: proporción 16:9 en cualquier pantalla */
+.muestra iframe.yt,.comp-play iframe.yt{height:auto;aspect-ratio:16/9;min-height:180px}
+
+/* ───────── Reserva en línea, paso 1: servicios en una sola fila (como en Disponibilidad). Los colores de cada servicio no cambian. ───────── */
+.wizard #servicios.opciones{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.wizard #servicios .opcion{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.15rem;padding:.7rem .35rem!important;min-height:104px;border-radius:16px!important}
+.wizard #servicios .opcion input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.wizard #servicios .opcion>span{display:flex;flex-direction:column;align-items:center;gap:.1rem;width:100%}
+.wizard #servicios .opcion>span::before{font-size:1.5rem;line-height:1;margin-bottom:.15rem}
+.wizard #servicios .opcion:has(input[value=ensayo])>span::before{content:"🥁"}
+.wizard #servicios .opcion:has(input[value=grabacion])>span::before{content:"🎙️"}
+.wizard #servicios .opcion:has(input[value=vivo])>span::before{content:"🎤"}
+.wizard #servicios .opcion b{font-size:.92rem!important;line-height:1.15;letter-spacing:0!important}
+.wizard #servicios .opcion small{font-size:.82rem!important;margin:0!important}
+.wizard #servicios .opcion .desc{display:none}
+.wizard #servicios .opcion:has(input:checked)::before{content:"✓";position:absolute;top:6px;right:9px;font-weight:900;font-size:.85rem;color:#0a0a09;background:currentColor;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;line-height:1}
+.wizard #servicios .opcion:has(input:checked)::before{color:var(--oro)}
+.wizard #servicios .opcion:has(input[value=grabacion]:checked)::before{color:var(--sv-g,#ef4444)}
+.wizard #servicios .opcion:has(input[value=vivo]:checked)::before{color:var(--sv-v,#06b6d4)}
+.wizard #servicios .opcion:has(input:checked)::before{background:currentColor;-webkit-text-fill-color:#0a0a09}
+.srv-desc{margin:.65rem 0 .2rem;padding:.65rem .85rem;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--borde);font-size:.9rem;line-height:1.4;color:var(--txt)}
+@media(max-width:360px){.wizard #servicios .opcion b{font-size:.82rem!important}}

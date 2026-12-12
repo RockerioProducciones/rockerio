@@ -421,7 +421,7 @@
     c.appendChild(el('b', '', f.alt || 'Video'));
     if (!emb) { c.appendChild(el('small', 'nota', 'Enlace de video no válido.')); return c; }
     var b = el('button', 'btn chico', '▶ Ver video'); b.type = 'button';
-    b.addEventListener('click', function () { var fr = el('iframe'); fr.src = emb; fr.allowFullscreen = true; fr.loading = 'lazy'; fr.referrerPolicy = 'no-referrer'; fr.title = f.alt || 'Video'; c.replaceChild(fr, b); });
+    b.addEventListener('click', function () { var fr = el('iframe'); fr.src = emb; fr.allowFullscreen = true; fr.loading = 'lazy'; fr.referrerPolicy = /youtube/.test(emb) ? 'strict-origin-when-cross-origin' : 'no-referrer'; fr.title = f.alt || 'Video'; c.replaceChild(fr, b); });
     c.appendChild(b); return c;
   }
   var seqG = 0, seqP = 0;

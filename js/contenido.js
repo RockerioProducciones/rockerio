@@ -16,8 +16,9 @@
     var l = el('a', '', 'Abrir audio'); l.href = /^https:\/\//.test(url) ? url : '#'; l.target = '_blank'; l.rel = 'noopener'; return l;
   }
   function marco(src, cls) {
-    var f = document.createElement('iframe'); f.src = src; f.className = cls; f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
-    f.setAttribute('referrerpolicy', 'no-referrer'); return f;
+    var f = document.createElement('iframe'); f.src = src; f.className = cls; f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    /* YouTube exige saber desde qué sitio se incrusta (si no, «Error 153»): se le envía solo el dominio, nunca la ruta. */
+    f.setAttribute('referrerpolicy', /youtube/.test(src) ? 'strict-origin-when-cross-origin' : 'no-referrer'); f.allowFullscreen = true; f.title = 'Reproductor'; return f;
   }
   RK.reproductor = reproductor;
   function muestra(item) {
