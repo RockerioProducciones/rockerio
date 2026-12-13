@@ -79,7 +79,7 @@
     function alt(e) {
       if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
       var t = e.target; if (!t.closest) return;
-            var p = t.closest('.prod-bloque>p'); if (p && e.type === 'click' && !t.closest('a,button')) p.classList.toggle('exp');
+            var p = t.closest('.prod-bloque>p, #ficha .eg-card .nota, #ficha .mic-desc'); if (p && e.type === 'click' && !t.closest('a,button')) p.classList.toggle('exp');
     }
     document.addEventListener('click', alt); document.addEventListener('keydown', alt);
   })();

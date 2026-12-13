@@ -336,3 +336,37 @@ html.hc-abierto{overflow:hidden}
 @media(max-width:700px){#ficha-in .grid>.card.pl>h3{font-size:.8rem!important;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)!important;font-family:Inter,sans-serif!important}}
 @media(max-width:700px){#ficha-in .grid>.card.pl.sp-c>h3{font-size:.78rem!important;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)!important;font-family:Inter,sans-serif!important;font-weight:700;display:block}
 #ficha-in .grid>.card.pl.sp-c>h3::before{display:none!important}}
+
+/* ───────── Móvil: lo esencial a simple vista; el detalle (audios, textos largos) a un toque ───────── */
+@media(max-width:700px){
+  /* Microfonía: una fila por micrófono (foto chica + nombre + uso) en vez de tarjetas altas */
+  #ficha .mic-it{display:grid!important;grid-template-columns:64px minmax(0,1fr);gap:.2rem .75rem;align-items:center;padding:.5rem!important;border-radius:14px}
+  #ficha .mic-gal{grid-row:1/3;width:64px}
+  #ficha .mic-main{width:64px;height:64px;aspect-ratio:1/1;border-radius:12px;overflow:hidden}
+  #ficha .mic-main img{width:100%!important;height:100%!important;object-fit:cover}
+  #ficha .mic-fl,#ficha .mic-pts{display:none!important}
+  #ficha .mic-tx{min-width:0}
+  #ficha .mic-nom{font-size:.98rem!important;line-height:1.15;display:block}
+  #ficha .mic-uso-c{font-size:.74rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+  #ficha .mic-desc{font-size:.76rem;line-height:1.3;margin:.1rem 0 0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  #ficha .mic-desc.exp{-webkit-line-clamp:unset}
+  #ficha .mic-sinaudio{grid-column:2;font-size:.68rem;color:var(--mut);opacity:.8}
+  #ficha .mic-lista,#ficha .mic-grid{grid-template-columns:1fr!important;gap:6px!important}
+  /* Ensayo grabado: pasos en 2×2 y notas largas resumidas */
+  #ficha .eg-pasos,#ficha .eg-card ol{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+  #ficha .eg-card .nota{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;font-size:.82rem}
+  #ficha .eg-card .nota.exp{-webkit-line-clamp:unset}
+  #ficha .eg-player .sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #ficha .eg-player .prod-vacio{padding:.7rem!important;font-size:.82rem;-webkit-line-clamp:2}
+  #ficha .eg-hero{padding:1rem!important}
+  #ficha .eg-hero h3,#ficha .eg-hero h2{font-size:1.5rem!important;line-height:1.1}
+  #ficha .eg-cta{margin-top:.2rem}
+}
+@media(max-width:700px){
+  #ficha .eg-pasos,#ficha .eg-card ol{grid-template-columns:1fr!important;gap:.15rem!important}
+  #ficha .eg-pasos li{padding-top:.45rem!important;padding-bottom:.45rem!important;border-bottom:1px solid var(--borde)}
+  #ficha .eg-pasos li:last-child{border-bottom:0}
+  #ficha .eg-pasos li p,#ficha .eg-pasos li span{font-size:.86rem;line-height:1.35}
+  #ficha .ficha-hero :is(h1,h2,h3){font-size:1.7rem!important;line-height:1.08!important}
+  #ficha .ficha-hero p{font-size:.92rem;line-height:1.4}
+}
