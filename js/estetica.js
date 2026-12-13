@@ -55,7 +55,7 @@
       if (!fi) return;
       [].forEach.call(fi.querySelectorAll('.grid>.card:not(.pl)'), function (c, k) {
         if (c.firstElementChild && c.firstElementChild.tagName === 'H3' && c.children.length > 1) {
-          c.classList.add('pl'); if (k === 0) c.classList.add('abierto');
+          c.classList.add('pl'); if (k === 0) c.classList.add('abierto'); var nn = c.querySelectorAll('li').length; if (nn) { var ch = document.createElement('small'); ch.className = 'pl-n'; ch.textContent = nn; c.firstElementChild.appendChild(ch); }
           var h = c.firstElementChild; h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
         }
       });

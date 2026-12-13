@@ -259,3 +259,49 @@ html.hc-abierto{overflow:hidden}
   .ficha-hero{padding:.9rem!important}
   .info-stats{gap:6px}
 }
+
+/* ───────── Rediseño de Ficha técnica y Producción (mismo contenido, mejor presentado) ───────── */
+/* Pestañas: barra compacta de una sola fila */
+.ficha-tabs{gap:.4rem!important;padding:.2rem 2px .6rem!important}
+.ficha-tab{flex:0 0 auto!important;min-width:82px;padding:.5rem .55rem!important;border-radius:14px!important}
+.ficha-tab .ft-ico{font-size:1.25rem!important}
+.ficha-tab .ft-tit{font-size:.66rem!important;letter-spacing:.04em!important;text-align:center;line-height:1.15}
+.prod-tabs .ficha-tab{flex:1 1 0!important}
+@media(max-width:600px){.prod-tabs{overflow-x:auto!important}.prod-tabs .ficha-tab{min-width:76px;flex:1 0 76px!important}}
+
+/* Datos clave en una fila */
+@media(max-width:700px){
+  .ficha-hero .info-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+  .ficha-hero .info-st{padding:.55rem .2rem!important;border-radius:12px}
+  .ficha-hero .info-st .ic{font-size:1.1rem}
+  .ficha-hero .info-st b{font-size:.82rem;line-height:1.15;overflow-wrap:anywhere}
+  .ficha-hero .info-st small{font-size:.56rem;letter-spacing:.02em;line-height:1.15}
+  .ficha-hero .ficha-cab h3{font-size:1.5rem}
+  /* Fotos: carrusel para deslizar de lado */
+  #ficha .fo-lista{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:.4rem;margin:0 -.2rem;scrollbar-width:none}
+  #ficha .fo-lista::-webkit-scrollbar{display:none}
+  #ficha .fo-it,#ficha .fo-it:last-child:nth-child(odd){flex:0 0 62%!important;scroll-snap-align:start;flex-direction:column!important;align-items:stretch!important;padding:.45rem}
+  #ficha .fo-it img,#ficha .fo-it:last-child:nth-child(odd) img{width:100%!important;height:118px!important}
+  #ficha .fo-tx p{-webkit-line-clamp:2}
+  /* Listas */
+  #ficha-in .grid>.card.pl{border-left:3px solid var(--oro)}
+  #ficha-in .grid>.card.pl>h3{font-size:1rem!important}
+  .pl-n{margin-left:auto;margin-right:.1rem;background:rgba(252,198,49,.16);border:1px solid rgba(252,198,49,.4);color:var(--oro);border-radius:999px;font-size:.7rem;padding:.05rem .45rem;font-weight:800}
+  #ficha-in .grid>.card.pl>h3::after{margin-left:.2rem}
+}
+
+/* Producción: cada punto como tarjeta numerada con título y resumen */
+.prod-bloque{counter-reset:pt}
+.prod-bloque>h3{display:flex;align-items:center;gap:.55rem;margin:1.1rem 0 .6rem;font-size:1.05rem;color:var(--oro)}
+.prod-bloque>h3::before{content:"";width:4px;height:1.1em;border-radius:3px;background:var(--oro)}
+.prod-bloque>p:has(>strong:first-child){counter-increment:pt;position:relative;margin:.5rem 0;padding:.7rem 2.2rem .7rem 3rem;border:1px solid var(--borde);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));font-size:.9rem;line-height:1.45;cursor:pointer}
+.prod-bloque>p:has(>strong:first-child)::before{content:counter(pt);position:absolute;left:.7rem;top:.7rem;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:var(--oro);color:#0a0a09;font-weight:900;font-size:.85rem}
+.prod-bloque>p:has(>strong:first-child)::after{content:"▾";position:absolute;right:.8rem;top:.65rem;color:var(--oro);transition:transform .2s}
+.prod-bloque>p.exp:has(>strong:first-child)::after{transform:rotate(180deg)}
+.prod-bloque>p>strong:first-child{display:block;color:var(--oro);font-size:.98rem;margin-bottom:.15rem}
+@media(min-width:900px){.prod-bloque{display:block}.prod-bloque>p:has(>strong:first-child){-webkit-line-clamp:unset}}
+.prod-bloque>p:not(.exp)>strong:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-bloque>p:has(>strong:first-child){-webkit-line-clamp:3}
+.prod-bloque>p.exp>strong:first-child{white-space:normal}
+.prod-bloque>p:has(>strong:first-child):not(.exp){display:block!important;-webkit-line-clamp:unset!important;max-height:6.2rem;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.prod-bloque>p:has(>strong:first-child).exp{max-height:none;-webkit-mask-image:none;mask-image:none}
