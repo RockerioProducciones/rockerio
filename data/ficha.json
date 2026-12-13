@@ -81,7 +81,7 @@
           ]
         },
         {
-          "titulo": "Arriendo de instrumentos y accesorios ({precioExtraEquipo} por hora)",
+          "titulo": "Arriendo de instrumentos y accesorios",
           "items": [
             "Set de platos Kingdo SN8 B8: Hi-Hat 14”, Crash 16”, Crash 18” y Ride 20”",
             "Guitarra eléctrica Squier Stratocaster Vintage Modified ’70",
@@ -94,17 +94,8 @@
         {
           "titulo": "Registro de tu sesión",
           "items": [
-            "Grabación con video GoPro Hero 13 ({precioVideo})",
-            "Entrega de material en bruto ({precioRaw}, opcional)"
-          ]
-        },
-        {
-          "titulo": "Tarifas",
-          "items": [
-            "Hora de sala de ensayo: {precioEnsayoHora}",
-            "Plan 8 horas (4 ensayos de 2 h): {plan8}",
-            "Plan 12 horas (4 ensayos de 3 h): {plan12}",
-            "Abono, cambios y anulaciones: ver el Reglamento"
+            "Grabación con video GoPro Hero 13 (opcional)",
+            "Entrega de material en bruto (opcional)"
           ]
         }
       ]
