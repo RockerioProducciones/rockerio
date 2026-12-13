@@ -229,3 +229,33 @@ html.hc-abierto{overflow:hidden}
 #tienda .prod-nom,#tienda .prod-det{text-shadow:0 1px 6px rgba(0,0,0,.85)}
 #tienda .prod-det{color:#e2dccf}
 @media(hover:hover){#tienda .tienda-grid .prod:hover>.prod-fondo{opacity:.55}}
+
+/* ───────── Ficha técnica y Producción en el celular: lado a lado y plegable, para no alargar la página ───────── */
+@media(max-width:700px){
+  #ficha .fo-lista{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  #ficha .fo-it{flex-direction:column;align-items:stretch;gap:.4rem;padding:.45rem}
+  #ficha .fo-it img{width:100%!important;height:96px!important}
+  #ficha .fo-tx b{font-size:.84rem}
+  #ficha .fo-tx p{font-size:.72rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #ficha .carr-caja{padding:.5rem}
+  /* Listas de la ficha: cada título se despliega */
+  #ficha-in .grid>.card.pl>h3{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:0}
+  #ficha-in .grid>.card.pl>h3::after{content:"▾";color:var(--oro);flex:none;transition:transform .2s}
+  #ficha-in .grid>.card.pl.abierto>h3::after{transform:rotate(180deg)}
+  #ficha-in .grid>.card.pl:not(.abierto)>:not(h3){display:none}
+  #ficha-in .grid>.card.pl{padding:.8rem .9rem!important}
+  #ficha-in .grid{gap:8px}
+  /* Producción: bloques y párrafos largos resumidos; al tocar se leen completos */
+  .prod-bloque>p:not(.firma){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;margin:.35rem 0}
+  .prod-bloque>p.exp{display:block;-webkit-line-clamp:unset}
+  .prod-bloque>p:not(.exp):not(.firma)::after{content:""}
+  .prod-split{grid-template-columns:1fr}
+  .prod-foto img{max-height:190px;object-fit:cover}
+}
+@media(max-width:700px){
+  #ficha-in .grid>.card.pl>h3{text-align:left}
+  #ficha .fo-it:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center}
+  #ficha .fo-it:last-child:nth-child(odd) img{width:42%!important;height:84px!important}
+  .ficha-hero{padding:.9rem!important}
+  .info-stats{gap:6px}
+}

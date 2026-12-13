@@ -47,4 +47,26 @@
     try { new MutationObserver(armar).observe(rg, { childList: true }); } catch (e) { /* sin soporte: se ve todo abierto */ }
     armar();
   })();
+
+  /* Ficha técnica (celular): cada lista se despliega al tocar su título; Producción: toca un párrafo para leerlo completo. */
+  (function () {
+    var fi = document.getElementById('ficha-in');
+    function armar() {
+      if (!fi) return;
+      [].forEach.call(fi.querySelectorAll('.grid>.card:not(.pl)'), function (c, k) {
+        if (c.firstElementChild && c.firstElementChild.tagName === 'H3' && c.children.length > 1) {
+          c.classList.add('pl'); if (k === 0) c.classList.add('abierto');
+          var h = c.firstElementChild; h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
+        }
+      });
+    }
+    if (fi) { try { new MutationObserver(armar).observe(fi, { childList: true, subtree: true }); } catch (e) { /* sin soporte */ } armar(); }
+    function alt(e) {
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      var t = e.target; if (!t.closest) return;
+      var h = t.closest('#ficha-in .card.pl>h3'); if (h) { e.preventDefault(); h.parentNode.classList.toggle('abierto'); return; }
+      var p = t.closest('.prod-bloque>p'); if (p && e.type === 'click' && !t.closest('a,button')) p.classList.toggle('exp');
+    }
+    document.addEventListener('click', alt); document.addEventListener('keydown', alt);
+  })();
 })();
