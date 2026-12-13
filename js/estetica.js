@@ -51,21 +51,35 @@
   /* Ficha técnica (celular): cada lista se despliega al tocar su título; Producción: toca un párrafo para leerlo completo. */
   (function () {
     var fi = document.getElementById('ficha-in');
+    function corto(t) { t = t.replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(); var w = t.split(' '); var r = w[0]; if (w[1] && (r + ' ' + w[1]).length <= 16) r += ' ' + w[1]; return r.replace(/[,.:;]+$/, ''); }
     function armar() {
       if (!fi) return;
-      [].forEach.call(fi.querySelectorAll('.grid>.card:not(.pl)'), function (c, k) {
-        if (c.firstElementChild && c.firstElementChild.tagName === 'H3' && c.children.length > 1) {
-          c.classList.add('pl'); if (k === 0) c.classList.add('abierto'); var nn = c.querySelectorAll('li').length; if (nn) { var ch = document.createElement('small'); ch.className = 'pl-n'; ch.textContent = nn; c.firstElementChild.appendChild(ch); }
-          var h = c.firstElementChild; h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
-        }
+      /* Hoja técnica: «Equipo: detalle» se muestra como fila de ficha (equipo a la izquierda, detalle a la derecha). */
+      [].forEach.call(fi.querySelectorAll('.grid>.card li:not(.sp-f)'), function (li) {
+        li.classList.add('sp-f'); if (li.children.length) return;
+        var m = /^([^:]{2,30}):\s+([\s\S]+)$/.exec(li.textContent);
+        if (m) { li.textContent = ''; var a = document.createElement('span'), b = document.createElement('span'); a.className = 'sp-l'; b.className = 'sp-v'; a.textContent = m[1]; b.textContent = m[2]; li.appendChild(a); li.appendChild(b); li.classList.add('sp-r'); }
+      });
+      /* Subpestañas: una sola sección a la vez en el celular (en escritorio se ven todas). */
+      [].forEach.call(fi.querySelectorAll('.grid'), function (g) {
+        if (g.getAttribute('data-sp')) return;
+        var cs = [].filter.call(g.children, function (c) { return c.classList && c.classList.contains('card') && c.firstElementChild && c.firstElementChild.tagName === 'H3'; });
+        if (cs.length < 2) return;
+        g.setAttribute('data-sp', '1');
+        var bar = document.createElement('div'); bar.className = 'sp-tabs'; bar.setAttribute('role', 'tablist');
+        cs.forEach(function (c, k) {
+          c.classList.add('sp-c'); var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'sp-t'; bt.textContent = corto(c.firstElementChild.textContent); bt.setAttribute('role', 'tab');
+          function on() { [].forEach.call(bar.children, function (x, j) { x.classList.toggle('on', j === k); x.setAttribute('aria-selected', j === k ? 'true' : 'false'); cs[j].classList.toggle('sp-on', j === k); }); }
+          bt.addEventListener('click', on); bar.appendChild(bt); if (k === 0) on();
+        });
+        g.parentNode.insertBefore(bar, g);
       });
     }
     if (fi) { try { new MutationObserver(armar).observe(fi, { childList: true, subtree: true }); } catch (e) { /* sin soporte */ } armar(); }
     function alt(e) {
       if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
       var t = e.target; if (!t.closest) return;
-      var h = t.closest('#ficha-in .card.pl>h3'); if (h) { e.preventDefault(); h.parentNode.classList.toggle('abierto'); return; }
-      var p = t.closest('.prod-bloque>p'); if (p && e.type === 'click' && !t.closest('a,button')) p.classList.toggle('exp');
+            var p = t.closest('.prod-bloque>p'); if (p && e.type === 'click' && !t.closest('a,button')) p.classList.toggle('exp');
     }
     document.addEventListener('click', alt); document.addEventListener('keydown', alt);
   })();

@@ -305,3 +305,34 @@ html.hc-abierto{overflow:hidden}
 .prod-bloque>p.exp>strong:first-child{white-space:normal}
 .prod-bloque>p:has(>strong:first-child):not(.exp){display:block!important;-webkit-line-clamp:unset!important;max-height:6.2rem;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
 .prod-bloque>p:has(>strong:first-child).exp{max-height:none;-webkit-mask-image:none;mask-image:none}
+
+/* ───────── Hoja técnica: ficha por secciones, una a la vez, con filas «equipo · detalle» ───────── */
+.sp-tabs{display:none}
+.grid>.card li.sp-r{display:flex;justify-content:space-between;gap:.9rem;padding:.55rem 0;border-bottom:1px solid var(--borde);list-style:none;margin:0}
+.grid>.card li.sp-r:last-child{border-bottom:0}
+.grid>.card li.sp-r .sp-l{flex:none;width:34%;color:var(--mut);font-size:.82rem;padding-top:.05rem}
+.grid>.card li.sp-r .sp-v{flex:1;text-align:right;color:var(--txt);font-size:.9rem;line-height:1.4}
+.grid>.card:has(li.sp-r) ul{padding-left:0!important}
+@media(max-width:700px){
+  .sp-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:.1rem 0 .6rem;padding:2px;position:sticky;top:0;z-index:4}
+  .sp-tabs::-webkit-scrollbar{display:none}
+  .sp-t{flex:0 0 auto;padding:.5rem .85rem;border-radius:999px;border:1px solid var(--borde);background:var(--panel)!important;color:var(--txt)!important;font-size:.82rem;font-weight:700;box-shadow:none!important;min-height:38px;cursor:pointer}
+  .sp-t.on{background:var(--oro)!important;color:#0a0a09!important;border-color:var(--oro)}
+  #ficha-in .grid>.card.sp-c:not(.sp-on){display:none}
+  #ficha-in .grid>.card.pl{border-left:1px solid var(--borde)!important}
+  #ficha-in .grid>.card.pl>h3{display:block;cursor:default;font-size:1.05rem;margin:0 0 .4rem}
+  #ficha-in .grid>.card.pl>h3::after,.pl-n{display:none!important}
+  #ficha-in .grid>.card.pl:not(.abierto)>:not(h3){display:block}
+  #ficha-in .grid>.card.pl:not(.abierto)>ul{display:block}
+}
+/* Producción: puntos como capítulos limpios, sin burbujas doradas */
+.prod-bloque>p:has(>strong:first-child){border:0!important;border-bottom:1px solid var(--borde)!important;border-radius:0!important;background:none!important;padding:.75rem 1.8rem .75rem 2.6rem!important;margin:0!important}
+.prod-bloque>p:has(>strong:first-child)::before{background:none!important;color:#4a4642!important;font:700 1.6rem Oswald,Impact,sans-serif!important;width:auto!important;height:auto!important;left:0!important;top:.55rem!important;display:block!important;content:counter(pt,decimal-leading-zero)!important}
+.prod-bloque>p>strong:first-child{color:var(--txt)!important;font-weight:700}
+.prod-bloque>h3{color:var(--oro)}
+.grid>.card li.sp-f:not(.sp-r){list-style:none;padding:.55rem 0;border-bottom:1px solid var(--borde);margin:0;font-size:.9rem;line-height:1.4}
+.grid>.card li.sp-f:not(.sp-r):last-child{border-bottom:0}
+.grid>.card:has(li.sp-f) ul{padding-left:0!important;list-style:none}
+@media(max-width:700px){#ficha-in .grid>.card.pl>h3{font-size:.8rem!important;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)!important;font-family:Inter,sans-serif!important}}
+@media(max-width:700px){#ficha-in .grid>.card.pl.sp-c>h3{font-size:.78rem!important;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)!important;font-family:Inter,sans-serif!important;font-weight:700;display:block}
+#ficha-in .grid>.card.pl.sp-c>h3::before{display:none!important}}
