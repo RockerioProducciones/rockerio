@@ -584,6 +584,7 @@
     [].forEach.call(document.querySelectorAll('[data-fx]'), function (lab) {
       var u = (sitio.fotos || {})['extra-' + lab.getAttribute('data-fx')], ph = lab.querySelector('.ex-ph'); if (!ph) return;
       if (typeof u === 'string' && /^https:\/\//.test(u)) { var im = lab.querySelector('img.ex-img') || el('img', 'ex-img'); im.src = u; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; if (!im.parentNode) lab.insertBefore(im, ph); ph.hidden = true; }
+      var ck = lab.querySelector('input'); if (ck && !ck._sel) { ck._sel = 1; ck.addEventListener('change', function () { lab.classList.toggle('sel', ck.checked); }); }
     });
   }
   function solicitud() {
