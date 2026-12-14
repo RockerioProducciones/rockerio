@@ -272,3 +272,22 @@ body[data-vista=inicio] .top nav{justify-content:center;flex:none}
   .wizard fieldset.activo{padding:14px!important}
   .wizard :is(input:not([type=checkbox]):not([type=radio]),textarea,select){font-size:16px!important;min-height:48px}
 }
+
+/* ===== Portada: recuadro principal y logo más grandes (usan más espacio) ===== */
+body[data-vista=inicio] .top .marca img{height:70px}
+body[data-vista=inicio] .top .mn{right:10px;padding:.4rem .7rem}
+.banda{padding:20px 16px 18px}
+.banda .kick{font-size:.8rem}
+.banda h1{font-size:1.4rem}
+.rv-b{min-height:84px}.rv-b b{font-size:1.02rem;text-align:center}.rv-b small{font-size:.8rem}
+@media(min-width:720px){
+  .banda{width:min(820px,86%)!important;padding:34px 40px 28px!important}
+  .banda .kick{font-size:.95rem;margin-bottom:8px}
+  .hero{height:660px!important}.banda{top:57%!important}
+  .banda h1{font-size:2.2rem}
+  .rv-b{min-height:104px;border-radius:18px}.rv-b b{font-size:1.65rem}.rv-b small{font-size:1rem}
+  .led{margin-top:18px}.led s{height:11px}.led div{font-size:11px}
+  .banda .dot,.banda .disp,.banda #disp-txt{font-size:1rem}
+}
+@media(min-width:900px){body[data-vista=inicio] .top .marca img{height:124px}}
+@media(min-width:1100px){.hero{height:740px!important}.banda{width:min(920px,80%)!important}.banda h1{font-size:2.8rem}.rv-b{min-height:128px}.rv-b b{font-size:1.85rem}}
