@@ -113,16 +113,6 @@ body.con-vistas #reservar .sub{display:none}
 .plegable .ex-flecha{flex:none;font-size:1.6rem;color:var(--oro,#FCC631);transition:transform .2s}
 .plegable.abierto .ex-flecha{transform:rotate(90deg)}
 .plegable.abierto .ex-mas{transform:rotate(45deg)}
-/* arriendos con foto de fondo */
-.ex-fila-ck.ex-foto{position:relative;overflow:hidden;min-height:104px;padding:.9rem 1rem;border-radius:18px;align-items:flex-end;isolation:isolate;border:1.5px solid var(--borde,#333);background:#000;transition:border-color .2s,box-shadow .2s}
-.ex-foto .ex-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.85) brightness(.75);transition:transform .35s,filter .25s}
-.ex-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.15) 100%)}
-.ex-foto .ex-nom{font-weight:700;font-size:.95rem;line-height:1.25;color:#fff;max-width:78%;text-shadow:0 1px 6px #000}
-.ex-foto input{position:absolute;top:.7rem;right:.8rem;width:26px;height:26px;margin:0;z-index:2}
-.ex-foto.sel{border-color:var(--oro,#FCC631);box-shadow:0 0 0 3px color-mix(in srgb,var(--oro,#FCC631) 25%,transparent)}
-.ex-foto.sel .ex-img{filter:saturate(1.1) brightness(.95);transform:scale(1.04)}
-.ex-foto.sel::before{background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.4) 55%,rgba(0,0,0,0) 100%)}
-.ex-foto.sel .ex-nom{color:var(--oro,#FCC631)}
 /* datos de transferencia ordenados */
 .tf-lista{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.8rem}
 .tf-fila{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;border:1px solid var(--borde,#333);border-radius:14px;background:rgba(255,255,255,.03)}
@@ -242,39 +232,13 @@ html,body{overflow-x:clip}
 /* Extras compactos: fotos alineadas en cuadrículas iguales (mismo tamaño y encuadre), para ver bien qué es cada cosa */
 #adicionales .ex-card{padding:.6rem .7rem;margin:.4rem 0}
 #adicionales .ex-card .ex-cab{margin-bottom:.45rem}
-#arriendo-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
-@media(max-width:340px){#arriendo-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ex-fila-ck.ex-foto{position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0;border-radius:12px;isolation:auto;background:var(--panel,#1b1a19);overflow:hidden}
-.ex-foto .ex-img{position:static;inset:auto;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;filter:none;z-index:auto;transform:none!important;background:#0d0d0d}
-.ex-foto::before{display:none}
-.ex-foto .ex-nom{max-width:none;display:block;padding:.4rem .45rem .5rem;font-size:.72rem;font-weight:600;line-height:1.2;text-shadow:none;color:inherit;min-height:2.5em}
-.ex-foto input{top:.35rem;right:.35rem;width:24px;height:24px}
-.ex-foto.sel .ex-img{filter:none}
-.ex-foto.sel .ex-nom{color:var(--oro,#FCC631)}
-#adicionales .ex-chk{padding:.55rem .7rem}
-#adicionales .ex-chk small{font-size:.74rem}
 #adicionales .ex-rider{padding:.55rem .7rem}
 #adicionales .ex-tit{display:none}
 #adicionales .ex-toggle{min-height:0!important;padding:.5rem .75rem!important}
 #adicionales .ex-toggle .ex-mas{width:28px;height:28px;font-size:1.1rem}
 #adicionales .ex-toggle .ex-tx b{font-size:.92rem}
 #adicionales .ex-toggle .ex-tx small{font-size:.74rem}
-.ex-foto .ex-img{aspect-ratio:4/3}
-/* Extras «piola»: filas pequeñas con miniatura, en varias columnas */
-#arriendo-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:.4rem!important}
-@media(max-width:520px){#arriendo-lista{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-.ex-fila-ck.ex-foto{flex-direction:row!important;align-items:center!important;gap:.5rem;padding:.3rem .45rem .3rem .3rem!important;border-radius:10px!important;min-height:0!important}
-.ex-foto .ex-img{position:static!important;flex:none;width:44px!important;height:44px!important;aspect-ratio:auto!important;border-radius:8px!important;object-fit:cover}
-.ex-foto .ex-nom{padding:0!important;min-height:0!important;font-size:.76rem!important;line-height:1.2;flex:1;min-width:0}
-.ex-foto input{position:static!important;flex:none;width:20px!important;height:20px!important;margin:0!important;order:3}
 #adicionales .ex-card{padding:.45rem .6rem!important;margin:.3rem 0!important}
 #adicionales .ex-card .ex-cab b{font-size:.88rem}
-#adicionales .ex-chk{display:flex;align-items:center;gap:.5rem}
-#adicionales .ex-chk small{display:none}
-#adicionales .ex-chk b{font-size:.86rem}
 #adicionales .ex-rider .ex-cab{margin-bottom:.2rem}
-@media(max-width:520px){#arriendo-lista{grid-template-columns:1fr!important;gap:.3rem!important}
-.ex-foto .ex-img{width:36px!important;height:36px!important}
-.ex-fila-ck.ex-foto{padding:.25rem .5rem .25rem .25rem!important}
-.ex-foto .ex-nom{font-size:.8rem!important}
-#adicionales .ex-toggle small,#adicionales .ex-toggle .ex-sub{display:none!important}}
+@media(max-width:520px){#adicionales .ex-toggle small,#adicionales .ex-toggle .ex-sub{display:none!important}}

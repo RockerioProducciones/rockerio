@@ -47,8 +47,38 @@
     s.textContent = actual === 'paso-servicio' ? (RK.saltoDatos ? 'Seguir a mis datos ›' : 'Elegir el día ›') : actual === 'paso-datos' ? 'Revisar mi reserva ›' : 'Siguiente ›';
     var av = $('wiz-aviso'); if (!av) { av = document.createElement('div'); av.id = 'wiz-aviso'; av.className = 'wiz-aviso'; $('wiz-barra').appendChild(av); }
     var msg = aviso || (actual === 'paso-servicio' && RK.saltoDatos ? 'Ya elegiste día y hora. Elige qué necesitas y seguimos con tus datos.' : ''); av.hidden = !msg; av.textContent = msg;
-    chip();
+    chip(); pintarAjuste();
   }
+
+
+  /* ---- Paso 2: cambiar servicio y cantidad de horas sin volver al paso 1 (usa los mismos controles originales; no duplica reglas) ---- */
+  var aj = document.createElement('div'); aj.id = 'fecha-ajuste'; aj.className = 'fecha-ajuste';
+  (function () { var f = $('paso-fecha'), lg = f.querySelector('legend'); lg.parentNode.insertBefore(aj, lg.nextSibling); })();
+  function pintarAjuste() {
+    var S = RK.estado(), orig = $('horas-btns'); if (!orig) return; aj.textContent = '';
+    var g1 = document.createElement('div'); g1.className = 'aj-g'; var l1 = document.createElement('span'); l1.className = 'aj-t'; l1.textContent = 'Servicio'; g1.appendChild(l1);
+    var fila = document.createElement('div'); fila.className = 'aj-fila';
+    [].forEach.call(document.querySelectorAll('#servicios input[name=servicio]'), function (r) {
+      var lab = r.closest('label'); if (!lab || lab.hidden) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'aj-s aj-' + r.value; b.setAttribute('aria-pressed', r.checked ? 'true' : 'false');
+      b.textContent = (r.value === 'ensayo' ? '🥁 Sala de ensayo' : r.value === 'grabacion' ? '🎙️ Estudio de grabación' : '🎤 Rockerío en vivo');
+      b.addEventListener('click', function () { if (!r.checked) r.click(); });
+      fila.appendChild(b);
+    });
+    g1.appendChild(fila); aj.appendChild(g1);
+    if (S.servicio !== 'vivo') {
+      var g2 = document.createElement('div'); g2.className = 'aj-g'; var l2 = document.createElement('span'); l2.className = 'aj-t'; l2.textContent = '¿Cuántas horas?'; g2.appendChild(l2);
+      var f2 = document.createElement('div'); f2.className = 'aj-fila aj-h';
+      [].forEach.call(orig.querySelectorAll('button'), function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'aj-hb'; b.textContent = o.textContent; b.setAttribute('aria-label', o.getAttribute('aria-label') || ''); b.setAttribute('aria-pressed', o.getAttribute('aria-pressed') || 'false');
+        b.addEventListener('click', function () { o.click(); });
+        f2.appendChild(b);
+      });
+      g2.appendChild(f2); aj.appendChild(g2);
+    }
+  }
+  if (window.MutationObserver) new MutationObserver(function () { pintarAjuste(); }).observe($('horas-btns'), { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+  [].forEach.call(document.querySelectorAll('#servicios input[name=servicio]'), function (r) { r.addEventListener('change', function () { setTimeout(pintarAjuste, 0); }); });
 
   /* ---- validación de los datos de contacto ---- */
   function marcar(input, msg) {

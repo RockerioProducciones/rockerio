@@ -510,6 +510,7 @@
     $('adicionales').hidden = !(ens || S.servicio === 'grabacion');
     var exs = $('ex-toggle').querySelector('small'); if (exs) exs.textContent = ens ? 'Arriendo de equipos · video GoPro · material en bruto (opcional)' : 'Arriendo de equipos · video GoPro (opcional)';
     $('video').closest('label').style.display = vidOk ? '' : 'none'; if (!vidOk) $('video').checked = false;
+    var tv = $('t-video'); if (tv) tv.textContent = ens ? 'Video con GoPro Hero 13 durante los minutos de grabación de tu ensayo.' : 'Video con GoPro Hero 13 durante tu sesión en el estudio. Entregamos el material en bruto.';
     $('raw').closest('label').style.display = addOk ? '' : 'none'; if (!addOk) $('raw').checked = false;
     renumerar();
   }
@@ -580,6 +581,10 @@
       l.title = n; l.appendChild(im); l.appendChild(i); l.appendChild(el('span', 'ex-nom', n.split(':')[0])); c.appendChild(l);
     });
     $('extras').value = arriendosElegidos().length;
+    [].forEach.call(document.querySelectorAll('[data-fx]'), function (lab) {
+      var u = (sitio.fotos || {})['extra-' + lab.getAttribute('data-fx')], ph = lab.querySelector('.ex-ph'); if (!ph) return;
+      if (typeof u === 'string' && /^https:\/\//.test(u)) { var im = lab.querySelector('img.ex-img') || el('img', 'ex-img'); im.src = u; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; if (!im.parentNode) lab.insertBefore(im, ph); ph.hidden = true; }
+    });
   }
   function solicitud() {
     return {
