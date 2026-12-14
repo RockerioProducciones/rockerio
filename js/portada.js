@@ -4,17 +4,26 @@
   'use strict';
   var reducir = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  /* 1 · Disolución cruzada de fotos. La primera carga al instante; las demás después de cargar la página. */
+  /* 1 · Disolución cruzada de fotos: 10 de la sala y 10 del estudio, en orden distinto en cada visita.
+     La primera va fija (carga al instante); las demás se cargan justo antes de que les toque aparecer. */
+  var FOTOS = {
+    sala: [['assets/sala-2.jpg', 'Espacio de ensayo'], ['assets/fotos/bateria-azul-1.jpg', 'Batería Pearl Export'], ['assets/sala-patio.jpg', 'Vista de la sala'], ['assets/amplificadores.jpg', 'Amplificadores'],
+      ['assets/bateria.jpg', 'Batería y microfonía'], ['assets/fotos/bateria-azul-2.jpg', 'Tu banda, tu sonido'], ['assets/bateria-2.jpg', 'Batería'], ['assets/fotos/bateria-azul-3.jpg', 'Platillos'], ['assets/portada/sala-toms.jpg', 'Parches y toms']],
+    est: [['assets/control-room.jpg', 'Software de grabación LUNA'], ['assets/portada-estudio.jpg', 'Micrófonos y consola'], ['assets/control-room-2.jpg', 'Suma analógica SSL SiX'], ['assets/fotos/control-panoramica.jpg', 'Control room'],
+      ['assets/fotos/microfono-amplificador.jpg', 'Micrófono y amplificador'], ['assets/portada/est-microfono.jpg', 'Micrófonos de estudio'], ['assets/portada/est-midas.jpg', 'Consola Midas M32'], ['assets/portada/est-software.jpg', 'Grabación y plugins'], ['assets/portada/est-ssl-six.jpg', 'SSL SiX']]
+  };
+  function mezclar(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var zonas = [].slice.call(document.querySelectorAll('.zona .dz'));
   zonas.forEach(function (dz) {
-    var fs = [].slice.call(dz.children), n = fs.length, D = n * 4600, slot = 1 / n;
+    var z = dz.parentNode.getAttribute('data-zona'), primera = dz.firstElementChild;
+    mezclar((FOTOS[z] || []).slice()).forEach(function (f) { var i = document.createElement('i'); i.setAttribute('data-f', f[0]); i.setAttribute('data-t', f[1]); dz.appendChild(i); });
+    var fs = [].slice.call(dz.children), n = fs.length, SLOT = 4600, D = n * SLOT, slot = 1 / n;
     fs.forEach(function (el, k) {
       var u = 'url("' + el.getAttribute('data-f') + '")';
       var t = el.getAttribute('data-t'); if (t) { var e = document.createElement('em'); e.textContent = t; el.appendChild(e); }
       var poner = function () { el.style.backgroundImage = u; };
-      if (k === 0) poner(); else addEventListener('load', function () { setTimeout(poner, 400 + k * 150); });
-      if (reducir) { el.style.opacity = k === 0 ? 1 : 0; return; }
-      if (!el.animate) { el.style.opacity = k === 0 ? 1 : 0; return; }
+      if (k === 0) poner(); else addEventListener('load', function () { setTimeout(poner, Math.max(500, (k * SLOT) - 2200)); });
+      if (reducir || !el.animate) { el.style.opacity = k === 0 ? 1 : 0; return; }
       el.animate([
         { opacity: 0, transform: 'scale(1)', offset: 0 },
         { opacity: 1, offset: slot * .25 }, { opacity: 1, offset: slot },
