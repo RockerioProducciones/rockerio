@@ -403,6 +403,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--oro);box-shadow:0 0 0
 button:not(.area):not(.ev){box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .jd-ov,.ov{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
+
+@media(max-width:760px){
+  #jtabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:.35rem;padding-bottom:2px}#jtabs::-webkit-scrollbar{display:none}#jtabs button{flex:0 0 auto;padding:.5rem .9rem;font-size:.82rem;min-height:44px;white-space:nowrap}
+  .jstats{grid-template-columns:repeat(4,1fr);gap:6px;margin:.3rem 0 .6rem}.jst{padding:.4rem .5rem;border-radius:10px}.jst small{font-size:.6rem;line-height:1.15;min-height:2.3em}.jst b{font-size:1.25rem}
+  .jbarra{padding:8px;gap:6px}.jbarra>input{flex:1 1 100%;min-height:44px}.jbarra>select{flex:1 1 calc(50% - 6px);min-height:44px;min-width:0;font-size:.82rem!important;padding-left:.5rem}.jbarra>button{flex:1 1 calc(33% - 6px);min-height:44px;padding:.4rem .5rem;font-size:.8rem}
+  .ah-top{margin:.2rem 0 .6rem}
+}
 /* Barra de la hora actual en los calendarios (solo presentación; no cambia ninguna función) */
 .ah-l{position:absolute;left:0;right:0;height:0;border-top:2px solid #ff4d4d;z-index:4;pointer-events:none}
 .ah-l::before{content:"";position:absolute;left:-4px;top:-6px;width:10px;height:10px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d}
@@ -2388,8 +2395,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')$('jdet').hi
         if(y>=0){var pa=el('div','ah-pasado');pa.style.height=Math.min(y,col.offsetHeight)+'px';col.appendChild(pa)}
         if(y>=0&&y<=col.offsetHeight){var l=el('div','ah-l');l.style.top=y+'px';l.appendChild(el('b','',hm(n)));col.appendChild(l)}}}
       /* día: pista con las sesiones de hoy y cuánto falta para la próxima */
-      var pd=document.getElementById('jdia'),sel=(typeof jsel!=='undefined'&&jsel)||hoy;
-      if(pd&&sel===hoy){
+      var pd=document.getElementById('jdia'),sel=(typeof jsel!=='undefined'&&jsel)||hoy,js=document.getElementById('jstats');
+      if((pd&&sel===hoy)||(js&&!js.hidden&&js.offsetParent)){
         var rs=(JOR.reservas||[]).filter(function(r){return r.fecha===hoy&&r.estado!=='Anulada'}).sort(function(a,b){return mn(a.inicio)-mn(b.inicio)});
         var ab=(JOR.abiertas&&JOR.abiertas[hoy])||[],a=ab.length?Math.min.apply(null,ab)*60:600,z=ab.length?(Math.max.apply(null,ab)+1)*60:1320;
         rs.forEach(function(r){a=Math.min(a,mn(r.inicio));z=Math.max(z,mn(r.fin))});a=Math.min(a,Math.floor(n/60)*60);z=Math.max(z,Math.ceil((n+1)/60)*60);
@@ -2399,13 +2406,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')$('jdet').hi
         var inf=el('span','');
         if(en){inf.appendChild(document.createTextNode('En curso: '));inf.appendChild(el('b','',en.inicio+'–'+en.fin+' '+String(en.banda||'')));inf.appendChild(document.createTextNode(' · termina en '+dur(mn(en.fin)-n)))}
         else if(sig){inf.appendChild(document.createTextNode('Próxima: '));inf.appendChild(el('b','',sig.inicio+'–'+sig.fin+' '+String(sig.banda||'')));inf.appendChild(document.createTextNode(' · en '+dur(mn(sig.inicio)-n)))}
-        else inf.appendChild(document.createTextNode(rs.length?'No quedan más reservas hoy':'Sin reservas hoy'));
+        else{var fu=(JOR.reservas||[]).filter(function(r){return r.fecha>hoy&&r.estado!=='Anulada'}).sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:mn(a.inicio)-mn(b.inicio)})[0];inf.appendChild(document.createTextNode((rs.length?'No quedan más reservas hoy':'Sin reservas hoy')+(fu?' · Próxima: ':'')));if(fu){inf.appendChild(el('b','',fu.fecha.slice(8)+'/'+fu.fecha.slice(5,7)+' '+fu.inicio+'–'+fu.fin+' '+String(fu.banda||'')))}}
         t.appendChild(inf);box.appendChild(t);
         var pista=el('div','ah-pista'),T=z-a;
         var f=el('div','ah-f');f.style.width=Math.max(0,Math.min(100,(n-a)/T*100))+'%';pista.appendChild(f);
         rs.forEach(function(r){var s=el('div','ah-s');s.style.left=((mn(r.inicio)-a)/T*100)+'%';s.style.width=((mn(r.fin)-mn(r.inicio))/T*100)+'%';s.style.setProperty('--c','var(--k-'+claseServ(r)+')');s.title=r.inicio+'–'+r.fin+' '+(r.banda||'');pista.appendChild(s)});
         box.appendChild(pista);var esc=el('div','ah-esc');for(var h=Math.ceil(a/60);h*60<=z;h+=(T>720?2:1)){var sp=el('span','',h+':00');sp.style.left=((h*60-a)/T*100)+'%';esc.appendChild(sp)}box.appendChild(esc);
-        pd.insertBefore(box,pd.firstChild)}
+        if(pd&&sel===hoy)pd.insertBefore(box,pd.firstChild);
+        if(js&&js.offsetParent&&!js.hidden){var top=box.cloneNode(true);top.classList.add('ah-top');js.parentNode.insertBefore(top,js)}}
+
     }catch(e){}
     ocupado=false;if(obs&&c)obs.observe(c,{childList:true,subtree:true});
   }
