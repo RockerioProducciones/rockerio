@@ -425,6 +425,22 @@ button:not(.area):not(.ev){box-shadow:0 4px 14px rgba(0,0,0,.35)}
   .arriba-b.v{display:flex}
 }
 @media(min-width:761px){.arriba-b{display:none!important}}
+
+/* Admin móvil, etapa 3: las tablas con 4 o más columnas se ven como tarjetas (solo presentación; los datos y botones son los mismos) */
+@media(max-width:760px){
+  .vt-tabla-w{overflow-x:visible}
+  table.tc,table.tc thead,table.tc tbody{display:block;width:100%}
+  table.tc tr:has(>th){display:none}
+  table.tc tr{display:block;border:1px solid var(--borde);border-left:4px solid var(--acc);border-radius:12px;background:rgba(0,0,0,.22);padding:.35rem .7rem;margin:.5rem 0}
+  table.tc td{display:block;position:relative;border:0!important;border-bottom:1px dashed rgba(255,255,255,.08)!important;padding:.35rem 0 .35rem 40%!important;min-height:2.3rem;text-align:right!important;white-space:normal!important;overflow-wrap:anywhere}
+  table.tc td:last-child{border-bottom:0!important}
+  table.tc td[data-l]::before{content:attr(data-l);position:absolute;left:0;top:.45rem;width:36%;line-height:1.1;text-align:left;color:var(--mut);font:700 .64rem/1.1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+  table.tc td[data-l=""],table.tc td:has(>button),table.tc td:has(>select),table.tc td:has(>.fila){padding-left:0!important;text-align:left!important}
+  table.tc td[data-l=""]::before,table.tc td:has(>button)::before,table.tc td:has(>select)::before,table.tc td:has(>.fila)::before{display:none}
+  table.tc td>button{width:100%}
+  table.tc td:empty{display:none}
+  table.tc td[colspan]{display:block;text-align:left!important}
+}
 /* Barra de la hora actual en los calendarios (solo presentación; no cambia ninguna función) */
 .ah-l{position:absolute;left:0;right:0;height:0;border-top:2px solid #ff4d4d;z-index:4;pointer-events:none}
 .ah-l::before{content:"";position:absolute;left:-4px;top:-6px;width:10px;height:10px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d}
@@ -2441,5 +2457,24 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')$('jdet').hi
 /* Botón «↑ Arriba» en el celular cuando una sección es larga. Solo navegación visual. */
 (function(){var b=document.createElement('button');b.type='button';b.className='arriba-b';b.textContent='↑';b.setAttribute('aria-label','Volver arriba');b.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(b);
 function ver(){b.classList.toggle('v',window.scrollY>600)}window.addEventListener('scroll',ver,{passive:true});ver()})();
+</script>
+<script>
+/* Etiqueta cada celda con el título de su columna para poder verlas como tarjetas en el celular. No cambia datos ni funciones. */
+(function(){
+  var t0=null;
+  function marcar(){
+    [].forEach.call(document.querySelectorAll('table'),function(t){
+      if(t.closest('#imprimir')||t.classList.contains('sem'))return;
+      var rows=t.rows;if(!rows||rows.length<2)return;
+      var h=null;for(var i=0;i<rows.length;i++){var c=rows[i].cells;if(c.length&&[].every.call(c,function(x){return x.tagName==='TH'})){h=c;break}}
+      if(!h||h.length<4)return;
+      var lab=[].map.call(h,function(x){return x.textContent.trim()});t.classList.add('tc');
+      [].forEach.call(rows,function(r){if(r.cells.length&&r.cells[0].tagName==='TH')return;var k=0;[].forEach.call(r.cells,function(td){if(!td.hasAttribute('data-l'))td.setAttribute('data-l',lab[k]||'');k+=td.colSpan||1})})
+    })
+  }
+  function pedir(){clearTimeout(t0);t0=setTimeout(marcar,80)}
+  function iniciar(){new MutationObserver(pedir).observe(document.body,{childList:true,subtree:true});marcar()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+})();
 </script>
 </body></html>
