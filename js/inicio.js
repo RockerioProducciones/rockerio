@@ -1,5 +1,5 @@
-/* Inicio más directo: (1) los precios de la portada llevan a reservar con el servicio ya elegido;
-   (2) en celular, barra inferior fija tipo app con las secciones principales y «Más». No cambia datos ni reglas. */
+/* Inicio más directo: (1) los botones de reserva de la portada abren la reserva con el servicio ya elegido;
+   (2) menú «Más» de la cabecera con todas las secciones. No cambia datos ni reglas. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -15,54 +15,35 @@
       if (s && sig && s.offsetParent !== null) sig.click();
     }, 180);
   }
-  [['chip-ensayo', 'ensayo'], ['chip-estudio', 'grabacion']].forEach(function (x) {
-    var e = $(x[0]); if (!e) return;
-    e.setAttribute('role', 'button'); e.tabIndex = 0; e.style.cursor = 'pointer';
-    e.addEventListener('click', function () { atajo(x[1]); });
-    e.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); atajo(x[1]); } });
+  [].forEach.call(document.querySelectorAll('.rv-b[data-srv]'), function (e) {
+    e.addEventListener('click', function (ev) { ev.preventDefault(); atajo(e.getAttribute('data-srv')); });
   });
 
-  /* 2 · Barra inferior (solo celular; el CSS la oculta en pantallas grandes) */
-  var PRINCIPALES = [['reservar', '📅', 'Reservar'], ['nosotros', '🎚️', 'Producción'], ['ficha', '🎛️', 'Ficha técnica'], ['planes', '🏷️', 'Planes'], ['tienda', '🛍️', 'Tienda'], ['bandas', '🏅', 'Cuadro de honor']];
-  var bar = document.createElement('nav'); bar.id = 'barra-app'; bar.setAttribute('aria-label', 'Secciones principales');
-  PRINCIPALES.forEach(function (p) {
-    var a = document.createElement('a'); a.href = '#' + p[0]; a.setAttribute('data-bar', p[0]);
-    var i = document.createElement('i'); i.textContent = p[1]; a.appendChild(i); a.appendChild(document.createTextNode(p[2])); bar.appendChild(a);
-  });
-  var mas = document.createElement('button'); mas.type = 'button'; mas.setAttribute('aria-haspopup', 'dialog');
-  var im = document.createElement('i'); im.textContent = '☰'; mas.appendChild(im); mas.appendChild(document.createTextNode('Más')); bar.appendChild(mas);
-  document.body.appendChild(bar);
-
-  var hoja = document.createElement('div'); hoja.id = 'barra-mas'; hoja.hidden = true; hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-label', 'Más secciones');
+  /* 2 · Menú «Más» de la cabecera: hoja con todas las secciones (la portada y la cabecera son la navegación; no hay barra inferior) */
+  var mas = $('btn-mas');
+  var hoja = document.createElement('div'); hoja.id = 'barra-mas'; hoja.hidden = true; hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-label', 'Todas las secciones');
   var cuerpo = document.createElement('div'); cuerpo.className = 'bm-in'; hoja.appendChild(cuerpo); document.body.appendChild(hoja);
-  function cerrar() { hoja.hidden = true; mas.setAttribute('aria-expanded', 'false'); }
+  function cerrar() { hoja.hidden = true; if (mas) mas.setAttribute('aria-expanded', 'false'); }
   function abrir() {
     cuerpo.textContent = '';
-    var h = document.createElement('b'); h.textContent = 'Más secciones'; cuerpo.appendChild(h);
-    var ya = PRINCIPALES.map(function (p) { return p[0]; });
+    var h = document.createElement('b'); h.textContent = 'Todas las secciones'; cuerpo.appendChild(h);
+    var inicio = document.createElement('a'); inicio.href = '#inicio'; var ii = document.createElement('i'); ii.textContent = '🏠'; inicio.appendChild(ii); inicio.appendChild(document.createTextNode('Inicio')); inicio.addEventListener('click', cerrar); cuerpo.appendChild(inicio);
     [].forEach.call(document.querySelectorAll('#menu .tarjeta[data-vista]'), function (t) {
-      var v = t.getAttribute('data-vista'); if (t.hidden || ya.indexOf(v) >= 0) return;
-      var a = document.createElement('a'); a.href = '#' + v;
+      var v = t.getAttribute('data-vista'); if (t.hidden && v !== 'reservar') return;
+      var a = document.createElement('a'); a.href = '#' + v; a.style.cssText = t.getAttribute('style') || '';
       var ic = document.createElement('i'); ic.textContent = t.getAttribute('data-ico') || '•'; a.appendChild(ic);
       var tx = t.querySelector('b'); a.appendChild(document.createTextNode(tx ? tx.textContent : v));
       a.addEventListener('click', cerrar); cuerpo.appendChild(a);
     });
-    hoja.hidden = false; mas.setAttribute('aria-expanded', 'true');
+    hoja.hidden = false; if (mas) mas.setAttribute('aria-expanded', 'true');
   }
-  mas.addEventListener('click', function () { hoja.hidden ? abrir() : cerrar(); });
+  if (mas) mas.addEventListener('click', function () { hoja.hidden ? abrir() : cerrar(); });
   hoja.addEventListener('click', function (e) { if (e.target === hoja) cerrar(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
   window.addEventListener('hashchange', cerrar);
-
-  /* sección activa resaltada; y la barra se esconde mientras se escribe (para no tapar el teclado) */
-  function activa() {
-    var v = document.body.getAttribute('data-vista') || 'inicio';
-    [].forEach.call(bar.querySelectorAll('a'), function (a) { if (a.getAttribute('data-bar') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  }
-  new MutationObserver(activa).observe(document.body, { attributes: true, attributeFilter: ['data-vista'] }); activa();
   var tEsc = 0;
   document.addEventListener('focusin', function (e) { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'radio' && e.target.type !== 'checkbox') { clearTimeout(tEsc); document.body.classList.add('escribiendo'); } });
-  /* se espera un instante al salir del campo: si no, al tocar «Siguiente» la barra reaparece y mueve el botón justo antes de soltar el dedo (el toque se pierde) */
+  /* se espera un instante al salir del campo para no mover el botón justo antes de soltar el dedo (el toque se perdería) */
   document.addEventListener('focusout', function () { clearTimeout(tEsc); tEsc = setTimeout(function () { document.body.classList.remove('escribiendo'); }, 450); });
 
   /* 3 · «Reservar de nuevo»: los datos de contacto se recuerdan SOLO en el dispositivo del cliente (no se envían a ningún lado) */

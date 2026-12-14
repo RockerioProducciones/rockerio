@@ -1,5 +1,5 @@
 /* ===== REDISEÑO «Noche de escenario» v2 — moderno, siempre sobre negro — SOLO ESTÉTICA =====
-   Se activa con la clase .rd en <html>. Para volver al diseño anterior: añade ?rediseno=0 a la dirección.
+   Es el diseño único del sitio (la clase .rd en <html> se pone siempre).
    No cambia textos, orden ni funcionamiento: solo colores, formas, tipografía y luces. */
 html.rd{
   --bg:#000;--bg2:#070707;--panel:#0c0c0d;--panel-a:rgba(12,12,13,.86);--borde:rgba(255,255,255,.1);
@@ -18,45 +18,16 @@ html.rd[data-tema="azufre"]{--oro:#d9f20f;--rojo:#ff4a2e}
 html.rd[data-tema="abismo"]{--oro:#2de2d0;--rojo:#ff6b6b}
 html.rd[data-tema="cobre"]{--oro:#ff9f43;--rojo:#e63946}
 html.rd[data-tema="ciruela"]{--oro:#c68bff;--rojo:#ff4f8b}
-
 html.rd body{font-family:var(--f-b);background:radial-gradient(1000px 460px at 50% -180px,color-mix(in srgb,var(--oro) 11%,transparent),transparent 70%),#000;background-attachment:fixed}
 html.rd body::before{background:none}
 html.rd h1,html.rd h2,html.rd h3,html.rd legend{font-family:var(--f-t);text-transform:none;letter-spacing:var(--ls)}
 html.rd ::selection{background:var(--oro);color:#000}
-
-/* barra superior */
-html.rd .top{background:var(--top-a);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
-html.rd .top nav a{font-family:var(--f-b);text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:500;color:var(--mut);padding:.35rem .8rem;border-radius:999px;transition:background .2s,color .2s}
-html.rd .top nav a::after{display:none}
-html.rd .top nav a:hover{color:var(--txt);background:rgba(255,255,255,.08)}
-
-/* portada */
-html.rd .hero{border:0;border-radius:0 0 28px 28px;box-shadow:none;
-  background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.78) 60%,#000 100%),url(../assets/fotos/control-panoramica.jpg) center/cover}
-html.rd .hero h1{font-size:clamp(2.6rem,11vw,5.6rem);font-weight:700;line-height:.98;letter-spacing:-.035em;text-shadow:none;
-  background:linear-gradient(180deg,#fff 30%,color-mix(in srgb,var(--oro) 85%,#fff));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-html.rd .hero h1::after{display:none}
-html.rd .hero p{font-size:1.05rem;letter-spacing:0;text-transform:none;color:#d8d5dd;text-shadow:0 2px 14px #000}
-html.rd .hero-logo{border-radius:22px;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 60px color-mix(in srgb,var(--oro) 18%,transparent);filter:none;backdrop-filter:blur(8px)}
-html.rd .hero .chips span{border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.07);color:var(--txt);letter-spacing:0;text-transform:none;font-size:.85rem;font-weight:500;backdrop-filter:blur(10px)}
-html.rd .franja-dir{border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.04);letter-spacing:0;text-transform:none;font-size:.85rem}
-
-/* menú de inicio: baldosas de vidrio */
-html.rd .menu{background:transparent;border:0;box-shadow:none;border-radius:var(--rd-r)}
-html.rd .tarjeta{border-radius:var(--rd-r);background:var(--rd-vidrio);border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-html.rd .tarjeta:hover{border-color:var(--oro);box-shadow:var(--rd-glow);transform:translateY(-4px)}
-html.rd .tarjeta b{letter-spacing:0;font-family:var(--f-b);text-transform:none;font-weight:600}
-html.rd .tarjeta svg,html.rd .tarjeta .ico{color:var(--oro)}
-html.rd .tarjeta.principal{background:linear-gradient(145deg,var(--oro),color-mix(in srgb,var(--oro) 70%,#fff));border-color:transparent;box-shadow:0 12px 36px color-mix(in srgb,var(--oro) 35%,transparent)}
-html.rd .tarjeta.principal,html.rd .tarjeta.principal *{color:#0a0a0a}
-
 /* títulos */
 html.rd h2{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:700;letter-spacing:-.03em;color:var(--txt);padding:0;border:0}
 html.rd h2::before{content:"";display:inline-block;width:.42em;height:.42em;margin-right:.45em;border-radius:50%;background:var(--oro);box-shadow:0 0 18px var(--oro);vertical-align:.12em}
 html.rd h2::after{display:none!important}
 html.rd h3{color:var(--oro);font-weight:600}
 html.rd .sub,html.rd .nota{color:var(--mut)}
-
 /* paneles y tarjetas */
 html.rd .card,html.rd .caja,html.rd fieldset,html.rd .forma,html.rd .prod-bloque,html.rd .pa-bloque,html.rd .ex-card{
   border-radius:var(--rd-r);background:var(--rd-vidrio);border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -65,7 +36,6 @@ html.rd .resumen,html.rd .tu-reserva{border-radius:var(--rd-r);background:color-
 html.rd .tr-monto{font-family:var(--f-t);letter-spacing:-.02em}
 html.rd .datos{border-radius:var(--rd-rs)}
 html.rd .error,html.rd .ok,html.rd .aviso{border-radius:var(--rd-rs)}
-
 /* botones y campos */
 html.rd .btn,html.rd button.btn{border-radius:999px;font-family:var(--f-b);text-transform:none;letter-spacing:0;font-weight:700;font-size:1rem;padding:.85rem 1.8rem;
   background:linear-gradient(145deg,var(--oro),color-mix(in srgb,var(--oro) 72%,#fff));color:#0a0a0a;border:0;box-shadow:0 8px 26px color-mix(in srgb,var(--oro) 30%,transparent);clip-path:none}
@@ -77,24 +47,18 @@ html.rd .hora,html.rd .hbtn,html.rd .cal-dia,html.rd .opcion{border-radius:var(-
 html.rd .hora[aria-pressed=true],html.rd .hbtn[aria-pressed=true],html.rd .cal-dia[aria-pressed=true]{background:var(--oro);color:#0a0a0a;border-color:var(--oro);box-shadow:0 0 22px color-mix(in srgb,var(--oro) 45%,transparent)}
 html.rd .opcion:has(input:checked){background:color-mix(in srgb,var(--oro) 10%,#000);box-shadow:0 0 0 1px var(--oro) inset}
 html.rd .cal-dia.hoy{border-color:var(--oro)}
-
 /* pestañas: control segmentado en píldoras */
 html.rd .ficha-tabs{background:rgba(0,0,0,.78);border:0;border-bottom:1px solid rgba(255,255,255,.07);border-radius:0;box-shadow:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 html.rd .ficha-tab{border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--mut);letter-spacing:0;box-shadow:none}
 html.rd .ficha-tab[aria-selected="true"]{background:var(--oro);border-color:var(--oro);color:#0a0a0a;box-shadow:0 8px 24px color-mix(in srgb,var(--oro) 35%,transparent)}
 html.rd .ficha-tab[aria-selected="true"] *{color:#0a0a0a}
-
 /* imágenes y reproductores */
 html.rd .galeria img,html.rd .prod-foto,html.rd figure img{border-radius:var(--rd-rs)}
 html.rd .muestra iframe,html.rd .pl-frame{border-radius:var(--rd-rs)}
-
 /* pie */
 html.rd footer{border-top:1px solid rgba(255,255,255,.07)}
 html.rd .selector-tema{border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
-
-@media(max-width:700px){html.rd .hero{border-radius:0 0 22px 22px}}
 @media(prefers-reduced-motion:reduce){html.rd *{animation:none!important;transition:none!important}}
-
 /* ===== RESERVA: se ve distinta, los pasos y las reglas son los mismos ===== */
 /* barra de pasos: cristal, título grande y puntos de avance */
 html.rd .wiz-barra{background:rgba(8,8,9,.82);border:1px solid rgba(255,255,255,.1);border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:.8rem 1rem}
@@ -111,11 +75,9 @@ html.rd .wiz-prog i.actual em{color:var(--oro)}
 html.rd .wiz-chip{background:rgba(255,255,255,.05);border-radius:999px;padding:.3rem .8rem}
 html.rd .wiz-chip b{color:var(--oro)}
 html.rd .wiz-aviso{border-radius:var(--rd-rs)}
-
 /* cada paso: tarjeta grande; el título del paso ya está arriba, se afina el de adentro */
 html.rd .wizard fieldset.activo{padding:1.2rem;border-radius:26px}
 html.rd .wizard fieldset legend{font-family:var(--f-t);font-weight:700;font-size:1.05rem;color:var(--txt);padding:0 .4rem}
-
 /* paso 1: servicios como tarjetas grandes, horas como botones redondos */
 html.rd .opciones{gap:.9rem}
 html.rd .opcion{padding:1rem 1.1rem;border-radius:18px;transition:transform .15s,box-shadow .2s,background .2s}
@@ -125,7 +87,6 @@ html.rd .opcion small{color:var(--oro);font-weight:700;font-size:.95rem;margin:.
 html.rd .opcion input[type=radio]{accent-color:var(--oro);width:1.2rem;height:1.2rem}
 html.rd .hbtn{width:58px;height:58px;border-radius:50%;font-family:var(--f-t);font-size:1.3rem}
 html.rd .aviso-incl{border-radius:18px;background:color-mix(in srgb,var(--oro) 9%,#000);border:1px solid var(--rd-linea)}
-
 /* pasos 2 y 3: calendario y horarios */
 html.rd .cal{gap:6px}
 html.rd .cal-dia{border-radius:14px;font-family:var(--f-t);font-weight:700}
@@ -135,13 +96,11 @@ html.rd .leyenda .ley{border-radius:999px}
 html.rd .horarios{gap:.55rem}
 html.rd .hora{border-radius:999px;padding:.65rem 1.1rem;font-family:var(--f-t);font-weight:600;min-height:44px}
 html.rd .hora.ocupado,html.rd .hora:disabled{opacity:.3;background:transparent;text-decoration:line-through}
-
 /* paso 4: extras como tarjetas limpias */
 html.rd .ex-card{border-radius:18px;padding:.9rem 1rem}
 html.rd .ex-tit{font-family:var(--f-t);font-weight:700}
 html.rd .segm button,html.rd .ex-segm button{border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--txt)}
 html.rd .segm button.on,html.rd .ex-segm button.on{background:var(--oro);color:#0a0a0a;border-color:var(--oro)}
-
 /* paso 6: el resumen es un «ticket» con corte punteado */
 html.rd .resumen-of{border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--oro) 13%,#000),#060606 60%);border:1px solid var(--rd-linea);position:relative;box-shadow:0 18px 50px rgba(0,0,0,.6)}
 html.rd .ro-titulo{font-family:var(--f-t);font-size:1.35rem;font-weight:700;letter-spacing:-.02em}
@@ -149,7 +108,6 @@ html.rd .ro-badge{border-radius:999px}
 html.rd .ro-items{border-top:2px dashed rgba(255,255,255,.18);margin-top:.8rem;padding-top:.8rem}
 html.rd .ro-pol{border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
 html.rd #tr-total{font-family:var(--f-t);letter-spacing:-.02em}
-
 /* botón de acción fijo abajo: píldora flotante */
 html.rd .wiz-acc{background:linear-gradient(transparent,#000 45%)}
 html.rd .wiz-acc .btn,html.rd .wizard #enviar{min-height:56px;font-size:1.05rem;border-radius:999px}
@@ -159,102 +117,75 @@ html.rd .wizard .tu-reserva,html .wizard .tu-reserva{position:relative!important
 /* >>> TEMAS ELABORADOS */
 /* ===== 9 TEMAS ELABORADOS (solo estética): siempre fondo de rocas y negro; cada uno con su acento, su logo y su acabado ===== */
 html.rd.rd[data-tema="medianoche"]{--oro:#4da3ff;--oro2:#22d3ee;--rojo:#ff4f9a;--hl:77,163,255;--hl2:34,211,238;--rd-r:18px;--rd-rs:10px;--r:18px;--r-s:10px;--f-t:Oswald,Impact,sans-serif;--tt:none;--ls:-.02em}
-html.rd.rd[data-tema="medianoche"] .marca img,html.rd.rd[data-tema="medianoche"] .hero-logo[src$="logo-horizontal-dorado.png"]{content:url(../assets/marca/logo-horizontal-blanco.png)}
+html.rd.rd[data-tema="medianoche"] .marca img{content:url(../assets/marca/logo-horizontal-blanco.png)}
 html.rd.rd[data-tema="medianoche"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(77,163,255,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
-html.rd.rd[data-tema="medianoche"] h1,html.rd.rd[data-tema="medianoche"] h2,html.rd.rd[data-tema="medianoche"] h3,html.rd.rd[data-tema="medianoche"] legend,html.rd.rd[data-tema="medianoche"] .tarjeta b,html.rd.rd[data-tema="medianoche"] .wiz-titulo,html.rd.rd[data-tema="medianoche"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
-html.rd.rd[data-tema="medianoche"] .btn,html.rd.rd[data-tema="medianoche"] button.btn,html.rd.rd[data-tema="medianoche"] .tarjeta.principal,html.rd.rd[data-tema="medianoche"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#4da3ff,#22d3ee);color:#0a0a0a}
+html.rd.rd[data-tema="medianoche"] h1,html.rd.rd[data-tema="medianoche"] h2,html.rd.rd[data-tema="medianoche"] h3,html.rd.rd[data-tema="medianoche"] legend,html.rd.rd[data-tema="medianoche"] .wiz-titulo,html.rd.rd[data-tema="medianoche"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
+html.rd.rd[data-tema="medianoche"] .btn,html.rd.rd[data-tema="medianoche"] button.btn,html.rd.rd[data-tema="medianoche"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#4da3ff,#22d3ee);color:#0a0a0a}
 html.rd.rd[data-tema="medianoche"] .btn:hover{box-shadow:0 12px 34px rgba(77,163,255,.42)}
-html.rd.rd[data-tema="medianoche"] .hero h1{background:linear-gradient(180deg,#fff 30%,#22d3ee);-webkit-background-clip:text;background-clip:text}
-html.rd.rd[data-tema="medianoche"] .hero-logo{box-shadow:0 0 0 1px rgba(77,163,255,.35),0 20px 60px rgba(77,163,255,.22)}
-html.rd.rd[data-tema="medianoche"] .tarjeta,html.rd.rd[data-tema="medianoche"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
-html.rd.rd[data-tema="medianoche"] .tarjeta:hover{border-color:#4da3ff;box-shadow:0 0 0 1px #4da3ff,0 14px 40px rgba(77,163,255,.22)}
+html.rd.rd[data-tema="medianoche"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="vino"]{--oro:#ef2b33;--oro2:#ff6a3d;--rojo:#ff2e4d;--hl:239,43,51;--hl2:255,106,61;--rd-r:4px;--rd-rs:3px;--r:4px;--r-s:3px;--f-t:Oswald,Impact,sans-serif;--tt:uppercase;--ls:.03em}
-html.rd.rd[data-tema="vino"] .marca img,html.rd.rd[data-tema="vino"] .hero-logo[src$="logo-horizontal-dorado.png"]{content:url(../assets/marca/logo-horizontal-rojo.png)}
+html.rd.rd[data-tema="vino"] .marca img{content:url(../assets/marca/logo-horizontal-rojo.png)}
 html.rd.rd[data-tema="vino"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(239,43,51,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
-html.rd.rd[data-tema="vino"] h1,html.rd.rd[data-tema="vino"] h2,html.rd.rd[data-tema="vino"] h3,html.rd.rd[data-tema="vino"] legend,html.rd.rd[data-tema="vino"] .tarjeta b,html.rd.rd[data-tema="vino"] .wiz-titulo,html.rd.rd[data-tema="vino"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
-html.rd.rd[data-tema="vino"] .btn,html.rd.rd[data-tema="vino"] button.btn,html.rd.rd[data-tema="vino"] .tarjeta.principal,html.rd.rd[data-tema="vino"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#ef2b33,#ff6a3d);color:#0a0a0a}
+html.rd.rd[data-tema="vino"] h1,html.rd.rd[data-tema="vino"] h2,html.rd.rd[data-tema="vino"] h3,html.rd.rd[data-tema="vino"] legend,html.rd.rd[data-tema="vino"] .wiz-titulo,html.rd.rd[data-tema="vino"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
+html.rd.rd[data-tema="vino"] .btn,html.rd.rd[data-tema="vino"] button.btn,html.rd.rd[data-tema="vino"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#ef2b33,#ff6a3d);color:#0a0a0a}
 html.rd.rd[data-tema="vino"] .btn:hover{box-shadow:0 12px 34px rgba(239,43,51,.42)}
-html.rd.rd[data-tema="vino"] .hero h1{background:linear-gradient(180deg,#fff 30%,#ff6a3d);-webkit-background-clip:text;background-clip:text}
-html.rd.rd[data-tema="vino"] .hero-logo{box-shadow:0 0 0 1px rgba(239,43,51,.35),0 20px 60px rgba(239,43,51,.22)}
-html.rd.rd[data-tema="vino"] .tarjeta,html.rd.rd[data-tema="vino"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
-html.rd.rd[data-tema="vino"] .tarjeta:hover{border-color:#ef2b33;box-shadow:0 0 0 1px #ef2b33,0 14px 40px rgba(239,43,51,.22)}
+html.rd.rd[data-tema="vino"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="bosque"]{--oro:#34d399;--oro2:#a3e635;--rojo:#f59e0b;--hl:52,211,153;--hl2:163,230,53;--rd-r:30px;--rd-rs:16px;--r:30px;--r-s:16px;--f-t:Nunito,Inter,sans-serif;--tt:none;--ls:-.01em}
-html.rd.rd[data-tema="bosque"] .marca img,html.rd.rd[data-tema="bosque"] .hero-logo[src$="logo-horizontal-dorado.png"]{content:url(../assets/marca/logo-horizontal-blanco.png)}
+html.rd.rd[data-tema="bosque"] .marca img{content:url(../assets/marca/logo-horizontal-blanco.png)}
 html.rd.rd[data-tema="bosque"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(52,211,153,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
-html.rd.rd[data-tema="bosque"] h1,html.rd.rd[data-tema="bosque"] h2,html.rd.rd[data-tema="bosque"] h3,html.rd.rd[data-tema="bosque"] legend,html.rd.rd[data-tema="bosque"] .tarjeta b,html.rd.rd[data-tema="bosque"] .wiz-titulo,html.rd.rd[data-tema="bosque"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
-html.rd.rd[data-tema="bosque"] .btn,html.rd.rd[data-tema="bosque"] button.btn,html.rd.rd[data-tema="bosque"] .tarjeta.principal,html.rd.rd[data-tema="bosque"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#34d399,#a3e635);color:#0a0a0a}
+html.rd.rd[data-tema="bosque"] h1,html.rd.rd[data-tema="bosque"] h2,html.rd.rd[data-tema="bosque"] h3,html.rd.rd[data-tema="bosque"] legend,html.rd.rd[data-tema="bosque"] .wiz-titulo,html.rd.rd[data-tema="bosque"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
+html.rd.rd[data-tema="bosque"] .btn,html.rd.rd[data-tema="bosque"] button.btn,html.rd.rd[data-tema="bosque"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#34d399,#a3e635);color:#0a0a0a}
 html.rd.rd[data-tema="bosque"] .btn:hover{box-shadow:0 12px 34px rgba(52,211,153,.42)}
-html.rd.rd[data-tema="bosque"] .hero h1{background:linear-gradient(180deg,#fff 30%,#a3e635);-webkit-background-clip:text;background-clip:text}
-html.rd.rd[data-tema="bosque"] .hero-logo{box-shadow:0 0 0 1px rgba(52,211,153,.35),0 20px 60px rgba(52,211,153,.22)}
-html.rd.rd[data-tema="bosque"] .tarjeta,html.rd.rd[data-tema="bosque"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
-html.rd.rd[data-tema="bosque"] .tarjeta:hover{border-color:#34d399;box-shadow:0 0 0 1px #34d399,0 14px 40px rgba(52,211,153,.22)}
+html.rd.rd[data-tema="bosque"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="cobre"]{--oro:#ff8a3d;--oro2:#f2b35a;--rojo:#d6361e;--hl:255,138,61;--hl2:242,179,90;--rd-r:8px;--rd-rs:5px;--r:8px;--r-s:5px;--f-t:Oswald,Impact,sans-serif;--tt:uppercase;--ls:.07em}
-html.rd.rd[data-tema="cobre"] .marca img,html.rd.rd[data-tema="cobre"] .hero-logo[src$="logo-horizontal-dorado.png"]{content:url(../assets/marca/logo-horizontal-rojo.png)}
+html.rd.rd[data-tema="cobre"] .marca img{content:url(../assets/marca/logo-horizontal-rojo.png)}
 html.rd.rd[data-tema="cobre"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(255,138,61,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
-html.rd.rd[data-tema="cobre"] h1,html.rd.rd[data-tema="cobre"] h2,html.rd.rd[data-tema="cobre"] h3,html.rd.rd[data-tema="cobre"] legend,html.rd.rd[data-tema="cobre"] .tarjeta b,html.rd.rd[data-tema="cobre"] .wiz-titulo,html.rd.rd[data-tema="cobre"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
-html.rd.rd[data-tema="cobre"] .btn,html.rd.rd[data-tema="cobre"] button.btn,html.rd.rd[data-tema="cobre"] .tarjeta.principal,html.rd.rd[data-tema="cobre"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#ff8a3d,#f2b35a);color:#0a0a0a}
+html.rd.rd[data-tema="cobre"] h1,html.rd.rd[data-tema="cobre"] h2,html.rd.rd[data-tema="cobre"] h3,html.rd.rd[data-tema="cobre"] legend,html.rd.rd[data-tema="cobre"] .wiz-titulo,html.rd.rd[data-tema="cobre"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
+html.rd.rd[data-tema="cobre"] .btn,html.rd.rd[data-tema="cobre"] button.btn,html.rd.rd[data-tema="cobre"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#ff8a3d,#f2b35a);color:#0a0a0a}
 html.rd.rd[data-tema="cobre"] .btn:hover{box-shadow:0 12px 34px rgba(255,138,61,.42)}
-html.rd.rd[data-tema="cobre"] .hero h1{background:linear-gradient(180deg,#fff 30%,#f2b35a);-webkit-background-clip:text;background-clip:text}
-html.rd.rd[data-tema="cobre"] .hero-logo{box-shadow:0 0 0 1px rgba(255,138,61,.35),0 20px 60px rgba(255,138,61,.22)}
-html.rd.rd[data-tema="cobre"] .tarjeta,html.rd.rd[data-tema="cobre"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
-html.rd.rd[data-tema="cobre"] .tarjeta:hover{border-color:#ff8a3d;box-shadow:0 0 0 1px #ff8a3d,0 14px 40px rgba(255,138,61,.22)}
+html.rd.rd[data-tema="cobre"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="grafito"]{--oro:#b7c58a;--oro2:#7f9060;--rojo:#e8803a;--hl:183,197,138;--hl2:127,144,96;--rd-r:2px;--rd-rs:2px;--r:2px;--r-s:2px;--f-t:Oswald,Impact,sans-serif;--tt:uppercase;--ls:.05em}
-html.rd.rd[data-tema="grafito"] .marca img,html.rd.rd[data-tema="grafito"] .hero-logo[src$="logo-horizontal-dorado.png"]{content:url(../assets/marca/logo-horizontal-blanco.png)}
+html.rd.rd[data-tema="grafito"] .marca img{content:url(../assets/marca/logo-horizontal-blanco.png)}
 html.rd.rd[data-tema="grafito"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(183,197,138,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
-html.rd.rd[data-tema="grafito"] h1,html.rd.rd[data-tema="grafito"] h2,html.rd.rd[data-tema="grafito"] h3,html.rd.rd[data-tema="grafito"] legend,html.rd.rd[data-tema="grafito"] .tarjeta b,html.rd.rd[data-tema="grafito"] .wiz-titulo,html.rd.rd[data-tema="grafito"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
-html.rd.rd[data-tema="grafito"] .btn,html.rd.rd[data-tema="grafito"] button.btn,html.rd.rd[data-tema="grafito"] .tarjeta.principal,html.rd.rd[data-tema="grafito"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#b7c58a,#7f9060);color:#0a0a0a}
+html.rd.rd[data-tema="grafito"] h1,html.rd.rd[data-tema="grafito"] h2,html.rd.rd[data-tema="grafito"] h3,html.rd.rd[data-tema="grafito"] legend,html.rd.rd[data-tema="grafito"] .wiz-titulo,html.rd.rd[data-tema="grafito"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
+html.rd.rd[data-tema="grafito"] .btn,html.rd.rd[data-tema="grafito"] button.btn,html.rd.rd[data-tema="grafito"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#b7c58a,#7f9060);color:#0a0a0a}
 html.rd.rd[data-tema="grafito"] .btn:hover{box-shadow:0 12px 34px rgba(183,197,138,.42)}
-html.rd.rd[data-tema="grafito"] .hero h1{background:linear-gradient(180deg,#fff 30%,#7f9060);-webkit-background-clip:text;background-clip:text}
-html.rd.rd[data-tema="grafito"] .hero-logo{box-shadow:0 0 0 1px rgba(183,197,138,.35),0 20px 60px rgba(183,197,138,.22)}
-html.rd.rd[data-tema="grafito"] .tarjeta,html.rd.rd[data-tema="grafito"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
-html.rd.rd[data-tema="grafito"] .tarjeta:hover{border-color:#b7c58a;box-shadow:0 0 0 1px #b7c58a,0 14px 40px rgba(183,197,138,.22)}
+html.rd.rd[data-tema="grafito"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="azufre"]{--oro:#d4af5a;--oro2:#a9822f;--rojo:#c0392b;--hl:212,175,90;--hl2:169,130,47;--rd-r:2px;--rd-rs:2px;--r:2px;--r-s:2px;--f-t:'Playfair Display',Georgia,serif;--tt:uppercase;--ls:.1em}
-html.rd.rd[data-tema="azufre"] .marca img,html.rd.rd[data-tema="azufre"] .hero-logo[src$="logo-horizontal-dorado.png"]{content:url(../assets/marca/logo-horizontal-dorado.png)}
+html.rd.rd[data-tema="azufre"] .marca img{content:url(../assets/marca/logo-horizontal-dorado.png)}
 html.rd.rd[data-tema="azufre"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(212,175,90,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
-html.rd.rd[data-tema="azufre"] h1,html.rd.rd[data-tema="azufre"] h2,html.rd.rd[data-tema="azufre"] h3,html.rd.rd[data-tema="azufre"] legend,html.rd.rd[data-tema="azufre"] .tarjeta b,html.rd.rd[data-tema="azufre"] .wiz-titulo,html.rd.rd[data-tema="azufre"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
-html.rd.rd[data-tema="azufre"] .btn,html.rd.rd[data-tema="azufre"] button.btn,html.rd.rd[data-tema="azufre"] .tarjeta.principal,html.rd.rd[data-tema="azufre"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#d4af5a,#a9822f);color:#0a0a0a}
+html.rd.rd[data-tema="azufre"] h1,html.rd.rd[data-tema="azufre"] h2,html.rd.rd[data-tema="azufre"] h3,html.rd.rd[data-tema="azufre"] legend,html.rd.rd[data-tema="azufre"] .wiz-titulo,html.rd.rd[data-tema="azufre"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
+html.rd.rd[data-tema="azufre"] .btn,html.rd.rd[data-tema="azufre"] button.btn,html.rd.rd[data-tema="azufre"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#d4af5a,#a9822f);color:#0a0a0a}
 html.rd.rd[data-tema="azufre"] .btn:hover{box-shadow:0 12px 34px rgba(212,175,90,.42)}
-html.rd.rd[data-tema="azufre"] .hero h1{background:linear-gradient(180deg,#fff 30%,#a9822f);-webkit-background-clip:text;background-clip:text}
-html.rd.rd[data-tema="azufre"] .hero-logo{box-shadow:0 0 0 1px rgba(212,175,90,.35),0 20px 60px rgba(212,175,90,.22)}
-html.rd.rd[data-tema="azufre"] .tarjeta,html.rd.rd[data-tema="azufre"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
-html.rd.rd[data-tema="azufre"] .tarjeta:hover{border-color:#d4af5a;box-shadow:0 0 0 1px #d4af5a,0 14px 40px rgba(212,175,90,.22)}
+html.rd.rd[data-tema="azufre"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="abismo"]{--oro:#a78bfa;--oro2:#fbbf24;--rojo:#f472b6;--hl:167,139,250;--hl2:251,191,36;--rd-r:16px;--rd-rs:10px;--r:16px;--r-s:10px;--f-t:'Playfair Display',Georgia,serif;--tt:none;--ls:0}
-html.rd.rd[data-tema="abismo"] .marca img,html.rd.rd[data-tema="abismo"] .hero-logo[src$="logo-horizontal-dorado.png"]{content:url(../assets/marca/logo-horizontal-dorado.png)}
+html.rd.rd[data-tema="abismo"] .marca img{content:url(../assets/marca/logo-horizontal-dorado.png)}
 html.rd.rd[data-tema="abismo"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(167,139,250,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
-html.rd.rd[data-tema="abismo"] h1,html.rd.rd[data-tema="abismo"] h2,html.rd.rd[data-tema="abismo"] h3,html.rd.rd[data-tema="abismo"] legend,html.rd.rd[data-tema="abismo"] .tarjeta b,html.rd.rd[data-tema="abismo"] .wiz-titulo,html.rd.rd[data-tema="abismo"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
-html.rd.rd[data-tema="abismo"] .btn,html.rd.rd[data-tema="abismo"] button.btn,html.rd.rd[data-tema="abismo"] .tarjeta.principal,html.rd.rd[data-tema="abismo"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#a78bfa,#fbbf24);color:#0a0a0a}
+html.rd.rd[data-tema="abismo"] h1,html.rd.rd[data-tema="abismo"] h2,html.rd.rd[data-tema="abismo"] h3,html.rd.rd[data-tema="abismo"] legend,html.rd.rd[data-tema="abismo"] .wiz-titulo,html.rd.rd[data-tema="abismo"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
+html.rd.rd[data-tema="abismo"] .btn,html.rd.rd[data-tema="abismo"] button.btn,html.rd.rd[data-tema="abismo"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#a78bfa,#fbbf24);color:#0a0a0a}
 html.rd.rd[data-tema="abismo"] .btn:hover{box-shadow:0 12px 34px rgba(167,139,250,.42)}
-html.rd.rd[data-tema="abismo"] .hero h1{background:linear-gradient(180deg,#fff 30%,#fbbf24);-webkit-background-clip:text;background-clip:text}
-html.rd.rd[data-tema="abismo"] .hero-logo{box-shadow:0 0 0 1px rgba(167,139,250,.35),0 20px 60px rgba(167,139,250,.22)}
-html.rd.rd[data-tema="abismo"] .tarjeta,html.rd.rd[data-tema="abismo"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
-html.rd.rd[data-tema="abismo"] .tarjeta:hover{border-color:#a78bfa;box-shadow:0 0 0 1px #a78bfa,0 14px 40px rgba(167,139,250,.22)}
+html.rd.rd[data-tema="abismo"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="ciruela"]{--oro:#ff2d95;--oro2:#ff7ac0;--rojo:#ff4d4d;--hl:255,45,149;--hl2:255,122,192;--rd-r:6px;--rd-rs:4px;--r:6px;--r-s:4px;--f-t:Oswald,Impact,sans-serif;--tt:uppercase;--ls:.03em}
-html.rd.rd[data-tema="ciruela"] .marca img,html.rd.rd[data-tema="ciruela"] .hero-logo[src$="logo-horizontal-dorado.png"]{content:url(../assets/marca/logo-horizontal-blanco.png)}
+html.rd.rd[data-tema="ciruela"] .marca img{content:url(../assets/marca/logo-horizontal-blanco.png)}
 html.rd.rd[data-tema="ciruela"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(255,45,149,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
-html.rd.rd[data-tema="ciruela"] h1,html.rd.rd[data-tema="ciruela"] h2,html.rd.rd[data-tema="ciruela"] h3,html.rd.rd[data-tema="ciruela"] legend,html.rd.rd[data-tema="ciruela"] .tarjeta b,html.rd.rd[data-tema="ciruela"] .wiz-titulo,html.rd.rd[data-tema="ciruela"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
-html.rd.rd[data-tema="ciruela"] .btn,html.rd.rd[data-tema="ciruela"] button.btn,html.rd.rd[data-tema="ciruela"] .tarjeta.principal,html.rd.rd[data-tema="ciruela"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#ff2d95,#ff7ac0);color:#0a0a0a}
+html.rd.rd[data-tema="ciruela"] h1,html.rd.rd[data-tema="ciruela"] h2,html.rd.rd[data-tema="ciruela"] h3,html.rd.rd[data-tema="ciruela"] legend,html.rd.rd[data-tema="ciruela"] .wiz-titulo,html.rd.rd[data-tema="ciruela"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
+html.rd.rd[data-tema="ciruela"] .btn,html.rd.rd[data-tema="ciruela"] button.btn,html.rd.rd[data-tema="ciruela"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#ff2d95,#ff7ac0);color:#0a0a0a}
 html.rd.rd[data-tema="ciruela"] .btn:hover{box-shadow:0 12px 34px rgba(255,45,149,.42)}
-html.rd.rd[data-tema="ciruela"] .hero h1{background:linear-gradient(180deg,#fff 30%,#ff7ac0);-webkit-background-clip:text;background-clip:text}
-html.rd.rd[data-tema="ciruela"] .hero-logo{box-shadow:0 0 0 1px rgba(255,45,149,.35),0 20px 60px rgba(255,45,149,.22)}
-html.rd.rd[data-tema="ciruela"] .tarjeta,html.rd.rd[data-tema="ciruela"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
-html.rd.rd[data-tema="ciruela"] .tarjeta:hover{border-color:#ff2d95;box-shadow:0 0 0 1px #ff2d95,0 14px 40px rgba(255,45,149,.22)}
+html.rd.rd[data-tema="ciruela"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="carbon"]{--oro:#efe2c6;--oro2:#cdbb94;--rojo:#b5483a;--hl:239,226,198;--hl2:205,187,148;--rd-r:4px;--rd-rs:3px;--r:4px;--r-s:3px;--f-t:'Playfair Display',Georgia,serif;--tt:none;--ls:0}
-html.rd.rd[data-tema="carbon"] .marca img,html.rd.rd[data-tema="carbon"] .hero-logo[src$="logo-horizontal-dorado.png"]{content:url(../assets/marca/logo-horizontal-blanco.png)}
+html.rd.rd[data-tema="carbon"] .marca img{content:url(../assets/marca/logo-horizontal-blanco.png)}
 html.rd.rd[data-tema="carbon"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(239,226,198,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
-html.rd.rd[data-tema="carbon"] h1,html.rd.rd[data-tema="carbon"] h2,html.rd.rd[data-tema="carbon"] h3,html.rd.rd[data-tema="carbon"] legend,html.rd.rd[data-tema="carbon"] .tarjeta b,html.rd.rd[data-tema="carbon"] .wiz-titulo,html.rd.rd[data-tema="carbon"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
-html.rd.rd[data-tema="carbon"] .btn,html.rd.rd[data-tema="carbon"] button.btn,html.rd.rd[data-tema="carbon"] .tarjeta.principal,html.rd.rd[data-tema="carbon"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#efe2c6,#cdbb94);color:#0a0a0a}
+html.rd.rd[data-tema="carbon"] h1,html.rd.rd[data-tema="carbon"] h2,html.rd.rd[data-tema="carbon"] h3,html.rd.rd[data-tema="carbon"] legend,html.rd.rd[data-tema="carbon"] .wiz-titulo,html.rd.rd[data-tema="carbon"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
+html.rd.rd[data-tema="carbon"] .btn,html.rd.rd[data-tema="carbon"] button.btn,html.rd.rd[data-tema="carbon"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#efe2c6,#cdbb94);color:#0a0a0a}
 html.rd.rd[data-tema="carbon"] .btn:hover{box-shadow:0 12px 34px rgba(239,226,198,.42)}
-html.rd.rd[data-tema="carbon"] .hero h1{background:linear-gradient(180deg,#fff 30%,#cdbb94);-webkit-background-clip:text;background-clip:text}
-html.rd.rd[data-tema="carbon"] .hero-logo{box-shadow:0 0 0 1px rgba(239,226,198,.35),0 20px 60px rgba(239,226,198,.22)}
-html.rd.rd[data-tema="carbon"] .tarjeta,html.rd.rd[data-tema="carbon"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
-html.rd.rd[data-tema="carbon"] .tarjeta:hover{border-color:#efe2c6;box-shadow:0 0 0 1px #efe2c6,0 14px 40px rgba(239,226,198,.22)}
+html.rd.rd[data-tema="carbon"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="medianoche"] h2{text-shadow:0 0 24px rgba(77,163,255,.55)}
 html.rd.rd[data-tema="medianoche"] .sec :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){box-shadow:0 0 0 1px rgba(77,163,255,.25),0 0 34px rgba(34,211,238,.1)}
 html.rd.rd[data-tema="medianoche"] h2::before{border-radius:2px;width:.18em;height:.9em;background:linear-gradient(#22d3ee,#4da3ff);box-shadow:0 0 14px #22d3ee}
 html.rd.rd[data-tema="vino"] .sec :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-left:4px solid #ef2b33!important;box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 0 40px rgba(216,29,35,.07)}
 html.rd.rd[data-tema="vino"] h2{font-size:clamp(2rem,7vw,3rem)}
 html.rd.rd[data-tema="vino"] h2::before{border-radius:0;width:.3em;height:1em;transform:skewX(-14deg);background:#ef2b33;box-shadow:0 0 16px rgba(239,43,51,.6)}
-html.rd.rd[data-tema="vino"] .btn,html.rd.rd[data-tema="vino"] .tarjeta{border-radius:4px}
+html.rd.rd[data-tema="vino"] .btn{border-radius:4px}
 html.rd.rd[data-tema="bosque"] .sec :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 40px rgba(52,211,153,.08)}
 html.rd.rd[data-tema="bosque"] h2::before{border-radius:60% 0 60% 0;width:.5em;height:.5em;background:linear-gradient(135deg,#34d399,#a3e635);box-shadow:0 0 18px rgba(52,211,153,.6)}
 html.rd.rd[data-tema="bosque"] .btn{border-radius:999px}
@@ -268,25 +199,22 @@ html.rd.rd[data-tema="grafito"] .sec :is(.caja,.ex-card,.prod-bloque,.honor-card
 html.rd.rd[data-tema="grafito"] h2{font-weight:800}
 html.rd.rd[data-tema="grafito"] h2::before{border-radius:0;width:.9em;height:.32em;box-shadow:none;background:repeating-linear-gradient(-45deg,#b7c58a 0 4px,transparent 4px 8px)}
 html.rd.rd[data-tema="grafito"] .btn{border-radius:2px;letter-spacing:.08em;text-transform:uppercase}
-html.rd.rd[data-tema="grafito"] .tarjeta{border-radius:2px}
-html.rd.rd[data-tema="azufre"] .sec :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card),html.rd.rd[data-tema="azufre"] .tarjeta{border-radius:2px;border-color:rgba(212,175,90,.5)!important;box-shadow:inset 0 0 0 3px #050505,inset 0 0 0 4px rgba(212,175,90,.45)}
+html.rd.rd[data-tema="azufre"] .sec :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:2px;border-color:rgba(212,175,90,.5)!important;box-shadow:inset 0 0 0 3px #050505,inset 0 0 0 4px rgba(212,175,90,.45)}
 html.rd.rd[data-tema="azufre"] h2{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800}
 html.rd.rd[data-tema="azufre"] h2::before{border-radius:0;width:.4em;height:.4em;transform:rotate(45deg);background:#d4af5a;box-shadow:0 0 14px rgba(212,175,90,.5)}
 html.rd.rd[data-tema="azufre"] .btn{border-radius:2px;letter-spacing:.1em;text-transform:uppercase;font-family:var(--f-t);font-size:.9rem}
-html.rd.rd[data-tema="azufre"] .tarjeta b{font-family:var(--f-b);letter-spacing:.05em}
 html.rd.rd[data-tema="abismo"]{--bordeg:linear-gradient(135deg,#a78bfa,#fbbf24 60%,rgba(251,191,36,.15))}
 html.rd.rd[data-tema="abismo"] .sec :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-color:transparent!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 html.rd.rd[data-tema="abismo"] .sec :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card)::before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;background:var(--bordeg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 html.rd.rd[data-tema="abismo"] h2{font-weight:800}
 html.rd.rd[data-tema="abismo"] h2::before{border-radius:50%;background:linear-gradient(135deg,#a78bfa,#fbbf24);box-shadow:0 0 20px rgba(167,139,250,.6)}
-html.rd.rd[data-tema="abismo"] .tarjeta.principal,html.rd.rd[data-tema="abismo"] .btn,html.rd.rd[data-tema="abismo"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#a78bfa,#8b5cf6 55%,#fbbf24)}
+html.rd.rd[data-tema="abismo"] .btn,html.rd.rd[data-tema="abismo"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#a78bfa,#8b5cf6 55%,#fbbf24)}
 html.rd.rd[data-tema="ciruela"] .sec h2{display:inline-block;background:#ff2d95;color:#0a0a0a;padding:.05em .4em;transform:rotate(-1.5deg);font-size:clamp(1.8rem,6vw,2.6rem);text-shadow:none}
 html.rd.rd[data-tema="ciruela"] .sec h2::before{display:none}
 html.rd.rd[data-tema="ciruela"] .sec :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-top:4px solid #ff2d95!important;border-radius:6px;box-shadow:0 14px 34px rgba(255,45,149,.12)}
-html.rd.rd[data-tema="ciruela"] .btn,html.rd.rd[data-tema="ciruela"] .tarjeta{border-radius:6px}
+html.rd.rd[data-tema="ciruela"] .btn{border-radius:6px}
 html.rd.rd[data-tema="ciruela"] h3{color:#ff7ac0}
 html.rd.rd[data-tema="carbon"] .sec :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border:1px dashed rgba(239,226,198,.45)!important;background:rgba(20,15,10,.94)!important;box-shadow:none;border-radius:4px}
-html.rd.rd[data-tema="carbon"] .tarjeta{border-radius:4px;border-style:dashed}
 html.rd.rd[data-tema="carbon"] h2{font-style:italic;font-weight:600}
 html.rd.rd[data-tema="carbon"] h2::before{content:"✦";width:auto;height:auto;background:none;box-shadow:none;border-radius:0;color:#efe2c6;font-size:.55em;vertical-align:.25em;font-style:normal}
 html.rd.rd[data-tema="carbon"] .btn{border-radius:3px;font-family:var(--f-b)}

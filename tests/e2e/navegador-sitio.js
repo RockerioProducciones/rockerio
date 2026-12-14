@@ -8,10 +8,11 @@ const { sembrar } = require('./demo.js');
   const ok = (c, n) => console.log((c ? '  ok  ' : 'FALLA ') + n);
   await p.goto('http://localhost:8099/'); await p.waitForFunction(() => window.RK && window.RK.conectado()); await p.waitForTimeout(500);
   await p.screenshot({ path: '1-inicio.png' });
-  ok(await p.locator('.tarjeta:visible').count() >= 8 || await p.locator('#barra-app:visible').count() === 1, 'inicio muestra tarjetas o barra inferior');
+  ok(await p.locator('.tarjeta:visible').count() >= 8 && await p.locator('#btn-mas').isVisible() && await p.locator('#barra-app').count() === 0, 'inicio muestra las tarjetas y el menú Más de la cabecera (sin barra inferior)');
+  ok(await p.locator('.rv-b.sala').isVisible() && await p.locator('.rv-b.est').isVisible() && !(await p.locator('.rv-b.vivo').isVisible()), 'botones de reserva de sala y estudio visibles; Rockerío en vivo oculto mientras no esté activo');
   ok(!(await p.locator('#planes').isVisible()), 'las otras secciones no se ven en el inicio');
-  g.ctx.ponerConfig_({ pagoTransferencia: 'SI', datosTransferencia: 'DATOS DE TRANSFERENCIA MERCADOPAGO ======================= Juan Carlos Retamal González RUT: 165925513 Mercado Pago Cuenta Vista Número de cuenta: 1031162619 rockerioestudio@gmail.com' });
-  await p.click('#barra-app a[data-bar=reservar]'); await p.waitForTimeout(300);
+  g.ctx.ponerConfig_({ pagoTransferencia: 'SI', datosTransferencia: 'DATOS DE TRANSFERENCIA DE PRUEBA ======================= Titular Ficticio RUT: 111111111 Banco de Prueba Cuenta Vista Número de cuenta: 000000000 prueba@example.com' });
+  await p.click('#btn-mas'); await p.waitForTimeout(200); ok(await p.locator('#barra-mas .bm-in a').count() >= 10, 'el menú Más lista todas las secciones'); await p.click('#barra-mas .bm-in a[href="#reservar"]'); await p.waitForTimeout(300);
   ok(await p.locator('#paso-servicio').isVisible() && !(await p.locator('#paso-fecha').isVisible()), 'paso 1 visible y nada más');
   await p.screenshot({ path: '2-paso1.png' });
   await p.click('#wiz-sig'); await p.waitForTimeout(400);
@@ -50,13 +51,13 @@ const { sembrar } = require('./demo.js');
   ok(await p.locator('#listo').isVisible(), 'reserva enviada y confirmación visible');
   await p.screenshot({ path: '8-listo.png' });
   await p.locator('.ro-osc').first().click(); await p.waitForTimeout(200);
-  ok(await p.locator('.tf-fila').count() === 6 && /16\.592\.551-3/.test(await p.textContent('.tf-lista')), 'datos de transferencia ordenados en filas');
+  ok(await p.locator('.tf-fila').count() === 6 && /11\.111\.111-1/.test(await p.textContent('.tf-lista')), 'datos de transferencia ordenados en filas');
   await p.screenshot({ path: '8b-transferencia.png', fullPage: true });
   const fila = g.hoja('Reservas').find((r) => r[10] === '56977771234' || String(r[C()]) === '56977771234'); function C() { return g.ctx.RES.telefono - 1; }
   ok(!!g.hoja('Reservas').find((r) => String(r[C()]) === '56977771234'), 'la reserva quedó en la hoja');
   ok(!g.estado.eventos.some((e) => /Banda E2E/.test(e.titulo)), 'sin evento en Google Calendar (viene apagado: la agenda es la hoja)');
   // volver al inicio
-  await p.click('.volver'); await p.waitForTimeout(300); ok(await p.evaluate(() => document.body.getAttribute('data-vista') === 'inicio') && await p.locator('#barra-app').isVisible(), 'botón Inicio vuelve al inicio (con la barra inferior)');
+  await p.click('.volver'); await p.waitForTimeout(300); ok(await p.evaluate(() => document.body.getAttribute('data-vista') === 'inicio') && await p.locator('.rv-b.sala').isVisible(), 'botón Inicio vuelve al inicio (con los botones de reserva)');
   // otras vistas
   for (const [id, sel] of [['ficha', '#ficha-in .ficha-panel'], ['galeria', '#galeria-car .fo-it img'], ['tienda', '#tienda-in'], ['reglamento', '#reglamento-in'], ['planes', '#plan-cards'], ['cotizar', '#f-cot'], ['contacto', '#wsp']]) {
     await p.goto('http://localhost:8099/#' + id); await p.waitForTimeout(500);
@@ -123,7 +124,7 @@ const { sembrar } = require('./demo.js');
   await p.click('#f-honor button[type=submit]'); await p.waitForTimeout(800);
   ok(await p.locator('.honor-gracias').isVisible(), 'mensaje de gracias tras enviar');
   await p.goto('http://localhost:8099/'); await p.waitForTimeout(500);
-  ok(await p.locator('#cta-honor').isVisible(), 'invitación al cuadro de honor en el inicio');
+  ok(await p.locator('.tarjeta[data-vista=bandas]').isVisible(), 'tarjeta del cuadro de honor en el inicio (desde ahí se postula)');
   { const h = g.admin('adminResumen').honor.filter((x) => x.banda === 'Banda Prueba')[0]; ok(!!h && /instagram\.com\/bandaprueba/.test(h.redes) && /youtube\.com/.test(h.redes) && /spotify/i.test(h.redes) && /dQw4w9WgXcQ/.test(h.ultimo), 'las redes y el último trabajo del formulario llegan al portal'); }
   // secciones nuevas del sitio
   for (const [id, sel, txt] of [['nosotros', '#nosotros .demo-intro', /escuchas/], ['proaudix', '#pa-texto', /ProAudix/], ['contacto', '#redes .enlace', /Instagram|Mi canal/], ['opiniones', '#resenas', null]]) {

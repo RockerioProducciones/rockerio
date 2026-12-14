@@ -7,11 +7,9 @@ html .btn,html button.btn{font-family:Oswald,Impact,sans-serif!important}
 /* Calaverita al pie de los portales */
 .pie-marca{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:2rem auto 5rem;opacity:.75;font:700 .85rem Oswald,Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--oro,#FCC631)}
 .pie-marca img{height:38px;width:auto}
-
 /* ANCHO TOTAL: todas las vistas usan el mismo ancho del navegador (con margen lateral cómodo) */
 :root{--gut:clamp(12px,2.2vw,40px)}
-.hero,.franja-dir,.menu,footer,.sec,.vista-barra,.pg,.pg.disp,
-.wizard,.wizard fieldset.activo,.wiz-barra,#form,.wizard form{
+footer,.sec,.vista-barra,.pg,.pg.disp,.wizard,.wizard fieldset.activo,.wiz-barra,#form,.wizard form{
   max-width:none!important;width:auto!important;
   margin-left:var(--gut)!important;margin-right:var(--gut)!important;box-sizing:border-box}
 .sec{padding-left:0!important;padding-right:0!important}
@@ -19,15 +17,11 @@ html .btn,html button.btn{font-family:Oswald,Impact,sans-serif!important}
 .dp-dur{max-width:none!important}
 .wizard fieldset.activo,.wiz-barra{margin-left:0!important;margin-right:0!important}
 .sec .wizard{margin-left:0!important;margin-right:0!important}
-
 /* MÓVIL: selector de color discreto, sin estorbar la barra inferior */
-@media(max-width:699px){
-  footer{padding-bottom:.9rem!important}
-  .selector-tema{display:flex!important;min-width:0!important;width:fit-content!important;margin:.5rem auto 5rem!important;padding:.3rem .7rem!important;gap:.55rem!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;opacity:.8}
-  .selector-tema .tema-rot{display:none!important}
-  .tema-dot{width:20px!important;height:20px!important}
-}
-
+@media(max-width:699px){footer{padding-bottom:.9rem!important}
+.selector-tema{display:flex!important;min-width:0!important;width:fit-content!important;margin:.5rem auto 5rem!important;padding:.3rem .7rem!important;gap:.55rem!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;opacity:.8}
+.selector-tema .tema-rot{display:none!important}
+.tema-dot{width:20px!important;height:20px!important}}
 /* Horas: los botones caben en una sola fila en el móvil */
 #horas-btns{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:8px}
 #horas-btns button{min-width:0!important;width:100%}

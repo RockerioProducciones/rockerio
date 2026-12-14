@@ -36,7 +36,7 @@ const SECS = ['reservar', 'planes', 'nosotros', 'ficha', 'bandas', 'opiniones', 
     }
     // flujo de reserva paso a paso
     await p.goto('http://localhost:8089/#reservar'); await p.waitForTimeout(400); await rev('reservar paso 1');
-    await p.click('.tarjeta.principal').catch(() => {}); await p.waitForTimeout(300); await rev('reserva paso 1b');
+    await p.click('.rv-b.sala').catch(() => {}); await p.waitForTimeout(300); await rev('reserva paso 1b');
     await p.click('#wiz-sig'); await p.waitForTimeout(300); await rev('reserva paso 2 día');
     const f = g.admin('adminResumen').reservas[0].fecha, dnum = String(Number(f.slice(8)));
     await p.locator('.cal-dia:not(:disabled)', { hasText: new RegExp('^' + dnum + '(?!\\d)') }).first().click(); await p.waitForTimeout(500); await rev('reserva paso 2 horas');

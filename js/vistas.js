@@ -19,7 +19,7 @@
     primera = false;
   }
   function tarjetas() {
-    [].forEach.call(document.querySelectorAll('.tarjeta[data-vista], .honor-banda[data-vista], nav a[data-vista]'), function (a) { var s = porId(a.getAttribute('data-vista')); a.hidden = !s || s.hidden; });
+    [].forEach.call(document.querySelectorAll('.tarjeta[data-vista], .rv-b[data-vista], nav a[data-vista]'), function (a) { var s = porId(a.getAttribute('data-vista')); a.hidden = !s || s.hidden; });
   }
   var mo = new MutationObserver(function () { tarjetas(); mostrar(); });
   secs.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['hidden'] }); });
