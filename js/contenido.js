@@ -375,6 +375,21 @@
     }
     var rs = document.querySelector('#f-honor textarea[name=resena]'), ct = $('honor-cont'); if (rs && ct) rs.addEventListener('input', function () { ct.textContent = rs.value.length + ' / 500'; });
     enviar('f-cot', 'cotizacion'); enviar('f-honor', 'honor'); enviar('f-resena', 'resena');
-    RK.listo.then(function () { return RK.pedir(API + '?accion=contenido'); }).then(function (d) { if (d.ok) pintar(d.contenido); }).catch(function () { /* sin contenido dinámico */ });
+    /* El contenido (bandas, audios, reseñas) se pide hasta 3 veces: el servidor de Google a veces tarda en despertar.
+       Si todo falla se muestra lo último que se vio en este teléfono, y si no hay nada, un aviso con «Reintentar» (no un «pronto verás» falso). */
+    function cargarContenido(n) {
+      RK.listo.then(function () { return RK.pedir(API + '?accion=contenido'); }).then(function (d) {
+        if (!d || !d.ok) throw new Error('sin datos');
+        try { localStorage.setItem('rk-contenido', JSON.stringify(d.contenido)); } catch (e) { /* sin almacenamiento */ }
+        pintar(d.contenido);
+      }).catch(function () {
+        if (n < 2) { setTimeout(function () { cargarContenido(n + 1); }, 2500 * (n + 1)); return; }
+        var guardado = null; try { guardado = JSON.parse(localStorage.getItem('rk-contenido') || 'null'); } catch (e) { guardado = null; }
+        if (guardado) { try { pintar(guardado); } catch (e) { /* nada */ } return; }
+        var h = $('honor'), v = document.querySelector('.honor-vacio');
+        if (h && v) { v.textContent = 'No pudimos cargar las bandas ahora. '; var b = el('button', 'btn-sec', 'Reintentar'); b.type = 'button'; b.addEventListener('click', function () { v.textContent = 'Cargando…'; cargarContenido(0); }); v.appendChild(b); }
+      });
+    }
+    cargarContenido(0);
   });
 })();
