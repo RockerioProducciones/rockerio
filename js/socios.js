@@ -316,9 +316,8 @@
     function det(base, ad) { return ad ? 'sala ' + clp(base) + ' + extras ' + clp(ad) : 'solo ensayos'; }
     g1.appendChild(tarjeta('🎸 Sala y extras', clp(gn.sala + adS), det(gn.sala, adS), '#22c55e'));
     g1.appendChild(tarjeta('🎛️ Estudio', clp(gn.estudio + adE), adE ? 'grabación ' + clp(gn.estudio) + ' + extras ' + clp(adE) : 'solo grabación', '#ef4444')); c1.appendChild(g1);
-    var g1b = el('div', 'rk-g'); g1b.style.marginTop = '8px';
-    g1b.appendChild(tarjeta('Total general', clp(gn.total), 'sala + estudio · ' + gn.jornadas + (gn.jornadas === 1 ? ' jornada · ' : ' jornadas · ') + gn.horas + ' h', '#a78bfa'));
-    if (gn.retenciones) g1b.appendChild(tarjeta('No asiste (retención)', clp(gn.retenciones), 'incluido en el total', '#94a3b8')); c1.appendChild(g1b);
+    if (gn.retenciones) { var g1b = el('div', 'rk-g'); g1b.style.marginTop = '8px'; g1b.appendChild(tarjeta('No asiste (retención)', clp(gn.retenciones), 'aparte, no está en sala ni estudio', '#94a3b8')); c1.appendChild(g1b); }
+    c1.appendChild(el('p', 'sub', gn.jornadas + (gn.jornadas === 1 ? ' jornada · ' : ' jornadas · ') + gn.horas + ' h en el mes.'));
     c1.appendChild(el('p', 'sub', 'Solo cuentan las reservas finalizadas o «No asiste».' + (gn.pendientes ? ' ⏳ ' + gn.pendientes + ' reserva(s) por realizar aún no suman.' : ''))); s.appendChild(c1);
     var c2 = el('div', 'rk-card'); c2.appendChild(paso(2, 'Tienda y bebestibles · cuenta aparte', '#f59e0b'));
     var g2 = el('div', 'rk-g');
