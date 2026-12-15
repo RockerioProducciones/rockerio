@@ -442,6 +442,7 @@
     dato('playlist', 'data/playlist.json').then(function (d) {
       if (n !== seqP) return;
       var m = /[?&]list=([\w-]+)/.exec(d.url || ''); if (!m) return;
+      if (window.RK && window.RK.montarPlaylist && window.RK.montarPlaylist(m[1], d)) return;
       [].forEach.call(document.querySelectorAll('[data-playlist]'), function (c) {
         c.textContent = ''; c.appendChild(el('h3', '', '🎵 ' + (d.titulo || 'Nuestra playlist')));
         if (d.texto) c.appendChild(el('p', 'sub', d.texto));

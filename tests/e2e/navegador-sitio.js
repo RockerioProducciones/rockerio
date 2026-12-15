@@ -87,9 +87,10 @@ const { sembrar } = require('./demo.js');
   ok(/1 hora/.test(await p.textContent('#aviso-incl')), 'con 3 horas incluye 1 hora de grabación');
   ok(await p.locator('.opcion:not([hidden]) .desc').count() === 2, 'descripciones de sala y estudio');
   await p.goto('http://localhost:8099/#nosotros'); await p.waitForTimeout(600);
-  ok(await p.locator('#nosotros [data-playlist] iframe').count() === 1, 'reproductor de playlist en Producción');
+  await p.locator('.ficha-tab[data-p=trabajos]').click(); await p.waitForTimeout(800);
+  ok(await p.locator('#nosotros [data-playlist] .pl-video').count() === 1 && await p.locator('#nosotros [data-playlist] .pl-lista').count() === 1, 'playlist de trabajos terminados con reproductor y lista de temas');
   await p.goto('http://localhost:8099/#galeria'); await p.waitForTimeout(600);
-  ok(await p.locator('#galeria [data-playlist] iframe').count() === 1, 'reproductor de playlist en Galería');
+  ok(await p.locator('#galeria [data-playlist]').count() === 0, 'Galería ya no repite la playlist');
   await p.goto('http://localhost:8099/#ficha'); await p.waitForTimeout(600);
   { const n = await p.locator('.ficha-tab').count(); ok(n >= 5, n + ' pestañas en la ficha técnica'); }
   ok(await p.locator('.ficha-tab', { hasText: 'Ensayo grabado' }).count() === 1 && /Parte de tu jornada queda grabada/.test(await p.textContent('.ficha-panel')) && await p.locator('.eg-fila').count() >= 6, 'ficha: pestaña «Ensayo grabado» primero, con la tabla de horas');
