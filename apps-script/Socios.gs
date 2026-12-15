@@ -109,7 +109,7 @@ function agendaDetalle_(conCobro) {
 /** Resumen general del mes para los socios: jornadas e ingresos por servicio (sin datos de clientes) y el balance cerrado de meses anteriores. */
 function resumenGeneral_(mes) {
   mes = mesValido_(mes) ? mes : mesActual_();
-  var o = { mes: mes, jornadas: 0, horas: 0, sala: 0, estudio: 0, extras: 0, video: 0, bruto: 0, retenciones: 0, pendientes: 0 }, fee = Number(getCfg_().noAsisteCobroPorHora) || 0;
+  var o = { mes: mes, jornadas: 0, horas: 0, sala: 0, estudio: 0, extras: 0, video: 0, bruto: 0, retenciones: 0, pendientes: 0, salaAdic: 0, estudioAdic: 0 }, fee = Number(getCfg_().noAsisteCobroPorHora) || 0;
   var sr = abrirBd_().getSheetByName(HOJAS.reservas), n = sr.getLastRow();
   if (n > 1) sr.getRange(2, 1, n - 1, ENCABEZADO_RESERVAS.length).getValues().forEach(function (r) {
     var f = aFechaIso_(r[RES.fecha - 1]), e = estadoNorm_(r[RES.estado - 1]);
@@ -121,7 +121,9 @@ function resumenGeneral_(mes) {
     o.jornadas++; o.horas += Number(r[RES.horas - 1]) || 0;
     var base = Number(r[RES.base - 1]) || 0;
     if (String(r[RES.servicio - 1]) === ETIQUETA_SERVICIO.grabacion) o.estudio += base; else o.sala += base;
+    var ad = (Number(r[RES.extrasM - 1]) || 0) + (Number(r[RES.videoM - 1]) || 0) + (Number(r[RES.rawM - 1]) || 0);
     o.extras += Number(r[RES.extrasM - 1]) || 0; o.video += Number(r[RES.videoM - 1]) || 0; o.bruto += Number(r[RES.rawM - 1]) || 0;
+    if (String(r[RES.servicio - 1]) === ETIQUETA_SERVICIO.grabacion) o.estudioAdic += ad; else o.salaAdic += ad;
   });
   o.total = o.sala + o.estudio + o.extras + o.video + o.bruto + o.retenciones;
   o.historial = leerHistorial_();

@@ -310,12 +310,14 @@
     sel.onchange = function () { mes = sel.value; cargar(); }; sel.style.maxWidth = '180px'; s.appendChild(sel);
     var gn = datos.general;
     function paso(n, t, col) { var p = el('div', 'rk-paso'); p.style.setProperty('--k', col); p.appendChild(el('i', '', String(n))); p.appendChild(el('b', '', t)); return p; }
-    var c1 = el('div', 'rk-card'); c1.appendChild(paso(1, 'Ingresos de ' + mesTxt(mes) + ' (sala y estudio)', '#22c55e'));
+    var c1 = el('div', 'rk-card'); c1.appendChild(paso(1, 'Ingresos de ' + mesTxt(mes), '#22c55e'));
     var g1 = el('div', 'rk-g');
-    g1.appendChild(tarjeta('🎸 Sala de ensayo', clp(gn.sala), '', '#22c55e')); g1.appendChild(tarjeta('🎛️ Estudio', clp(gn.estudio), '', '#ef4444'));
-    g1.appendChild(tarjeta('Extras y video', clp(gn.extras + gn.video), 'arriendos y GoPro', '#60a5fa')); g1.appendChild(tarjeta('Material en bruto', clp(gn.bruto), '', '#FCC631')); c1.appendChild(g1);
+    var adS = gn.salaAdic != null ? gn.salaAdic : (gn.extras + gn.video + gn.bruto), adE = gn.estudioAdic || 0;
+    function det(base, ad) { return ad ? 'sala ' + clp(base) + ' + extras ' + clp(ad) : 'solo ensayos'; }
+    g1.appendChild(tarjeta('🎸 Sala y extras', clp(gn.sala + adS), det(gn.sala, adS), '#22c55e'));
+    g1.appendChild(tarjeta('🎛️ Estudio', clp(gn.estudio + adE), adE ? 'grabación ' + clp(gn.estudio) + ' + extras ' + clp(adE) : 'solo grabación', '#ef4444')); c1.appendChild(g1);
     var g1b = el('div', 'rk-g'); g1b.style.marginTop = '8px';
-    g1b.appendChild(tarjeta('Total de ingresos', clp(gn.total), gn.jornadas + (gn.jornadas === 1 ? ' jornada · ' : ' jornadas · ') + gn.horas + ' h', '#a78bfa'));
+    g1b.appendChild(tarjeta('Total general', clp(gn.total), 'sala + estudio · ' + gn.jornadas + (gn.jornadas === 1 ? ' jornada · ' : ' jornadas · ') + gn.horas + ' h', '#a78bfa'));
     if (gn.retenciones) g1b.appendChild(tarjeta('No asiste (retención)', clp(gn.retenciones), 'incluido en el total', '#94a3b8')); c1.appendChild(g1b);
     c1.appendChild(el('p', 'sub', 'Solo cuentan las reservas finalizadas o «No asiste».' + (gn.pendientes ? ' ⏳ ' + gn.pendientes + ' reserva(s) por realizar aún no suman.' : ''))); s.appendChild(c1);
     var c2 = el('div', 'rk-card'); c2.appendChild(paso(2, 'Tienda y bebestibles · cuenta aparte', '#f59e0b'));
