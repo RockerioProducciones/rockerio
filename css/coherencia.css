@@ -1,0 +1,47 @@
+/* ===== Coherencia visual: un solo lenguaje (vidrio oscuro + filo dorado + blanco) en todas las secciones =====
+   Solo estética: no cambia contenido, precios ni funciones. Va al final para unificar lo anterior. */
+:root{--vd-bg:rgba(16,14,12,.52);--vd-borde:rgba(255,255,255,.14);--vd-oro:#FCC631;--vd-sombra:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* 1 · contenedor vidrio */
+.sec .caja,.caja,.card,.prod-bloque,.pa-bloque,.info-st,.eg-card,.ficha-hero,.reglamento,.honor-card,.eva-form,.ex-card,.panel,.tu-reserva,.mic-it,.prod,.pa-hero,.honor-cab,.plan-cond,.wiz-barra,.wizard fieldset.activo,.carr-caja,.cs-paso,footer{
+  background-color:var(--vd-bg)!important;border:1px solid var(--vd-borde)!important;border-radius:18px!important;box-shadow:var(--vd-sombra)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15)}
+.sec .caja,.caja,.card,.prod-bloque,.pa-bloque,.info-st,.eg-card,.ficha-hero,.reglamento,.honor-card,.eva-form,.ex-card,.panel,.tu-reserva,.mic-it,.prod,.pa-hero,.honor-cab,.plan-cond,.carr-caja,.cs-paso{background-image:none!important}
+/* los planes conservan su tinte azul / morado, pero con el mismo borde y desenfoque */
+.plan-card{border-radius:18px!important;box-shadow:var(--vd-sombra)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* 2 · encabezado único de sección */
+.vista-barra{background:rgba(12,10,9,.62)!important;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border-bottom:0!important}
+.vista-barra::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--vd-oro) 20%,#ef4444 60%,transparent);background-size:200% 100%;animation:vd-fila 6s linear infinite}
+#vista-titulo,.sec>h2{font-family:var(--disp,Oswald,sans-serif)!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.1em!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sec>h2{position:relative;padding-bottom:.55rem;margin-bottom:.9rem}
+.sec>h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--vd-oro),#ef4444)}
+.sec h3{color:#fff;text-transform:uppercase;letter-spacing:.06em}
+@keyframes vd-fila{to{background-position:-200% 0}}
+
+/* 3 · botón principal único */
+.btn{border-radius:14px!important;font-weight:800!important;letter-spacing:.04em;box-shadow:0 8px 22px rgba(245,180,0,.22),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:not(:disabled):hover{box-shadow:0 12px 28px rgba(245,180,0,.34),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* 4 · efectos: aparecer al entrar en pantalla (la clase la pone js/efectos.js; sin JS todo se ve igual) */
+.fx{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1);transition-delay:var(--fd,0ms)}
+.fx.on{opacity:1;transform:none}
+@media(hover:hover){
+  .caja:hover,.card:hover,.prod:hover,.honor-card:hover,.info-st:hover,.eg-card:hover,.pa-bloque:hover,.mic-it:hover{transform:translateY(-3px);border-color:rgba(252,198,49,.5)!important;box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 0 1px rgba(252,198,49,.18),inset 0 1px 0 rgba(255,255,255,.16)!important}
+}
+.caja,.card,.prod,.honor-card,.info-st,.eg-card,.pa-bloque,.mic-it{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+@media(prefers-reduced-motion:reduce){.fx{opacity:1;transform:none;transition:none}.vista-barra::after{animation:none}.caja:hover,.card:hover,.prod:hover{transform:none}}
+
+/* 5 · escritorio: aprovechar todo el ancho y repartir en columnas según la pantalla */
+@media(min-width:1200px){
+  .sec,footer{max-width:min(1480px,95vw)}
+  .wizard fieldset.activo,.wiz-barra{max-width:1040px}
+  .tienda-grid,.prods{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}
+  .ficha-panel .grid,.prod-panel .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}
+}
+@media(min-width:1700px){.sec,footer{max-width:min(1640px,92vw)}}
+/* móvil: respiro cómodo y bordes de vidrio algo más suaves */
+@media(max-width:600px){
+  .caja,.card,.prod-bloque,.pa-bloque,.info-st,.eg-card,.reglamento,.honor-card,.eva-form,.ex-card,.panel,.prod{border-radius:16px!important}
+  .sec>h2::after{width:56px}
+}
