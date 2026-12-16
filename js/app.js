@@ -43,8 +43,7 @@
     } catch (e) { /* queda el collage por defecto */ }
     try { // fondo de collage (0 a 10 fotos) detrás de cada sección, elegido desde «Sitio web»
       ['inicio', 'reservar', 'planes', 'nosotros', 'bandas', 'opiniones', 'cotizar', 'colaboradores', 'vivo', 'privacidad', 'reglamento', 'galeria', 'tienda', 'proaudix', 'contacto'].forEach(function (id) {
-        var sec = document.getElementById(id); if (!sec) return; var vie = sec.querySelector(':scope > .rk-collage'); if (vie) vie.remove(); sec.classList.remove('rk-escena');
-        var us = fotosFondo(id); if (us.length) escena(sec, us);
+        if (window.RKFondos) RKFondos.personal(id, fotosFondo(id));
       });
     } catch (e) { /* sin fondo de fotos */ }
     if (sitio.ficha && sitio.ficha.length) { fichaDatos = { secciones: sitio.ficha }; pintarFicha(); }
@@ -276,37 +275,6 @@
     cont.appendChild(c); ir(0);
   }
   /** Infografía: datos destacados con icono. stats = [[icono, valor, etiqueta]]. */
-  /** Collage de fondo: de 1 a 10 fotos. Con varias, cada una ocupa un recuadro chico (se ven nítidas, sin ampliarlas de más); con una sola, se ve completa sobre su propio fondo difuminado. */
-  function collage(host, urls) {
-    urls = (urls || []).filter(function (u) { return typeof u === 'string' && /^(https:\/\/|assets\/)/.test(u) && !/["'()\\\s]/.test(u); }).slice(0, 10);
-    if (!urls.length) return false;
-    var n = urls.length, w = el('div', 'rk-collage rk-c' + (n > 1 ? 'n' : '1')); w.setAttribute('aria-hidden', 'true'); w.style.setProperty('--n', n);
-    if (n === 1) {
-      var fd = el('div', 'rk-c-fondo'); fd.style.backgroundImage = 'url("' + urls[0] + '")'; w.appendChild(fd);
-      var im1 = el('img', 'rk-c-uno'); im1.src = urls[0]; im1.alt = ''; im1.decoding = 'async'; w.appendChild(im1);
-    } else {
-      /* Fotos libres que se funden entre sí: reparto irregular (cuadrícula con desorden), tamaños, giros y orden de apilado distintos. Se usan todas, de 2 a 10. Posición fija según el orden de cada foto. */
-      var rd = function (i, k) { var x = Math.sin(i * 12.9898 + k * 78.233 + n) * 43758.5453; return x - Math.floor(x); }, mcd = function (x, y) { return y ? mcd(y, x % y) : x; }, salto = Math.max(1, Math.round(n * .618)); while (mcd(salto, n) !== 1) salto++;
-      var cols = Math.min(n, Math.ceil(Math.sqrt(n * 1.6))), filas = Math.ceil(n / cols), mcols = n < 3 ? 1 : 2, mfilas = Math.ceil(n / mcols);
-      urls.forEach(function (u, i) {
-        var t = el('img', 'rk-c-t'), c = (i * salto + 1) % n, k = (i + 1) % 2 ? 0 : 1,
-          cx = ((c % cols) + .5 + (rd(i, 1) - .5) * .9) / cols * 100, cy = ((Math.floor(c / cols) + .5 + (rd(i, 2) - .5) * .9) / filas) * 100,
-          mx = ((c % mcols) + .5 + (rd(i, 3) - .5) * .8) / mcols * 100, my = ((Math.floor(c / mcols) + .5 + (rd(i, 4) - .5) * .8) / mfilas) * 100,
-          tam = .85 + rd(i, 5) * .55, pw = Math.min(62, (100 / cols) * 1.75 * tam), ph = 0, mw = Math.min(92, 100 / mcols * 1.7 * tam), mh = 0, ar = (1.15 + rd(i, 11) * .6).toFixed(2);
-        t.src = u; t.alt = ''; t.loading = i < 5 ? 'eager' : 'lazy'; t.decoding = 'async';
-        t.style.cssText = '--x:' + cx.toFixed(1) + '%;--y:' + cy.toFixed(1) + '%;--ar:' + ar + ';--w:' + pw.toFixed(1) + '%;--mx:' + mx.toFixed(1) + '%;--my:' + my.toFixed(1) + '%;--mw:' + mw.toFixed(1) + '%;--d:' + (15 + Math.floor(rd(i, 6) * 12)) + 's;--r:' + ((rd(i, 7) - .5) * 12).toFixed(1) + 'deg;--dx:' + ((rd(i, 8) - .5) * 6).toFixed(1) + '%;--dy:' + ((rd(i, 9) - .5) * 5).toFixed(1) + '%;z-index:' + (1 + Math.floor(rd(i, 10) * 4)) + ';' + (k ? '--mk:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,rgba(0,0,0,.55) 58%,transparent 88%)' : '--mk:radial-gradient(ellipse 46% 56% at 50% 50%,#000 42%,rgba(0,0,0,.5) 66%,transparent 94%)');
-        w.appendChild(t);
-      });
-    }
-    host.classList.add('rk-fondo'); host.insertBefore(w, host.firstChild); host.style.backgroundImage = 'none'; return true;
-  }
-  /** Escena: el collage queda de fondo de toda la pestaña (fijo mientras se baja) y las tarjetas van encima, ordenadas y legibles. */
-  function escena(panel, urls) {
-    panel.classList.remove('rk-escena'); var tmp = el('div'); if (!collage(tmp, urls)) return false;
-    var w = tmp.querySelector('.rk-collage'); panel.classList.add('rk-escena'); panel.insertBefore(w, panel.firstChild);
-    function fijar() { if (!w.isConnected) { window.removeEventListener('resize', fijar); return; } var h = Math.min(window.innerHeight, Math.max(240, panel.offsetHeight)); w.style.height = h + 'px'; w.style.marginBottom = (-h) + 'px'; }
-    window.addEventListener('resize', fijar); if (window.ResizeObserver) { try { new ResizeObserver(fijar).observe(panel); } catch (e) { /* sin observador */ } } fijar(); setTimeout(fijar, 400); return true;
-  }
   function fotosFondo(id) { var ft = sitio.fotos || {}, o = []; ['fondo-' + id].concat([2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k) { return 'fondo-' + id + '-' + k; })).forEach(function (k) { if (typeof ft[k] === 'string') o.push(ft[k]); }); return o; }
   function fotosEnsayo() { var ft = sitio.fotos || {}, o = []; ['ensayo-grabado'].concat([2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k) { return 'ensayo-grabado-' + k; })).forEach(function (k) { if (typeof ft[k] === 'string') o.push(ft[k]); }); return o; }
   function infografia(stats) {
@@ -366,7 +334,7 @@
       fichaTab = id; ['mics-box', 'escucha-box'].forEach(function (k) { var n = document.getElementById(k); if (n) guarda.appendChild(n); }); panel.textContent = '';
       [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-selected', b.getAttribute('data-id') === id ? 'true' : 'false'); });
       var s = secs.filter(function (x) { return x.id === id; })[0]; if (!s) return;
-      escena(panel, s.custom ? fotosEnsayo() : (s.fotos || []).map(function (f) { return f && f.src; }));
+      document.body.setAttribute('data-ficha', id); if (window.RKFondos) { if (s.custom) RKFondos.personal('ficha-ensayo-grabado', fotosEnsayo()); RKFondos.revisar(); }
       if (s.custom) { pintarEnsayoGrabado(panel, mostrar); return; }
       if (s.mics) { // Microfonía: portada baja y el catálogo enseguida (sin textos, datos ni carrusel aparte)
         var pf = (s.fotos || []).filter(function (f) { return f && f.src; })[0], por = el('div', 'mic-portada' + (pf ? '' : ' sin-foto'));

@@ -63,3 +63,14 @@
 .carr-gal .carr-pts{gap:4px;bottom:12px}.carr-gal .carr-pt{width:6px;height:6px}.carr-gal .carr-pt.on{width:16px}
 .carr-gal .carr-pie{padding-bottom:3rem}
 .carr.carr-gal .carr-pts .carr-pt{width:6px;height:6px;min-width:0;min-height:0;padding:0}.carr.carr-gal .carr-pts .carr-pt.on{width:16px}
+
+/* Fondo de fotos que circulan (js/fondos.js): una capa fija detrás de todo, según el tema de la sección */
+#fondo-ciclo{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#050505;pointer-events:none}
+#fondo-ciclo i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.4s ease}
+#fondo-ciclo i.on{opacity:1;animation:rk-kb 9s ease-out both}
+#fondo-ciclo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.6) 55%,rgba(0,0,0,.8))}
+@keyframes rk-kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+body[data-vista=inicio] #fondo-ciclo{display:none}
+body.con-fondo .sec :is(h2,h3,.sub,.nota){text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.7)}
+body.con-fondo .sec :is(.card,.caja,.honor-card,.plan-card,.mic-it,.fo-it,.ex-card,.prod-bloque) :is(h2,h3,.sub,.nota){text-shadow:none}
+@media(prefers-reduced-motion:reduce){#fondo-ciclo i.on{animation:none}}

@@ -198,18 +198,6 @@ html[data-tema][lang] .ficha-hero .ficha-cab h3{font-family:Oswald,Impact,sans-s
 .eva-e:focus-visible{outline:2px solid var(--oro);border-radius:8px}
 .fila:has(.sel-oculto)>label:not(.sel-oculto){grid-column:1/-1}
 .eva-estrellas{margin:.2rem 0 .9rem}
-/* ---------- Collage de fondo (1 a 10 fotos): nítido, parejo y con el oro de la marca ---------- */
-.rk-fondo{isolation:isolate}
-.rk-fondo>*:not(.rk-collage){position:relative;z-index:2}
-.rk-collage{position:absolute;inset:0;z-index:0;overflow:hidden;background:#050505;pointer-events:none}
-.rk-collage::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.92) 100%),radial-gradient(120% 90% at 50% 0%,rgba(252,198,49,.10),transparent 60%)}
-.rk-c1 .rk-c-fondo{position:absolute;inset:-24px;background:center/cover no-repeat;filter:blur(22px) brightness(.55) saturate(1.1)}
-.rk-c1 .rk-c-uno{position:absolute;left:50%;top:0;height:100%;max-width:100%;transform:translateX(-50%);object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
-.mic-portada.rk-fondo::before{z-index:1}
-.eg-hero.rk-fondo{min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
-.eg-hero.rk-fondo .eg-kick,.eg-hero.rk-fondo h3,.eg-hero.rk-fondo .sub{text-shadow:0 2px 14px rgba(0,0,0,.9)}
-/* Fotos que se funden: bordes difuminados, flotan despacio y se ven continuas, sin cuadrícula */
-@media(prefers-reduced-motion:no-preference){.rk-cn .rk-c-t{animation:rk-flota var(--d) ease-in-out infinite alternate}}
 /* Ensayo grabado: misma estética que las demás pestañas (portada con collage, tarjetas); el reproductor es la tarjeta grande y al costado van las horas */
 .eg-cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:1rem}
 .eg-main,.eg-side{min-width:0}
@@ -217,28 +205,3 @@ html[data-tema][lang] .ficha-hero .ficha-cab h3{font-family:Oswald,Impact,sans-s
 .eg-card+.eg-card,.eg-cols+.eg-card{margin-top:1rem}
 .eg-hero-kick,.ficha-hero .eg-kick{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--oro);margin:0 0 .2rem;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 @media(max-width:899px){.eg-cols{grid-template-columns:1fr}}
-/* Escena: collage libre de fondo (fijo al bajar) + tarjetas ordenadas encima, con fondo oscuro para que los textos se lean siempre */
-.rk-escena{position:relative;isolation:isolate}
-.rk-escena>.rk-collage{position:sticky;top:0;bottom:auto;left:0;right:0;width:100%;z-index:-1;border-radius:18px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
-.rk-escena>.rk-collage::after{background:rgba(0,0,0,.18)}
-.rk-escena .ficha-hero{background:rgba(6,6,6,.28)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-.rk-escena .ficha-hero.sin-foto{min-height:0}
-.rk-escena .ficha-hero::before{display:none}
-.rk-escena .ficha-hero .ficha-cab h3,.rk-escena .ficha-hero .ficha-cab .sub,.rk-escena .eg-kick{text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
-.rk-escena .card,.rk-escena .eg-card,.rk-escena .carr-caja,.rk-escena .mic-it,.rk-escena .info-st{background:rgba(8,8,8,.64)!important;backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1)}
-.rk-escena .mic-portada{background:rgba(6,6,6,.5)}
-.rk-escena .mic-portada::before{display:none}
-/* Reparto libre e irregular: todas las fotos (de 2 a 10), con tamaños y giros distintos, que se funden entre sí y flotan despacio */
-.rk-cn .rk-c-t{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;aspect-ratio:var(--ar,1.4);transform:translate(-50%,-50%) rotate(var(--r));object-fit:cover;display:block;filter:saturate(1.05) contrast(1.05) brightness(1.02);-webkit-mask-image:var(--mk);mask-image:var(--mk)}
-@keyframes rk-flota{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1.08)}}
-@media(max-width:699px){.rk-cn .rk-c-t{left:var(--mx);top:var(--my);width:var(--mw)}}
-/* Fondo de collage por sección (0 a 10 fotos): las tarjetas llevan vidrio oscuro para que el texto se lea */
-.sec.rk-escena :is(.caja,.card,.honor-card,.mic-it,.fo-it,.ex-card,.prod-bloque,.reg-lista,.tu-reserva,.plan-cond,.plan-card,.eva-cab,.eva-form){background:rgba(8,8,8,.64)!important;backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1)}
-.rk-escena>:not(.rk-collage){position:relative}
-/* en las secciones con fondo de fotos, el texto suelto se lee siempre: velo más oscuro y sombra en los textos */
-.sec.rk-escena>.rk-collage::after,#inicio.rk-escena>.rk-collage::after{background:rgba(0,0,0,.52)}
-.sec.rk-escena :is(h2,h3,.sub,.nota,p,li,label){text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.7)}
-.sec.rk-escena :is(.card,.caja,.honor-card,.plan-card,.mic-it,.fo-it,.ex-card,.prod-bloque) :is(h2,h3,.sub,.nota,p,li,label){text-shadow:none}
-.sec.rk-escena>.rk-collage::after,#inicio.rk-escena>.rk-collage::after{background:rgba(0,0,0,.68)}
-.sec.rk-escena :is(.sub,.nota,p,li,label):not(.card *):not(.caja *):not(.honor-card *):not(.plan-card *):not(.mic-it *):not(.fo-it *):not(.ex-card *):not(.prod-bloque *){color:#f3ead7}
-.sec.rk-escena .btn,.sec.rk-escena button{text-shadow:none}
