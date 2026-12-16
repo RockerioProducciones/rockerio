@@ -13,8 +13,10 @@
   var COMOD = ['assets/sala-patio.jpg', 'assets/sala-2.jpg'];
   var TIENDA = ['alice-1', 'alice-2', 'alice-3', 'alice-4', 'alice-5', 'alice-6', 'baquetas-madera', 'baquetas-neon', 'correas-fender', 'cuerdas-alice', 'ernie-hybrid', 'ernie-power', 'ernie-super', 'unetas-alice-fotos', 'unetas-fender-fotos', 'unetas-gibson-fotos'].map(function (x) { return 'assets/tienda/' + x + '.jpg'; });
   var GENERAL = [SALA[0], CONTROL[0], SALA[2], GRAB[0], CONTROL[3], SALA[3], MICS[0], SALA[1], CONTROL[1], GRAB[1], SALA[6], MICS[5]];
-  var FICHA = { ensayo: SALA, grabacion: GRAB, microfonos: MICS, control: CONTROL, estacion: DAW, comodidades: COMOD, 'ensayo-grabado': SALA };
-  var VISTA = { tienda: TIENDA };
+  var EXTRAS = ['platos', 'squier', 'bajo', 'takamine', 'pedalera-guitarra', 'pedalera-bajo'].map(function (x) { return 'assets/extras/' + x + '.jpg'; });
+  var PROD = d(['sala-escenario', 'est-gretsch', 'est-oh', 'est-control', 'est-consola', 'est-ssl-six', 'est-channel', 'est-compresores', 'est-stage', 'mic-tf39-1']); PROD.azar = true; /* Producción: 10 fotos del proceso, en orden aleatorio */
+  var FICHA = { ensayo: SALA, grabacion: GRAB, microfonos: MICS, control: CONTROL.concat(DAW), arriendos: EXTRAS, comodidades: COMOD };
+  var VISTA = { tienda: TIENDA, nosotros: PROD };
   var propios = {}; /* fotos elegidas por la dueña en «Sitio web»: mandan sobre las de arriba */
   var body = document.body, capa = document.createElement('div'), A = document.createElement('i'), B = document.createElement('i');
   capa.id = 'fondo-ciclo'; capa.setAttribute('aria-hidden', 'true'); capa.appendChild(A); capa.appendChild(B);
@@ -45,7 +47,7 @@
   }
   function revisar() {
     var e = elegir(); if (e.k === clave && (timer !== null || body.getAttribute('data-vista') === 'inicio')) return;
-    clave = e.k; fotos = e.lista.slice(); pos = Math.floor(Math.random() * fotos.length); /* empieza en una foto al azar y recorre todas en orden */
+    clave = e.k; fotos = e.lista.filter(function (u, i, a) { return a.indexOf(u) === i; }); if (e.lista.azar) fotos.sort(function () { return Math.random() - .5; }); pos = Math.floor(Math.random() * fotos.length); /* empieza en una foto al azar y recorre todas en orden */
     arrancar();
   }
   new MutationObserver(revisar).observe(body, { attributes: true, attributeFilter: ['data-vista', 'data-ficha'] });

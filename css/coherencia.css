@@ -74,3 +74,4 @@ body[data-vista=inicio] #fondo-ciclo{display:none}
 body.con-fondo .sec :is(h2,h3,.sub,.nota){text-shadow:0 1px 10px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.7)}
 body.con-fondo .sec :is(.card,.caja,.honor-card,.plan-card,.mic-it,.fo-it,.ex-card,.prod-bloque) :is(h2,h3,.sub,.nota){text-shadow:none}
 @media(prefers-reduced-motion:reduce){#fondo-ciclo i.on{animation:none}}
+.eg-wrap{margin-top:1.4rem}.eg-wrap-t{font:700 1.2rem Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem}

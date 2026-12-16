@@ -303,7 +303,7 @@
     cj.appendChild(el('p', 'nota', T('eg.nota', 'Todo ocurre dentro de las horas que reservas. Con más de {horasMax} horas, cada hora extra se graba completa.', { horasMax: mx }))); side.appendChild(cj);
     /* recorrido de la señal */
     var rc = el('div', 'card eg-card'); rc.appendChild(el('h3', '', T('eg.senal', 'Cómo se graba tu ensayo'))); var pasos = el('ol', 'eg-pasos');
-    [['Captura', T('eg.s1', 'Micrófonos profesionales en cada instrumento y voz.'), 'microfonos', 'Ver micrófonos'], ['Consola', T('eg.s2', 'Midas M32 y DL32: cada instrumento sale a su propio canal.'), 'control', 'Ver sala de control'], ['Grabación', T('eg.s3', 'LUNA en Mac mini M4, en WAV 24 bits y 48 kHz, multipista.'), 'estacion', 'Ver computador y DAW'], ['Entrega en el acto', T('eg.s4', 'Mezclamos mientras grabamos y te enviamos el WAV mezclado al terminar la jornada.'), '', '']].forEach(function (p) {
+    [['Captura', T('eg.s1', 'Micrófonos profesionales en cada instrumento y voz.'), 'microfonos', 'Ver micrófonos'], ['Consola', T('eg.s2', 'Midas M32 y DL32: cada instrumento sale a su propio canal.'), 'control', 'Ver control room'], ['Grabación', T('eg.s3', 'LUNA en Mac mini M4, en WAV 24 bits y 48 kHz, multipista.'), 'control', 'Ver control room'], ['Entrega en el acto', T('eg.s4', 'Mezclamos mientras grabamos y te enviamos el WAV mezclado al terminar la jornada.'), '', '']].forEach(function (p) {
       var li = el('li'); li.appendChild(el('b', '', p[0])); li.appendChild(el('span', '', p[1]));
       if (p[2]) { var b = el('button', 'eg-ver', p[3] + ' ›'); b.type = 'button'; b.addEventListener('click', function () { ir(p[2]); var tb = document.querySelector('.ficha-tabs'); if (tb && tb.scrollIntoView) tb.scrollIntoView({ block: 'nearest' }); }); li.appendChild(b); }
       pasos.appendChild(li);
@@ -324,7 +324,10 @@
     var cont = $('ficha-in'); cont.textContent = ''; cont.className = 'ficha-app';
     var v = { precioEnsayoHora: R.clp(cfg.precioEnsayoHora), plan8: R.clp(cfg.plan8), plan12: R.clp(cfg.plan12), abonoPorHora: R.clp(cfg.abonoPorHora), horasAnulacion: cfg.horasAnulacion, precioExtraEquipo: R.clp(cfg.precioExtraEquipo), precioVideo: R.clp(cfg.precioVideo), precioRaw: R.clp(cfg.precioRaw), precioGrabacionHora: R.clp(cfg.precioGrabacionHora) };
     var secs = (fichaDatos.secciones || []).filter(function (x) { return !(x && (x.escucha || x.id === 'muestras')); }); // «Muestras» ya no va en la ficha: el audio vive en cada micrófono if (!secs.length) { $('ficha').hidden = true; return; }
-    if (!secs.some(function (x) { return x.id === 'ensayo-grabado'; })) secs.unshift({ id: 'ensayo-grabado', icono: '🎙️', titulo: 'Ensayo grabado', custom: true }); // pestaña propia: no depende del contenido editado de la ficha
+    /* orden fijo de la ficha; lo guardado en versiones anteriores se acomoda solo: «Computador y DAW» pasa a Control room y «Ensayo grabado» vive dentro de Sala de ensayo */
+    var ORDEN = ['ensayo', 'grabacion', 'control', 'microfonos', 'arriendos', 'comodidades'], dawS = secs.filter(function (x) { return x.id === 'estacion'; })[0];
+    secs = secs.filter(function (x) { return x.id !== 'estacion' && x.id !== 'ensayo-grabado'; }).map(function (x) { var c = {}; for (var k in x) c[k] = x[k]; if (dawS && x.id === 'control') c.bloques = (x.bloques || []).concat(dawS.bloques || []); return c; });
+    secs = secs.map(function (x, n) { var o = ORDEN.indexOf(x.id); return { x: x, o: o < 0 ? 99 : o, n: n }; }).sort(function (a, b) { return a.o - b.o || a.n - b.n; }).map(function (a) { return a.x; });
     if (!fichaTab || !secs.some(function (s) { return s.id === fichaTab; })) fichaTab = secs[0].id;
     var tabs = el('div', 'ficha-tabs'); tabs.setAttribute('role', 'tablist'); cont.appendChild(tabs);
     var panel = el('div', 'ficha-panel'); cont.appendChild(panel);
@@ -334,8 +337,7 @@
       fichaTab = id; ['mics-box', 'escucha-box'].forEach(function (k) { var n = document.getElementById(k); if (n) guarda.appendChild(n); }); panel.textContent = '';
       [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-selected', b.getAttribute('data-id') === id ? 'true' : 'false'); });
       var s = secs.filter(function (x) { return x.id === id; })[0]; if (!s) return;
-      document.body.setAttribute('data-ficha', id); if (window.RKFondos) { if (s.custom) RKFondos.personal('ficha-ensayo-grabado', fotosEnsayo()); RKFondos.revisar(); }
-      if (s.custom) { pintarEnsayoGrabado(panel, mostrar); return; }
+      document.body.setAttribute('data-ficha', id); if (window.RKFondos) { if (s.id === 'ensayo') RKFondos.personal('ficha-ensayo', fotosEnsayo()); RKFondos.revisar(); }
       if (s.mics) { // Microfonía: portada baja y el catálogo enseguida (sin textos, datos ni carrusel aparte)
         var pf = (s.fotos || []).filter(function (f) { return f && f.src; })[0], por = el('div', 'mic-portada' + (pf ? '' : ' sin-foto'));
         var pt = el('div', 'mic-portada-tx'); pt.appendChild(el('span', 'ficha-ico', s.icono || '🎙️')); var pb = el('div'); pb.appendChild(el('h3', '', s.titulo));
@@ -358,6 +360,7 @@
         if (ul.children.length) { c.appendChild(ul); g.appendChild(c); }
       });
       if (s.mics) panel.appendChild($('mics-box'));
+      if (s.id === 'ensayo') { var eg = el('div', 'eg-wrap'); eg.appendChild(el('h3', 'eg-wrap-t', '🎙️ Ensayo grabado')); panel.appendChild(eg); pintarEnsayoGrabado(eg, mostrar); }
       if (s.escucha) panel.appendChild($('escucha-box'));
     }
     secs.forEach(function (s) { var b = el('button', 'ficha-tab'); b.appendChild(el('span', 'ft-ico', s.icono || '')); b.appendChild(el('span', 'ft-tit', s.titulo)); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-id', s.id); b.addEventListener('click', function () { mostrar(s.id); }); tabs.appendChild(b); });

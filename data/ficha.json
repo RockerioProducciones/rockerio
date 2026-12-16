@@ -54,48 +54,25 @@
         {
           "titulo": "Backline",
           "items": [
-            "Batería Pearl Export de 5 piezas, parches Remo/Evans (arriendo de platos opcional)",
-            "Micrófonos de batería: Sennheiser e602, AKG D112, Shure SM57, Sennheiser e609, Shure Beta 56A y AT2021",
-            "Bajo: Fender Rumble 500 Combo (350 W) con micrófono Shure Beta 52A",
-            "Guitarra 1: Laney Ironheart IRT60 valvular (combo 2×12\") con Shure SM57",
-            "Guitarra 2: Laney GH30 valvular (combo 1×12\") con Shure SM57",
-            "Guitarra 3: cabezal Orange TH30 valvular con gabinete Marshall 1922 (2×12\") y Sennheiser e609"
+            "Batería Pearl Export de 5 piezas",
+            "Bajo: Fender Rumble 500",
+            "Guitarras: Laney Ironheart IRT60, Laney GH30 y Orange TH30 con Marshall 1922",
+            "Micrófonos en batería y amplificadores (Sennheiser, AKG y Shure)"
           ]
         },
         {
-          "titulo": "Audio, mezcla y monitoreo",
+          "titulo": "Audio y monitoreo",
           "items": [
-            "PA: 2 cajas activas JBL Eon 615 (500 W) y notebook HP con internet",
-            "Consolas: Mackie ProFX10 v3 en la sala; Midas M32 + DL32 en el control room",
-            "In-ears: amplificador Mackie HM-800 con 8 receptores inalámbricos",
-            "Audífonos para monitoreo de los músicos: 5 AKG K92 y 4 Sennheiser HD206",
-            "Micrófonos extra: Shure SM58, Beta 58A y PGA81",
-            "Atriles Hercules y cableado completo (cajas directas: ver Sala de control)"
+            "PA: 2 cajas activas JBL Eon 615",
+            "Consola Mackie ProFX10 v3",
+            "8 in-ears inalámbricos y audífonos AKG K92 y Sennheiser HD206",
+            "Atriles Hercules y cableado completo"
           ]
         },
         {
-          "titulo": "Grabación incluida en tu jornada",
+          "titulo": "Grabación incluida",
           "items": [
-            "Desde 2 horas, parte de tu jornada se graba y se mezcla, dentro del mismo tiempo que reservas (ver la pestaña «Ensayo grabado»)",
-            "Es opcional: puedes usar todo el tiempo solo para ensayar"
-          ]
-        },
-        {
-          "titulo": "Arriendo de instrumentos y accesorios",
-          "items": [
-            "Set de platos Kingdo SN8 B8: Hi-Hat 14”, Crash 16”, Crash 18” y Ride 20”",
-            "Guitarra eléctrica Squier Stratocaster Vintage Modified ’70",
-            "Bajo eléctrico Epiphone Thunderbird Pro IV",
-            "Guitarra electroacústica Takamine",
-            "Pedalera multiefecto para guitarra",
-            "Pedalera multiefecto para bajo"
-          ]
-        },
-        {
-          "titulo": "Registro de tu sesión",
-          "items": [
-            "Grabación con video GoPro Hero 13 (opcional)",
-            "Entrega de material en bruto (opcional)"
+            "Desde 2 horas, parte de tu jornada se graba y se mezcla, dentro del mismo tiempo que reservas (opcional)"
           ]
         }
       ]
@@ -103,8 +80,8 @@
     {
       "id": "grabacion",
       "icono": "🥁",
-      "titulo": "Estudio de grabación",
-      "resumen": "Sala de captura con batería Gretsch y todo lo necesario para registrar tu proyecto.",
+      "titulo": "Sala de grabación",
+      "resumen": "Sala de captura con batería Gretsch para registrar tu proyecto, con técnico durante toda la sesión.",
       "stats": [
         [
           "🥁",
@@ -146,26 +123,92 @@
       ],
       "bloques": [
         {
-          "titulo": "Sala de grabación y backline",
+          "titulo": "Sala y batería",
           "items": [
-            "Batería Gretsch de 5 piezas: bombo 22\", caja 14\" (parche Remo Controlled Sound), toms 10\", 12\" y 16\"",
-            "Atril de hi-hat, 4 atriles de platos y sillín ajustable Dixon",
-            "Arriendo de set de platos opcional"
+            "Batería Gretsch de 5 piezas: bombo 22\", caja 14\", toms 10\", 12\" y 16\"",
+            "Atriles de platos y sillín ajustable Dixon"
           ]
         },
         {
           "titulo": "Formato y entrega",
           "items": [
-            "Grabación en WAV de alta resolución, 24 bits / 48 kHz",
-            "Al terminar la sesión te enviamos la mezcla (y el multipista, si corresponde) por Google Drive, a la carpeta de tu banda"
+            "Grabación en WAV 24 bits / 48 kHz",
+            "Te enviamos la mezcla al terminar la sesión",
+            "Asistencia técnica durante toda la sesión"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "icono": "🎚️",
+      "titulo": "Control room",
+      "resumen": "Consola, monitores y estación de trabajo donde se graba, se edita y se mezcla.",
+      "stats": [
+        [
+          "🎚️",
+          "32",
+          "canales Midas M32"
+        ],
+        [
+          "🔈",
+          "8″",
+          "monitores Kali LP-8"
+        ],
+        [
+          "🎛️",
+          "SSL SiX",
+          "suma análoga"
+        ],
+        [
+          "💻",
+          "Mac mini M4",
+          "LUNA 3.0"
+        ]
+      ],
+      "fotos": [
+        {
+          "src": "assets/fotos/control-panoramica.jpg",
+          "titulo": "Control room y consola Midas M32",
+          "descripcion": "Puesto principal de ingeniería."
+        },
+        {
+          "src": "assets/fotos/control-consola.jpg",
+          "titulo": "Monitoreo de campo cercano",
+          "descripcion": "Monitores Kali Audio LP-8."
+        },
+        {
+          "src": "assets/control-room.jpg",
+          "titulo": "Sala de control",
+          "descripcion": "Rack de procesadores y consola."
+        },
+        {
+          "src": "assets/control-room-2.jpg",
+          "titulo": "Mezcla con técnico",
+          "descripcion": "Mezcla con técnico durante toda la sesión."
+        }
+      ],
+      "bloques": [
+        {
+          "titulo": "Consolas y monitores",
+          "items": [
+            "Midas M32 (32 canales) y stagebox DL32",
+            "SSL SiX con 2 channel strips y bus compressor G Series",
+            "Monitores de campo cercano Kali Audio LP-8"
           ]
         },
         {
-          "titulo": "Cómo se reserva",
+          "titulo": "Estación de trabajo",
           "items": [
-            "Sesiones desde 1 hora: el valor se ajusta a las horas que necesites",
-            "Asistencia técnica e ingeniería durante toda la sesión: microfonía, ruteo y toma de sonido",
-            "Abono, cambios y anulaciones: ver el Reglamento"
+            "Mac mini M4 con Universal Audio LUNA 3.0",
+            "Plugins de Universal Audio, SSL, Slate Digital, Soundtoys, iZotope, Eventide y Neural DSP",
+            "Copias nocturnas de cada proyecto en discos SSD"
+          ]
+        },
+        {
+          "titulo": "Cajas directas y re-amping",
+          "items": [
+            "Radial SB-1, Alctron y caja de re-amplificación Radial"
           ]
         }
       ]
@@ -208,141 +251,69 @@
       "mics": true
     },
     {
-      "id": "control",
-      "icono": "🎚️",
-      "titulo": "Sala de control",
-      "resumen": "Consola digital y análoga, monitoreo de campo cercano y conectividad para grabar a todo el estudio.",
+      "id": "arriendos",
+      "icono": "🎸",
+      "titulo": "Arriendos y extras",
+      "resumen": "Instrumentos y servicios extra para tu sesión. Los pides al reservar.",
       "stats": [
         [
+          "🥁",
+          "Platos",
+          "set completo"
+        ],
+        [
+          "🎸",
+          "Guitarras",
+          "y bajo"
+        ],
+        [
           "🎚️",
-          "32",
-          "canales Midas M32"
+          "Pedaleras",
+          "guitarra y bajo"
         ],
         [
-          "🔈",
-          "8″",
-          "monitores Kali LP-8"
-        ],
-        [
-          "🔌",
-          "DL32",
-          "stagebox 32 entradas"
-        ],
-        [
-          "🎛️",
-          "SSL SiX",
-          "suma análoga"
+          "🎥",
+          "GoPro",
+          "video de tu sesión"
         ]
       ],
       "fotos": [
         {
-          "src": "assets/fotos/control-panoramica.jpg",
-          "titulo": "Control room y consola Midas M32",
-          "descripcion": "Puesto principal de ingeniería."
+          "src": "assets/extras/platos.jpg",
+          "titulo": "Set de platos",
+          "descripcion": "Hi-Hat 14”, Crash 16” y 18”, Ride 20”."
         },
         {
-          "src": "assets/fotos/control-consola.jpg",
-          "titulo": "Monitoreo de campo cercano",
-          "descripcion": "Monitores Kali Audio LP-8."
+          "src": "assets/extras/squier.jpg",
+          "titulo": "Guitarra Squier",
+          "descripcion": "Stratocaster Vintage Modified ’70."
         },
         {
-          "src": "assets/control-room.jpg",
-          "titulo": "Sala de control",
-          "descripcion": "Rack de procesadores y consola."
+          "src": "assets/extras/bajo.jpg",
+          "titulo": "Bajo Epiphone",
+          "descripcion": "Thunderbird Pro IV."
         },
         {
-          "src": "assets/control-room-2.jpg",
-          "titulo": "Mezcla con técnico",
-          "descripcion": "Mezcla con técnico durante toda la sesión."
+          "src": "assets/extras/takamine.jpg",
+          "titulo": "Takamine",
+          "descripcion": "Guitarra electroacústica."
         }
       ],
       "bloques": [
         {
-          "titulo": "Consolas y monitores",
+          "titulo": "Instrumentos y accesorios",
           "items": [
-            "Consola digital Midas M32 (32 canales / 16 salidas)",
-            "Consola análoga SSL SiX: 2 channel strips dedicados para grabación, suma análoga y bus compressor SSL G Series",
-              "Monitores de campo cercano Kali Audio LP-8 (8 pulgadas)"
+            "Set de platos Kingdo SN8 B8",
+            "Guitarra eléctrica Squier Stratocaster y bajo Epiphone Thunderbird",
+            "Guitarra electroacústica Takamine",
+            "Pedaleras multiefecto para guitarra y para bajo"
           ]
         },
         {
-          "titulo": "Cajas directas y re-amping",
+          "titulo": "Registro de tu sesión",
           "items": [
-            "Caja directa Radial SB-1 (activa, 1 canal)",
-            "Caja directa Alctron (pasiva, 2 canales estéreo)",
-            "Caja de re-amplificación Radial (2 salidas)"
-          ]
-        },
-        {
-          "titulo": "Conectividad y monitoreo de músicos",
-          "items": [
-            "Stagebox Midas DL32 (32 entradas / 16 salidas)",
-            "Amplificador de audífonos Samson C-Que8 (4 canales)",
-            "Audífonos para monitoreo: 5 AKG K92 y 4 Sennheiser HD206 (ver Sala de ensayo)"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "estacion",
-      "icono": "💻",
-      "titulo": "Computador y DAW",
-      "resumen": "Mac mini M4 con Universal Audio LUNA 3.0 y una suite de software y plugins de primer nivel.",
-      "stats": [
-        [
-          "💻",
-          "Mac mini M4",
-          "estación"
-        ],
-        [
-          "🧠",
-          "24 GB",
-          "RAM"
-        ],
-        [
-          "⚡",
-          "500 GB",
-          "SSD"
-        ],
-        [
-          "🎚️",
-          "LUNA 3.0",
-          "Universal Audio"
-        ]
-      ],
-      "fotos": [
-        {
-          "src": "assets/control-room-2.jpg",
-          "titulo": "Estación de trabajo",
-          "descripcion": "Mac mini M4 y LUNA 3.0 en el control room."
-        }
-      ],
-      "bloques": [
-        {
-          "titulo": "DAW",
-          "items": [
-            "Universal Audio LUNA 3.0 como DAW principal, con procesamiento DSP en tiempo real y suma analógica"
-          ]
-        },
-        {
-          "titulo": "Software y plugins",
-          "items": [
-            "Universal Audio Native",
-            "SSL Native",
-            "Slate Digital",
-            "Soundtoys",
-            "iZotope",
-            "Eventide",
-            "Neural DSP (Darkglass, Gojira, Nolly)",
-            "AmpliTube",
-            "Studer y Ampex (emulación de cinta)"
-          ]
-        },
-        {
-          "titulo": "Respaldo y acceso remoto",
-          "items": [
-            "Copias nocturnas con FreeFileSync y RealTimeSync en discos SSD",
-            "Control y respaldo remoto: Tailscale (VPN mesh) y Screen Sharing en Curtain Mode"
+            "Video con GoPro Hero 13",
+            "Entrega del material en bruto"
           ]
         }
       ]
@@ -350,7 +321,7 @@
     {
       "id": "comodidades",
       "icono": "🛋️",
-      "titulo": "Comodidades",
+      "titulo": "Comodidades del espacio",
       "resumen": "Todo pensado para que llegues, te concentres en la música y te sientas cómodo.",
       "stats": [
         [
@@ -388,19 +359,12 @@
       ],
       "bloques": [
         {
-          "titulo": "Comodidades del espacio",
+          "titulo": "Todo para que te sientas cómodo",
           "items": [
-            "Climatización: aire acondicionado para ensayos y grabaciones confortables",
-            "Espacios: patio interior para descansar, compartir y despejarse entre sesiones",
-            "Conectividad: Wi-Fi de alta velocidad disponible en todo el recinto",
-            "Servicios: estación permanente de té, café y agua purificada a libre disposición (para tomar en el patio; dentro de la sala no se consumen líquidos)",
-            "Estacionamiento: exterior, sujeto a disponibilidad"
-          ]
-        },
-        {
-          "titulo": "Asistencia técnica",
-          "items": [
-            "Soporte técnico especializado durante toda tu jornada, tanto en ensayo como en grabación"
+            "Aire acondicionado y Wi-Fi de alta velocidad",
+            "Patio interior para descansar entre sesiones",
+            "Té, café y agua purificada a libre disposición (se toman en el patio)",
+            "Estacionamiento exterior, sujeto a disponibilidad"
           ]
         }
       ]

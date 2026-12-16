@@ -92,20 +92,20 @@ const { sembrar } = require('./demo.js');
   await p.goto('http://localhost:8099/#galeria'); await p.waitForTimeout(600);
   ok(await p.locator('#galeria [data-playlist]').count() === 0, 'Galería ya no repite la playlist');
   await p.goto('http://localhost:8099/#ficha'); await p.waitForTimeout(600);
-  { const n = await p.locator('.ficha-tab').count(); ok(n >= 5, n + ' pestañas en la ficha técnica'); }
-  ok(await p.locator('.ficha-tab', { hasText: 'Ensayo grabado' }).count() === 1 && /Parte de tu jornada queda grabada/.test(await p.textContent('.ficha-panel')) && await p.locator('.eg-fila').count() >= 6, 'ficha: pestaña «Ensayo grabado» primero, con la tabla de horas');
+  { const t = await p.locator('#ficha .ficha-tab .ft-tit').allTextContents(); ok(t.join('|') === 'Sala de ensayo|Sala de grabación|Control room|Microfonía|Arriendos y extras|Comodidades del espacio', 'ficha: 6 pestañas en el orden pedido (' + t.join(', ') + ')'); }
+  ok(await p.locator('.ficha-tab', { hasText: 'Ensayo grabado' }).count() === 0 && /Parte de tu jornada queda grabada/.test(await p.textContent('.ficha-panel')) && await p.locator('.eg-fila').count() >= 6, 'ficha: «Ensayo grabado» dentro de Sala de ensayo, con la tabla de horas');
   ok(/30 min/.test(await p.textContent('.eg-tabla')) && /24 bits/.test(await p.textContent('.ficha-panel')), 'ficha: tabla (2 h = 30 min) y datos técnicos');
   ok(await p.locator('#ficha-mez-vacio').isVisible(), 'ficha: aviso «muy pronto» mientras no hay sesión en vivo');
-  await p.locator('.ficha-tab', { hasText: 'Sala de ensayo' }).first().click(); await p.waitForTimeout(300);
-  ok(await p.locator('.ficha-panel .fo-it').count() >= 2, 'fotos pequeñas con texto en la ficha');
-  await p.locator('.ficha-tab', { hasText: 'Computador y DAW' }).click(); await p.waitForTimeout(300);
+  await p.locator('.ficha-tab', { hasText: 'Arriendos y extras' }).click(); await p.waitForTimeout(300);
+  ok(/Squier/.test(await p.textContent('.ficha-panel')) && /GoPro/.test(await p.textContent('.ficha-panel')), 'ficha: Arriendos y extras con instrumentos y video');
+  await p.locator('.ficha-tab', { hasText: 'Control room' }).click(); await p.waitForTimeout(300);
   ok(/Mac mini M4/.test(await p.textContent('.ficha-panel')) && /LUNA 3\.0/.test(await p.textContent('.ficha-panel')), 'estación de trabajo con Mac mini M4 y LUNA 3.0');
   await p.screenshot({ path: 'v-ficha-estacion.png', fullPage: true });
   await p.locator('.ficha-tab', { hasText: 'Microfonía' }).click(); await p.waitForTimeout(300);
   ok(/Telefunken/.test(await p.textContent('.ficha-panel')) && await p.locator('.ficha-panel .mic-it').count() >= 8 && await p.locator(".ficha-panel .mic-it .mic-uso-c").count() >= 8 && await p.locator(".ficha-panel .mic-it img").count() >= 8, 'micrófonos: foto, marca/modelo, uso y muestra en una sola tarjeta'); await p.locator('#mics').screenshot({ path: 'v-mics.png' });
     { const n = await p.locator('.ficha-panel .mic-it:visible').count(); await p.locator('.mic-chip').nth(1).click(); const m = await p.locator('.ficha-panel .mic-it:visible').count(); ok(await p.locator('.mic-chip').count() > 2 && m > 0 && m < n, 'filtro de micrófonos por uso'); await p.locator('.mic-chip').first().click(); }
   ok(await p.locator('.ficha-tab', { hasText: 'Muestras' }).count() === 0, 'la ficha técnica ya no tiene la pestaña Muestras');
-  await p.locator('.ficha-tab', { hasText: 'Sala de control' }).click(); await p.waitForTimeout(300); await p.screenshot({ path: 'v-ficha-control.png' });
+  await p.locator('.ficha-tab', { hasText: 'Control room' }).click(); await p.waitForTimeout(300); await p.screenshot({ path: 'v-ficha-control.png' });
   await p.goto('http://localhost:8099/#galeria'); await p.waitForTimeout(700);
   ok(await p.locator('#galeria-car .carr-sl').count() >= 8 && await p.locator('#galeria-car .carr-pie b').count() >= 8, 'galería: pase de fotos con título y descripción');
   await p.click('#galeria-car .carr-sl img'); await p.waitForTimeout(300); ok(await p.locator('.visor img').count() === 1, 'al tocar una foto se abre en grande'); await p.keyboard.press('Escape'); await p.screenshot({ path: 'v-galeria.png' });
