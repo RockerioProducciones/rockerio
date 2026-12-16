@@ -248,10 +248,10 @@
   }
   function carrusel(cont, items, opciones) {
     cont.textContent = ''; if (!items.length) { cont.hidden = true; return; } cont.hidden = false;
-    var pos = 0, auto = null, c = el('div', 'carr'), vp = el('div', 'carr-vp'), pista = el('div', 'carr-pista'), pts = el('div', 'carr-pts'), cnt = el('span', 'carr-n');
+    var pos = 0, auto = null, c = el('div', 'carr' + (opciones && opciones.galeria ? ' carr-gal' : '')), vp = el('div', 'carr-vp'), pista = el('div', 'carr-pista'), pts = el('div', 'carr-pts'), cnt = el('span', 'carr-n');
     var fotos = items.map(function (f) { return { src: f.src, alt: f.titulo || f.alt || '' }; });
     items.forEach(function (f, k) {
-      var s = el('figure', 'carr-sl'), im = el('img'); im.src = f.src; im.alt = f.titulo || f.alt || ''; im.loading = k ? 'lazy' : 'eager'; im.addEventListener('click', function () { visor(fotos, k); }); s.appendChild(im);
+      var s = el('figure', 'carr-sl'), im = el('img'); if (opciones && opciones.galeria) s.style.setProperty('--fx', 'url("' + new URL(f.src, document.baseURI).href + '")'); im.src = f.src; im.alt = f.titulo || f.alt || ''; im.loading = k ? 'lazy' : 'eager'; im.addEventListener('click', function () { visor(fotos, k); }); s.appendChild(im);
       var pie = el('figcaption', 'carr-pie');
       if (f.titulo) pie.appendChild(el('b', '', f.titulo)); if (f.descripcion) pie.appendChild(el('span', '', f.descripcion));
       if (f.datos && f.datos.length) { var ch = el('div', 'carr-datos'); f.datos.forEach(function (x) { ch.appendChild(el('i', '', x)); }); pie.appendChild(ch); }
@@ -260,7 +260,7 @@
     });
     function ir(n, manual) {
       pos = (n + items.length) % items.length; pista.style.transform = 'translateX(' + (-pos * 100) + '%)';
-      [].forEach.call(pts.children, function (p, k) { p.className = 'carr-pt' + (k === pos ? ' on' : ''); }); cnt.textContent = (pos + 1) + ' / ' + items.length;
+      [].forEach.call(pts.children, function (p, k) { p.className = 'carr-pt' + (k === pos ? ' on' : ''); }); [].forEach.call(pista.children, function (sl, k) { sl.classList.toggle('on', k === pos); }); cnt.textContent = (pos + 1) + ' / ' + items.length;
       if (manual) parar();
     }
     function parar() { if (auto) { clearInterval(auto); auto = null; } }
@@ -271,7 +271,7 @@
       c.appendChild(ant); c.appendChild(sig); c.appendChild(cnt); c.appendChild(pts);
       var x0 = 0; vp.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
       vp.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) ir(pos + (d < 0 ? 1 : -1), true); });
-      if (!(opciones && opciones.sinAuto) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) auto = setInterval(function () { if (document.hidden || !c.offsetParent) return; ir(pos + 1); }, 6000);
+      if (!(opciones && opciones.sinAuto) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) auto = setInterval(function () { if (document.hidden || !c.offsetParent || c.matches(':hover')) return; ir(pos + 1); }, opciones && opciones.galeria ? 5000 : 6000);
     }
     cont.appendChild(c); ir(0);
   }
@@ -432,7 +432,7 @@
       var cont = $('galeria-in'); cont.textContent = '';
       var fotos = g.filter(function (f) { return f.src; }), videos = g.filter(function (f) { return f.video; });
       var info = $('galeria-info'); if (info) { info.textContent = ''; info.appendChild(infografia([['📸', String(fotos.length), 'fotos del estudio'], ['🎛️', '2', 'salas: ensayo y grabación'], ['🎙️', '17', 'micrófonos de estudio'], ['🎚️', '32', 'canales Midas M32']])); }
-      var cc = $('galeria-car'); if (cc) listaFotos(cc, fotos);
+      var cc = $('galeria-car'); if (cc) carrusel(cc, fotos, { galeria: true });
       videos.forEach(function (f) { cont.appendChild(tarjetaVideo(f)); });
     }).catch(function () { $('galeria').hidden = true; });
   }

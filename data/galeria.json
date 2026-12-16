@@ -1,62 +1,116 @@
 [
  {
-  "src": "assets/fotos/control-panoramica.jpg",
-  "alt": "Control Room y consola Midas M32",
-  "titulo": "Control Room y consola Midas M32",
-  "descripcion": "Puesto principal de ingeniería: consola digital, monitores y rack de procesadores."
+  "src": "assets/drive/sala-escenario.jpg",
+  "alt": "Sala de ensayo",
+  "titulo": "Sala de ensayo",
+  "descripcion": "Espacio amplio con batería Pearl Export, amplificadores, micrófonos y parlantes listos para tu banda."
  },
  {
-  "src": "assets/sala-1.jpg",
-  "alt": "Sala de ensayo principal",
-  "titulo": "Sala de ensayo principal",
-  "descripcion": "Acondicionamiento acústico y backline valvular Laney y Orange."
+  "src": "assets/drive/est-control.jpg",
+  "alt": "Control room",
+  "titulo": "Control room",
+  "descripcion": "Desde acá se graba y se mezcla: consola Midas M32, monitores y todo el procesamiento a la mano."
  },
  {
-  "src": "assets/fotos/bateria-azul-1.jpg",
-  "alt": "Batería Pearl Export y microfonía",
-  "titulo": "Batería Pearl Export y microfonía",
-  "descripcion": "Set de 5 piezas miqueado con Shure, AKG y Sennheiser para registro en vivo."
+  "src": "assets/drive/sala-bombo.jpg",
+  "alt": "Bombo con sello Rockerío",
+  "titulo": "Bombo con sello Rockerío",
+  "descripcion": "La batería azul Pearl Export de la sala, siempre afinada y lista para sonar."
  },
  {
-  "src": "assets/fotos/control-consola.jpg",
-  "alt": "Monitoreo de campo cercano",
-  "titulo": "Monitoreo de campo cercano",
-  "descripcion": "Control room con monitores Kali Audio LP-8 y subwoofer."
+  "src": "assets/drive/est-gretsch.jpg",
+  "alt": "Batería Gretsch",
+  "titulo": "Batería Gretsch",
+  "descripcion": "La sala de grabación con batería Gretsch y microfonía para capturar cada golpe."
  },
  {
-  "src": "assets/fotos/microfono-amplificador.jpg",
-  "alt": "Amplificadores microfoneados",
-  "titulo": "Amplificadores microfoneados",
-  "descripcion": "Micrófono captando un amplificador Laney valvular."
+  "src": "assets/drive/sala-marshall.jpg",
+  "alt": "Marshall y Orange",
+  "titulo": "Marshall y Orange",
+  "descripcion": "Pantalla Marshall y cabezal Orange, microfoneados con Sennheiser e609 para un sonido grande."
  },
  {
-  "src": "assets/control-room.jpg",
-  "alt": "Sala de control del estudio",
-  "titulo": "Sala de control del estudio",
-  "descripcion": "Estación de trabajo con Universal Audio LUNA sobre Mac mini M4."
+  "src": "assets/drive/est-telefunken.jpg",
+  "alt": "Micrófono Telefunken",
+  "titulo": "Micrófono Telefunken",
+  "descripcion": "Micrófono de condensador de estudio para voces e instrumentos con carácter."
  },
  {
-  "src": "assets/control-room-2.jpg",
-  "alt": "Suma analógica SSL SiX",
-  "titulo": "Suma analógica SSL SiX",
-  "descripcion": "Suma análoga SSL SiX y monitoreo de precisión."
+  "src": "assets/drive/sala-vista.jpg",
+  "alt": "Tu banda, tu sonido",
+  "titulo": "Tu banda, tu sonido",
+  "descripcion": "Todo el equipo del ensayo en un solo vistazo: batería, amplificadores y microfonía."
  },
  {
-  "src": "assets/amplificadores.jpg",
-  "alt": "Amplificación de guitarra y bajo",
-  "titulo": "Amplificación de guitarra y bajo",
-  "descripcion": "Cabezales y gabinetes disponibles para tu ensayo."
+  "src": "assets/drive/est-ssl-six.jpg",
+  "alt": "SSL SiX",
+  "titulo": "SSL SiX",
+  "descripcion": "Suma analógica y mezcla con carácter SSL para darle cuerpo a tus canciones."
  },
  {
-  "src": "assets/fotos/bateria-azul-2.jpg",
-  "alt": "Batería de la sala de ensayo",
-  "titulo": "Batería de la sala de ensayo",
-  "descripcion": "Vista de los platillos y la afinación lista para tocar."
+  "src": "assets/drive/sala-fender.jpg",
+  "alt": "Amplificador Fender",
+  "titulo": "Amplificador Fender",
+  "descripcion": "Combo Fender con micrófono Shure Beta 52A, para bajo o guitarra."
  },
  {
-  "src": "assets/sala-patio.jpg",
-  "alt": "Patio del estudio",
-  "titulo": "Patio del estudio",
-  "descripcion": "Un espacio para descansar y compartir entre sesiones."
+  "src": "assets/drive/est-amp.jpg",
+  "alt": "Amplificador y micrófonos",
+  "titulo": "Amplificador y micrófonos",
+  "descripcion": "Amplificador Laney microfoneado en estudio para encontrar el tono justo."
+ },
+ {
+  "src": "assets/drive/sala-parlante.jpg",
+  "alt": "Monitoreo en sala",
+  "titulo": "Monitoreo en sala",
+  "descripcion": "Parlantes JBL para que te escuches bien durante todo el ensayo."
+ },
+ {
+  "src": "assets/drive/est-oh.jpg",
+  "alt": "Overheads Telefunken",
+  "titulo": "Overheads Telefunken",
+  "descripcion": "Micrófonos aéreos para capturar los platillos y el espacio completo de la batería."
+ },
+ {
+  "src": "assets/drive/sala-bombo-akg.jpg",
+  "alt": "Bombo microfoneado",
+  "titulo": "Bombo microfoneado",
+  "descripcion": "Micrófono AKG dentro del bombo para un ataque definido y con pegada."
+ },
+ {
+  "src": "assets/drive/est-beta91.jpg",
+  "alt": "Beta 91 en el bombo",
+  "titulo": "Beta 91 en el bombo",
+  "descripcion": "El Shure Beta 91 dentro del bombo: un golpe sólido, directo a la grabación."
+ },
+ {
+  "src": "assets/drive/sala-radial.jpg",
+  "alt": "Radial X-Amp",
+  "titulo": "Radial X-Amp",
+  "descripcion": "Reamp y señal directa de la guitarra para trabajar el sonido después con calma."
+ },
+ {
+  "src": "assets/drive/est-channel.jpg",
+  "alt": "Channel strips SSL",
+  "titulo": "Channel strips SSL",
+  "descripcion": "Ecualización y dinámica estilo SSL en cada canal de tu mezcla."
+ },
+ {
+  "src": "assets/drive/sala-di.jpg",
+  "alt": "Cajas directas",
+  "titulo": "Cajas directas",
+  "descripcion": "Cajas DI para conectar bajo, teclados y más con una señal limpia."
+ },
+ {
+  "src": "assets/drive/est-compresores.jpg",
+  "alt": "Compresores",
+  "titulo": "Compresores",
+  "descripcion": "Compresión de estudio para dar control, pegada y pulido a cada instrumento."
+ },
+ {
+  "src": "assets/drive/est-stage.jpg",
+  "alt": "Entradas de la consola",
+  "titulo": "Entradas de la consola",
+  "descripcion": "Stage box con 32 entradas: todos los micrófonos de la banda conectados a la vez."
  }
 ]
