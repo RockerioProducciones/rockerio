@@ -326,7 +326,12 @@ body[data-vista=inicio] .top .mn{right:10px;padding:.4rem .7rem}
 .pl-lista li.on .pl-n::before{content:"▶";font-size:.8rem}
 .pl-lista li.on .pl-n{font-size:0}.pl-lista li.on .pl-n::before{font-size:.8rem}
 @media(min-width:900px){.pl-cuerpo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}.pl-lista{max-height:none;height:100%;max-height:420px}}
-/* tarjetas de texto oscuro: algo menos transparentes para que se lean bien */
+/* Diseño único de tarjetas y botones de reserva: igual transparencia, título y subtítulo blancos en negrita */
+.tarjeta,.tarjeta[style*="--tc"],.rv-b,.rv-b.est,.rv-b.vivo{color:#fff!important}
+.tarjeta b,.rv-b b{font-weight:700!important;text-transform:uppercase!important;color:#fff!important;text-shadow:0 1px 5px rgba(0,0,0,.65)}
+.tarjeta span,.rv-b small{font-weight:700!important;color:#fff!important;opacity:1!important;text-shadow:0 1px 4px rgba(0,0,0,.65)}
+.tarjeta span{font-size:.7rem!important}.mas-tarjetas .tarjeta span{font-size:.64rem!important}
+.rv-b small{text-transform:none!important}
 @supports (background:color-mix(in srgb,red 50%,transparent)){
-  .tarjeta[style*="--tc"]{background:linear-gradient(135deg,color-mix(in srgb,var(--g1) 74%,transparent),color-mix(in srgb,var(--g2) 74%,transparent))}
+  .rv-b{background:color-mix(in srgb,var(--c) 56%,transparent)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.14)!important}
 }
