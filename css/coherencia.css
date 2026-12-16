@@ -81,5 +81,5 @@ body.con-fondo .sec :is(.card,.caja,.honor-card,.plan-card,.mic-it,.fo-it,.ex-ca
 #franja-concurso .fc-txt{display:flex;flex-wrap:wrap;gap:.2rem .6rem;justify-content:center;color:#fff;text-decoration:none;font-weight:600}
 #franja-concurso .fc-txt b{color:#f5b400;font:700 .82rem Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 #franja-concurso .fc-bases{color:#f1ece4;font-size:.78rem;text-decoration:underline;white-space:nowrap}
-#franja-concurso .fc-x{background:none;border:0;color:#f1ece4;font-size:1.3rem;line-height:1;padding:.1rem .4rem;cursor:pointer}
+
 body.con-franja[data-vista=inicio] .top{top:var(--fc,44px)}
