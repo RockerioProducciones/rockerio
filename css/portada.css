@@ -303,7 +303,7 @@ body[data-vista=inicio] .top .mn{right:10px;padding:.4rem .7rem}
 
 /* Tarjetas del inicio: color oficial pero levemente translúcido (se ven las fotos detrás) */
 @supports (background:color-mix(in srgb,red 50%,transparent)){
-  .tarjeta{background:linear-gradient(135deg,color-mix(in srgb,var(--g1) 76%,transparent),color-mix(in srgb,var(--g2) 76%,transparent));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.33),inset 0 0 0 1px rgba(255,255,255,.14)}
+  .tarjeta{background:linear-gradient(135deg,color-mix(in srgb,var(--g1) 56%,transparent),color-mix(in srgb,var(--g2) 56%,transparent));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.33),inset 0 0 0 1px rgba(255,255,255,.14)}
 }
 /* ===== Trabajos terminados: playlist oficial ===== */
 .playlist.caja{padding:12px;border:1px solid rgba(252,198,49,.35);background:rgba(10,9,8,.7)}
@@ -326,3 +326,7 @@ body[data-vista=inicio] .top .mn{right:10px;padding:.4rem .7rem}
 .pl-lista li.on .pl-n::before{content:"▶";font-size:.8rem}
 .pl-lista li.on .pl-n{font-size:0}.pl-lista li.on .pl-n::before{font-size:.8rem}
 @media(min-width:900px){.pl-cuerpo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}.pl-lista{max-height:none;height:100%;max-height:420px}}
+/* tarjetas de texto oscuro: algo menos transparentes para que se lean bien */
+@supports (background:color-mix(in srgb,red 50%,transparent)){
+  .tarjeta[style*="--tc"]{background:linear-gradient(135deg,color-mix(in srgb,var(--g1) 74%,transparent),color-mix(in srgb,var(--g2) 74%,transparent))}
+}
