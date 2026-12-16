@@ -4,13 +4,13 @@
   'use strict';
   var reducir = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  /* 1 · Disolución cruzada de fotos: 10 de la sala y 10 del estudio, en orden distinto en cada visita.
+  /* 1 · Disolución cruzada de fotos: fotos de la sala y del estudio (carpeta Fotos Rockerío), en orden distinto en cada visita.
      La primera va fija (carga al instante); las demás se cargan justo antes de que les toque aparecer. */
   var FOTOS = {
-    sala: [['assets/sala-2.jpg', 'Espacio de ensayo'], ['assets/fotos/bateria-azul-1.jpg', 'Batería Pearl Export'], ['assets/sala-patio.jpg', 'Vista de la sala'], ['assets/amplificadores.jpg', 'Amplificadores'],
-      ['assets/bateria.jpg', 'Batería y microfonía'], ['assets/fotos/bateria-azul-2.jpg', 'Tu banda, tu sonido'], ['assets/bateria-2.jpg', 'Batería'], ['assets/fotos/bateria-azul-3.jpg', 'Platillos'], ['assets/portada/sala-toms.jpg', 'Parches y toms']],
-    est: [['assets/control-room.jpg', 'Software de grabación LUNA'], ['assets/portada-estudio.jpg', 'Micrófonos y consola'], ['assets/control-room-2.jpg', 'Suma analógica SSL SiX'], ['assets/fotos/control-panoramica.jpg', 'Control room'],
-      ['assets/fotos/microfono-amplificador.jpg', 'Micrófono y amplificador'], ['assets/portada/est-microfono.jpg', 'Micrófonos de estudio'], ['assets/portada/est-midas.jpg', 'Consola Midas M32'], ['assets/portada/est-software.jpg', 'Grabación y plugins'], ['assets/portada/est-ssl-six.jpg', 'SSL SiX']]
+    sala: [['assets/drive/sala-escenario.jpg', 'Sala de ensayo'], ['assets/drive/sala-vista.jpg', 'Batería Pearl Export'], ['assets/drive/sala-bombo.jpg', 'Bombo Rockerío'], ['assets/drive/sala-marshall.jpg', 'Marshall y Orange'],
+      ['assets/drive/sala-bombo-akg.jpg', 'Bombo con micrófono'], ['assets/drive/sala-parlante.jpg', 'Monitoreo en sala'], ['assets/drive/sala-fender.jpg', 'Amplificador Fender'], ['assets/drive/sala-radial.jpg', 'Radial X-Amp'], ['assets/drive/sala-di.jpg', 'Cajas directas']],
+    est: [['assets/drive/est-control.jpg', 'Control room'], ['assets/drive/est-ssl-six.jpg', 'SSL SiX'], ['assets/drive/est-gretsch.jpg', 'Batería Gretsch'], ['assets/drive/est-telefunken.jpg', 'Micrófono Telefunken'],
+      ['assets/drive/est-amp.jpg', 'Amplificador y micrófonos'], ['assets/drive/est-channel.jpg', 'Channel strips SSL'], ['assets/drive/est-compresores.jpg', 'Compresores'], ['assets/drive/est-oh.jpg', 'Overheads Telefunken'], ['assets/drive/est-beta91.jpg', 'Beta 91 en el bombo'], ['assets/drive/est-stage.jpg', 'Entradas de la consola']]
   };
   function mezclar(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var zonas = [].slice.call(document.querySelectorAll('.zona .dz'));
