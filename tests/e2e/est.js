@@ -10,7 +10,7 @@ const { sembrar } = require('./demo.js');
   const pre = process.argv[2] === 'm' ? 'em-' : 'ed-';
   await p.screenshot({ path: pre + '1-home.png' });
   await p.click('.rv-b.sala'); await p.waitForTimeout(400); await p.screenshot({ path: pre + '2-paso1.png' });
-  await p.click('#wiz-sig'); await p.waitForTimeout(400);
+  
   const f = g.admin('adminResumen').reservas[0].fecha, dn = String(Number(f.slice(8)));
   await p.locator('.cal-dia:not(:disabled)', { hasText: new RegExp('^' + dn + '(?!\\d)') }).first().click(); await p.waitForTimeout(500); await p.screenshot({ path: pre + '3-horas.png' });
   for (const v of ['nosotros','proaudix','galeria','bandas']) { await p.goto('http://localhost:8097/#' + v); await p.waitForTimeout(500); await p.screenshot({ path: pre + v + '.png' }); }

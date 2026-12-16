@@ -5,14 +5,14 @@
   var $ = function (id) { return document.getElementById(id); }, form = $('form'), R = window.Reglas, RK = window.RK;
   if (!form || !R || !RK) return;
   var PASOS = [
-    { id: 'paso-servicio', t: '¿Qué necesitas?', g: ['paso-servicio'] }, { id: 'paso-fecha', t: 'Elige día y horario', g: ['paso-fecha', 'paso-hora'] },
+    { id: 'paso-servicio', t: 'Elige tu sesión', g: ['paso-servicio', 'paso-fecha', 'paso-hora'] },
     { id: 'paso-datos', t: 'Tus datos', g: ['paso-datos'] }, { id: 'paso-resumen', t: 'Revisa y confirma', g: ['adicionales', 'paso-resumen'] }
   ];
   var actual = 'paso-servicio', aviso = '';
 
   function lista() { return PASOS; }
   function indice() { var l = lista(), i = 0; l.forEach(function (p, k) { if (p.id === actual) i = k; }); return i; }
-  function listo(id) { var S = RK.estado(); if (id === 'paso-fecha') return !!S.fecha && S.inicio !== null; return true; }
+  function listo(id) { var S = RK.estado(); if (id === 'paso-servicio') return !!S.fecha && S.inicio !== null; return true; }
 
   function ir(id, mover) {
     actual = id; dibujar();
@@ -44,41 +44,12 @@
     [].forEach.call(document.querySelectorAll('.wiz-volver'), function (b) { b.hidden = i === 0; });
     var ultimo = i === l.length - 1, s = $('wiz-sig');
     $('wiz-acc').hidden = ultimo; s.disabled = !listo(actual);
-    s.textContent = actual === 'paso-servicio' ? (RK.saltoDatos ? 'Seguir a mis datos ›' : 'Elegir el día ›') : actual === 'paso-datos' ? 'Revisar mi reserva ›' : 'Siguiente ›';
+    s.textContent = actual === 'paso-servicio' ? 'Seguir a mis datos ›' : actual === 'paso-datos' ? 'Revisar mi reserva ›' : 'Siguiente ›';
     var av = $('wiz-aviso'); if (!av) { av = document.createElement('div'); av.id = 'wiz-aviso'; av.className = 'wiz-aviso'; $('wiz-barra').appendChild(av); }
     var msg = aviso || (actual === 'paso-servicio' && RK.saltoDatos ? 'Ya elegiste día y hora. Elige qué necesitas y seguimos con tus datos.' : ''); av.hidden = !msg; av.textContent = msg;
-    chip(); pintarAjuste();
+    chip();
   }
 
-
-  /* ---- Paso 2: cambiar servicio y cantidad de horas sin volver al paso 1 (usa los mismos controles originales; no duplica reglas) ---- */
-  var aj = document.createElement('div'); aj.id = 'fecha-ajuste'; aj.className = 'fecha-ajuste';
-  (function () { var f = $('paso-fecha'), lg = f.querySelector('legend'); lg.parentNode.insertBefore(aj, lg.nextSibling); })();
-  function pintarAjuste() {
-    var S = RK.estado(), orig = $('horas-btns'); if (!orig) return; aj.textContent = '';
-    var g1 = document.createElement('div'); g1.className = 'aj-g'; var l1 = document.createElement('span'); l1.className = 'aj-t'; l1.textContent = 'Servicio'; g1.appendChild(l1);
-    var fila = document.createElement('div'); fila.className = 'aj-fila';
-    [].forEach.call(document.querySelectorAll('#servicios input[name=servicio]'), function (r) {
-      var lab = r.closest('label'); if (!lab || lab.hidden) return;
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'aj-s aj-' + r.value; b.setAttribute('aria-pressed', r.checked ? 'true' : 'false');
-      b.textContent = (r.value === 'ensayo' ? '🥁 Sala de ensayo' : r.value === 'grabacion' ? '🎙️ Estudio de grabación' : '🎤 Rockerío en vivo');
-      b.addEventListener('click', function () { if (!r.checked) r.click(); });
-      fila.appendChild(b);
-    });
-    g1.appendChild(fila); aj.appendChild(g1);
-    if (S.servicio !== 'vivo') {
-      var g2 = document.createElement('div'); g2.className = 'aj-g'; var l2 = document.createElement('span'); l2.className = 'aj-t'; l2.textContent = '¿Cuántas horas?'; g2.appendChild(l2);
-      var f2 = document.createElement('div'); f2.className = 'aj-fila aj-h';
-      [].forEach.call(orig.querySelectorAll('button'), function (o) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'aj-hb'; b.textContent = o.textContent; b.setAttribute('aria-label', o.getAttribute('aria-label') || ''); b.setAttribute('aria-pressed', o.getAttribute('aria-pressed') || 'false');
-        b.addEventListener('click', function () { o.click(); });
-        f2.appendChild(b);
-      });
-      g2.appendChild(f2); aj.appendChild(g2);
-    }
-  }
-  if (window.MutationObserver) new MutationObserver(function () { pintarAjuste(); }).observe($('horas-btns'), { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
-  [].forEach.call(document.querySelectorAll('#servicios input[name=servicio]'), function (r) { r.addEventListener('change', function () { setTimeout(pintarAjuste, 0); }); });
 
   /* ---- validación de los datos de contacto ---- */
   function marcar(input, msg) {
@@ -126,15 +97,15 @@
     if (actual === 'paso-servicio' && RK.saltoDatos) { /* viene de Disponibilidad con día y hora ya elegidos */
       RK.saltoDatos = false; var S0 = RK.estado();
       if (S0.fecha && S0.inicio !== null) { ir('paso-datos', true); return; }
-      aviso = 'Ese horario no calza con el servicio elegido. Elige otro día u hora.'; ir('paso-fecha', true); return;
+      aviso = 'Ese horario no calza con el servicio elegido. Elige otro día u hora.'; ir('paso-servicio', true); return;
     }
     sig();
   });
   $('wiz-atras').addEventListener('click', atras);
   [].forEach.call(document.querySelectorAll('.wiz-volver'), function (b) { b.addEventListener('click', atras); });
   // al elegir el día, los horarios aparecen debajo: bajamos hasta ellos; al elegir una hora libre avanza solo
-  $('cal').addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('.cal-dia'); if (b && !b.disabled && actual === 'paso-fecha') setTimeout(function () { var h = $('paso-hora'); if (h && h.scrollIntoView) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); });
-  $('horarios').addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('.hora'); if (b && !b.disabled && !b.classList.contains('ocupado') && actual === 'paso-fecha') setTimeout(function () { aviso = ''; sig(); }, 160); });
+  $('cal').addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('.cal-dia'); if (b && !b.disabled && actual === 'paso-servicio') setTimeout(function () { var h = $('paso-hora'); if (h && h.scrollIntoView) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120); });
+  $('horarios').addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('.hora'); if (b && !b.disabled && !b.classList.contains('ocupado') && actual === 'paso-servicio') setTimeout(function () { aviso = ''; sig(); }, 160); });
   // adicionales: plegados hasta que el cliente los pida
   var ext = $('adicionales'), tg = $('ex-toggle');
   if (tg) tg.addEventListener('click', function () { var ab = ext.classList.toggle('abierto'); tg.setAttribute('aria-expanded', ab ? 'true' : 'false'); });
@@ -143,8 +114,7 @@
   RK.alCambiar = function () {
     var S = RK.estado(), l = lista().map(function (p) { return p.id; });
     if (l.indexOf(actual) < 0) actual = l[0];
-    if (!S.fecha && l.indexOf(actual) > l.indexOf('paso-fecha')) { actual = 'paso-fecha'; }
-    else if (S.inicio === null && l.indexOf(actual) > l.indexOf('paso-fecha')) { aviso = 'Ese horario ya no está disponible. Elige otro.'; actual = 'paso-fecha'; }
+    if (actual !== l[0] && (!S.fecha || S.inicio === null)) { if (S.fecha) aviso = 'Ese horario ya no está disponible. Elige otro.'; actual = l[0]; }
     dibujar();
   };
   dibujar();

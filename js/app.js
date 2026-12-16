@@ -792,7 +792,7 @@
       pintarCalendario(); estado();
       /* con servicio elegido en Disponibilidad vamos directo a los datos; si no, primero se pregunta el servicio y después se salta a los datos */
       window.RK.saltoDatos = !!(ok && !sv);
-      if (window.RK.irPaso) window.RK.irPaso(ok ? (sv ? 'paso-datos' : 'paso-servicio') : 'paso-fecha');
+      if (window.RK.irPaso) window.RK.irPaso(ok ? (sv ? 'paso-datos' : 'paso-servicio') : 'paso-servicio');
     })();
   }
 

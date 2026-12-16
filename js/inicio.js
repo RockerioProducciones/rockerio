@@ -4,15 +4,13 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
 
-  /* 1 · Atajo: tocar «Ensayo $…» o «Estudio $…» abre la reserva con ese servicio y pasa al día */
+  /* 1 · Atajo: tocar «Ensayo $…» o «Estudio $…» abre la reserva con ese servicio ya elegido */
   function atajo(valor) {
     var r = document.querySelector('input[name="servicio"][value="' + valor + '"]');
     if (!r) { location.hash = '#reservar'; return; }
     location.hash = '#reservar';
     setTimeout(function () {
       r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true }));
-      var s = $('paso-servicio'), sig = $('wiz-sig');
-      if (s && sig && s.offsetParent !== null) sig.click();
     }, 180);
   }
   [].forEach.call(document.querySelectorAll('.rv-b[data-srv]'), function (e) {

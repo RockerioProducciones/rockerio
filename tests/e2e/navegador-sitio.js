@@ -13,10 +13,10 @@ const { sembrar } = require('./demo.js');
   ok(!(await p.locator('#planes').isVisible()), 'las otras secciones no se ven en el inicio');
   g.ctx.ponerConfig_({ pagoTransferencia: 'SI', datosTransferencia: 'DATOS DE TRANSFERENCIA DE PRUEBA ======================= Titular Ficticio RUT: 111111111 Banco de Prueba Cuenta Vista Número de cuenta: 000000000 prueba@example.com' });
   await p.click('#btn-mas'); await p.waitForTimeout(200); ok(await p.locator('#barra-mas .bm-in a').count() >= 10, 'el menú Más lista todas las secciones'); await p.click('#barra-mas .bm-in a[href="#reservar"]'); await p.waitForTimeout(300);
-  ok(await p.locator('#paso-servicio').isVisible() && !(await p.locator('#paso-fecha').isVisible()), 'paso 1 visible y nada más');
+  ok(await p.locator('#paso-servicio').isVisible() && await p.locator('#paso-fecha').isVisible() && !(await p.locator('#paso-datos').isVisible()), 'paso 1 reúne servicio, horas y día; los datos aún no');
+  ok(/1 de 3/.test(await p.locator('#wiz-n').innerText()), 'la reserva tiene 3 pasos');
   await p.screenshot({ path: '2-paso1.png' });
-  await p.click('#wiz-sig'); await p.waitForTimeout(400);
-  ok(await p.locator('#paso-fecha').isVisible(), 'paso 2 día');
+  ok(await p.locator('#wiz-sig').isDisabled(), 'sin día y hora no se puede seguir');
   ok(await p.locator('.cal-dia:not(:disabled)').count() > 0, 'hay días habilitados (la semana en curso puede no tener días pasados)');
   await p.screenshot({ path: '3-paso2.png' });
   // elegir un día que tenga una reserva pendiente: el de la primera reserva de la demo
