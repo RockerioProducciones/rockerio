@@ -1213,9 +1213,9 @@ function rcExcepciones(d,b){
 var MEDIOS=['Efectivo','Transferencia','Tarjeta'];
 function bloqueCobro(r,d){
   if(r.estado==='No asiste'||r.estado==='Anulada')return null;
-  var w=el_('div','mat');w.appendChild(el_('h5','','Cobro del saldo'));var f=el_('div','fila');
+  var w=el_('div','mat');w.appendChild(el_('h5','','Cobro del saldo (lo que falta pagar)'));var f=el_('div','fila');
   if(r.cortesia){f.appendChild(el_('span','chip ok','🎁 Cortesía o canje'+(r.notaAjuste?' · '+r.notaAjuste:'')));f.appendChild(btn('Quitar cortesía',function(){jrun('adminMarcarCortesia',r.codigo,{quitar:true});d.hidden=true},'sec'));w.appendChild(f);return w}
-  f.appendChild(el_('span','chip '+(r.cobro?'':'ok'),r.cobro?'⏳ Por cobrar '+clp(r.saldo):'✔ Saldo pagado'+(r.medio?' · '+r.medio:' · medio sin registrar')));
+  var pagoOk=!r.cobro&&(r.estado==='Finalizada'||!!r.medio||!!r.fechaPago);f.appendChild(el_('span','chip '+(pagoOk?'ok':''),r.cobro?'⏳ Por cobrar '+clp(r.saldo):pagoOk?'✔ Saldo pagado'+(r.medio?' · '+r.medio:' · medio sin registrar')+(r.fechaPago?' · '+fechaCorta(r.fechaPago):''):'⏳ Falta cobrar '+clp(r.saldo)+' en el estudio'));
   var sel=el_('select');MEDIOS.forEach(function(m){var o=el_('option','',m);o.value=m;sel.appendChild(o)});sel.value=r.medio||'Efectivo';f.appendChild(sel);
   f.appendChild(btn('Marcar pagado',function(){jrun('adminMarcarCobro',r.codigo,{cobro:'PAGADO',medio:sel.value});d.hidden=true}));
   if(!r.cobro)f.appendChild(btn('Dejar por cobrar',function(){jrun('adminMarcarCobro',r.codigo,{cobro:'POR COBRAR'});d.hidden=true},'sec'));
@@ -2014,13 +2014,14 @@ function fichaJor(r){
   var X=null;var sec=secFj;
   var f=el_('div','ficha-j');f.style.setProperty('--c','var(--k-'+claseServ(r)+')'); /* el color de la ficha es siempre el del servicio (sala, estudio, plan 8 h, plan 12 h, en vivo) */
   f.appendChild(el_('h3','',r.banda));f.appendChild(el_('div','sub',r.codigo+' · '+r.servicio+(r.plan?' · Plan '+r.plan:'')));
-  var ep=el_('span','fj-est',r.estado);ep.style.color=({sin:'#FCC631',con:'#4ade80',fin:'#60a5fa',noa:'#f472b6',anu:'#8a8581'})[CLASE_EST[r.estado]||'sin'];f.appendChild(ep);
+  var pagadaTodo=!r.cobro&&!r.cortesia&&r.estado!=='No asiste'&&r.estado!=='Anulada'&&(r.estado==='Finalizada'||!!r.medio||!!r.fechaPago),saldoReal=pagadaTodo||r.cortesia?0:r.saldo;
+  var ep=el_('span','fj-est',pagadaTodo&&r.estado==='Reservado (con abono)'?'Reservado · pagada completa':r.estado);ep.style.color=({sin:'#FCC631',con:'#4ade80',fin:'#60a5fa',noa:'#f472b6',anu:'#8a8581'})[CLASE_EST[r.estado]||'sin'];f.appendChild(ep);
   var kv=el_('dl','kv'),kv2=el_('dl','kv');function fila(k,v){if(v===''||v===null||v===undefined)return;kv.appendChild(el_('dt','',k));kv.appendChild(el_('dd','',String(v)))}function fila2(k,v){if(v===''||v===null||v===undefined)return;kv2.appendChild(el_('dt','',k));kv2.appendChild(el_('dd','',String(v)))}
   fila('Día',r.fechaTxt);fila('Horario',r.inicio+' a '+r.fin+' ('+r.horas+(r.horas===1?' hora':' horas')+')');fila2('Contacto',r.contacto);fila2('Historial',reincTxt(r.telefono));fila2('WhatsApp','+'+r.telefono);fila2('Correo',r.correo);
   if(r.estado==='No asiste'){fila('Cobro','Reserva cerrada · retención del abono '+clp(r.retenido)+' (entra al balance)');fila('Valor original de la reserva',clp(r.total))}
-  else{if(r.ajuste){fila('Total original',clp(r.totalOriginal));fila(r.ajuste>0?'Descuento aplicado':'Recargo aplicado',clp(Math.abs(r.ajuste))+(r.notaAjuste?' · '+r.notaAjuste:''))}fila(r.ajuste?'Total final':'Total',clp(r.total));if(!r.ajuste&&r.notaAjuste)fila('Comentario del cobro',r.notaAjuste);fila('Abono',clp(r.abono));fila('Saldo en el estudio',clp(r.saldo));if(r.retenido)fila('Abono retenido',clp(r.retenido));if(r.devolver)fila('Abono a devolver',clp(r.devolver))}
+  else{if(r.ajuste){fila('Total original',clp(r.totalOriginal));fila(r.ajuste>0?'Descuento aplicado':'Recargo aplicado',clp(Math.abs(r.ajuste))+(r.notaAjuste?' · '+r.notaAjuste:''))}fila(r.ajuste?'Total final':'Total',clp(r.total));if(!r.ajuste&&r.notaAjuste)fila('Comentario del cobro',r.notaAjuste);fila('Abono',clp(r.abono));fila('Saldo en el estudio',clp(saldoReal));if(r.retenido)fila('Abono retenido',clp(r.retenido));if(r.devolver)fila('Abono a devolver',clp(r.devolver))}
   fila('Comentarios',r.comentarios);fila2('Creada',r.creada);
-  if(!cerrada){var tt=el_('div','fj-tot');[['Total',r.total],['Abono',r.abono],['Saldo',r.saldo]].forEach(function(x){var c=el_('div','');c.appendChild(el_('small','',x[0]));c.appendChild(el_('b','',clp(x[1]||0)));tt.appendChild(c)});f.appendChild(tt);if(!r.ajuste)[].slice.call(kv.children).forEach(function(n,i,ar){if(n.tagName==='DT'&&/^(Total|Abono|Saldo)/.test(n.textContent)){n.remove();ar[i+1].remove()}})}
+  if(!cerrada){var tt=el_('div','fj-tot');[['Total',r.total],[pagadaTodo?'Pagado':'Abono',pagadaTodo?r.total:r.abono],['Saldo',saldoReal]].forEach(function(x){var c=el_('div','');c.appendChild(el_('small','',x[0]));var bb=el_('b','',clp(x[1]||0));if(x[0]==='Saldo'&&!x[1])bb.style.color='#4ade80';c.appendChild(bb);tt.appendChild(c)});f.appendChild(tt);if(!r.ajuste)[].slice.call(kv.children).forEach(function(n,i,ar){if(n.tagName==='DT'&&/^(Total|Abono|Saldo)/.test(n.textContent)){n.remove();ar[i+1].remove()}})}
   f.appendChild(kv);
   var ch=el_('div','chips');[[r.zurdo?'Baterista zurdo':'',1],[r.servicio==='Ensayo'?'Micrófonos de voz: '+r.voces:'',1]].forEach(function(x){if(x[0])ch.appendChild(el_('span','chip ok',x[0]))});if(ch.firstChild)f.appendChild(ch);
   if(!cerrada){
