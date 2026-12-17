@@ -904,11 +904,12 @@ function adminReservaManual(p) {
   }
   var desplazadas = [];
   return conBloqueo_(function () {
-    var codigo = null, creada = new Date(), propias = [];
+    var codigo = null, creada = new Date(), propias = [], rvViejo = null;
     if (p.codigoEditar) { // edición: se reemplaza la reserva existente conservando su código
       var shE = abrirBd_().getSheetByName(HOJAS.reservas), celdaE = shE.getLastRow() > 1 ? shE.createTextFinder(String(p.codigoEditar)).matchEntireCell(true).findNext() : null;
       if (!celdaE || celdaE.getColumn() !== RES.codigo) throw new Error('No se encontró la reserva.');
       var rv = shE.getRange(celdaE.getRow(), 1, 1, ENCABEZADO_RESERVAS.length).getValues()[0];
+      rvViejo = rv;
       codigo = String(rv[RES.codigo - 1]); creada = rv[RES.creada - 1] || creada;
       if (!p.estado) estado = estadoNorm_(rv[RES.estado - 1]) || estado;
       if (aFechaIso_(rv[RES.fecha - 1]) === fecha) { var i0 = aHora_(rv[RES.inicio - 1]), n0 = Number(rv[RES.horas - 1]) || 0; for (var q = i0; i0 !== null && q < i0 + n0; q++) propias.push(q); }
@@ -961,10 +962,28 @@ function adminReservaManual(p) {
     var f = sh.getLastRow();
     sh.getRange(f, RES.telefono).setNumberFormat('@').setValue(tel);
     if (estado !== EST.SIN_ABONO) sincronizarEstado_(sh, f);
+    var faltan = 0, sobran = 0;
+    if (p.codigoEditar && rvViejo) { // al editar NO se pierde lo ya pagado: se conserva el cobro y se avisa si falta o sobra plata
+      var estV = estadoNorm_(rvViejo[RES.estado - 1]), totV = Number(rvViejo[RES.total - 1]) || 0, aboV = Number(rvViejo[RES.abono - 1]) || 0;
+      var cobV = String(rvViejo[RES.cobro - 1] || ''), medV = rvViejo[RES.medioPago - 1] || '', fpV = rvViejo[RES.fechaPago - 1] || '';
+      var esCort = String(rvViejo[RES.cortesia - 1]) === 'SI';
+      sh.getRange(f, RES.plan).setValue(rvViejo[RES.plan - 1] || ''); sh.getRange(f, RES.recordatorio).setValue(rvViejo[RES.recordatorio - 1] || '');
+      sh.getRange(f, RES.reagendos).setValue(rvViejo[RES.reagendos - 1] || '');
+      if (esCort) sh.getRange(f, RES.cortesia).setValue('SI');
+      else if (estV !== EST.SIN_ABONO && estado !== EST.SIN_ABONO) {
+        var pagadaV = cobV !== 'POR COBRAR' && (!!medV || !!fpV || estV === EST.FINALIZADA);
+        var ab2 = pagadaV ? (total > totV ? totV : Math.min(total, aboV)) : Math.min(total, aboV);
+        var paga = pagadaV ? totV : ab2;
+        sh.getRange(f, RES.abono).setValue(ab2); sh.getRange(f, RES.saldo).setValue(total - ab2);
+        if (pagadaV && total <= totV) { sh.getRange(f, RES.cobro, 1, 2).setValues([['', medV]]); sh.getRange(f, RES.fechaPago).setValue(fpV); sobran = totV - total; }
+        else if (pagadaV) { sh.getRange(f, RES.cobro, 1, 2).setValues([['POR COBRAR', '']]); sh.getRange(f, RES.fechaPago).setValue(''); faltan = total - totV; }
+        else { sh.getRange(f, RES.cobro, 1, 2).setValues([[cobV, medV]]); sh.getRange(f, RES.fechaPago).setValue(fpV); faltan = Math.max(0, total - paga); sobran = Math.max(0, paga - total); }
+      }
+    }
     if (pago === 'completo' && !p.codigoEditar) { sh.getRange(f, RES.cobro, 1, 2).setValues([['', medioPago]]); sh.getRange(f, RES.fechaPago).setValue(fechaHora_(ahoraChile_().fecha, 0)); }
     registrarCliente_({ telefono: tel, correo: correo, banda: banda, nombre: nombre });
     if (p.codigoEditar) renombrarClienteVentas_(codigo, banda);
-    return { ok: true, codigo: codigo, desplazadas: desplazadas, total: total, abono: abono };
+    return { ok: true, codigo: codigo, desplazadas: desplazadas, total: total, abono: abono, faltan: faltan, sobran: sobran };
   });
 }
 
