@@ -662,7 +662,7 @@ var RUN=(function(){var real=google.script.run,n=0,errs=0,tmr=null,t0=0,pill=nul
       if(k!=='adminRegistrarError'&&!(!(e&&e.message)&&/^admin(Listar|Resumen|Jornadas|Cargar)/.test(k)))bitacora(k,(e&&e.message)||'Error sin texto',n1+1);
       end(true);if(fail)fail.call(uo,e,u);else aviso((e&&e.message)||'Error')});if(uo!==undefined)r=r.withUserObject(uo);r[k].apply(r,a)})(0)}}})}
   return chain(null,null,undefined)})();
-function aviso(t){var m=$('msg');m.textContent=t;m.style.display=t?'block':'none';if(t)setTimeout(function(){m.style.display='none'},6000)}
+function aviso(t){var m=$('msg');m.textContent=t;m.style.display=t?'block':'none';if(t)setTimeout(function(){m.style.display='none'},/⚠/.test(t)?15000:6000)}
 function pintarParcial(r){if(r&&r.parcial&&ultimo){ultimo.productos=r.productos;ultimo.bebestibles=r.bebestibles;ultimo.ventas=r.ventas;pintarCatalogos(ultimo);RES_VIEJO=true;clearTimeout(RES_T);RES_T=setTimeout(refrescarResumen,15000)}else pintar(r)}
 function vr(fn,args,ok){RUN.withSuccessHandler(function(r){pintarParcial(r);if(ok)ok(r)}).withFailureHandler(function(e){aviso(e.message||'Error');ejecutar('adminResumen')}).adminVentaRapida(fn,args)}
 function pedirCobro(ca,x,pago,txt){var nodes=[].slice.call(ca.childNodes);ca.textContent='';ca.classList.remove('abierto');ca.appendChild(el_('span','vt-conf','¿Registrar '+clp(x.total)+' cobrados en '+txt+'?'));
@@ -2348,7 +2348,7 @@ function pintarRM(){
 function eqhRM(){var o={};(RM.equipos||[]).forEach(function(n){var sn=n.split(':')[0];o[sn]=Math.min(RM.horas,RM.eqh[sn]||RM.horas)});return o}
 function guardarRM(forzar){
   var p={servicio:RM.servicio,fecha:RM.fecha,inicio:RM.inicio,horas:RM.horas,banda:RM.banda,nombre:RM.nombre,telefono:RM.telefono,correo:RM.correo,estado:RM.estado,total:(RM.codigo&&RM.orig&&pk_(RM)!==RM.orig)?'':RM.total,pago:RM.codigo?'':RM.pago,abono:RM.codigo?'':RM.abono,medio:RM.medio,extras:RM.extras,equipos:RM.equipos,equipoHoras:eqhRM(),video:RM.video,raw:RM.raw,comentario:RM.comentario,forzar:!!forzar,codigoEditar:RM.codigo||''};
-  RUN.withSuccessHandler(function(r){$('jdet').hidden=true;aviso('Reserva '+r.codigo+(RM.codigo?' actualizada':' guardada')+(RM.codigo&&r.total!==undefined?' · total '+clp(r.total):'')+(r.desplazadas&&r.desplazadas.length?' · Se liberó el horario de una reserva sin abono: '+r.desplazadas.join(', ')+'. Avísales por WhatsApp.':''));jsel=RM.fecha;jmes=RM.fecha.slice(0,7);cargarJor()}).withFailureHandler(function(e){
+  RUN.withSuccessHandler(function(r){$('jdet').hidden=true;aviso('Reserva '+r.codigo+(RM.codigo?' actualizada':' guardada')+(RM.codigo&&r.total!==undefined?' · total '+clp(r.total):'')+(r.faltan>0?' · ⚠ FALTA COBRAR '+clp(r.faltan):'')+(r.sobran>0?' · ⚠ Ya se pagó '+clp(r.sobran)+' de más: devuélvelo o déjalo a favor':'')+(r.desplazadas&&r.desplazadas.length?' · Se liberó el horario de una reserva sin abono: '+r.desplazadas.join(', ')+'. Avísales por WhatsApp.':''));jsel=RM.fecha;jmes=RM.fecha.slice(0,7);cargarJor()}).withFailureHandler(function(e){
     var m=e.message||'Error';if(/CHOQUE/.test(m)){if(confirm(m.replace(/^.*CHOQUE:\s*/,'')+'\n\n¿Guardar igual?'))guardarRM(true)}else aviso(m)}).adminReservaManual(p);
 }
 /* ---------- Ficha manual de cliente ---------- */
