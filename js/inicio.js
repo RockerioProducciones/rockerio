@@ -28,7 +28,7 @@
     var inicio = document.createElement('a'); inicio.href = '#inicio'; var ii = document.createElement('i'); ii.textContent = '🏠'; inicio.appendChild(ii); inicio.appendChild(document.createTextNode('Inicio')); inicio.addEventListener('click', cerrar); cuerpo.appendChild(inicio);
     [].forEach.call(document.querySelectorAll('#menu .tarjeta[data-vista]'), function (t) {
       var v = t.getAttribute('data-vista'); if (t.hidden && v !== 'reservar') return;
-      var a = document.createElement('a'); a.href = '#' + v; a.style.cssText = t.getAttribute('style') || '';
+      var a = document.createElement('a'); a.href = '#' + v; if (t.getAttribute('data-ficha-tab')) a.setAttribute('data-ficha-tab', t.getAttribute('data-ficha-tab')); a.style.cssText = t.getAttribute('style') || '';
       var ic = document.createElement('i'); ic.textContent = t.getAttribute('data-ico') || '•'; a.appendChild(ic);
       var tx = t.querySelector('b'); a.appendChild(document.createTextNode(tx ? tx.textContent : v));
       a.addEventListener('click', cerrar); cuerpo.appendChild(a);
