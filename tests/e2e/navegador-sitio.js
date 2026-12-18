@@ -92,7 +92,7 @@ const { sembrar } = require('./demo.js');
   await p.goto('http://localhost:8099/#galeria'); await p.waitForTimeout(600);
   ok(await p.locator('#galeria [data-playlist]').count() === 0, 'Galería ya no repite la playlist');
   await p.goto('http://localhost:8099/#ficha'); await p.waitForTimeout(600);
-  { const t = await p.locator('#ficha .ficha-tab .ft-tit').allTextContents(); ok(t.join('|') === 'Sala de ensayo|Sala de grabación|Control room|Microfonía|Arriendos y extras|Comodidades del espacio', 'ficha: 6 pestañas en el orden pedido (' + t.join(', ') + ')'); }
+  { const t = await p.locator('#ficha .ficha-tab .ft-tit').allTextContents(); ok(t.join('|') === 'Sala de ensayo|Sala de grabación|Control room|Software y plugins|Microfonía|Arriendos y extras|Comodidades del espacio', 'ficha: 7 pestañas en el orden pedido (' + t.join(', ') + ')'); }
   ok(await p.locator('.ficha-tab', { hasText: 'Ensayo grabado' }).count() === 0 && /Parte de tu jornada queda grabada/.test(await p.textContent('.ficha-panel')) && await p.locator('.eg-fila').count() >= 6, 'ficha: «Ensayo grabado» dentro de Sala de ensayo, con la tabla de horas');
   ok(/30 min/.test(await p.textContent('.eg-tabla')) && /24 bits/.test(await p.textContent('.ficha-panel')), 'ficha: tabla (2 h = 30 min) y datos técnicos');
   await p.locator('.fx-eg > summary').click(); ok(await p.locator('#ficha-mez-vacio').isVisible(), 'ficha: aviso «muy pronto» mientras no hay sesión en vivo');
