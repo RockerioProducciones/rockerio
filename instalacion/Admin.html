@@ -1581,7 +1581,7 @@ function cajaFondos(pre,donde){var ft=(ST.datos.sitio.fotos)||{},K=[pre].concat(
 /* --- Ensayo grabado: foto de fondo, textos y sesiones en un solo lugar --- */
 var EG_TXT=[['eg.kick','Frase pequeña de arriba','🎙️ Dentro de tu jornada'],['eg.titulo','Título','Parte de tu jornada queda grabada'],['eg.sub','Texto de presentación','Desde las 2 horas, una parte de tu jornada se graba en multipista y se mezcla, y te la entregamos al terminar. La grabación va dentro del tiempo que reservas: no se suma.'],['eg.tabla','Título de la tabla de horas','Cómo se reparte tu jornada'],['eg.senal','Título de «cómo se graba»','Cómo se graba tu ensayo'],['eg.vivo','Título de la sesión para escuchar','Escucha una sesión en vivo, pista por pista'],['eg.vivo.sub','Texto bajo ese título','Batería, bajo, guitarras y voces, en bruto, mezclados y masterizados. Una sesión real grabada aquí.'],['eg.cta','Texto del botón','Reservar mi ensayo grabado']];
 function editorEnsayo(){var w=el_('div'),tx=(ST.datos.sitio.textos)||{},ft=(ST.datos.sitio.fotos)||{};
-  w.appendChild(cajaFondos('ensayo-grabado','Se ve detrás de toda la pestaña «Ensayo grabado» de la Ficha técnica.'));
+  w.appendChild(cajaFondos('ensayo-grabado','Se ve detrás del bloque «Ensayo grabado» dentro de «Sala de ensayo» en la Ficha técnica.'));
   /* 2 · textos */
   var tc=sCaja('✏️ Textos','Cambia lo que quieras. Si dejas un texto igual al original, el sitio usa el original.',true),campos=[];
   EG_TXT.forEach(function(x){var wr=el_('div','sitio-txt');wr.appendChild(el_('label','',x[1]));var t=el_('textarea');t.rows=Math.max(1,Math.min(5,Math.ceil((tx[x[0]]||x[2]).length/70)));t.maxLength=1500;t.value=tx[x[0]]||x[2];t.style.width='100%';wr.appendChild(t);
