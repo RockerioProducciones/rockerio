@@ -15,7 +15,7 @@
   var GENERAL = [SALA[0], CONTROL[0], SALA[2], GRAB[0], CONTROL[3], SALA[3], MICS[0], SALA[1], CONTROL[1], GRAB[1], SALA[6], MICS[5]];
   var EXTRAS = ['platos', 'squier', 'bajo', 'takamine', 'pedalera-guitarra', 'pedalera-bajo'].map(function (x) { return 'assets/extras/' + x + '.jpg'; });
   var PROD = d(['sala-escenario', 'est-gretsch', 'est-oh', 'est-control', 'est-consola', 'est-ssl-six', 'est-channel', 'est-compresores', 'est-stage', 'mic-tf39-1']); PROD.azar = true; /* Producción: 10 fotos del proceso, en orden aleatorio */
-  var FICHA = { ensayo: SALA, grabacion: GRAB, microfonos: MICS, control: CONTROL.concat(DAW), arriendos: EXTRAS, comodidades: COMOD };
+  var FICHA = { ensayo: SALA, grabacion: GRAB, microfonos: MICS, control: CONTROL.concat(DAW), software: DAW, arriendos: EXTRAS, comodidades: COMOD };
   var VISTA = { tienda: TIENDA, nosotros: PROD };
   var propios = {}; /* fotos elegidas por la dueña en «Sitio web»: mandan sobre las de arriba */
   var body = document.body, capa = document.createElement('div'), A = document.createElement('i'), B = document.createElement('i');

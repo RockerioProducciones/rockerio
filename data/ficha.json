@@ -198,7 +198,7 @@
       "id": "control",
       "icono": "🎚️",
       "titulo": "Control room",
-      "resumen": "Consola, monitores y estación de trabajo donde se graba, se edita y se mezcla.",
+      "resumen": "Consola, monitores, suma análoga y la estación de trabajo donde se graba, se edita y se mezcla.",
       "stats": [
         [
           "🎚️",
@@ -224,50 +224,28 @@
       "fotos": [
         {
           "src": "assets/fotos/control-panoramica.webp",
-          "titulo": "Control room y consola Midas M32",
-          "descripcion": "Puesto principal de ingeniería."
+          "titulo": "Control room",
+          "descripcion": "Consola Midas M32 y puesto principal de ingeniería."
         },
         {
           "src": "assets/fotos/control-consola.webp",
-          "titulo": "Monitoreo de campo cercano",
-          "descripcion": "Monitores Kali Audio LP-8."
-        },
-        {
-          "src": "assets/control-room.webp",
-          "titulo": "Sala de control",
-          "descripcion": "Rack de procesadores y consola."
-        },
-        {
-          "src": "assets/control-room-2.webp",
-          "titulo": "Mezcla con técnico",
-          "descripcion": "Mezcla con técnico durante toda la sesión."
-        },
-        {
-          "src": "assets/drive/est-control.webp",
-          "titulo": "Control room",
-          "alt": "Control room",
-          "descripcion": "Puesto principal de ingeniería."
+          "titulo": "Monitores de campo cercano",
+          "descripcion": "Kali Audio LP-8 para escuchar con detalle."
         },
         {
           "src": "assets/drive/est-ssl-six.webp",
           "titulo": "SSL SiX",
-          "alt": "SSL SiX",
-          "descripcion": "Preamps y suma análoga."
-        },
-        {
-          "src": "assets/drive/est-channel.webp",
-          "titulo": "Channel strips SSL",
-          "alt": "Channel strips SSL"
-        },
-        {
-          "src": "assets/drive/est-compresores.webp",
-          "titulo": "Compresores",
-          "alt": "Compresores"
+          "descripcion": "Mesa análoga: preamps, channel strips y bus compressor."
         },
         {
           "src": "assets/drive/est-stage.webp",
-          "titulo": "Entradas de la consola",
-          "alt": "Entradas de la consola"
+          "titulo": "Stagebox DL32",
+          "descripcion": "Entradas de la consola hacia la sala."
+        },
+        {
+          "src": "assets/software/luna-pistas.webp",
+          "titulo": "Mac mini M4 y LUNA 3.0",
+          "descripcion": "Estación de trabajo (DAW): grabación multipista, edición y mezcla en Universal Audio LUNA."
         }
       ],
       "bloques": [
@@ -294,6 +272,57 @@
           ]
         }
       ]
+    },
+    {
+      "id": "software",
+      "icono": "🧩",
+      "titulo": "Software y plugins",
+      "resumen": "Lo que usamos para grabar, mezclar y darle carácter a tu sonido.",
+      "stats": [
+        [
+          "🧩",
+          "LUNA 3.0",
+          "DAW de Universal Audio"
+        ],
+        [
+          "🎛️",
+          "UAD",
+          "Universal Audio"
+        ],
+        [
+          "🎚️",
+          "SSL",
+          "channel strips y bus"
+        ],
+        [
+          "🎸",
+          "Neural DSP",
+          "Darkglass para bajo"
+        ]
+      ],
+      "fotos": [
+        {
+          "src": "assets/software/luna-sesion.webp",
+          "titulo": "Sesión en LUNA 3.0",
+          "descripcion": "Pistas, cinta virtual y compresores en el bus de mezcla."
+        },
+        {
+          "src": "assets/software/plugins-ua.webp",
+          "titulo": "Plugins Universal Audio",
+          "descripcion": "Ecos, reverbs, chorus y amplificadores de guitarra (Paradise Guitar Studio)."
+        },
+        {
+          "src": "assets/software/plugins-ssl.webp",
+          "titulo": "Plugins Solid State Logic",
+          "descripcion": "Channel strips SSL 4000 E y dinámica para cada pista."
+        },
+        {
+          "src": "assets/software/neural-darkglass.webp",
+          "titulo": "Neural DSP · Darkglass",
+          "descripcion": "Pedales y gabinete para el sonido del bajo."
+        }
+      ],
+      "bloques": []
     },
     {
       "id": "microfonos",

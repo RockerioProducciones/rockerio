@@ -324,8 +324,13 @@
     var cont = $('ficha-in'); cont.textContent = ''; cont.className = 'ficha-app';
     var v = { precioEnsayoHora: R.clp(cfg.precioEnsayoHora), plan8: R.clp(cfg.plan8), plan12: R.clp(cfg.plan12), abonoPorHora: R.clp(cfg.abonoPorHora), horasAnulacion: cfg.horasAnulacion, precioExtraEquipo: R.clp(cfg.precioExtraEquipo), precioVideo: R.clp(cfg.precioVideo), precioRaw: R.clp(cfg.precioRaw), precioGrabacionHora: R.clp(cfg.precioGrabacionHora) };
     var secs = (fichaDatos.secciones || []).filter(function (x) { return !(x && (x.escucha || x.id === 'muestras')); }); // «Muestras» ya no va en la ficha: el audio vive en cada micrófono if (!secs.length) { $('ficha').hidden = true; return; }
+    /* «Software y plugins» es una pestaña nueva: si la ficha guardada desde el portal aún no la tiene, se toma la original */
+    if (!fichaDatos.swRev && !secs.some(function (x) { return x.id === 'software'; })) {
+      fichaDatos.swRev = true;
+      dato('ficha', 'data/ficha.json').then(function (d) { var sw = ((d && d.secciones) || []).filter(function (x) { return x.id === 'software'; })[0]; if (sw) { fichaDatos.secciones = (fichaDatos.secciones || []).concat([sw]); pintarFicha(); } }).catch(function () { /* queda la ficha como estaba */ });
+    }
     /* orden fijo de la ficha; lo guardado en versiones anteriores se acomoda solo: «Computador y DAW» pasa a Control room y «Ensayo grabado» vive dentro de Sala de ensayo */
-    var ORDEN = ['ensayo', 'grabacion', 'control', 'microfonos', 'arriendos', 'comodidades'], dawS = secs.filter(function (x) { return x.id === 'estacion'; })[0];
+    var ORDEN = ['ensayo', 'grabacion', 'control', 'software', 'microfonos', 'arriendos', 'comodidades'], dawS = secs.filter(function (x) { return x.id === 'estacion'; })[0];
     secs = secs.filter(function (x) { return x.id !== 'estacion' && x.id !== 'ensayo-grabado'; }).map(function (x) { var c = {}; for (var k in x) c[k] = x[k]; if (dawS && x.id === 'control') c.bloques = (x.bloques || []).concat(dawS.bloques || []); return c; });
     secs = secs.map(function (x, n) { var o = ORDEN.indexOf(x.id); return { x: x, o: o < 0 ? 99 : o, n: n }; }).sort(function (a, b) { return a.o - b.o || a.n - b.n; }).map(function (a) { return a.x; });
     if (!fichaTab || !secs.some(function (s) { return s.id === fichaTab; })) fichaTab = secs[0].id;
