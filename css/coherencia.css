@@ -83,3 +83,22 @@ body.con-fondo .sec :is(.card,.caja,.honor-card,.plan-card,.mic-it,.fo-it,.ex-ca
 #franja-concurso .fc-bases{color:#f1ece4;font-size:.78rem;text-decoration:underline;white-space:nowrap}
 
 body.con-franja[data-vista=inicio] .top{top:var(--fc,44px)}
+
+/* —— Navegación: grupos del menú, botón Reservar siempre a mano y entrada suave de cada sección —— */
+#menu h2.grupo-t{display:flex;align-items:center;gap:12px;margin:22px 14px 9px;padding:0;border:0;font:700 .95rem/1 var(--disp)!important;letter-spacing:.09em!important;text-transform:uppercase!important;color:#d9d2c6!important;text-shadow:none}
+#menu h2.grupo-t::before{display:none!important;content:none!important}
+#menu h2.grupo-t::after{display:block!important;content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(245,180,0,.55),rgba(239,68,68,.25) 55%,transparent)}
+#menu .mosaico+h2.grupo-t{margin-top:26px}
+@media(min-width:720px){#menu h2.grupo-t{margin-left:18px;margin-right:18px}}
+@media(min-width:1100px){#menu h2.grupo-t{margin-left:0;margin-right:0}}
+.vista-barra #vista-titulo{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vb-res{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;min-height:38px;padding:.3rem .95rem;border-radius:999px;background:var(--sala,#f5b400);color:#1b1300;font:700 .92rem/1 var(--disp);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;box-shadow:0 4px 14px rgba(245,180,0,.28);transition:transform .15s,box-shadow .2s}
+.vb-res:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(245,180,0,.4)}
+.vb-res:active{transform:translateY(0)}
+.vb-res:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body[data-vista=reservar] .vb-res{display:none}
+@keyframes vista-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body:not([data-vista=inicio]) .sec:not([hidden]){animation:vista-in .3s ease-out both}
+@media(prefers-reduced-motion:reduce){body:not([data-vista=inicio]) .sec:not([hidden]){animation:none}.vb-res{transition:none}}
+@media(max-width:430px){.vista-barra .volver{padding:.3rem .6rem;font-size:.82rem}.vista-barra #vista-titulo{font-size:.88rem;letter-spacing:.02em}.vb-res{padding:.3rem .75rem;font-size:.8rem;min-height:36px}}
+@media(min-width:720px){#menu .mas-tarjetas{grid-template-columns:repeat(4,1fr)}#menu .mas-tarjetas .tarjeta{min-height:76px}}
