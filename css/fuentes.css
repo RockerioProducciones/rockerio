@@ -1,0 +1,6 @@
+/* Tipografías alojadas en el propio sitio (antes se pedían a Google: más lento y enviaba la IP de cada visitante a terceros). */
+@font-face{font-family:Oswald;font-weight:500;font-style:normal;font-display:swap;src:url(../assets/fuentes/oswald-500.woff) format("woff")}
+@font-face{font-family:Oswald;font-weight:700;font-style:normal;font-display:swap;src:url(../assets/fuentes/oswald-700.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(../assets/fuentes/inter-400.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(../assets/fuentes/inter-600.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:700;font-style:normal;font-display:swap;src:url(../assets/fuentes/inter-700.woff) format("woff")}
