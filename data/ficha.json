@@ -48,6 +48,38 @@
           "src": "assets/fotos/bateria-azul-1.webp",
           "titulo": "Batería y microfonía",
           "descripcion": "Miqueo con Shure, AKG y Sennheiser."
+        },
+        {
+          "src": "assets/drive/sala-escenario.webp",
+          "titulo": "Sala de ensayo",
+          "alt": "Sala de ensayo"
+        },
+        {
+          "src": "assets/drive/sala-bombo.webp",
+          "titulo": "Bombo Rockerío",
+          "alt": "Bombo Rockerío",
+          "descripcion": "Batería Pearl Export de 5 piezas."
+        },
+        {
+          "src": "assets/drive/sala-marshall.webp",
+          "titulo": "Marshall y Orange",
+          "alt": "Marshall y Orange"
+        },
+        {
+          "src": "assets/drive/sala-fender.webp",
+          "titulo": "Amplificador Fender",
+          "alt": "Amplificador Fender"
+        },
+        {
+          "src": "assets/drive/sala-parlante.webp",
+          "titulo": "Monitoreo en sala",
+          "alt": "Monitoreo en sala"
+        },
+        {
+          "src": "assets/drive/sala-di.webp",
+          "titulo": "Cajas directas",
+          "alt": "Cajas directas",
+          "descripcion": "Radial y Alctron para conectar directo."
         }
       ],
       "bloques": [
@@ -119,6 +151,29 @@
           "src": "assets/fotos/microfono-amplificador.webp",
           "titulo": "Amplificadores microfoneados",
           "descripcion": "Micrófono captando un Laney valvular."
+        },
+        {
+          "src": "assets/drive/est-gretsch.webp",
+          "titulo": "Batería Gretsch",
+          "alt": "Batería Gretsch",
+          "descripcion": "Lista para registrar tu proyecto."
+        },
+        {
+          "src": "assets/drive/est-oh.webp",
+          "titulo": "Overheads Telefunken",
+          "alt": "Overheads Telefunken",
+          "descripcion": "Micrófonos aéreos Telefunken."
+        },
+        {
+          "src": "assets/drive/est-beta91.webp",
+          "titulo": "Beta 91 en el bombo",
+          "alt": "Beta 91 en el bombo",
+          "descripcion": "Micrófono Shure en el bombo."
+        },
+        {
+          "src": "assets/drive/est-amp.webp",
+          "titulo": "Amplificador y micrófonos",
+          "alt": "Amplificador y micrófonos"
         }
       ],
       "bloques": [
@@ -186,6 +241,33 @@
           "src": "assets/control-room-2.webp",
           "titulo": "Mezcla con técnico",
           "descripcion": "Mezcla con técnico durante toda la sesión."
+        },
+        {
+          "src": "assets/drive/est-control.webp",
+          "titulo": "Control room",
+          "alt": "Control room",
+          "descripcion": "Puesto principal de ingeniería."
+        },
+        {
+          "src": "assets/drive/est-ssl-six.webp",
+          "titulo": "SSL SiX",
+          "alt": "SSL SiX",
+          "descripcion": "Preamps y suma análoga."
+        },
+        {
+          "src": "assets/drive/est-channel.webp",
+          "titulo": "Channel strips SSL",
+          "alt": "Channel strips SSL"
+        },
+        {
+          "src": "assets/drive/est-compresores.webp",
+          "titulo": "Compresores",
+          "alt": "Compresores"
+        },
+        {
+          "src": "assets/drive/est-stage.webp",
+          "titulo": "Entradas de la consola",
+          "alt": "Entradas de la consola"
         }
       ],
       "bloques": [

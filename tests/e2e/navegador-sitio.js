@@ -95,7 +95,7 @@ const { sembrar } = require('./demo.js');
   { const t = await p.locator('#ficha .ficha-tab .ft-tit').allTextContents(); ok(t.join('|') === 'Sala de ensayo|Sala de grabación|Control room|Microfonía|Arriendos y extras|Comodidades del espacio', 'ficha: 6 pestañas en el orden pedido (' + t.join(', ') + ')'); }
   ok(await p.locator('.ficha-tab', { hasText: 'Ensayo grabado' }).count() === 0 && /Parte de tu jornada queda grabada/.test(await p.textContent('.ficha-panel')) && await p.locator('.eg-fila').count() >= 6, 'ficha: «Ensayo grabado» dentro de Sala de ensayo, con la tabla de horas');
   ok(/30 min/.test(await p.textContent('.eg-tabla')) && /24 bits/.test(await p.textContent('.ficha-panel')), 'ficha: tabla (2 h = 30 min) y datos técnicos');
-  ok(await p.locator('#ficha-mez-vacio').isVisible(), 'ficha: aviso «muy pronto» mientras no hay sesión en vivo');
+  await p.locator('.fx-eg > summary').click(); ok(await p.locator('#ficha-mez-vacio').isVisible(), 'ficha: aviso «muy pronto» mientras no hay sesión en vivo');
   await p.locator('.ficha-tab', { hasText: 'Arriendos y extras' }).click(); await p.waitForTimeout(300);
   ok(/Squier/.test(await p.textContent('.ficha-panel')) && /GoPro/.test(await p.textContent('.ficha-panel')), 'ficha: Arriendos y extras con instrumentos y video');
   await p.locator('.ficha-tab', { hasText: 'Control room' }).click(); await p.waitForTimeout(300);

@@ -283,14 +283,14 @@
     return g;
   }
   /** Pestaña «Ensayo grabado»: qué se graba según las horas, datos técnicos, recorrido de la señal y una sesión en vivo para escuchar. */
-  function pintarEnsayoGrabado(panel, ir) {
+  function pintarEnsayoGrabado(panel, ir, compacto) {
     var hero = el('div', 'ficha-hero sin-foto');
     var cab0 = el('div', 'ficha-cab'); cab0.appendChild(el('span', 'ficha-ico', '🎙️')); var tx0 = el('div'); tx0.appendChild(el('div', 'eg-kick', T('eg.kick', 'Dentro de tu jornada').replace(/^🎙️\s*/, '')));
     tx0.appendChild(el('h3', '', T('eg.titulo', 'Parte de tu jornada queda grabada')));
     tx0.appendChild(el('p', 'sub', T('eg.sub', 'Desde las 2 horas, una parte de tu jornada se graba en multipista y se mezcla, y te la entregamos al terminar. La grabación va dentro del tiempo que reservas: no se suma.')));
     cab0.appendChild(tx0); hero.appendChild(cab0);
     hero.appendChild(infografia([['🎚️', 'Multipista', 'cada instrumento en su pista'], ['💿', 'WAV', '24 bits · 48 kHz'], ['🎙️', 'Micrófonos', 'de nivel profesional'], ['🎛️', 'Midas M32', 'consola digital']]));
-    panel.appendChild(hero);
+    if (!compacto) panel.appendChild(hero);
     var cols = el('div', 'eg-cols'), main = el('div', 'eg-main'), side = el('div', 'eg-side');
     /* tabla según las horas (sale de tu configuración, no se escribe a mano) */
     var cl = Object.keys(cfg.escala || {}).map(Number), mx = Math.min(6, Math.max(5, cl.length ? Math.max.apply(null, cl) : 5)), t = el('div', 'eg-tabla'), cab = el('div', 'eg-fila eg-cab');
@@ -343,24 +343,42 @@
         var pt = el('div', 'mic-portada-tx'); pt.appendChild(el('span', 'ficha-ico', s.icono || '🎙️')); var pb = el('div'); pb.appendChild(el('h3', '', s.titulo));
         if (s.stats && s.stats[0]) pb.appendChild(el('p', 'sub', s.stats[0][1] + ' ' + s.stats[0][2])); pt.appendChild(pb); por.appendChild(pt); panel.appendChild(por); panel.appendChild($('mics-box')); return;
       }
-      var fts = (s.fotos || []).filter(function (f) { return f && f.src; }), hero = el('div', 'ficha-hero' + (fts.length ? '' : ' sin-foto'));
-      if (fts.length) { hero.tabIndex = 0; hero.setAttribute('role', 'button'); hero.setAttribute('aria-label', 'Ampliar foto de ' + s.titulo); hero.addEventListener('click', function (e) { if (e.target.closest('.info-stats')) return; visor(fts, 0); }); hero.addEventListener('keydown', function (e) { if (e.key === 'Enter') visor(fts, 0); }); }
-      var cab = el('div', 'ficha-cab'); cab.appendChild(el('span', 'ficha-ico', s.icono || '')); var tx = el('div'); tx.appendChild(el('h3', '', s.titulo)); if (s.resumen) tx.appendChild(el('p', 'sub', s.resumen)); cab.appendChild(tx); hero.appendChild(cab);
-      if (s.stats && s.stats.length) hero.appendChild(infografia(s.stats));
-      panel.appendChild(hero);
-      if (fts.length > 1) { var cc = el('div', 'carr-caja'); panel.appendChild(cc); listaFotos(cc, fts.slice(1)); }
-      var g = el('div', 'grid'); panel.appendChild(g);
-      (s.bloques || []).forEach(function (b) {
-        var c = el('div', 'card'); c.appendChild(el('h3', '', String(b.titulo).replace(/\{(\w+)\}/g, function (m, k) { return v[k] !== undefined ? v[k] : m; }))); var ul = el('ul');
-        b.items.forEach(function (i) {
-          if (i === '{escala}') { Object.keys(cfg.escala || {}).sort(function (x, y) { return x - y; }).forEach(function (h) { ul.appendChild(el('li', '', h + ' horas = ' + R.minutosTxt(h * 60 - cfg.escala[h]) + ' de ensayo + ' + R.minutosTxt(cfg.escala[h]) + ' grabados (dentro del mismo tiempo)')); }); return; }
-          ul.appendChild(el('li', '', i.replace(/\{(\w+)\}/g, function (m, k) { return v[k] !== undefined ? v[k] : m; })));
+      var fts = (s.fotos || []).filter(function (f) { return f && f.src; });
+      var sust = function (t) { return String(t).replace(/\{(\w+)\}/g, function (m, k) { return v[k] !== undefined ? v[k] : m; }); };
+      /* 1 · cabecera delgada: foto de fondo, título, una línea y los datos clave en una fila (sin tarjetas grandes) */
+      var cab = el('header', 'fx-cab' + (fts.length ? '' : ' sin-foto'));
+      if (fts.length) { var bg = el('i', 'fx-bg'); bg.style.backgroundImage = 'url("' + String(fts[0].src).replace(/["\\]/g, '') + '")'; cab.appendChild(bg); cab.tabIndex = 0; cab.setAttribute('role', 'button'); cab.setAttribute('aria-label', 'Ampliar foto de ' + s.titulo); cab.addEventListener('click', function () { visor(fts.map(function (f) { return { src: f.src, alt: f.alt || f.titulo || '' }; }), 0); }); cab.addEventListener('keydown', function (e) { if (e.key === 'Enter') visor(fts.map(function (f) { return { src: f.src, alt: f.alt || f.titulo || '' }; }), 0); }); }
+      var tt = el('div', 'fx-tt'); tt.appendChild(el('span', 'fx-ico', s.icono || '')); var tb = el('div'); tb.appendChild(el('h3', '', s.titulo)); if (s.resumen) tb.appendChild(el('p', '', s.resumen)); tt.appendChild(tb); cab.appendChild(tt);
+      if (s.stats && s.stats.length) { var ch = el('ul', 'fx-chips'); s.stats.forEach(function (x) { var li = el('li'); li.appendChild(el('b', '', x[0] + ' ' + x[1])); li.appendChild(el('span', '', x[2])); ch.appendChild(li); }); cab.appendChild(ch); }
+      panel.appendChild(cab);
+      /* 2 · Ensayo grabado, arriba y a un toque (antes quedaba al final de la página) */
+      if (s.id === 'ensayo') {
+        var eg = el('details', 'fx-eg'), sm = el('summary'), stx = el('div', 'fx-eg-tx');
+        sm.appendChild(el('span', 'fx-eg-ico', '🎙️')); stx.appendChild(el('b', '', T('eg.titulo', 'Parte de tu jornada queda grabada'))); stx.appendChild(el('small', '', 'Ensayo grabado · multipista · WAV 24 bits y 48 kHz'));
+        sm.appendChild(stx); sm.appendChild(el('span', 'fx-eg-go', 'Ver cómo funciona')); eg.appendChild(sm);
+        var cu = el('div', 'fx-eg-cu'); eg.appendChild(cu); panel.appendChild(eg); pintarEnsayoGrabado(cu, mostrar, true);
+      }
+      /* 3 · fotos: una tira que se desliza en el celular y una cuadrícula en tablet y escritorio */
+      var resto = fts.slice(1).map(function (f) { return { src: f.src, alt: f.alt || f.titulo || '', titulo: f.titulo || f.alt || '', descripcion: f.descripcion || '' }; });
+      if (resto.length) {
+        var fr = el('div', 'fx-fotos');
+        resto.forEach(function (f, k) {
+          var bt = el('button', 'fx-foto'), im = el('img'), cp = el('span', 'fx-cap'); bt.type = 'button'; im.src = f.src; im.alt = f.alt; im.loading = 'lazy'; im.decoding = 'async'; bt.appendChild(im);
+          cp.appendChild(el('b', '', f.titulo)); if (f.descripcion) cp.appendChild(el('small', '', f.descripcion)); bt.appendChild(cp); bt.addEventListener('click', function () { visor(resto, k); }); fr.appendChild(bt);
         });
-        if (/software|plugin/i.test(b.titulo) && b.items.every(function (i) { return i.length <= 48 && i.indexOf('{') < 0; })) { var cs = el('div', 'chips-sw'); b.items.forEach(function (i) { cs.appendChild(el('span', '', i)); }); c.appendChild(cs); c.className += ' card-sw'; g.appendChild(c); return; }
-        if (ul.children.length) { c.appendChild(ul); g.appendChild(c); }
+        panel.appendChild(fr);
+      }
+      /* 4 · detalles técnicos plegados (se abren con un toque) */
+      var gb = el('div', 'fx-bls');
+      (s.bloques || []).forEach(function (b) {
+        var d = el('details', 'fx-bl'), sm2 = el('summary'), cuerpo = null, n = 0;
+        var items = b.items.reduce(function (o, i) { if (i === '{escala}') { Object.keys(cfg.escala || {}).sort(function (x, y) { return x - y; }).forEach(function (h) { o.push(h + ' horas = ' + R.minutosTxt(h * 60 - cfg.escala[h]) + ' de ensayo + ' + R.minutosTxt(cfg.escala[h]) + ' grabados (dentro del mismo tiempo)'); }); } else o.push(sust(i)); return o; }, []);
+        if (!items.length) return;
+        if (/software|plugin/i.test(b.titulo) && items.every(function (i) { return i.length <= 48; })) { cuerpo = el('div', 'chips-sw'); items.forEach(function (i) { cuerpo.appendChild(el('span', '', i)); }); }
+        else { cuerpo = el('ul'); items.forEach(function (i) { cuerpo.appendChild(el('li', '', i)); }); }
+        n = items.length; sm2.appendChild(el('b', '', sust(b.titulo))); sm2.appendChild(el('span', 'fx-n', String(n))); d.appendChild(sm2); d.appendChild(cuerpo); gb.appendChild(d);
       });
-      if (s.mics) panel.appendChild($('mics-box'));
-      if (s.id === 'ensayo') { var eg = el('div', 'eg-wrap'); eg.appendChild(el('h3', 'eg-wrap-t', '🎙️ Ensayo grabado')); panel.appendChild(eg); pintarEnsayoGrabado(eg, mostrar); }
+      if (gb.children.length) panel.appendChild(gb);
       if (s.escucha) panel.appendChild($('escucha-box'));
     }
     secs.forEach(function (s) { var b = el('button', 'ficha-tab'); b.appendChild(el('span', 'ft-ico', s.icono || '')); b.appendChild(el('span', 'ft-tit', s.titulo)); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-id', s.id); b.addEventListener('click', function () { mostrar(s.id); }); tabs.appendChild(b); });
