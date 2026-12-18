@@ -319,7 +319,6 @@
     var cta = el('a', 'btn eg-cta', T('eg.cta', 'Reservar mi ensayo grabado')); cta.href = '#reservar'; cta.setAttribute('data-vista', 'reservar'); panel.appendChild(cta);
   }
   var fichaTab = null;
-  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-ficha-tab]'); if (a) { fichaTab = a.getAttribute('data-ficha-tab'); if (fichaDatos) pintarFicha(); } }, true);
   function pintarFicha() {
     if (!fichaDatos) { dato('ficha', 'data/ficha.json').then(function (d) { fichaDatos = fichaDatos || d; pintarFicha(); }).catch(function () { $('ficha').hidden = true; }); return; }
     var cont = $('ficha-in'); cont.textContent = ''; cont.className = 'ficha-app';
