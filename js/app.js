@@ -319,6 +319,7 @@
     var cta = el('a', 'btn eg-cta', T('eg.cta', 'Reservar mi ensayo grabado')); cta.href = '#reservar'; cta.setAttribute('data-vista', 'reservar'); panel.appendChild(cta);
   }
   var fichaTab = null;
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-ficha-tab]'); if (a) { fichaTab = a.getAttribute('data-ficha-tab'); if (fichaDatos) pintarFicha(); } }, true);
   function pintarFicha() {
     if (!fichaDatos) { dato('ficha', 'data/ficha.json').then(function (d) { fichaDatos = fichaDatos || d; pintarFicha(); }).catch(function () { $('ficha').hidden = true; }); return; }
     var cont = $('ficha-in'); cont.textContent = ''; cont.className = 'ficha-app';
@@ -368,17 +369,7 @@
         });
         panel.appendChild(fr);
       }
-      /* 4 · detalles técnicos plegados (se abren con un toque) */
-      var gb = el('div', 'fx-bls');
-      (s.bloques || []).forEach(function (b) {
-        var d = el('details', 'fx-bl'), sm2 = el('summary'), cuerpo = null, n = 0;
-        var items = b.items.reduce(function (o, i) { if (i === '{escala}') { Object.keys(cfg.escala || {}).sort(function (x, y) { return x - y; }).forEach(function (h) { o.push(h + ' horas = ' + R.minutosTxt(h * 60 - cfg.escala[h]) + ' de ensayo + ' + R.minutosTxt(cfg.escala[h]) + ' grabados (dentro del mismo tiempo)'); }); } else o.push(sust(i)); return o; }, []);
-        if (!items.length) return;
-        if (/software|plugin/i.test(b.titulo) && items.every(function (i) { return i.length <= 48; })) { cuerpo = el('div', 'chips-sw'); items.forEach(function (i) { cuerpo.appendChild(el('span', '', i)); }); }
-        else { cuerpo = el('ul'); items.forEach(function (i) { cuerpo.appendChild(el('li', '', i)); }); }
-        n = items.length; sm2.appendChild(el('b', '', sust(b.titulo))); sm2.appendChild(el('span', 'fx-n', String(n))); d.appendChild(sm2); d.appendChild(cuerpo); gb.appendChild(d);
-      });
-      if (gb.children.length) panel.appendChild(gb);
+      /* los detalles en lista repetían lo de las fotos: ya no se muestran (los datos siguen en data/ficha.json por si se necesitan) */
       if (s.escucha) panel.appendChild($('escucha-box'));
     }
     secs.forEach(function (s) { var b = el('button', 'ficha-tab'); b.appendChild(el('span', 'ft-ico', s.icono || '')); b.appendChild(el('span', 'ft-tit', s.titulo)); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-id', s.id); b.addEventListener('click', function () { mostrar(s.id); }); tabs.appendChild(b); });

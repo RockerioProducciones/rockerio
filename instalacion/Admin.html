@@ -1536,9 +1536,43 @@ function pintarSitio(){var d=ST.datos,top=$('sitio-top'),tb=$('sitio-tabs');top.
   $('sitio-panel').textContent='';
   top.appendChild(par('Elige la sección que quieres cambiar. Dentro verás sus fotos, textos, audios y enlaces en cajas que puedes abrir o cerrar; al terminar toca «💾 Guardar cambios».','color:#b5afa6;margin:.2rem 0 .8rem'));
   if(d.aviso)top.appendChild(par('⚠ '+d.aviso+' Igual puedes editar lo que está disponible; para ver todos los textos y fotos pulsa «Volver a leer el sitio».','color:var(--oro);margin:.3rem 0'));
+  if(d.base){var vb=document.createElement('button');vb.type='button';vb.className='sitio-card sitio-vivo';vb.appendChild(el_('span','ic','🖱️'));vb.appendChild(el_('b','','Editar viendo el sitio'));vb.appendChild(el_('small','','Toca un texto para escribir y una foto para cambiarla, directo sobre la página'));vb.onclick=abrirEditorVisual;tb.appendChild(vb)}
   seccionesSitio().forEach(function(x){var b=document.createElement('button');b.type='button';b.className='sitio-card';var c=contarSec(x.id);
     b.appendChild(el_('span','ic',SEC_ICO[x.id]||'📄'));b.appendChild(el_('b','',x.titulo));b.appendChild(el_('small','',SEC_DESC[x.id]||(c.t+c.f?(c.t+' textos · '+c.f+' fotos'):'Editar')));b.onclick=function(){ST.sec=x.id;pintarSitio();window.scrollTo(0,0)};tb.appendChild(b)});
 }
+
+/* ---- Editar viendo el sitio: réplica en vivo; los cambios se guardan con las mismas funciones de siempre ---- */
+var EV={pend:{textos:{},fotos:{}},n:0,ifr:null,ok:false};
+function evContar(){var n=Object.keys(EV.pend.textos).length+Object.keys(EV.pend.fotos).length;var g=$('ev-guardar');if(g){g.disabled=!n;g.textContent=n?'💾 Guardar '+n+(n===1?' cambio':' cambios'):'Sin cambios'}}
+function evEnviar(m){m.rk='portal';try{EV.ifr.contentWindow.postMessage(m,'*')}catch(e){}}
+function evMsg(ev){var d=ev.data;if(!EV.ifr||ev.source!==EV.ifr.contentWindow||!d||d.rk!=='editor')return;
+  if(d.t==='listo'){EV.ok=true;$('ev-estado').textContent='Toca cualquier texto con borde punteado o cualquier foto. Enter confirma, Esc cancela.';return}
+  if(d.t==='texto'&&typeof d.clave==='string'&&typeof d.valor==='string'&&/^[\w.-]{1,60}$/.test(d.clave)){EV.pend.textos[d.clave]=d.valor.slice(0,1200);evContar();aviso('Texto cambiado (falta guardar)');return}
+  if(d.t==='foto'&&typeof d.clave==='string'&&/^[\w.-]{1,60}$/.test(d.clave)){var i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg,image/webp';i.onchange=function(){var f=i.files&&i.files[0];if(!f)return;subirFoto(f,d.clave,function(u){EV.pend.fotos[d.clave]=u;evEnviar({t:'foto',clave:d.clave,url:u});evContar()})};i.click();return}
+  if(d.t==='enlace'){aviso('Los enlaces no se abren en el editor.')}}
+function evGuardar(){var t=EV.pend.textos,f=EV.pend.fotos,ts=[];
+  if(Object.keys(t).length)ts.push(function(sig,mal){var o=Object.assign({},(ST.datos.sitio||{}).textos||{},t);RUN.withSuccessHandler(function(r){ST.datos.sitio=r;sig()}).withFailureHandler(mal).adminGuardarSitio('textos',JSON.stringify(o))});
+  if(Object.keys(f).length)ts.push(function(sig,mal){var o=Object.assign({},(ST.datos.sitio||{}).fotos||{},f);RUN.withSuccessHandler(function(r){ST.datos.sitio=r;sig()}).withFailureHandler(mal).adminGuardarSitio('fotos',JSON.stringify(o))});
+  if(!ts.length)return;aviso('Guardando…');$('ev-guardar').disabled=true;
+  (function sig(){var x=ts.shift();if(!x){EV.pend={textos:{},fotos:{}};evContar();aviso('Guardado ✔ El sitio se actualiza en unos minutos.');return}x(sig,function(e){aviso(e.message||'No se pudo guardar');evContar()})})()}
+function cerrarEditorVisual(){var n=Object.keys(EV.pend.textos).length+Object.keys(EV.pend.fotos).length;if(n&&!confirm('Tienes '+n+' cambio(s) sin guardar. ¿Salir y perderlos?'))return;window.removeEventListener('message',evMsg);EV.pend={textos:{},fotos:{}};EV.ifr=null;var w=$('ev-wrap');if(w)w.remove();document.body.style.overflow='';pintarSitio()}
+function abrirEditorVisual(){var d=ST.datos;if(!d||!d.base){aviso('Falta la dirección del sitio.');return}
+  var base=String(d.base).replace(/\/+$/,'');if(!/^https:\/\//.test(base)){aviso('La dirección del sitio debe empezar con https://');return}
+  EV.pend={textos:{},fotos:{}};EV.ok=false;
+  var w=document.createElement('div');w.id='ev-wrap';w.style.cssText='position:fixed;inset:0;z-index:9000;background:#0b0b0b;display:flex;flex-direction:column';
+  var bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;align-items:center;padding:8px 10px;background:#161412;border-bottom:1px solid #3a342c;flex-wrap:wrap';
+  var sa=btn('← Salir',cerrarEditorVisual,'sec');
+  var sel=document.createElement('select');sel.setAttribute('aria-label','Ir a');[['inicio','Inicio'],['reservar','Reservar'],['planes','Planes'],['produccion','Producción'],['ficha','Ficha técnica'],['galeria','Galería'],['tienda','Tienda'],['cotizar','Cotizar'],['reglamento','Reglamento'],['contacto','Contacto']].forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];sel.appendChild(o)});
+  sel.onchange=function(){evEnviar({t:'ir',hash:sel.value})};
+  var mv=btn('📱',function(){var f=$('ev-marco');f.style.maxWidth=f.style.maxWidth?'':'420px'},'sec');mv.title='Ver como en celular / ancho completo';
+  var g=btn('Sin cambios',evGuardar);g.id='ev-guardar';g.disabled=true;
+  bar.appendChild(sa);bar.appendChild(sel);bar.appendChild(mv);bar.appendChild(g);
+  var es=document.createElement('div');es.id='ev-estado';es.style.cssText='flex:1 1 100%;font-size:13px;color:#b5afa6';es.textContent='Cargando el sitio…';bar.appendChild(es);
+  var f=document.createElement('iframe');f.id='ev-marco';f.title='Vista del sitio para editar';f.style.cssText='flex:1;width:100%;max-width:none;margin:0 auto;border:0;background:#000';f.setAttribute('referrerpolicy','no-referrer');
+  EV.ifr=f;window.addEventListener('message',evMsg);
+  w.appendChild(bar);w.appendChild(f);document.body.appendChild(w);document.body.style.overflow='hidden';
+  f.src=base+'/?editor=1#inicio';
+  setTimeout(function(){if(!EV.ok&&$('ev-estado'))$('ev-estado').textContent='No cargó el modo editor. Si recién se publicó, espera 2 minutos y reintenta; mientras tanto usa las secciones de la lista.'},9000)}
 function volverLista(){ST.sec='';ST.tareas=[];pintarSitio()}
 function campoCfg(a){var w=document.createElement('div');w.style.cssText='margin:8px 0';var l=document.createElement('label');l.textContent=a.etiqueta;l.style.cssText='display:block;font-weight:600';w.appendChild(l);var i;
   if(a.tipo==='sino'){i=document.createElement('select');['SI','NO'].forEach(function(x){var o=document.createElement('option');o.textContent=x;i.appendChild(o)})}

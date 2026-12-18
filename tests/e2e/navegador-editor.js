@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+const { iniciar } = require('./servidor.js');
+const { sembrar } = require('./demo.js');
+(async () => {
+  const g = sembrar(); const { srv } = await iniciar(8099, g);
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 900, height: 800 } });
+  const p = await ctx.newPage(); const ok = (c, n) => console.log((c ? '  ok  ' : 'FALLA ') + n);
+  await p.route('http://localhost:8099/__portal', (r) => r.fulfill({ contentType: 'text/html', body: '<iframe id=f src="http://localhost:8099/?editor=1#planes" style="width:880px;height:760px"></iframe><script>window.m=[];addEventListener("message",e=>{if(e.data&&e.data.rk==="editor")m.push(e.data)})</script>' }));
+  await p.goto('http://localhost:8099/__portal'); const fr = p.frameLocator('#f');
+  await p.waitForFunction(() => window.m.some((x) => x.t === 'listo'), null, { timeout: 8000 }).then(() => ok(true, 'el sitio avisa que el editor está listo'), () => ok(false, 'el sitio avisa que el editor está listo'));
+  await p.waitForTimeout(1500); const t = fr.locator('[data-ed="pl.sub"]'); await t.click({timeout:5000}).catch(async()=>{console.log(await p.evaluate(()=>document.getElementById('f').contentDocument.body.dataset.vista))}); await p.keyboard.type('Texto de prueba'); await p.keyboard.press('Enter');
+  await p.waitForTimeout(200);
+  ok(await p.evaluate(() => window.m.some((x) => x.t === 'texto' && x.clave === 'pl.sub' && x.valor === 'Texto de prueba')), 'cambiar un texto avisa clave y valor');
+  ok((await t.innerText()).trim() === 'Texto de prueba', 'el texto se ve cambiado en la réplica');
+  await p.evaluate(() => { const f = document.getElementById('f').contentWindow; f.postMessage({ rk: 'portal', t: 'foto', clave: 'prodFoto', url: 'https://example.com/x.jpg' }, '*'); });
+  await p.waitForTimeout(200);
+  ok((await fr.locator('[data-ed-foto="prodFoto"]').first().getAttribute('src')) === 'https://example.com/x.jpg', 'el portal puede cambiar una foto en la réplica');
+  await p.evaluate(() => document.getElementById('f').contentDocument.querySelector('[data-ed-foto="prodFoto"]').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => window.m.some((x) => x.t === 'foto' && x.clave === 'prodFoto')), 'tocar una foto pide la nueva al portal');
+  await p.screenshot({ path: 'ev.png' }); await b.close(); srv.close();
+})();

@@ -379,16 +379,28 @@
           "src": "assets/extras/takamine.webp",
           "titulo": "Takamine",
           "descripcion": "Guitarra electroacústica."
+        },
+        {
+          "src": "assets/extras/pedalera-guitarra.webp",
+          "titulo": "Pedalera de guitarra",
+          "descripcion": "Efectos MXR y Electro-Harmonix (chorus, phase), wah y afinador Boss."
+        },
+        {
+          "src": "assets/extras/pedalera-bajo.webp",
+          "titulo": "Pedalera de bajo",
+          "descripcion": "Distorsión Electro-Harmonix y otros pedales, con afinador."
         }
       ],
       "bloques": [
         {
           "titulo": "Instrumentos y accesorios",
           "items": [
-            "Set de platos Kingdo SN8 B8",
-            "Guitarra eléctrica Squier Stratocaster y bajo Epiphone Thunderbird",
+            "Set de platos Kingdo SN8 B8: Hi-Hat 14”, Crash 16” y 18”, Ride 20”",
+            "Guitarra eléctrica Squier Stratocaster Vintage Modified ’70",
+            "Bajo eléctrico Epiphone Thunderbird Pro IV",
             "Guitarra electroacústica Takamine",
-            "Pedaleras multiefecto para guitarra y para bajo"
+            "Pedalera de efectos para guitarra",
+            "Pedalera de efectos para bajo"
           ]
         },
         {
