@@ -7,10 +7,10 @@
   /* 1 · Disolución cruzada de fotos: fotos de la sala y del estudio (carpeta Fotos Rockerío), en orden distinto en cada visita.
      La primera va fija (carga al instante); las demás se cargan justo antes de que les toque aparecer. */
   var FOTOS = {
-    sala: [['assets/drive/sala-escenario.jpg', 'Sala de ensayo'], ['assets/drive/sala-vista.jpg', 'Batería Pearl Export'], ['assets/drive/sala-bombo.jpg', 'Bombo Rockerío'], ['assets/drive/sala-marshall.jpg', 'Marshall y Orange'],
-      ['assets/drive/sala-bombo-akg.jpg', 'Bombo con micrófono'], ['assets/drive/sala-parlante.jpg', 'Monitoreo en sala'], ['assets/drive/sala-fender.jpg', 'Amplificador Fender'], ['assets/drive/sala-radial.jpg', 'Radial X-Amp'], ['assets/drive/sala-di.jpg', 'Cajas directas']],
-    est: [['assets/drive/est-control.jpg', 'Control room'], ['assets/drive/est-ssl-six.jpg', 'SSL SiX'], ['assets/drive/est-gretsch.jpg', 'Batería Gretsch'], ['assets/drive/est-telefunken.jpg', 'Micrófono Telefunken'],
-      ['assets/drive/est-amp.jpg', 'Amplificador y micrófonos'], ['assets/drive/est-channel.jpg', 'Channel strips SSL'], ['assets/drive/est-compresores.jpg', 'Compresores'], ['assets/drive/est-oh.jpg', 'Overheads Telefunken'], ['assets/drive/est-beta91.jpg', 'Beta 91 en el bombo'], ['assets/drive/est-stage.jpg', 'Entradas de la consola']]
+    sala: [['assets/drive/sala-escenario.webp', 'Sala de ensayo'], ['assets/drive/sala-vista.webp', 'Batería Pearl Export'], ['assets/drive/sala-bombo.webp', 'Bombo Rockerío'], ['assets/drive/sala-marshall.webp', 'Marshall y Orange'],
+      ['assets/drive/sala-bombo-akg.webp', 'Bombo con micrófono'], ['assets/drive/sala-parlante.webp', 'Monitoreo en sala'], ['assets/drive/sala-fender.webp', 'Amplificador Fender'], ['assets/drive/sala-radial.webp', 'Radial X-Amp'], ['assets/drive/sala-di.webp', 'Cajas directas']],
+    est: [['assets/drive/est-control.webp', 'Control room'], ['assets/drive/est-ssl-six.webp', 'SSL SiX'], ['assets/drive/est-gretsch.webp', 'Batería Gretsch'], ['assets/drive/est-telefunken.webp', 'Micrófono Telefunken'],
+      ['assets/drive/est-amp.webp', 'Amplificador y micrófonos'], ['assets/drive/est-channel.webp', 'Channel strips SSL'], ['assets/drive/est-compresores.webp', 'Compresores'], ['assets/drive/est-oh.webp', 'Overheads Telefunken'], ['assets/drive/est-beta91.webp', 'Beta 91 en el bombo'], ['assets/drive/est-stage.webp', 'Entradas de la consola']]
   };
   function mezclar(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var zonas = [].slice.call(document.querySelectorAll('.zona .dz'));

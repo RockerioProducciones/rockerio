@@ -30,22 +30,22 @@
       ],
       "fotos": [
         {
-          "src": "assets/sala-1.jpg",
+          "src": "assets/sala-1.webp",
           "titulo": "Sala de ensayo principal",
           "descripcion": "Acondicionamiento acústico y backline valvular Laney y Orange."
         },
         {
-          "src": "assets/fotos/bateria-azul-2.jpg",
+          "src": "assets/fotos/bateria-azul-2.webp",
           "titulo": "Batería Pearl Export",
           "descripcion": "Set de 5 piezas, parches Remo/Evans."
         },
         {
-          "src": "assets/amplificadores.jpg",
+          "src": "assets/amplificadores.webp",
           "titulo": "Amplificación",
           "descripcion": "Guitarra y bajo microfoneados para el registro."
         },
         {
-          "src": "assets/fotos/bateria-azul-1.jpg",
+          "src": "assets/fotos/bateria-azul-1.webp",
           "titulo": "Batería y microfonía",
           "descripcion": "Miqueo con Shure, AKG y Sennheiser."
         }
@@ -106,17 +106,17 @@
       ],
       "fotos": [
         {
-          "src": "assets/fotos/bateria-azul-3.jpg",
+          "src": "assets/fotos/bateria-azul-3.webp",
           "titulo": "Sala de grabación",
           "descripcion": "Batería de 5 piezas lista para registrar."
         },
         {
-          "src": "assets/bateria.jpg",
+          "src": "assets/bateria.webp",
           "titulo": "Batería",
           "descripcion": "Atriles y sillín ajustable Dixon."
         },
         {
-          "src": "assets/fotos/microfono-amplificador.jpg",
+          "src": "assets/fotos/microfono-amplificador.webp",
           "titulo": "Amplificadores microfoneados",
           "descripcion": "Micrófono captando un Laney valvular."
         }
@@ -168,22 +168,22 @@
       ],
       "fotos": [
         {
-          "src": "assets/fotos/control-panoramica.jpg",
+          "src": "assets/fotos/control-panoramica.webp",
           "titulo": "Control room y consola Midas M32",
           "descripcion": "Puesto principal de ingeniería."
         },
         {
-          "src": "assets/fotos/control-consola.jpg",
+          "src": "assets/fotos/control-consola.webp",
           "titulo": "Monitoreo de campo cercano",
           "descripcion": "Monitores Kali Audio LP-8."
         },
         {
-          "src": "assets/control-room.jpg",
+          "src": "assets/control-room.webp",
           "titulo": "Sala de control",
           "descripcion": "Rack de procesadores y consola."
         },
         {
-          "src": "assets/control-room-2.jpg",
+          "src": "assets/control-room-2.webp",
           "titulo": "Mezcla con técnico",
           "descripcion": "Mezcla con técnico durante toda la sesión."
         }
@@ -242,7 +242,7 @@
       ],
       "fotos": [
         {
-          "src": "assets/fotos/microfono-amplificador.jpg",
+          "src": "assets/fotos/microfono-amplificador.webp",
           "titulo": "Microfonía en acción",
           "descripcion": "Captura de amplificadores y batería con micrófonos de estudio."
         }
@@ -279,22 +279,22 @@
       ],
       "fotos": [
         {
-          "src": "assets/extras/platos.jpg",
+          "src": "assets/extras/platos.webp",
           "titulo": "Set de platos",
           "descripcion": "Hi-Hat 14”, Crash 16” y 18”, Ride 20”."
         },
         {
-          "src": "assets/extras/squier.jpg",
+          "src": "assets/extras/squier.webp",
           "titulo": "Guitarra Squier",
           "descripcion": "Stratocaster Vintage Modified ’70."
         },
         {
-          "src": "assets/extras/bajo.jpg",
+          "src": "assets/extras/bajo.webp",
           "titulo": "Bajo Epiphone",
           "descripcion": "Thunderbird Pro IV."
         },
         {
-          "src": "assets/extras/takamine.jpg",
+          "src": "assets/extras/takamine.webp",
           "titulo": "Takamine",
           "descripcion": "Guitarra electroacústica."
         }
@@ -347,12 +347,12 @@
       ],
       "fotos": [
         {
-          "src": "assets/sala-patio.jpg",
+          "src": "assets/sala-patio.webp",
           "titulo": "Patio interior",
           "descripcion": "Para descansar y compartir entre sesiones."
         },
         {
-          "src": "assets/sala-2.jpg",
+          "src": "assets/sala-2.webp",
           "titulo": "Sala climatizada",
           "descripcion": "Aire acondicionado para ensayar con comodidad."
         }

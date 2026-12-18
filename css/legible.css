@@ -50,7 +50,7 @@
 #proaudix .pa-logo{max-width:100%;box-sizing:border-box}
 #proaudix .pa-logo img{max-width:100%;height:auto}
 /* ===== Fondo de piedra oscura en todo el sitio (capa fija: también funciona en iPhone) ===== */
-html body::before,html.rd body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.68)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
+html body::before,html.rd body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.68)),url(../assets/marca/textura-fondo.webp) center/cover no-repeat!important}
 /* ===== Holograma en todas las secciones: tinte de color por sección + destello al pasar/tocar ===== */
 :root{--hl:252,198,49}
 html[data-tema="rockerio"] :is(#produccion,#nosotros,#galeria,#cotizar){--hl:239,68,68}

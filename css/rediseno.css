@@ -118,63 +118,63 @@ html.rd .wizard .tu-reserva,html .wizard .tu-reserva{position:relative!important
 /* ===== 9 TEMAS ELABORADOS (solo estética): siempre fondo de rocas y negro; cada uno con su acento, su logo y su acabado ===== */
 html.rd.rd[data-tema="medianoche"]{--oro:#4da3ff;--oro2:#22d3ee;--rojo:#ff4f9a;--hl:77,163,255;--hl2:34,211,238;--rd-r:18px;--rd-rs:10px;--r:18px;--r-s:10px;--f-t:Oswald,Impact,sans-serif;--tt:none;--ls:-.02em}
 html.rd.rd[data-tema="medianoche"] .marca img{content:url(../assets/marca/logo-horizontal-blanco.png)}
-html.rd.rd[data-tema="medianoche"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(77,163,255,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
+html.rd.rd[data-tema="medianoche"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(77,163,255,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.webp) center/cover no-repeat!important}
 html.rd.rd[data-tema="medianoche"] h1,html.rd.rd[data-tema="medianoche"] h2,html.rd.rd[data-tema="medianoche"] h3,html.rd.rd[data-tema="medianoche"] legend,html.rd.rd[data-tema="medianoche"] .wiz-titulo,html.rd.rd[data-tema="medianoche"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
 html.rd.rd[data-tema="medianoche"] .btn,html.rd.rd[data-tema="medianoche"] button.btn,html.rd.rd[data-tema="medianoche"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#4da3ff,#22d3ee);color:#0a0a0a}
 html.rd.rd[data-tema="medianoche"] .btn:hover{box-shadow:0 12px 34px rgba(77,163,255,.42)}
 html.rd.rd[data-tema="medianoche"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="vino"]{--oro:#ef2b33;--oro2:#ff6a3d;--rojo:#ff2e4d;--hl:239,43,51;--hl2:255,106,61;--rd-r:4px;--rd-rs:3px;--r:4px;--r-s:3px;--f-t:Oswald,Impact,sans-serif;--tt:uppercase;--ls:.03em}
 html.rd.rd[data-tema="vino"] .marca img{content:url(../assets/marca/logo-horizontal-rojo.png)}
-html.rd.rd[data-tema="vino"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(239,43,51,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
+html.rd.rd[data-tema="vino"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(239,43,51,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.webp) center/cover no-repeat!important}
 html.rd.rd[data-tema="vino"] h1,html.rd.rd[data-tema="vino"] h2,html.rd.rd[data-tema="vino"] h3,html.rd.rd[data-tema="vino"] legend,html.rd.rd[data-tema="vino"] .wiz-titulo,html.rd.rd[data-tema="vino"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
 html.rd.rd[data-tema="vino"] .btn,html.rd.rd[data-tema="vino"] button.btn,html.rd.rd[data-tema="vino"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#ef2b33,#ff6a3d);color:#0a0a0a}
 html.rd.rd[data-tema="vino"] .btn:hover{box-shadow:0 12px 34px rgba(239,43,51,.42)}
 html.rd.rd[data-tema="vino"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="bosque"]{--oro:#34d399;--oro2:#a3e635;--rojo:#f59e0b;--hl:52,211,153;--hl2:163,230,53;--rd-r:30px;--rd-rs:16px;--r:30px;--r-s:16px;--f-t:Nunito,Inter,sans-serif;--tt:none;--ls:-.01em}
 html.rd.rd[data-tema="bosque"] .marca img{content:url(../assets/marca/logo-horizontal-blanco.png)}
-html.rd.rd[data-tema="bosque"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(52,211,153,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
+html.rd.rd[data-tema="bosque"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(52,211,153,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.webp) center/cover no-repeat!important}
 html.rd.rd[data-tema="bosque"] h1,html.rd.rd[data-tema="bosque"] h2,html.rd.rd[data-tema="bosque"] h3,html.rd.rd[data-tema="bosque"] legend,html.rd.rd[data-tema="bosque"] .wiz-titulo,html.rd.rd[data-tema="bosque"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
 html.rd.rd[data-tema="bosque"] .btn,html.rd.rd[data-tema="bosque"] button.btn,html.rd.rd[data-tema="bosque"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#34d399,#a3e635);color:#0a0a0a}
 html.rd.rd[data-tema="bosque"] .btn:hover{box-shadow:0 12px 34px rgba(52,211,153,.42)}
 html.rd.rd[data-tema="bosque"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="cobre"]{--oro:#ff8a3d;--oro2:#f2b35a;--rojo:#d6361e;--hl:255,138,61;--hl2:242,179,90;--rd-r:8px;--rd-rs:5px;--r:8px;--r-s:5px;--f-t:Oswald,Impact,sans-serif;--tt:uppercase;--ls:.07em}
 html.rd.rd[data-tema="cobre"] .marca img{content:url(../assets/marca/logo-horizontal-rojo.png)}
-html.rd.rd[data-tema="cobre"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(255,138,61,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
+html.rd.rd[data-tema="cobre"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(255,138,61,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.webp) center/cover no-repeat!important}
 html.rd.rd[data-tema="cobre"] h1,html.rd.rd[data-tema="cobre"] h2,html.rd.rd[data-tema="cobre"] h3,html.rd.rd[data-tema="cobre"] legend,html.rd.rd[data-tema="cobre"] .wiz-titulo,html.rd.rd[data-tema="cobre"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
 html.rd.rd[data-tema="cobre"] .btn,html.rd.rd[data-tema="cobre"] button.btn,html.rd.rd[data-tema="cobre"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#ff8a3d,#f2b35a);color:#0a0a0a}
 html.rd.rd[data-tema="cobre"] .btn:hover{box-shadow:0 12px 34px rgba(255,138,61,.42)}
 html.rd.rd[data-tema="cobre"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="grafito"]{--oro:#b7c58a;--oro2:#7f9060;--rojo:#e8803a;--hl:183,197,138;--hl2:127,144,96;--rd-r:2px;--rd-rs:2px;--r:2px;--r-s:2px;--f-t:Oswald,Impact,sans-serif;--tt:uppercase;--ls:.05em}
 html.rd.rd[data-tema="grafito"] .marca img{content:url(../assets/marca/logo-horizontal-blanco.png)}
-html.rd.rd[data-tema="grafito"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(183,197,138,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
+html.rd.rd[data-tema="grafito"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(183,197,138,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.webp) center/cover no-repeat!important}
 html.rd.rd[data-tema="grafito"] h1,html.rd.rd[data-tema="grafito"] h2,html.rd.rd[data-tema="grafito"] h3,html.rd.rd[data-tema="grafito"] legend,html.rd.rd[data-tema="grafito"] .wiz-titulo,html.rd.rd[data-tema="grafito"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
 html.rd.rd[data-tema="grafito"] .btn,html.rd.rd[data-tema="grafito"] button.btn,html.rd.rd[data-tema="grafito"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#b7c58a,#7f9060);color:#0a0a0a}
 html.rd.rd[data-tema="grafito"] .btn:hover{box-shadow:0 12px 34px rgba(183,197,138,.42)}
 html.rd.rd[data-tema="grafito"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="azufre"]{--oro:#d4af5a;--oro2:#a9822f;--rojo:#c0392b;--hl:212,175,90;--hl2:169,130,47;--rd-r:2px;--rd-rs:2px;--r:2px;--r-s:2px;--f-t:'Playfair Display',Georgia,serif;--tt:uppercase;--ls:.1em}
 html.rd.rd[data-tema="azufre"] .marca img{content:url(../assets/marca/logo-horizontal-dorado.png)}
-html.rd.rd[data-tema="azufre"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(212,175,90,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
+html.rd.rd[data-tema="azufre"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(212,175,90,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.webp) center/cover no-repeat!important}
 html.rd.rd[data-tema="azufre"] h1,html.rd.rd[data-tema="azufre"] h2,html.rd.rd[data-tema="azufre"] h3,html.rd.rd[data-tema="azufre"] legend,html.rd.rd[data-tema="azufre"] .wiz-titulo,html.rd.rd[data-tema="azufre"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
 html.rd.rd[data-tema="azufre"] .btn,html.rd.rd[data-tema="azufre"] button.btn,html.rd.rd[data-tema="azufre"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#d4af5a,#a9822f);color:#0a0a0a}
 html.rd.rd[data-tema="azufre"] .btn:hover{box-shadow:0 12px 34px rgba(212,175,90,.42)}
 html.rd.rd[data-tema="azufre"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="abismo"]{--oro:#a78bfa;--oro2:#fbbf24;--rojo:#f472b6;--hl:167,139,250;--hl2:251,191,36;--rd-r:16px;--rd-rs:10px;--r:16px;--r-s:10px;--f-t:'Playfair Display',Georgia,serif;--tt:none;--ls:0}
 html.rd.rd[data-tema="abismo"] .marca img{content:url(../assets/marca/logo-horizontal-dorado.png)}
-html.rd.rd[data-tema="abismo"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(167,139,250,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
+html.rd.rd[data-tema="abismo"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(167,139,250,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.webp) center/cover no-repeat!important}
 html.rd.rd[data-tema="abismo"] h1,html.rd.rd[data-tema="abismo"] h2,html.rd.rd[data-tema="abismo"] h3,html.rd.rd[data-tema="abismo"] legend,html.rd.rd[data-tema="abismo"] .wiz-titulo,html.rd.rd[data-tema="abismo"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
 html.rd.rd[data-tema="abismo"] .btn,html.rd.rd[data-tema="abismo"] button.btn,html.rd.rd[data-tema="abismo"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#a78bfa,#fbbf24);color:#0a0a0a}
 html.rd.rd[data-tema="abismo"] .btn:hover{box-shadow:0 12px 34px rgba(167,139,250,.42)}
 html.rd.rd[data-tema="abismo"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="ciruela"]{--oro:#ff2d95;--oro2:#ff7ac0;--rojo:#ff4d4d;--hl:255,45,149;--hl2:255,122,192;--rd-r:6px;--rd-rs:4px;--r:6px;--r-s:4px;--f-t:Oswald,Impact,sans-serif;--tt:uppercase;--ls:.03em}
 html.rd.rd[data-tema="ciruela"] .marca img{content:url(../assets/marca/logo-horizontal-blanco.png)}
-html.rd.rd[data-tema="ciruela"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(255,45,149,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
+html.rd.rd[data-tema="ciruela"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(255,45,149,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.webp) center/cover no-repeat!important}
 html.rd.rd[data-tema="ciruela"] h1,html.rd.rd[data-tema="ciruela"] h2,html.rd.rd[data-tema="ciruela"] h3,html.rd.rd[data-tema="ciruela"] legend,html.rd.rd[data-tema="ciruela"] .wiz-titulo,html.rd.rd[data-tema="ciruela"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
 html.rd.rd[data-tema="ciruela"] .btn,html.rd.rd[data-tema="ciruela"] button.btn,html.rd.rd[data-tema="ciruela"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#ff2d95,#ff7ac0);color:#0a0a0a}
 html.rd.rd[data-tema="ciruela"] .btn:hover{box-shadow:0 12px 34px rgba(255,45,149,.42)}
 html.rd.rd[data-tema="ciruela"] :is(.caja,.ex-card,.prod-bloque,.honor-card,.mic-it,.fo-it,.pa-bloque,.card){border-radius:var(--rd-r)}
 html.rd.rd[data-tema="carbon"]{--oro:#efe2c6;--oro2:#cdbb94;--rojo:#b5483a;--hl:239,226,198;--hl2:205,187,148;--rd-r:4px;--rd-rs:3px;--r:4px;--r-s:3px;--f-t:'Playfair Display',Georgia,serif;--tt:none;--ls:0}
 html.rd.rd[data-tema="carbon"] .marca img{content:url(../assets/marca/logo-horizontal-blanco.png)}
-html.rd.rd[data-tema="carbon"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(239,226,198,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.jpg) center/cover no-repeat!important}
+html.rd.rd[data-tema="carbon"] body::before{background:radial-gradient(900px 520px at 50% -8%,rgba(239,226,198,.16),transparent 70%),linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.7)),url(../assets/marca/textura-fondo.webp) center/cover no-repeat!important}
 html.rd.rd[data-tema="carbon"] h1,html.rd.rd[data-tema="carbon"] h2,html.rd.rd[data-tema="carbon"] h3,html.rd.rd[data-tema="carbon"] legend,html.rd.rd[data-tema="carbon"] .wiz-titulo,html.rd.rd[data-tema="carbon"] .ro-titulo{font-family:var(--f-t);text-transform:var(--tt);letter-spacing:var(--ls)}
 html.rd.rd[data-tema="carbon"] .btn,html.rd.rd[data-tema="carbon"] button.btn,html.rd.rd[data-tema="carbon"] .ficha-tab[aria-selected="true"]{background:linear-gradient(135deg,#efe2c6,#cdbb94);color:#0a0a0a}
 html.rd.rd[data-tema="carbon"] .btn:hover{box-shadow:0 12px 34px rgba(239,226,198,.42)}

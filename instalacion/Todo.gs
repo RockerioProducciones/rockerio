@@ -1339,11 +1339,14 @@ function textoSeguro_(v) {
   return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
 }
 
+var BD_MEMO_ = null; // la hoja se abre UNA vez por ejecución (antes se abría en cada lectura: era lo más lento del portal)
 function abrirBd_() {
+  if (BD_MEMO_) return BD_MEMO_;
   var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
   if (!id) throw new Error('Falta ejecutar la función instalar().');
   var ss = SpreadsheetApp.openById(id);
   asegurarEsquema_(ss);
+  BD_MEMO_ = ss;
   return ss;
 }
 
@@ -1412,10 +1415,13 @@ function calendarioNulo_() {
   };
 }
 
+var CAL_MEMO_ = null; // el calendario también se busca una sola vez por ejecución
 function getCalendar_() {
+  if (CAL_MEMO_) return CAL_MEMO_;
   if (!getCfg_().usarCalendario) return calendarioNulo_();
   var id = PropertiesService.getScriptProperties().getProperty('CALENDAR_ID');
-  return (id && CalendarApp.getCalendarById(id)) || CalendarApp.getDefaultCalendar();
+  CAL_MEMO_ = (id && CalendarApp.getCalendarById(id)) || CalendarApp.getDefaultCalendar();
+  return CAL_MEMO_;
 }
 
 /* ====================================================================
@@ -1435,6 +1441,7 @@ function instalar() {
   } else {
     ss = SpreadsheetApp.create('Rockerío · Base de datos');
     props.setProperty('SHEET_ID', ss.getId());
+    BD_MEMO_ = null;
   }
   if (!props.getProperty('ADMIN_EMAIL')) {
     // Administrador = la cuenta que instala. Cámbialo en Configuración del proyecto > Propiedades del script.
@@ -1473,6 +1480,7 @@ function instalar() {
   if (!props.getProperty('CALENDAR_ID') && getCfg_().usarCalendario) {
     var cal = CalendarApp.createCalendar('Rockerío · Agenda', { summary: 'Reservas y bloqueos de Rockerío Producciones', timeZone: Reglas.TZ });
     props.setProperty('CALENDAR_ID', cal.getId());
+    CAL_MEMO_ = null;
   }
 
   ScriptApp.getProjectTriggers().forEach(function (t) {
@@ -2999,6 +3007,7 @@ function rescate() {
   var copia = DriveApp.getFileById(viejo).makeCopy('Rockerío · Base de datos (copia limpia ' + Utilities.formatDate(new Date(), 'America/Santiago', 'yyyy-MM-dd HH-mm') + ')');
   props.setProperty('SHEET_ID_ANTERIOR', viejo);
   props.setProperty('SHEET_ID', copia.getId());
+  BD_MEMO_ = null;
   try { CacheService.getScriptCache().removeAll(['cfgraw', 'sitio', 'tienda', 'contenido', 'agver']); } catch (e) { /* sin caché */ }
   console.log('Listo. Ahora el sistema usa la copia: ' + copia.getName() + ' (' + copia.getId() + '). La original sigue intacta: ' + viejo);
 }
@@ -3008,6 +3017,7 @@ function rescateDeshacer() {
   var props = PropertiesService.getScriptProperties(), antes = props.getProperty('SHEET_ID_ANTERIOR');
   if (!antes) throw new Error('No hay un rescate previo que deshacer.');
   props.setProperty('SHEET_ID', antes);
+  BD_MEMO_ = null;
   try { CacheService.getScriptCache().removeAll(['cfgraw', 'sitio', 'tienda', 'contenido', 'agver']); } catch (e) { /* sin caché */ }
   console.log('Se volvió a la hoja original: ' + antes);
 }

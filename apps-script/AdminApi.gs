@@ -1199,6 +1199,7 @@ function rescate() {
   var copia = DriveApp.getFileById(viejo).makeCopy('Rockerío · Base de datos (copia limpia ' + Utilities.formatDate(new Date(), 'America/Santiago', 'yyyy-MM-dd HH-mm') + ')');
   props.setProperty('SHEET_ID_ANTERIOR', viejo);
   props.setProperty('SHEET_ID', copia.getId());
+  BD_MEMO_ = null;
   try { CacheService.getScriptCache().removeAll(['cfgraw', 'sitio', 'tienda', 'contenido', 'agver']); } catch (e) { /* sin caché */ }
   console.log('Listo. Ahora el sistema usa la copia: ' + copia.getName() + ' (' + copia.getId() + '). La original sigue intacta: ' + viejo);
 }
@@ -1208,6 +1209,7 @@ function rescateDeshacer() {
   var props = PropertiesService.getScriptProperties(), antes = props.getProperty('SHEET_ID_ANTERIOR');
   if (!antes) throw new Error('No hay un rescate previo que deshacer.');
   props.setProperty('SHEET_ID', antes);
+  BD_MEMO_ = null;
   try { CacheService.getScriptCache().removeAll(['cfgraw', 'sitio', 'tienda', 'contenido', 'agver']); } catch (e) { /* sin caché */ }
   console.log('Se volvió a la hoja original: ' + antes);
 }
