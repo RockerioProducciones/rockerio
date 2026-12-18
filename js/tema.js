@@ -16,7 +16,7 @@
   var TINTES = { blanco: 1, dorado: 0.779 };
   function colorTema() { var a = document.documentElement.getAttribute('data-tema'); for (var i = 0; i < TEMAS.length; i++) if (TEMAS[i][0] === a) return TEMAS[i][2]; return TEMAS[0][2]; }
   function tenir() {
-    var c = colorTema().replace('#', ''), rgb = [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16) / 255; });
+    var c = colorTema().replace('#', ''), rgb = [0, 2, 4].map(function (i) { return parseInt(c.slice(i, i + 2), 16) / 255; });
     Object.keys(TINTES).forEach(function (k) {
       var m = document.getElementById('rk-tinte-' + k + '-m'); if (!m) return;
       var v = [];
