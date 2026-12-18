@@ -1533,10 +1533,11 @@ function seccionesSitio(){var o=[],ya={};
 function contarSec(id){var sx=ST.doc&&ST.doc.getElementById(id),t=0,f=0;if(sx){t=sx.querySelectorAll('[data-ed]').length;f=sx.querySelectorAll('[data-ed-foto]').length}return{t:t,f:f}}
 function pintarSitio(){var d=ST.datos,top=$('sitio-top'),tb=$('sitio-tabs');top.textContent='';tb.textContent='';tb.className='sitio-grid';
   if(ST.sec){pintarSitioPanel();return}
+  if(d.base&&!ST.lista&&!$('ev-wrap')&&!ST.sec){abrirEditorVisual();return} /* el espejo del sitio es la pantalla principal; la lista de secciones queda como respaldo */
   $('sitio-panel').textContent='';
   top.appendChild(par('Elige la sección que quieres cambiar. Dentro verás sus fotos, textos, audios y enlaces en cajas que puedes abrir o cerrar; al terminar toca «💾 Guardar cambios».','color:#b5afa6;margin:.2rem 0 .8rem'));
   if(d.aviso)top.appendChild(par('⚠ '+d.aviso+' Igual puedes editar lo que está disponible; para ver todos los textos y fotos pulsa «Volver a leer el sitio».','color:var(--oro);margin:.3rem 0'));
-  if(d.base){var vb=document.createElement('button');vb.type='button';vb.className='sitio-card sitio-vivo';vb.appendChild(el_('span','ic','🖱️'));vb.appendChild(el_('b','','Editar viendo el sitio'));vb.appendChild(el_('small','','Toca un texto para escribir y una foto para cambiarla, directo sobre la página'));vb.onclick=abrirEditorVisual;tb.appendChild(vb)}
+  if(d.base){var vb=document.createElement('button');vb.type='button';vb.className='sitio-card sitio-vivo';vb.appendChild(el_('span','ic','🖱️'));vb.appendChild(el_('b','','Volver al espejo del sitio'));vb.appendChild(el_('small','','Toca un texto para escribir y una foto para cambiarla, directo sobre la página'));vb.onclick=abrirEditorVisual;tb.appendChild(vb)}
   seccionesSitio().forEach(function(x){var b=document.createElement('button');b.type='button';b.className='sitio-card';var c=contarSec(x.id);
     b.appendChild(el_('span','ic',SEC_ICO[x.id]||'📄'));b.appendChild(el_('b','',x.titulo));b.appendChild(el_('small','',SEC_DESC[x.id]||(c.t+c.f?(c.t+' textos · '+c.f+' fotos'):'Editar')));b.onclick=function(){ST.sec=x.id;pintarSitio();window.scrollTo(0,0)};tb.appendChild(b)});
 }
@@ -1555,7 +1556,7 @@ function evGuardar(){var t=EV.pend.textos,f=EV.pend.fotos,ts=[];
   if(Object.keys(f).length)ts.push(function(sig,mal){var o=Object.assign({},(ST.datos.sitio||{}).fotos||{},f);RUN.withSuccessHandler(function(r){ST.datos.sitio=r;sig()}).withFailureHandler(mal).adminGuardarSitio('fotos',JSON.stringify(o))});
   if(!ts.length)return;aviso('Guardando…');$('ev-guardar').disabled=true;
   (function sig(){var x=ts.shift();if(!x){EV.pend={textos:{},fotos:{}};evContar();aviso('Guardado ✔ El sitio se actualiza en unos minutos.');return}x(sig,function(e){aviso(e.message||'No se pudo guardar');evContar()})})()}
-function cerrarEditorVisual(){var n=Object.keys(EV.pend.textos).length+Object.keys(EV.pend.fotos).length;if(n&&!confirm('Tienes '+n+' cambio(s) sin guardar. ¿Salir y perderlos?'))return;window.removeEventListener('message',evMsg);EV.pend={textos:{},fotos:{}};EV.ifr=null;var w=$('ev-wrap');if(w)w.remove();document.body.style.overflow='';pintarSitio()}
+function cerrarEditorVisual(){var n=Object.keys(EV.pend.textos).length+Object.keys(EV.pend.fotos).length;if(n&&!confirm('Tienes '+n+' cambio(s) sin guardar. ¿Salir y perderlos?'))return;window.removeEventListener('message',evMsg);EV.pend={textos:{},fotos:{}};EV.ifr=null;ST.lista=true;var w=$('ev-wrap');if(w)w.remove();document.body.style.overflow='';pintarSitio()}
 function abrirEditorVisual(){var d=ST.datos;if(!d||!d.base){aviso('Falta la dirección del sitio.');return}
   var base=String(d.base).replace(/\/+$/,'');if(!/^https:\/\//.test(base)){aviso('La dirección del sitio debe empezar con https://');return}
   EV.pend={textos:{},fotos:{}};EV.ok=false;
@@ -1721,7 +1722,7 @@ function editorPlaylist(){var c=sCaja('Playlist de YouTube Music','Se muestra en
 var SUB={};
 (function(){['Presentación personal','Reglamento interno','Muestras de audio','Comparador de sonido (Raw → Mix → Master)','Mezclador de pistas','Colaboradores'].forEach(function(t){
   [].forEach.call(document.querySelectorAll('section'),function(s){var h=s.querySelector('h2');if(h&&h.textContent.trim()===t&&!SUB[t]){var d=document.createElement('div');d.className='sitio-caja';var h4=document.createElement('h4');h4.textContent=t==='Comparador de sonido (Raw → Mix → Master)'?'Comparador de sonido (Raw → Mix → Master)':t;d.appendChild(h4);h.remove();while(s.firstChild)d.appendChild(s.firstChild);s.remove();SUB[t]=d;$('sitio-guarda').appendChild(d)}})})})();
-(function(){var b=document.querySelector('#sitio-recargar');if(b)b.onclick=function(){ST.datos=null;cargarSitio()}})();
+(function(){var b=document.querySelector('#sitio-recargar');if(b)b.onclick=function(){ST.lista=false;ST.datos=null;cargarSitio()}})();
 
 /* ---------- áreas (un panel a la vez) ---------- */
 var AREAS=[
