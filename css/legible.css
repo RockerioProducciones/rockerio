@@ -143,3 +143,17 @@ footer .credito{display:grid;justify-items:center;gap:.1rem;margin:.7rem auto 0;
 footer .credito b{color:var(--oro);font-family:Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 footer .credito i{font-style:normal;opacity:.75;font-size:.72rem}
 footer .credito:hover{opacity:1}
+
+/* Fondo de «Rockerío Webs»: ventanas de navegador esquemáticas, muy tenues */
+#fondo-webs{display:none;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#000;flex-wrap:wrap;align-content:space-evenly;justify-content:space-evenly;gap:2.5rem;padding:3rem 2rem}
+body[data-vista=webs] #fondo-webs{display:flex}
+.fw-v{width:min(46vw,420px);aspect-ratio:3/2;border:1px solid color-mix(in srgb,var(--c) 70%,#fff 0%);border-radius:12px;opacity:.11;transform:rotate(var(--r));background:color-mix(in srgb,var(--c) 6%,#000);overflow:hidden;filter:blur(.6px)}
+.fw-b{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--c)}
+.fw-b i{width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.8}
+.fw-b span{margin-left:8px;font:600 .72rem Inter,sans-serif;color:var(--c);letter-spacing:.03em}
+.fw-c{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.fw-h{grid-column:1/-1;height:34px;border-radius:6px;background:var(--c);opacity:.55}
+.fw-x{height:30px;border-radius:6px;border:1px solid var(--c)}
+.fw-tienda .fw-c{grid-template-columns:repeat(3,1fr)}.fw-tienda .fw-x{height:46px}
+@media(max-width:700px){.fw-v{width:78vw}#fondo-webs{gap:1.6rem;padding:4rem 1rem}}
+@media(prefers-reduced-motion:no-preference){.fw-v{transition:opacity .4s}}
