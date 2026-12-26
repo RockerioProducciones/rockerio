@@ -118,3 +118,6 @@ html[data-tema="rockerio"] :is(#produccion,#nosotros,#galeria,#cotizar){--hl:239
 .wizard:has(input[name=servicio][value^=plan]:checked) #wiz-barra{--oro:var(--sv-p8,#3b82f6)}
 .wizard:has(input[name=servicio][value=plan12]:checked) #wiz-barra{--oro:var(--sv-p12,#a855f7)}
 #plan-aviso{margin:.4rem 0 .8rem}
+.wizard:has(input[name=servicio][value^=plan]:checked) :is(#wiz-barra,#wiz-acc,#aviso-incl,#paso-servicio>div:has(#horas-btns),#paso-fecha,#paso-hora,#paso-datos,#adicionales,#paso-resumen){display:none!important}
+
+.vv-mini{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
