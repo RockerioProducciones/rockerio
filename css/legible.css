@@ -157,3 +157,5 @@ body[data-vista=webs] #fondo-webs{display:flex}
 .fw-tienda .fw-c{grid-template-columns:repeat(3,1fr)}.fw-tienda .fw-x{height:46px}
 @media(max-width:700px){.fw-v{width:78vw}#fondo-webs{gap:1.6rem;padding:4rem 1rem}}
 @media(prefers-reduced-motion:no-preference){.fw-v{transition:opacity .4s}}
+body[data-vista=webs]::before,body[data-vista=rockandmac]::before{display:none!important;background:none!important}
+body[data-vista=webs],body[data-vista=rockandmac]{background-image:none!important}
