@@ -76,7 +76,8 @@
       var items = ETAPAS.map(function (e) { return g.items.filter(function (x) { return x.etiqueta === e[3]; })[0] || null; });
       var Ctx = window.AudioContext || window.webkitAudioContext;
       var drive = function (u) { var m = /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u || ''); return m ? m[1] : ''; };
-      var sincro = !!Ctx && items.every(function (it) { return it && drive(it.enlace); }); // las 3 versiones deben ser audios de Drive
+      var propio = function (u) { return /^https:\/\/media\.rockerioproducciones\.cl\/[a-f0-9]{20}\.(mp3|m4a|wav|ogg)$/.test(u || ''); };
+      var sincro = !!Ctx && items.every(function (it) { return it && (drive(it.enlace) || propio(it.enlace)); }); // las 3 versiones deben ser audios propios o de Drive
       var M = null, cargando = false, pendiente = -1, botones = [];
       function marcar(i) { botones.forEach(function (x, k) { if (x) x.setAttribute('aria-pressed', k === i ? 'true' : 'false'); }); }
       /* Respaldo: reproductor incrustado (no sincroniza, pero sigue la posición aproximada) */
@@ -86,7 +87,8 @@
         if (p.tagName === 'AUDIO') { p.addEventListener('loadedmetadata', function () { try { p.currentTime = tiempo; } catch (x) { /* sin posición */ } p.play().catch(function () {}); }); p.preload = 'metadata'; }
       }
       /* Motor sincronizado: las 3 versiones suenan a la vez y solo se sube el volumen de la elegida */
-      function bajar(id) {
+      function bajar(id, url) {
+        if (url) return fetch(url).then(function (r) { if (!r.ok) throw new Error('audio'); return r.arrayBuffer(); });
         return RK.pedir(API + '?accion=audiomix&id=' + id).then(function (d) {
           if (!d || !d.ok) throw new Error('audio'); var bin = atob(d.b64), n = bin.length, u = new Uint8Array(n); for (var k = 0; k < n; k++) u[k] = bin.charCodeAt(k); return u.buffer;
         });
@@ -117,7 +119,7 @@
       function cargar() {
         cargando = true; var ctx = new Ctx(); try { ctx.resume(); } catch (x) { /* se reanuda al tocar */ }
         play.textContent = ''; play.appendChild(el('p', 'nota', 'Cargando las 3 versiones para que suenen sincronizadas…'));
-        Promise.all(items.map(function (it) { return bajar(drive(it.enlace)).then(function (ab) { return decodificar(ctx, ab); }); })).then(function (bufs) {
+        Promise.all(items.map(function (it) { return bajar(drive(it.enlace), propio(it.enlace) ? it.enlace : '').then(function (ab) { return decodificar(ctx, ab); }); })).then(function (bufs) {
           M = armar(ctx, bufs); cargando = false; parar = M.cerrar; var i = pendiente >= 0 ? pendiente : 0; M.elegir(i); M.reproducir();
         }).catch(function (e) {
           if (window.console) console.warn('Comparador: no se pudo sincronizar, uso el reproductor simple.', e && e.message ? e.message : e);
