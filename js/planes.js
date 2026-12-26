@@ -49,7 +49,7 @@
     var a = $('plan-aviso'), cfg = RK.cfg(), g = R.grabacionIncluidaMin(cfg, 'ensayo', plan.horasPorSesion);
     if (!a) { a = el('div', 'aviso-incl eg-aviso', ''); a.id = 'plan-aviso'; var p = $('plan-prog').parentNode; p.parentNode.insertBefore(a, p); }
     a.textContent = ''; a.hidden = !g; if (!g) return;
-    a.appendChild(el('b', '', '🎙️ Dentro de cada ensayo de ' + plan.horasPorSesion + ' horas: ' + R.minutosTxt(plan.horasPorSesion * 60 - g) + ' de ensayo + ' + R.minutosTxt(g) + ' grabados y mezclados.'));
+    a.appendChild(el('b', '', '🎙️ Dentro de cada ensayo de ' + plan.horasPorSesion + ' horas: ' + R.minutosTxt(plan.horasPorSesion * 60 - g) + ' de ensayo + ' + R.minutosTxt(g) + (g === 60 ? ' grabada y mezclada.' : ' grabados y mezclados.')));
     a.appendChild(el('span', '', ' Está incluido en tu plan y es parte del mismo tiempo, no se suma. WAV 24 bits / 48 kHz, micrófonos profesionales.'));
   }
   function barra(completo) {
