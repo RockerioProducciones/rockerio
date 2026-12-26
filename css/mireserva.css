@@ -11,3 +11,5 @@
 #mi-reserva .mr-nuevo{border-left:5px solid #ef4444;padding:.6rem .9rem;background:#161413;border-radius:0 8px 8px 0}
 #mi-reserva .mr-ok{margin-top:1rem}
 .ro-guarda{border:1px dashed var(--oro,#f5b400);border-radius:12px;padding:.8rem 1rem;margin:0 0 .8rem}.ro-guarda small{display:block;color:var(--mut,#999);font-size:.72rem}.ro-guarda .ro-num{display:block;font-size:1.35rem;color:var(--oro,#f5b400);margin:.1rem 0 .4rem}.ro-guarda p{margin:.2rem 0 .6rem;font-size:.9rem}
+
+.cal-dia.sug{outline:2px dashed #e39a2d;outline-offset:-3px}

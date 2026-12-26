@@ -488,17 +488,17 @@ var Reglas = (function () {
     var vistos = {}, out = [], datos = null;
     for (var i = 0; i < ses.length; i++) {
       var f = limpiar(ses[i] && ses[i].fecha, 10);
-      if (vistos[f]) return { ok: false, codigo: 'DATOS', error: 'Elige cuatro días distintos.' };
-      vistos[f] = true;
+      var oc = ((ocupadasPorFecha || {})[f] || []).concat(vistos[f] || []);
       var r = validarSolicitud(cfgP, ahora, {
         servicio: 'ensayo', fecha: f, inicio: ses[i].inicio, horas: plan.horasPorSesion, extras: 0, video: false, raw: false,
         banda: sol.banda, nombre: sol.nombre, telefono: sol.telefono, correo: sol.correo, comentario: sol.comentario, tyc: sol.tyc
-      }, (ocupadasPorFecha || {})[f] || []);
+      }, oc);
       if (!r.ok) return { ok: false, codigo: r.codigo, error: 'Sesión ' + (i + 1) + ': ' + r.error };
+      vistos[f] = (vistos[f] || []).concat(Array.apply(null, Array(plan.horasPorSesion)).map(function (_, k) { return Number(r.datos.inicio) + k; }));
       out.push({ fecha: f, inicio: r.datos.inicio, fin: r.fin });
       datos = r.datos;
     }
-    out.sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; });
+    out.sort(function (a, b) { return a.fecha + a.inicio < b.fecha + b.inicio ? -1 : 1; });
     return { ok: true, plan: plan, datos: datos, sesiones: out };
   }
 

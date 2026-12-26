@@ -76,6 +76,7 @@
     var idx = c._sem;
     var el_ = o.elegida && o.elegida();
     if (el_ && lunes.indexOf(lunesDe(el_)) >= 0 && c._ultima !== el_) idx = lunes.indexOf(lunesDe(el_));
+    if (idx === undefined && o.irA) { var ia = o.irA(); if (ia) { var ix = lunes.indexOf(lunesDe(ia)); if (ix >= 0) idx = ix; } }
     if (idx === undefined || idx < 0 || idx >= lunes.length) { idx = 0; for (var q = 0; q < lunes.length; q++) { var hay = false; for (var k = 0; k < 7; k++) if (habil(R.sumarDias(lunes[q], k))) hay = true; if (hay) { idx = q; break; } } }
     c._sem = idx; c._ultima = el_;
     var l0 = lunes[idx], l6 = R.sumarDias(l0, 6);
@@ -96,6 +97,7 @@
       b.disabled = off; b.setAttribute('aria-pressed', o.elegida() === f ? 'true' : 'false');
       b.setAttribute('aria-label', R.fechaLarga(f) + (off ? ', sin cupo' : ', ' + n + ' bloques libres'));
       if (f === o.hoy) b.classList.add('hoy');
+      if (o.sugerida && !off && o.sugerida(f)) b.classList.add('sug');
       if (n && !off) b.classList.add('libre');
       b.addEventListener('click', function () { o.alElegir(f); });
       g.appendChild(b);

@@ -44,16 +44,21 @@
     RK.traerAgenda(R.diasPlan(RK.ahora().fecha) + 1, true).then(function (d) { agenda = d.dias; hoy = d.hoy; pintar(); });
   }
 
+  /* Día de la semana siguiente a la última sesión elegida (lo más común en un plan: una sesión por semana). */
+  function sugerida() { if (!sel.length) return null; var u = sel[sel.length - 1].fecha, c = R.sumarDias(u, 7); return agenda && agenda[c] ? c : null; }
+  /* Agenda sin los horarios que ya tomaste en este mismo plan, para no repetirlos. */
+  function efectiva() { var e = {}; Object.keys(agenda).forEach(function (f) { var tom = []; sel.forEach(function (s) { if (s.fecha === f) for (var k = 0; k < plan.horasPorSesion; k++) tom.push(s.inicio + k); }); e[f] = tom.length ? Object.assign({}, agenda[f], { libres: agenda[f].libres.filter(function (x) { return tom.indexOf(x) < 0; }) }) : agenda[f]; }); return e; }
+
   function pintar() {
     var completo = sel.length === plan.sesiones;
     $('plan-prog').textContent = sel.length + ' de ' + plan.sesiones;
     $('plan-cal').hidden = $('plan-horas').hidden = completo; $('f-plan').hidden = !completo;
     if (!completo) {
-      RK.calendario({ cont: $('plan-cal'), hoy: hoy, dias: agenda, horas: function () { return plan.horasPorSesion; }, elegida: function () { return fecha; },
-        deshabilitada: function (f) { return sel.some(function (s) { return s.fecha === f; }); }, alElegir: function (f) { fecha = f; pintar(); } });
+      RK.calendario({ cont: $('plan-cal'), hoy: hoy, dias: efectiva(), horas: function () { return plan.horasPorSesion; }, elegida: function () { return fecha; },
+        irA: function () { return sugerida(); }, sugerida: function (f) { return f === sugerida(); }, alElegir: function (f) { fecha = f; pintar(); } });
       var h = $('plan-horas'); h.textContent = '';
-      if (fecha) RK.bloques(h, agenda[fecha].libres, plan.horasPorSesion, function (ini) { sel.push({ fecha: fecha, inicio: ini }); sel.sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; }); fecha = null; $('plan-cal')._sem = undefined; pintar(); (sel.length === plan.sesiones ? $('f-plan') : $('plan-cal')).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, null, agenda[fecha].abiertas);
-      else h.appendChild(el('p', 'nota', 'Elige un día para ver los horarios de la sesión ' + (sel.length + 1) + '.'));
+      if (fecha) RK.bloques(h, efectiva()[fecha].libres, plan.horasPorSesion, function (ini) { sel.push({ fecha: fecha, inicio: ini }); sel.sort(function (a, b) { return a.fecha + a.inicio < b.fecha + b.inicio ? -1 : 1; }); fecha = null; $('plan-cal')._sem = undefined; pintar(); (sel.length === plan.sesiones ? $('f-plan') : $('plan-cal')).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, null, agenda[fecha].abiertas);
+      else h.appendChild(el('p', 'nota', 'Elige un día para ver los horarios de la sesión ' + (sel.length + 1) + '.' + (sugerida() ? ' Te dejamos marcada la semana siguiente a tu última sesión; puedes elegir cualquier otro día, incluso la misma semana o el mismo día en otro horario.' : '')));
     }
     var ul = $('plan-lista'); ul.textContent = '';
     sel.forEach(function (s, i) {
