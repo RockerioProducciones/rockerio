@@ -121,3 +121,13 @@ html[data-tema="rockerio"] :is(#produccion,#nosotros,#galeria,#cotizar){--hl:239
 
 .vv-mini{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .hbtn:disabled{cursor:default}.hbtn:disabled:not([aria-pressed=true]){opacity:.3}
+
+/* Ancho: el menú y las tarjetas aprovechan la pantalla grande sin estirar los botones */
+@media(min-width:720px){
+  .menu{max-width:min(1480px,95vw)}
+  #menu .mosaico{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  #menu .mas-tarjetas{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  #menu .mas-tarjetas .tarjeta.t-pa{grid-column:auto}
+}
+@media(min-width:1700px){.menu{max-width:min(1640px,92vw)}}
+.svi-gal img{aspect-ratio:1/1}
