@@ -5,7 +5,7 @@
   function hm(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   var busy = false, obs = null, tm = null;
-  function barra(host) { var p = el('div', 'ah-p'), i = el('i'); p.appendChild(i); host.appendChild(p); host.appendChild(el('span', 'ah-h', hm(ahora()))); i.style.width = (ahora() / 14.4) + '%'; }
+  function barra(host) { var p = el('div', 'ah-p'), i = el('i'), pc = Math.min(100, Math.max(0, ahora() / 14.4)); i.appendChild(el('b', '', hm(ahora()))); p.appendChild(i); p.style.setProperty('--p', pc + '%'); i.style.left = pc + '%'; if (pc < 12) i.className = 'ini'; else if (pc > 88) i.className = 'fin'; host.appendChild(p); }
   function dibujar() {
     if (busy) return; busy = true; if (obs) obs.disconnect();
     try {
