@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/clasico.css?v=202612261120">
 <link rel="stylesheet" href="css/pulido.css?v=202612261120">
 <link rel="stylesheet" href="css/produccion.css?v=202612261120">
-<link rel="stylesheet" href="css/legible.css?v=202612261900">
+<link rel="stylesheet" href="css/legible.css?v=202612261930">
 <script>document.documentElement.classList.add("rd")</script>
 <script>try{var _p=localStorage.getItem("rk-portada");if(/^https:\/\/[^\s"'()\\]+$/.test(_p||""))document.documentElement.style.setProperty("--portada-url","url(\""+_p+"\")")}catch(e){}</script>
 <script src="js/tema.js?v=202612261120"></script><script src="js/teclado.js?v=202612261120" defer></script>
@@ -490,6 +490,17 @@
 .svi-pasos li::before{content:counter(p);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--oro);color:#141413;font:700 .85rem Oswald,sans-serif;margin-right:.5rem}
 .svi-pasos b{display:block;margin:.2rem 0 .1rem}
 .svi-f{margin:1.2rem 0 1rem;max-width:none}
+
+.svi-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 .5rem}
+.svi-gal figure{margin:0;border:1px solid var(--borde);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03)}
+.svi-gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.svi-gal figcaption{padding:.6rem .8rem;display:grid;gap:.1rem;line-height:1.35}
+.svi-gal figcaption b{font-weight:700;font-size:.95rem}.svi-gal figcaption span{opacity:.8;font-size:.85rem}
+.svi-aviso{display:grid;gap:.2rem;margin:.9rem 0 .4rem;padding:.8rem 1rem;border:1px solid var(--oro);border-radius:12px;background:color-mix(in srgb,var(--oro) 9%,transparent);line-height:1.45}.svi-aviso b{color:var(--oro)}
+.svi-faq{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.svi-faq details{border:1px solid var(--borde);border-radius:12px;padding:.6rem .9rem;background:rgba(255,255,255,.03)}
+.svi-faq summary{cursor:pointer;font-weight:700;min-height:28px}.svi-faq p{margin:.5rem 0 0;opacity:.9;line-height:1.45}
+.svi-n a{color:var(--oro)}
 .svi-n{font-size:.85rem;opacity:.75;margin:.8rem 0 .4rem}
 .svi-c{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .svi-c .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 1.1rem;text-decoration:none}
@@ -554,17 +565,35 @@
 
 <section id="rockandmac" class="sec svi-v">
   <h2>Soporte Rock and Mac · equipos Apple</h2>
-  <p class="svi-sub"><b>Soporte informático para equipos Apple Mac.</b> Te ayudamos a que tu MacBook, iMac o Mac mini funcione bien, con atención directa y explicaciones simples. Si conoces a alguien que lo necesite, puedes referirlo a esta página.</p>
+  <p class="svi-sub"><b>Soporte informático para computadores Apple Mac:</b> portátiles (MacBook Air y Pro), iMac, Mac mini, equipos de escritorio y servidores. Atención directa, explicaciones simples y trabajos documentados. <b>No trabajamos con iPhone ni iPad.</b> Si conoces a alguien que necesite ayuda con su Mac, puedes referirlo a esta página.</p>
+  <h3>Trabajos recientes</h3>
+  <div class="svi-gal"><figure><img src="https://media.rockerioproducciones.cl/5d055a942046a5ec04f9.jpg" alt="Reemplazo de batería · MacBook Air 2015" loading="lazy" width="640" height="640"><figcaption><b>Reemplazo de batería</b><span>MacBook Air 2015</span></figcaption></figure><figure><img src="https://media.rockerioproducciones.cl/febdd8dcdf3546f6ccaa.jpg" alt="Limpieza y mantenimiento interno · MacBook Pro" loading="lazy" width="640" height="640"><figcaption><b>Limpieza y mantenimiento interno</b><span>MacBook Pro</span></figcaption></figure><figure><img src="https://media.rockerioproducciones.cl/3ce26395e057102508d2.jpg" alt="Cambio del cable flex del disco duro · MacBook Pro 13&quot; mediados de 2012" loading="lazy" width="640" height="640"><figcaption><b>Cambio del cable flex del disco duro</b><span>MacBook Pro 13" mediados de 2012</span></figcaption></figure><figure><img src="https://media.rockerioproducciones.cl/891df5c2620339796971.jpg" alt="Actualización a macOS Ventura · iMac 27&quot; 2013" loading="lazy" width="640" height="640"><figcaption><b>Actualización a macOS Ventura</b><span>iMac 27" 2013</span></figcaption></figure><figure><img src="https://media.rockerioproducciones.cl/f3b8ea99ea5cb9fcbbae.jpg" alt="Respaldo de información y actualización a Ventura · MacBook Pro mediados de 2012" loading="lazy" width="640" height="640"><figcaption><b>Respaldo de información y actualización a Ventura</b><span>MacBook Pro mediados de 2012</span></figcaption></figure><figure><img src="https://media.rockerioproducciones.cl/dc4bb86a75540004ccc6.jpg" alt="Clonado del disco a un SSD nuevo · Más velocidad y espacio en tu equipo" loading="lazy" width="640" height="640"><figcaption><b>Clonado del disco a un SSD nuevo</b><span>Más velocidad y espacio en tu equipo</span></figcaption></figure></div>
+  <p class="svi-n">Fotos reales de nuestros trabajos. Más en <a href="https://www.instagram.com/soporterockandmac/" target="_blank" rel="noopener">Instagram @soporterockandmac</a>.</p>
   <h3>Qué hacemos</h3>
   <div class="svi-grid">
     <div><b>🔄 Actualización de sistema</b><small>Dejamos macOS y tus programas al día, sin perder tu información.</small></div>
     <div><b>💾 Respaldo de información</b><small>Copias de tus archivos y fotos para que no los pierdas.</small></div>
     <div><b>🧭 Asesoría técnica</b><small>Te orientamos para elegir, configurar y sacarle partido a tu equipo.</small></div>
     <div><b>💿 Cambio de sistema operativo</b><small>Instalación o reinstalación de macOS cuando lo necesitas.</small></div>
-    <div><b>🔧 Reparaciones de hardware</b><small>Diagnóstico y reparación de fallas del equipo.</small></div>
+    <div><b>🔧 Reparaciones de hardware</b><small>Diagnóstico y reparación de fallas, y mantenimiento interno con limpieza.</small></div>
     <div><b>🔋 Recambio de batería</b><small>Cambio de batería para recuperar autonomía.</small></div>
     <div><b>⚡ Mejora de SSD y RAM</b><small>Más velocidad y memoria en los modelos que lo permiten.</small></div>
     <div><b>🖥️ Asistencia remota</b><small>Resolvemos muchos problemas a distancia, sin que te muevas de casa.</small></div>
+  </div>
+  <div class="svi-aviso"><b>🤝 Trabajos más complejos</b><span>Algunas reparaciones más complejas las hacemos con especialistas de confianza. Siempre te avisamos antes y te cotizamos el trabajo completo.</span></div>
+  <h3>Cómo trabajamos</h3>
+  <ol class="svi-pasos">
+    <li><b>Nos cuentas</b>Qué equipo tienes y qué le pasa, por WhatsApp o con el formulario.</li>
+    <li><b>Diagnóstico y cotización</b>Revisamos el equipo, te explicamos la solución y te damos el valor antes de empezar.</li>
+    <li><b>Cuidamos tu información</b>Antes de intervenir el equipo, resguardamos tus archivos importantes.</li>
+    <li><b>Entrega y recomendaciones</b>Te devolvemos el equipo funcionando y te decimos cómo mantenerlo bien.</li>
+  </ol>
+  <h3>Preguntas frecuentes</h3>
+  <div class="svi-faq">
+    <details><summary>¿Atienden iPhone o iPad?</summary><p>No. Nos dedicamos solo a computadores Apple: portátiles, equipos de escritorio, Mac mini y servidores.</p></details>
+    <details><summary>¿Mi Mac se puede mejorar con SSD o RAM?</summary><p>Depende del modelo: algunos permiten cambiar disco y memoria, y otros no. Cuéntanos cuál tienes y te decimos qué se puede hacer.</p></details>
+    <details><summary>¿Se puede resolver a distancia?</summary><p>Muchos problemas de configuración, actualización y software sí, con asistencia remota. Los de hardware requieren revisar el equipo.</p></details>
+    <details><summary>¿Y si la reparación es muy compleja?</summary><p>La derivamos a especialistas de confianza, te avisamos antes y tú decides si seguimos.</p></details>
   </div>
   <form id="f-mac" class="form svi-f" novalidate>
     <h3>Pide tu cotización o consulta</h3>
@@ -591,8 +620,8 @@
 
 <script src="js/config.js?v=202612261120"></script><script src="js/sincro.js?v=202612261120"></script>
 <script src="js/reglas.js?v=202612261120"></script>
-<script src="js/app.js?v=202612261900"></script>
-<script src="js/planes.js?v=202612261900"></script>
+<script src="js/app.js?v=202612261930"></script>
+<script src="js/planes.js?v=202612261930"></script>
 <script src="js/mezclador.js?v=202612261120"></script>
 <script src="js/contenido.js?v=202612261120"></script>
 <script src="js/colaboradores.js?v=202612261120"></script>
