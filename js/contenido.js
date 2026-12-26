@@ -376,7 +376,7 @@
       return;
     }
     var rs = document.querySelector('#f-honor textarea[name=resena]'), ct = $('honor-cont'); if (rs && ct) rs.addEventListener('input', function () { ct.textContent = rs.value.length + ' / 500'; });
-    enviar('f-cot', 'cotizacion'); enviar('f-honor', 'honor'); enviar('f-resena', 'resena');
+    enviar('f-cot', 'cotizacion'); enviar('f-web', 'cotizacion'); enviar('f-honor', 'honor'); enviar('f-resena', 'resena');
     /* El contenido (bandas, audios, reseñas) se pide hasta 3 veces: el servidor de Google a veces tarda en despertar.
        Si todo falla se muestra lo último que se vio en este teléfono, y si no hay nada, un aviso con «Reintentar» (no un «pronto verás» falso). */
     function cargarContenido(n) {

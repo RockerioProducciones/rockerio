@@ -486,7 +486,8 @@
 .webs-m small{opacity:.8;line-height:1.35;display:block}
 .webs-c{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .webs-c .btn{min-height:44px}
-.webs-n{font-size:.85rem;opacity:.75;margin:.8rem 0 0}
+.webs-n{font-size:.85rem;opacity:.75;margin:.8rem 0 .4rem}
+.webs-f{margin:0 0 1rem;max-width:760px}.webs-f h3{margin:.2rem 0 .6rem;font:700 1.05rem Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 </style>
 <section class="webs" id="rockerio-webs" aria-label="Desarrollo web para pymes">
   <h2>Sitio desarrollado por <b>ROCKERÍO WEBS</b></h2>
@@ -497,6 +498,17 @@
     <div><b>📦 Tienda y stock</b><small>Productos con fotos, carrito y control de inventario.</small></div>
     <div><b>🔒 Respaldo y seguridad</b><small>Copias automáticas de tus datos y acceso solo para ti.</small></div>
   </div>
+  <form id="f-web" class="form webs-f" novalidate>
+    <h3>Cotiza tu sitio web</h3>
+    <input type="hidden" name="tipo" value="web">
+    <div class="fila"><label>Tu nombre<input name="nombre" maxlength="60" required autocomplete="name" placeholder="Ej. Ozzy Osbourne"></label><label>Tu negocio<input name="negocio" maxlength="60" placeholder="Ej. Peluquería Black Sabbath"></label></div>
+    <div class="fila"><label>WhatsApp<input name="telefono" type="tel" required value="+569 "></label><label>Correo<input name="correo" type="email" required placeholder="Ej. ozzy@gmail.com" autocomplete="email"></label></div>
+    <label>¿Qué necesitas?<textarea name="mensaje" rows="3" maxlength="560" required placeholder="Ej. Quiero que mis clientes reserven horas y ver mis ventas desde el celular."></textarea></label>
+    <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="trampa">
+    <p class="error" hidden></p><p class="ok" hidden></p><button class="btn" type="submit">Pedir cotización</button>
+    <small class="webs-n">Usamos tus datos solo para responderte esta cotización.</small>
+  </form>
+  <p class="webs-n">O escríbenos directo:</p>
   <div class="webs-c">
     <a class="btn" id="webs-wsp" href="https://wa.me/56963402567?text=Hola%2C%20quiero%20un%20sitio%20web%20para%20mi%20negocio%20(vi%20Rocker%C3%ADo%20Webs)" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
     <a class="btn sec" href="mailto:rockerioestudio@gmail.com?subject=Sitio%20web%20para%20mi%20negocio">rockerioestudio@gmail.com</a>
