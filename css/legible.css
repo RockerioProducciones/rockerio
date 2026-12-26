@@ -96,3 +96,9 @@ html[data-tema="rockerio"] :is(#produccion,#nosotros,#galeria,#cotizar){--hl:239
 .wiz-barra{top:103px!important}}
 /* Celular: el selector de tema queda cómodo de tocar y bien separado de la barra inferior (16px evita que el iPhone haga zoom al abrirlo) */
 @media(max-width:699px){.selector-tema{font-size:16px!important;padding:.6rem 1.1rem!important;margin:1.1rem auto 1.6rem!important;min-width:12rem;text-align:center;position:static!important;display:block!important}}
+/* Planes mensuales: el paso de fechas toma el color del plan (8 h azul, 12 h morado) */
+#plan-wiz{--srv:var(--sv-p8,#3b82f6);--srv-t:#fff;--oro:var(--srv)}
+#plan-wiz.p12{--srv:var(--sv-p12,#a855f7)}
+#plan-wiz .btn,#plan-wiz button[type=submit]{background:linear-gradient(180deg,color-mix(in srgb,var(--srv) 86%,#fff),var(--srv))!important;color:var(--srv-t)!important;box-shadow:0 4px 18px color-mix(in srgb,var(--srv) 35%,transparent)!important}
+#plan-wiz button.on,#plan-wiz .segm button.on,#plan-wiz [aria-pressed=true]{color:var(--srv-t)!important}
+#plan-wiz h3,#plan-wiz #plan-tit,#plan-wiz #plan-prog{color:var(--srv)}

@@ -28,7 +28,7 @@
 
   function abrir(tipo) {
     plan = R.planInfo(RK.cfg(), tipo); sel = []; fecha = null;
-    $('plan-wiz').hidden = false; $('plan-listo').hidden = true; $('f-plan').hidden = true;
+    $('plan-wiz').classList.toggle('p12', tipo === 'plan12'); $('plan-wiz').hidden = false; $('plan-listo').hidden = true; $('f-plan').hidden = true;
     $('plan-tit').textContent = plan.nombre + ' · ' + R.clp(plan.precio);
     $('plan-wiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
     RK.traerAgenda(R.diasPlan(RK.ahora().fecha) + 1, true).then(function (d) { agenda = d.dias; hoy = d.hoy; pintar(); });
