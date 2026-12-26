@@ -3,16 +3,18 @@
   var API = (window.ROCKERIO && window.ROCKERIO.APPS_SCRIPT_URL) || '', R = window.Reglas;
   var PAGOS = ['Venta efectivo', 'Venta transferencia', 'Entregado en sesión (pago pendiente)'], ROT = ['Efectivo', 'Transferencia', 'Entregado (pendiente)'];
   var token = '', datos = null, mes = '', vista = 'agenda';
+  var TODAS = [['agenda', 'Agenda'], ['musica', 'Tienda de música'], ['bebestible', 'Bebestibles'], ['historial', 'Historial y resumen']], TABS = TODAS;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   function $(i) { return document.getElementById(i); }
   function clp(n) { return R.clp(n); }
   function aviso(t, ok) { var a = $('aviso'); a.textContent = t; a.hidden = !t; a.className = 'aviso-msg' + (ok ? ' ok' : ''); if (t) setTimeout(function () { a.hidden = true; }, 6000); }
 
   var MODO = (document.body.getAttribute('data-modo') || ''), CLAVE_LS = 'rk_clave_' + (MODO || 'socios');
+  var SES = 'rk_socio_' + (MODO || 'socios');
   try {
     var u = new URL(location.href), t = u.searchParams.get('t');
-    if (t) { sessionStorage.setItem('rk_socio', t); history.replaceState(null, '', location.pathname); }
-    token = sessionStorage.getItem('rk_socio') || '';
+    if (t) { sessionStorage.setItem(SES, t); history.replaceState(null, '', location.pathname); }
+    token = sessionStorage.getItem(SES) || '';
     if (!token) token = localStorage.getItem(CLAVE_LS) || '';
   } catch (e) { token = ''; }
 
@@ -38,7 +40,8 @@
   }
   function cargar() {
     return fetch(API + '?accion=socios&t=' + encodeURIComponent(token) + (mes ? '&mes=' + encodeURIComponent(mes) : '')).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d.ok) { try { localStorage.removeItem(CLAVE_LS); sessionStorage.removeItem('rk_socio'); } catch (e) { /* sin almacenamiento */ } token = ''; $('tabs').textContent = ''; pedirClave('Clave incorrecta. Revisa que esté bien escrita.'); return; }
+      if (d.ok && MODO && d.tipo !== MODO) d = { ok: false };
+      if (!d.ok) { try { localStorage.removeItem(CLAVE_LS); sessionStorage.removeItem(SES); } catch (e) { /* sin almacenamiento */ } token = ''; $('tabs').textContent = ''; pedirClave('Clave incorrecta. Revisa que esté bien escrita.'); return; }
       try { if (MODO) localStorage.setItem(CLAVE_LS, token); } catch (e) { /* sin almacenamiento */ }
       $('login').hidden = true; datos = d; mes = d.resumen ? d.resumen.mes : ''; pintar();
     }).catch(function () { aviso('No pudimos cargar los datos. Revisa tu conexión.'); });
@@ -53,7 +56,6 @@
   if (!API) { $('hola').textContent = 'Sitio sin conexión'; aviso('El sitio aún no está conectado al sistema.'); return; }
   if (!token) { pedirClave(''); return; }
 
-  var TODAS = [['agenda', 'Agenda'], ['musica', 'Tienda de música'], ['bebestible', 'Bebestibles'], ['historial', 'Historial y resumen']], TABS = TODAS;
   function pintar() {
     $('hola').textContent = 'Hola, ' + datos.socio; TABS = datos.tipo === 'social' ? TODAS.slice(0, 1) : TODAS; if (datos.tipo === 'social') vista = 'agenda';
     var tb = $('tabs'); tb.textContent = '';
