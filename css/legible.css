@@ -135,3 +135,5 @@ html[data-tema="rockerio"] :is(#produccion,#nosotros,#galeria,#cotizar){--hl:239
 /* Servicios informáticos: sección aparte, fondo negro liso, sin fotos de sala ni estudio */
 body[data-vista=webs] #fondo-ciclo,body[data-vista=rockandmac] #fondo-ciclo{display:none}
 body[data-vista=webs],body[data-vista=rockandmac]{background:#000}
+/* Webs y Rock and Mac no se reservan: sin el botón Reservar en su barra */
+body[data-vista=webs] .vista-barra .vb-res,body[data-vista=rockandmac] .vista-barra .vb-res{display:none!important}
