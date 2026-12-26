@@ -42,7 +42,7 @@
       else { document.documentElement.style.removeProperty('--portada-url'); localStorage.removeItem('rk-portada'); }
     } catch (e) { /* queda el collage por defecto */ }
     try { // fondo de collage (0 a 10 fotos) detrás de cada sección, elegido desde «Sitio web»
-      ['inicio', 'reservar', 'planes', 'nosotros', 'bandas', 'opiniones', 'cotizar', 'colaboradores', 'vivo', 'privacidad', 'reglamento', 'galeria', 'tienda', 'proaudix', 'contacto'].forEach(function (id) {
+      ['inicio', 'reservar', 'webs', 'rockandmac', 'planes', 'nosotros', 'bandas', 'opiniones', 'cotizar', 'colaboradores', 'vivo', 'privacidad', 'reglamento', 'galeria', 'tienda', 'proaudix', 'contacto'].forEach(function (id) {
         if (window.RKFondos) RKFondos.personal(id, fotosFondo(id));
       });
     } catch (e) { /* sin fondo de fotos */ }
