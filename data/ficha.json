@@ -238,9 +238,9 @@
           "descripcion": "Mesa análoga: preamps, channel strips y bus compressor."
         },
         {
-          "src": "assets/drive/est-stage.webp",
-          "titulo": "Stagebox DL32",
-          "descripcion": "Entradas de la consola hacia la sala."
+          "src": "assets/drive/est-stage-2.webp",
+          "titulo": "Central de conexiones DL32 y amplificador de audífonos",
+          "descripcion": "Rack de la sala de ensayo: stagebox DL32 con cada entrada rotulada y amplificador de audífonos de 8 canales."
         },
         {
           "src": "assets/software/luna-pistas.webp",

@@ -108,9 +108,9 @@
   "descripcion": "Compresión de estudio para dar control, pegada y pulido a cada instrumento."
  },
  {
-  "src": "assets/drive/est-stage.webp",
-  "alt": "Entradas de la consola",
-  "titulo": "Entradas de la consola",
-  "descripcion": "Stage box con 32 entradas: todos los micrófonos de la banda conectados a la vez."
+  "src": "assets/drive/est-stage-2.webp",
+  "alt": "Rack con stagebox DL32 y amplificador de audífonos",
+  "titulo": "Central de conexiones",
+  "descripcion": "Stagebox DL32 con 32 entradas rotuladas y amplificador de audífonos de 8 canales, rackeados."
  }
 ]

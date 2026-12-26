@@ -7,14 +7,14 @@
   var d = function (a) { return a.map(function (x) { return D + x + '.jpg'; }); };
   var SALA = d(['sala-escenario', 'sala-vista', 'sala-bombo', 'sala-marshall', 'sala-bombo-akg', 'sala-parlante', 'sala-fender', 'sala-radial', 'sala-di']).concat(['assets/sala-1.webp', 'assets/sala-2.webp', F + 'bateria-azul-1.jpg', F + 'bateria-azul-2.jpg', F + 'bateria-azul-3.jpg', 'assets/amplificadores.webp', 'assets/bateria.webp', 'assets/bateria-2.webp', P + 'sala-toms.jpg']);
   var MICS = d(['mic-tf39-4', 'mic-tf39-1', 'mic-bombo-m82', 'mic-guitarra', 'mic-caja', 'mic-sm57', 'mic-toms', 'mic-bombo', 'mic-tf39', 'mic-caja-2', 'est-telefunken', 'est-oh', 'est-beta91', 'est-amp', 'sala-bombo-akg']).concat([P + 'est-microfono.jpg', F + 'microfono-amplificador.jpg']);
-  var CONTROL = d(['est-control', 'est-consola', 'est-consola-2', 'est-ssl-six', 'est-stage']).concat([F + 'control-panoramica.jpg', F + 'control-consola.jpg', 'assets/control-room.webp', 'assets/control-room-2.webp', P + 'est-midas.jpg', P + 'est-ssl-six.jpg']);
+  var CONTROL = d(['est-control', 'est-consola', 'est-consola-2', 'est-ssl-six', 'est-stage-2']).concat([F + 'control-panoramica.jpg', F + 'control-consola.jpg', 'assets/control-room.webp', 'assets/control-room-2.webp', P + 'est-midas.jpg', P + 'est-ssl-six.jpg']);
   var GRAB = d(['est-gretsch', 'est-amp', 'est-oh', 'est-beta91', 'mic-toms', 'mic-bombo', 'mic-caja-2', 'mic-sm57', 'est-telefunken', 'mic-tf39-1']).concat(['assets/portada-estudio.webp', F + 'microfono-amplificador.jpg']);
   var DAW = d(['est-channel', 'est-compresores', 'est-consola', 'est-consola-2']).concat([P + 'est-software.jpg', 'assets/control-room.webp']);
   var COMOD = ['assets/sala-patio.webp', 'assets/sala-2.webp'];
   var TIENDA = ['alice-1', 'alice-2', 'alice-3', 'alice-4', 'alice-5', 'alice-6', 'baquetas-madera', 'baquetas-neon', 'correas-fender', 'cuerdas-alice', 'ernie-hybrid', 'ernie-power', 'ernie-super', 'unetas-alice-fotos', 'unetas-fender-fotos', 'unetas-gibson-fotos'].map(function (x) { return 'assets/tienda/' + x + '.jpg'; });
   var GENERAL = [SALA[0], CONTROL[0], SALA[2], GRAB[0], CONTROL[3], SALA[3], MICS[0], SALA[1], CONTROL[1], GRAB[1], SALA[6], MICS[5]];
   var EXTRAS = ['platos', 'squier', 'bajo', 'takamine', 'pedalera-guitarra', 'pedalera-bajo'].map(function (x) { return 'assets/extras/' + x + '.jpg'; });
-  var PROD = d(['sala-escenario', 'est-gretsch', 'est-oh', 'est-control', 'est-consola', 'est-ssl-six', 'est-channel', 'est-compresores', 'est-stage', 'mic-tf39-1']); PROD.azar = true; /* Producción: 10 fotos del proceso, en orden aleatorio */
+  var PROD = d(['sala-escenario', 'est-gretsch', 'est-oh', 'est-control', 'est-consola', 'est-ssl-six', 'est-channel', 'est-compresores', 'est-stage-2', 'mic-tf39-1']); PROD.azar = true; /* Producción: 10 fotos del proceso, en orden aleatorio */
   var FICHA = { ensayo: SALA, grabacion: GRAB, microfonos: MICS, control: CONTROL.concat(DAW), software: DAW, arriendos: EXTRAS, comodidades: COMOD };
   var VISTA = { tienda: TIENDA, nosotros: PROD };
   var propios = {}; /* fotos elegidas por la dueña en «Sitio web»: mandan sobre las de arriba */
