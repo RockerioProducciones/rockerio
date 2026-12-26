@@ -485,8 +485,11 @@
     }
     else if (S.servicio === 'vivo') {
       ai.hidden = false; ai.classList.add('eg-aviso');
-      ai.appendChild(el('b', '', T('rv.vivo.tit', '🎤 Bloque exclusivo para tu banda: {desde} a {hasta}.', { desde: R.horaTxt(cfg.vivoDesde), hasta: R.horaTxt(cfg.vivoHasta) })));
-      ai.appendChild(el('span', '', ' ' + T('rv.vivo.txt', 'Cobro fijo de {precio}. Se agenda {dias}.', { precio: R.clp(cfg.vivoPrecio), dias: String(cfg.vivoDias).toLowerCase() })));
+      ai.appendChild(el('b', '', T('rv.vivo.tit', '🎤 Bloque exclusivo para tu banda: {dias}, de {desde} a {hasta}.', { dias: String(cfg.vivoDias).toLowerCase(), desde: R.horaTxt(cfg.vivoDesde), hasta: R.horaTxt(cfg.vivoHasta) })));
+      ai.appendChild(el('span', '', ' ' + T('rv.vivo.txt', 'Solo se agenda el bloque completo, no por horas. Cobro fijo de {precio}. Incluye:', { precio: R.clp(cfg.vivoPrecio) })));
+      var vl = el('div', 'eg-mini vv-mini');
+      [['🎸', 'Backline', 'de la sala'], ['🚪', 'Acceso', 'al espacio'], ['🎬', 'Show grabado', 'audio y video (1 cámara)']].forEach(function (x) { var c = el('span', 'on'); c.appendChild(el('i', '', x[0] + ' ' + x[1])); c.appendChild(el('em', '', x[2])); vl.appendChild(c); });
+      ai.appendChild(vl);
     }
     else ai.hidden = true;
     pintarArriendos();
