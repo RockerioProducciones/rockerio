@@ -131,3 +131,7 @@ html[data-tema="rockerio"] :is(#produccion,#nosotros,#galeria,#cotizar){--hl:239
 }
 @media(min-width:1700px){#menu.menu{max-width:min(1640px,92vw)}}
 .svi-gal img{aspect-ratio:1/1}
+
+/* Servicios informáticos: sección aparte, fondo negro liso, sin fotos de sala ni estudio */
+body[data-vista=webs] #fondo-ciclo,body[data-vista=rockandmac] #fondo-ciclo{display:none}
+body[data-vista=webs],body[data-vista=rockandmac]{background:#000}
