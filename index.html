@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="css/colaboradores.css?v=202612261120">
 <link rel="stylesheet" href="css/tipografia.css?v=202612261120">
 <link rel="stylesheet" href="css/estetica.css?v=202612261120"><link rel="stylesheet" href="css/portada.css?v=202612261120">
-<link rel="stylesheet" href="css/coherencia.css?v=202612261120"><link rel="stylesheet" href="css/rediseno.css?v=202612261120"><script src="js/estetica.js?v=202612261120" defer></script>
+<link rel="stylesheet" href="css/mireserva.css?v=202612270100"><link rel="stylesheet" href="css/coherencia.css?v=202612261120"><link rel="stylesheet" href="css/rediseno.css?v=202612261120"><script src="js/estetica.js?v=202612261120" defer></script>
 </head>
 <body>
 <div id="aviso" class="aviso" hidden></div>
@@ -68,6 +68,7 @@
   <h2 class="grupo-t">Planes, tienda y cotizaciones</h2>
   <div class="mas-tarjetas"><a class="tarjeta" href="#planes" data-vista="planes" data-ico="🏷️" style="--g1:#3b82f6;--g2:#a855f7"><i>🏷️</i><div><b>Planes mensuales</b><span>Ensayos mensuales de 8 y 12 horas</span></div></a><a class="tarjeta" href="#tienda" data-vista="tienda" data-ico="🛍️" style="--g1:#ec4899;--g2:#f97316"><i>🛍️</i><div><b>Tienda</b><span>Insumos y accesorios musicales</span></div></a><a class="tarjeta" href="#cotizar" data-vista="cotizar" data-ico="📝" style="--g1:#d6a461;--g2:#7c5a2b;--tc:#1a1205"><i>📝</i><div><b>Cotizar</b><span>Producción y consultas a medida</span></div></a><a class="tarjeta t-vivo" href="#vivo" data-vista="vivo" data-ico="🎤" style="--g1:#06b6d4;--g2:#0e7490;--tc:#00262d"><i>🎤</i><div><b>Rockerío en vivo</b><span>Presentaciones en nuestra sala</span></div></a></div>
   <h2 class="grupo-t">Información</h2>
+  <div class="mas-tarjetas"><a class="tarjeta" href="#mi-reserva" data-vista="mi-reserva" data-ico="🔁" style="--g1:#f5b400;--g2:#64748b"><i>🔁</i><div><b>Mi reserva</b><span>Cambia la fecha de tu reserva</span></div></a></div>
   <div class="mas-tarjetas"><a class="tarjeta" href="#reglamento" data-vista="reglamento" data-ico="📖" style="--g1:#64748b;--g2:#334155"><i>📖</i><div><b>Reglamento</b><span>Cómo funciona todo, paso a paso</span></div></a><a class="tarjeta" href="#contacto" data-vista="contacto" data-ico="📞" style="--g1:#fb923c;--g2:#c2410c;--tc:#1a0a02"><i>📞</i><div><b>Contacto</b><span>Nuestras redes sociales y datos de contacto</span></div></a><a class="tarjeta" href="#colaboradores" data-vista="colaboradores" data-ico="🤝" style="--g1:#2dd4bf;--g2:#0f766e;--tc:#04201d"><i>🤝</i><div><b>Colaboradores y amigos</b><span>Gente y proyectos que recomendamos</span></div></a><a class="tarjeta t-pa" href="#proaudix" data-vista="proaudix" data-ico="🛡️" style="--g1:#dc2626;--g2:#7f1d1d"><i>🛡️</i><div><b>ProAudix</b><span>Nuestra casa y aliado audiovisual</span></div></a></div>
 </div>
 <div id="vista-barra" class="vista-barra" hidden><a class="volver" href="#inicio">‹ Inicio</a><span id="vista-titulo"></span><a class="vb-res" href="#reservar" data-vista="reservar">📅 Reservar</a></div>
@@ -436,6 +437,27 @@
   </div>
 </section>
 
+<section id="mi-reserva" class="sec">
+  <h2>Mi reserva</h2>
+  <p class="sub">Cambia la fecha de tu reserva. Hasta 2 cambios por reserva, con 24 horas o más de anticipación.</p>
+  <form id="mr-form" class="mr-form" autocomplete="off">
+    <label>Código de tu reserva<input id="mr-codigo" placeholder="RP-1234" autocapitalize="characters" required></label>
+    <label>WhatsApp que usaste al reservar<input id="mr-tel" type="tel" inputmode="tel" placeholder="9 1234 5678" required></label>
+    <button class="btn" type="submit">Buscar mi reserva</button>
+  </form>
+  <p id="mr-msg" class="mr-msg" hidden></p>
+  <div id="mr-panel" class="mr-panel" hidden>
+    <div id="mr-ficha" class="mr-ficha"></div>
+    <div id="mr-nuevo" class="mr-nuevo" hidden></div>
+    <div id="mr-cambiar" hidden>
+      <h3>Elige tu nueva fecha</h3>
+      <div id="mr-cal"></div><div id="mr-horas"></div>
+      <div id="mr-ok" class="mr-ok" hidden><p id="mr-resumen"></p><button id="mr-confirmar" class="btn" type="button">Confirmar cambio</button></div>
+    </div>
+    <button class="btn mr-otra" type="button">Buscar otra reserva</button>
+  </div>
+  <div id="mr-hecho" class="mr-msg ok" hidden><p id="mr-hecho-t"></p><button class="btn mr-otra" type="button">Listo</button></div>
+</section>
 <section id="reglamento" class="sec"><h2>Reglamento interno</h2><div id="reglamento-in" class="reglamento"></div></section>
 
 <section id="galeria" class="sec"><h2>Galería</h2><div id="galeria-info"></div><div id="galeria-car" class="carr-caja"></div><div id="galeria-in" class="galeria"></div></section>
@@ -477,7 +499,7 @@
 <script src="js/config.js?v=202612261120"></script><script src="js/sincro.js?v=202612261120"></script>
 <script src="js/reglas.js?v=202612261120"></script>
 <script src="js/app.js?v=202612261300"></script>
-<script src="js/planes.js?v=202612261300"></script>
+<script src="js/planes.js?v=202612261300"></script><script src="js/mireserva.js?v=202612270100"></script>
 <script src="js/mezclador.js?v=202612261120"></script>
 <script src="js/contenido.js?v=202612261120"></script>
 <script src="js/colaboradores.js?v=202612261120"></script>
