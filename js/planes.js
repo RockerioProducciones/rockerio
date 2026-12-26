@@ -35,17 +35,33 @@
   function alElegir(ev) {
     var v = ev.target && ev.target.name === 'servicio' ? ev.target.value : '';
     if (!v) return;
-    if (v === 'plan8' || v === 'plan12') abrir(v); else { $('plan-wiz').hidden = true; $('plan-listo').hidden = true; }
+    if (v === 'plan8' || v === 'plan12') abrir(v); else { $('plan-wiz').hidden = true; $('plan-listo').hidden = true; if (RK.dibujarPasos) RK.dibujarPasos(); }
   }
   function abrir(tipo) {
     plan = R.planInfo(RK.cfg(), tipo); sel = []; fecha = null;
     $('plan-wiz').classList.toggle('p12', tipo === 'plan12'); $('plan-wiz').hidden = false; $('plan-listo').hidden = true; $('f-plan').hidden = true;
     $('plan-tit').textContent = plan.nombre + ' · ' + R.clp(plan.precio);
-    RK.traerAgenda(R.diasPlan(RK.ahora().fecha) + 1, true).then(function (d) { agenda = d.dias; hoy = d.hoy; pintar(); });
+    aviso(); barra(false); RK.traerAgenda(R.diasPlan(RK.ahora().fecha) + 1, true).then(function (d) { agenda = d.dias; hoy = d.hoy; pintar(); });
+  }
+
+  RK.planBarra = function () { var w = $('plan-wiz'); return !!(w && !w.hidden && plan); };
+  function aviso() {
+    var a = $('plan-aviso'), cfg = RK.cfg(), g = R.grabacionIncluidaMin(cfg, 'ensayo', plan.horasPorSesion);
+    if (!a) { a = el('div', 'aviso-incl eg-aviso', ''); a.id = 'plan-aviso'; var p = $('plan-prog').parentNode; p.parentNode.insertBefore(a, p); }
+    a.textContent = ''; a.hidden = !g; if (!g) return;
+    a.appendChild(el('b', '', '🎙️ Dentro de cada ensayo de ' + plan.horasPorSesion + ' horas: ' + R.minutosTxt(plan.horasPorSesion * 60 - g) + ' de ensayo + ' + R.minutosTxt(g) + ' grabados y mezclados.'));
+    a.appendChild(el('span', '', ' Está incluido en tu plan y es parte del mismo tiempo, no se suma. WAV 24 bits / 48 kHz, micrófonos profesionales.'));
+  }
+  function barra(completo) {
+    var T = ['Elige tus sesiones', 'Tus datos y pago'], i = completo ? 1 : 0;
+    $('wiz-titulo').textContent = T[i]; $('wiz-titulo').setAttribute('data-n', i + 1); $('wiz-n').textContent = (i + 1) + ' de 2';
+    var pr = $('wiz-prog'); pr.textContent = '';
+    T.forEach(function (t, k) { var d = el('i', k < i ? 'hecho' : k === i ? 'actual' : ''), u = el('u', '', k < i ? '✓' : String(k + 1)); d.appendChild(u); d.appendChild(el('em', '', t)); pr.appendChild(d); });
+    $('wiz-chip').hidden = true;
   }
 
   function pintar() {
-    var completo = sel.length === plan.sesiones;
+    var completo = sel.length === plan.sesiones; barra(completo);
     $('plan-prog').textContent = sel.length + ' de ' + plan.sesiones;
     $('plan-cal').hidden = $('plan-horas').hidden = completo; $('f-plan').hidden = !completo;
     if (!completo) {

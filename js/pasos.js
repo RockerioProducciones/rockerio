@@ -18,6 +18,7 @@
     actual = id; dibujar();
     if (mover) { var b = $('reservar'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'start' }); }
   }
+  RK.dibujarPasos = function () { dibujar(); };
   RK.irPaso = function (id) { if (lista().some(function (p) { return p.id === id; })) ir(id, true); };
   function sig(mover) { var l = lista(), i = indice(); if (i < l.length - 1) ir(l[i + 1].id, mover !== false); }
   function atras() { var l = lista(), i = indice(); if (i > 0) ir(l[i - 1].id, true); }
@@ -35,6 +36,7 @@
   }
 
   function dibujar() {
+    if (RK.planBarra && RK.planBarra()) return;
     var l = lista(), i = indice(), p = l[i];
     PASOS.forEach(function (x) { x.g.forEach(function (g) { $(g).classList.toggle('activo', x.id === actual); }); });
     $('wiz-titulo').textContent = p.t; $('wiz-titulo').setAttribute('data-n', i + 1); $('wiz-n').textContent = (i + 1) + ' de ' + l.length;
