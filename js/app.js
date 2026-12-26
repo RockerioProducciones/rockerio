@@ -632,6 +632,16 @@
     var cab = el('div', 'ro-cab'); cab.appendChild(el('b', '', '✔ Resumen oficial de la sesión')); cab.appendChild(el('span', 'ro-badge', 'Reserva registrada')); box.appendChild(cab);
     var tk = el('div', 'ro-ticket'); var tl = el('div'); tl.appendChild(el('small', '', 'Ticket de reserva generado:')); tl.appendChild(el('b', 'cod', o.titulo.replace(/^.*?(#\S+).*$/, '$1').charAt(0) === '#' ? o.titulo.replace(/^.*?(#\S+).*$/, '$1') : o.titulo)); tk.appendChild(tl);
     var cupo = el('div', 'ro-cupo'); cupo.setAttribute('role', 'timer'); tk.appendChild(cupo); box.appendChild(tk);
+    if (o.codigo) {
+      var gn = el('div', 'ro-guarda'), sn = o.srv === 'grabacion' ? 'Estudio de grabación' : o.srv === 'vivo' ? 'Rockerío en vivo' : 'Sala de ensayo';
+      gn.appendChild(el('small', '', 'Tu número de reserva'));
+      gn.appendChild(el('b', 'ro-num', o.codigo + ' · ' + sn));
+      gn.appendChild(el('p', '', 'Guárdalo. Con este número y tu WhatsApp puedes ver el estado de tu reserva o cambiar la fecha en «Mi reserva» (hasta ' + (cfg.reagendoCambios || 2) + ' cambios, con ' + (cfg.horasAnulacion || 24) + ' horas o más de anticipación).'));
+      var gb = el('div', 'ro-bts');
+      var cp = el('button', 'ro-b ro-osc', 'Copiar número'); cp.type = 'button'; cp.addEventListener('click', function () { copiar(o.codigo, cp, 'Copiar número'); }); gb.appendChild(cp);
+      var gm = el('a', 'ro-b ro-osc', 'Ver o cambiar mi reserva'); gm.href = '#mi-reserva'; gm.addEventListener('click', function () { try { sessionStorage.setItem('rk_codigo', o.codigo); } catch (e) { /* sin almacenamiento */ } }); gb.appendChild(gm);
+      gn.appendChild(gb); box.appendChild(gn);
+    }
     var res = el('div', 'ro-det'); o.lineas.forEach(function (l) { res.appendChild(el('p', '', l)); }); box.appendChild(res);
     var tm = el('div', 'ro-abono'); var ta = el('div'); ta.appendChild(el('b', '', 'Abona ' + R.clp(o.monto) + ' para confirmar tu horario')); ta.appendChild(el('small', '', cfg.liberarSolo ? 'Tu horario queda tomado por ' + o.pago.minutosReserva + ' minutos; si no llega el abono, se libera solo.' : 'Tu horario queda guardado a tu nombre. Cuando abones, avísanos con el comprobante para confirmarlo.')); tm.appendChild(ta); tm.appendChild(el('b', 'v', R.clp(o.monto))); box.appendChild(tm);
     var bts = el('div', 'ro-bts'); box.appendChild(bts);
@@ -750,7 +760,7 @@
   function exito(d) {
     var r = d.resumen;
     mostrarPago({
-      box: $('listo'), titulo: '¡Reserva registrada! Código #' + d.codigo.replace('RP-', ''),
+      box: $('listo'), codigo: d.codigo, srv: S.servicio, titulo: '¡Reserva registrada! Código #' + d.codigo.replace('RP-', ''),
       lineas: [R.fechaLarga(r.fecha) + ', ' + R.horaTxt(r.inicio) + ' a ' + R.horaTxt(r.fin) + '. Total ' + R.clp(r.total) + '.'],
       monto: r.abono, casa: d.casa === true, pago: d.pago, whatsapp: d.whatsapp || ('Hola, quiero confirmar mi reserva ' + d.codigo),
       pagar: ultimoTel ? { codigo: d.codigo, telefono: ultimoTel } : null

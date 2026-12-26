@@ -81,6 +81,8 @@
     if (!$('mi-reserva')) return;
     window.RK.listo.then(function () {
       RK = window.RK;
+      function relleno() { try { var c = sessionStorage.getItem('rk_codigo'); if (c && !$('mr-codigo').value) $('mr-codigo').value = c; } catch (e) { /* sin almacenamiento */ } }
+      relleno(); window.addEventListener('hashchange', relleno);
       $('mr-form').addEventListener('submit', buscar); $('mr-confirmar').addEventListener('click', confirmar);
       [].forEach.call(document.querySelectorAll('.mr-otra'), function (b) { b.addEventListener('click', volver); });
     });
