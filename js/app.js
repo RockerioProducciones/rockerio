@@ -465,22 +465,26 @@
   /* ---------- reserva: pasos ---------- */
   function limites() { return R.limitesHoras(cfg, S.servicio); }
 
+  var planSel = '';
   function pintarHoras() {
     var lim = limites(), c = $('horas-btns'); c.textContent = '';
-    S.horas = Math.min(Math.max(S.horas, lim.min), lim.max);
-    for (var h = lim.min; h <= lim.max; h++) (function (h) {
-      var b = el('button', 'hbtn', String(h)); b.type = 'button'; b.setAttribute('aria-pressed', h === S.horas ? 'true' : 'false');
+    var esPlan = !!planSel, fijo = esPlan ? (planSel === 'plan8' ? 2 : 3) : (S.servicio === 'vivo' ? lim.min : 0);
+    if (!esPlan) S.horas = Math.min(Math.max(S.horas, lim.min), lim.max);
+    var hrs = esPlan ? fijo : S.horas;
+    for (var h = fijo ? 1 : lim.min; h <= (fijo ? 5 : lim.max); h++) (function (h) {
+      var b = el('button', 'hbtn', String(h)); b.type = 'button'; b.setAttribute('aria-pressed', h === hrs ? 'true' : 'false');
       b.setAttribute('aria-label', h + (h === 1 ? ' hora' : ' horas'));
-      b.addEventListener('click', function () { S.horas = h; pintarHoras(); alCambiarDuracion(); });
+      if (fijo) { b.disabled = true; b.title = 'Horas fijas de este servicio'; }
+      else b.addEventListener('click', function () { S.horas = h; pintarHoras(); alCambiarDuracion(); });
       c.appendChild(b);
     })(h);
-    var ai = $('aviso-incl'), gm = R.grabacionIncluidaMin(cfg, S.servicio, S.horas); ai.textContent = '';
-    if (S.servicio === 'ensayo') {
+    var ai = $('aviso-incl'), gm = R.grabacionIncluidaMin(cfg, esPlan ? 'ensayo' : S.servicio, hrs); ai.textContent = '';
+    if (S.servicio === 'ensayo' || esPlan) {
       ai.hidden = false; ai.classList.add('eg-aviso');
-      ai.appendChild(el('b', '', gm ? '🎙️ Dentro de tus ' + S.horas + ' horas: ' + R.minutosTxt(S.horas * 60 - gm) + ' de ensayo + ' + R.minutosTxt(gm) + ' grabados y mezclados.' : '🎙️ Desde 2 horas, parte de tu jornada se graba'));
+      ai.appendChild(el('b', '', gm ? '🎙️ ' + (esPlan ? 'Dentro de cada ensayo de ' : 'Dentro de tus ') + hrs + ' horas: ' + R.minutosTxt(hrs * 60 - gm) + ' de ensayo + ' + R.minutosTxt(gm) + (gm === 60 && esPlan ? ' grabada y mezclada.' : ' grabados y mezclados.') : '🎙️ Desde 2 horas, parte de tu jornada se graba'));
       ai.appendChild(el('span', '', ' ' + (gm ? T('rv.incl.con', 'Es parte del mismo tiempo, no se suma. WAV 24 bits / 48 kHz, micrófonos profesionales.') : T('rv.incl.sin', 'Con 1 hora no incluye grabación. Con 2 horas o más, parte del mismo tiempo se graba y se mezcla.'))));
       var tb = el('div', 'eg-mini');
-      for (var hh = 2; hh <= 5; hh++) { var gg = R.grabacionIncluidaMin(cfg, 'ensayo', hh), ce = el('span', hh === S.horas ? 'on' : ''); ce.appendChild(el('i', '', hh + ' h')); ce.appendChild(el('em', '', R.minutosTxt(hh * 60 - gg) + ' + 🎙️ ' + R.minutosTxt(gg))); tb.appendChild(ce); }
+      for (var hh = 2; hh <= 5; hh++) { var gg = R.grabacionIncluidaMin(cfg, 'ensayo', hh), ce = el('span', hh === hrs ? 'on' : ''); ce.appendChild(el('i', '', hh + ' h')); ce.appendChild(el('em', '', R.minutosTxt(hh * 60 - gg) + ' + 🎙️ ' + R.minutosTxt(gg))); tb.appendChild(ce); }
       ai.appendChild(tb);
     }
     else if (S.servicio === 'vivo') {
@@ -795,7 +799,7 @@
     pintarFicha(); pintarGaleria(); pintarPlaylist(); pintarConfig(); estado();
     cargar().then(function () { pintarConfig(); window.RK._listo(); aplicarSolicitud(); });
     document.querySelectorAll('input[name=servicio]').forEach(function (r) {
-      r.addEventListener('change', function () { if (/^plan/.test(r.value)) return; S.servicio = r.value; pintarHoras(); alCambiarDuracion(); });
+      r.addEventListener('change', function () { if (/^plan/.test(r.value)) { planSel = r.value; pintarHoras(); return; } planSel = ''; S.servicio = r.value; pintarHoras(); alCambiarDuracion(); });
     });
     ['video', 'raw', 'voces'].forEach(function (id) { $(id).addEventListener('change', resumen); }); ['banda', 'nombre', 'telefono'].forEach(function (id) { $(id).addEventListener('input', resumen); });
     [].forEach.call(document.querySelectorAll('#orient button'), function (b) { b.addEventListener('click', function () { $('zurdo').checked = b.getAttribute('data-z') === '1'; [].forEach.call(document.querySelectorAll('#orient button'), function (x) { x.className = x === b ? 'on' : ''; }); resumen(); }); });
