@@ -320,6 +320,8 @@
       ev.preventDefault(); err.hidden = ok.hidden = true;
       var datos = { accion: accion }, archivo = null; new FormData(f).forEach(function (v, k) { if (v instanceof File) { if (v.size) archivo = v; } else datos[k] = v; });
       if (formId === 'f-honor') { datos.redes = JSON.stringify(leerRedes()); delete datos.rIg; delete datos.rYt; delete datos.rOtra; }
+      // El portal guarda nombre, contacto y mensaje: el negocio y cómo nos conoció viajan al inicio del mensaje
+      if (accion === 'cotizacion') { var previo = []; if ((datos.negocio || '').trim()) previo.push('Negocio: ' + datos.negocio.trim()); if (datos.origen) previo.push('Nos conoció por: ' + datos.origen); if (previo.length && (datos.mensaje || '').trim().length >= 5) datos.mensaje = previo.join(' · ') + ' · ' + datos.mensaje; delete datos.negocio; delete datos.origen; }
       btn.disabled = true;
       (archivo ? logoB64(archivo) : Promise.resolve('')).then(function (b64) {
         if (b64) datos.logoB64 = b64;
