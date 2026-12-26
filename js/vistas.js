@@ -8,7 +8,8 @@
   var primera = true;
 
   function mostrar() {
-    var id = decodeURIComponent((location.hash || '').slice(1)), s = id && porId(id);
+    var id = decodeURIComponent((location.hash || '').slice(1)); if (id === 'cotizar') { id = 'contacto'; try { history.replaceState(null, '', '#contacto'); } catch (e) { /* sigue igual */ } }
+    var s = id && porId(id);
     if (!s || s.hidden) { id = 'inicio'; s = null; }
     body.setAttribute('data-vista', id);
     secs.forEach(function (x) { x.classList.toggle('activa', x === s); });
