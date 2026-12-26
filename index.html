@@ -474,6 +474,37 @@
 <section class="daw" aria-hidden="true"><div class="tb"><span class="rec"></span>Grabando · 4 pistas<span class="tc" id="tc">00:00.0</span></div><div class="bd"><canvas id="mt"></canvas><div class="fad" id="fad"></div></div></section>
 <footer><p id="franja-dir" class="franja-dir" hidden><span>📍 <b id="dir2"></b></span><span id="sep2" hidden> · </span><a id="maps2" target="_blank" rel="noopener" hidden>VER MAPA</a></p><p class="pie-l"><img src="assets/marcas/calavera.png" alt="ROCKERÍO Producciones" width="28" height="28"> <span id="pie"></span> · <a href="#privacidad" data-vista="privacidad">Privacidad</a></p></footer>
 
+<style>
+.webs{max-width:1180px;margin:14px auto 28px;padding:20px clamp(16px,3vw,28px);border:1px solid var(--borde);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 92%,#000),color-mix(in srgb,var(--bg2,#111) 96%,#000));margin-left:clamp(8px,2vw,32px);margin-right:clamp(8px,2vw,32px)}
+@media(min-width:1100px){.webs{margin-left:auto;margin-right:auto}}
+.webs h2{font:700 clamp(1.1rem,2.2vw,1.45rem) Oswald,sans-serif;letter-spacing:.05em;margin:0 0 .35rem;text-transform:uppercase}
+.webs h2 b{color:var(--oro)}
+.webs>p{margin:.2rem 0 .9rem;max-width:70ch;line-height:1.5;opacity:.92}
+.webs-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 1rem}
+.webs-m div{border:1px solid var(--borde);border-radius:12px;padding:.7rem .85rem;background:rgba(255,255,255,.03)}
+.webs-m b{display:block;font-weight:700;margin-bottom:.15rem}
+.webs-m small{opacity:.8;line-height:1.35;display:block}
+.webs-c{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.webs-c .btn{min-height:44px}
+.webs-n{font-size:.85rem;opacity:.75;margin:.8rem 0 0}
+</style>
+<section class="webs" id="rockerio-webs" aria-label="Desarrollo web para pymes">
+  <h2>Sitio desarrollado por <b>ROCKERÍO WEBS</b></h2>
+  <p>Hacemos sitios web para pymes y negocios, como este: con reservas o pedidos en línea, un panel para que administres todo tú mismo y respaldos automáticos. Los armamos con ayuda de Claude (IA), GitHub y Cloudflare, y un dominio .cl a tu nombre.</p>
+  <div class="webs-m">
+    <div><b>📅 Reservas y pedidos</b><small>Tus clientes eligen día y hora, o piden desde el celular.</small></div>
+    <div><b>🧾 Panel de administración</b><small>Clientes, ventas, stock y contabilidad en un solo lugar.</small></div>
+    <div><b>📦 Tienda y stock</b><small>Productos con fotos, carrito y control de inventario.</small></div>
+    <div><b>🔒 Respaldo y seguridad</b><small>Copias automáticas de tus datos y acceso solo para ti.</small></div>
+  </div>
+  <div class="webs-c">
+    <a class="btn" id="webs-wsp" href="https://wa.me/56963402567?text=Hola%2C%20quiero%20un%20sitio%20web%20para%20mi%20negocio%20(vi%20Rocker%C3%ADo%20Webs)" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    <a class="btn sec" href="mailto:rockerioestudio@gmail.com?subject=Sitio%20web%20para%20mi%20negocio">rockerioestudio@gmail.com</a>
+  </div>
+  <p class="webs-n">Sin suscripciones: tu único costo fijo es la renovación anual de tu dominio .cl.</p>
+</section>
+<script>window.addEventListener('load',function(){try{var c=window.RK&&RK.cfg&&RK.cfg();if(c&&c.whatsapp)document.getElementById('webs-wsp').href='https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent('Hola, quiero un sitio web para mi negocio (vi Rockerío Webs)')}catch(e){}})</script>
+
 <script src="js/config.js?v=202612261120"></script><script src="js/sincro.js?v=202612261120"></script>
 <script src="js/reglas.js?v=202612261120"></script>
 <script src="js/app.js?v=202612261730"></script>
