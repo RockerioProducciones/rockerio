@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/clasico.css?v=202612261120">
 <link rel="stylesheet" href="css/pulido.css?v=202612261120">
 <link rel="stylesheet" href="css/produccion.css?v=202612261120">
-<link rel="stylesheet" href="css/legible.css?v=202612261730">
+<link rel="stylesheet" href="css/legible.css?v=202612261800">
 <script>document.documentElement.classList.add("rd")</script>
 <script>try{var _p=localStorage.getItem("rk-portada");if(/^https:\/\/[^\s"'()\\]+$/.test(_p||""))document.documentElement.style.setProperty("--portada-url","url(\""+_p+"\")")}catch(e){}</script>
 <script src="js/tema.js?v=202612261120"></script><script src="js/teclado.js?v=202612261120" defer></script>
@@ -475,53 +475,131 @@
 <footer><p id="franja-dir" class="franja-dir" hidden><span>📍 <b id="dir2"></b></span><span id="sep2" hidden> · </span><a id="maps2" target="_blank" rel="noopener" hidden>VER MAPA</a></p><p class="pie-l"><img src="assets/marcas/calavera.png" alt="ROCKERÍO Producciones" width="28" height="28"> <span id="pie"></span> · <a href="#privacidad" data-vista="privacidad">Privacidad</a></p></footer>
 
 <style>
-.webs{max-width:1180px;margin:14px auto 28px;padding:20px clamp(16px,3vw,28px);border:1px solid var(--borde);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 92%,#000),color-mix(in srgb,var(--bg2,#111) 96%,#000));margin-left:clamp(8px,2vw,32px);margin-right:clamp(8px,2vw,32px)}
-@media(min-width:1100px){.webs{margin-left:auto;margin-right:auto}}
-.webs h2{font:700 clamp(1.1rem,2.2vw,1.45rem) Oswald,sans-serif;letter-spacing:.05em;margin:0 0 .35rem;text-transform:uppercase}
-.webs h2 b{color:var(--oro)}
-.webs>p{margin:.2rem 0 .9rem;max-width:70ch;line-height:1.5;opacity:.92}
-.webs-m{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 1rem}
-.webs-m div{border:1px solid var(--borde);border-radius:12px;padding:.7rem .85rem;background:rgba(255,255,255,.03)}
-.webs-m b{display:block;font-weight:700;margin-bottom:.15rem}
-.webs-m small{opacity:.8;line-height:1.35;display:block}
-.webs-c{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.webs-c .btn{min-height:44px}
-.webs-mail{background:transparent!important;color:var(--oro)!important;border:1px solid var(--oro)!important;box-shadow:none!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0 1.1rem;text-decoration:none}
-.webs-n{font-size:.85rem;opacity:.75;margin:.8rem 0 .4rem}
-.webs-f{margin:0 0 1rem;max-width:none}.webs-f h3{margin:.2rem 0 .6rem;font:700 1.05rem Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.svi{max-width:1180px;margin:14px auto 28px;padding:20px clamp(16px,3vw,28px);border:1px solid var(--borde);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 92%,#000),color-mix(in srgb,var(--bg2,#111) 96%,#000));margin-left:clamp(8px,2vw,32px);margin-right:clamp(8px,2vw,32px)}
+@media(min-width:1100px){.svi{margin-left:auto;margin-right:auto}}
+.svi h2{font:700 clamp(1.1rem,2.2vw,1.45rem) Oswald,sans-serif;letter-spacing:.05em;margin:0 0 .3rem;text-transform:uppercase}
+.svi h2 b{color:var(--oro)}
+.svi h3{font:700 1.05rem Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;margin:1.1rem 0 .5rem}
+.svi p{line-height:1.5}
+.svi-sub{margin:.1rem 0 .9rem;max-width:72ch;opacity:.92}
+.svi-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1rem}
+.svi-tab{appearance:none;cursor:pointer;border:1px solid var(--borde);background:rgba(255,255,255,.03);color:inherit;border-radius:999px;padding:.55rem 1.1rem;min-height:44px;font:700 .95rem Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.svi-tab[aria-selected=true]{background:var(--oro);color:#141413;border-color:var(--oro)}
+.svi-tab:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.svi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 .6rem}
+.svi-grid div{border:1px solid var(--borde);border-radius:12px;padding:.7rem .85rem;background:rgba(255,255,255,.03)}
+.svi-grid b{display:block;font-weight:700;margin-bottom:.15rem}
+.svi-grid small{opacity:.82;line-height:1.4;display:block}
+.svi-sit{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:0 0 .6rem}
+.svi-sit article{border:1px solid var(--borde);border-radius:14px;padding:.9rem 1rem;background:rgba(255,255,255,.03)}
+.svi-sit h4{margin:0 0 .25rem;font:700 1.05rem Oswald,sans-serif;letter-spacing:.04em}
+.svi-sit h4 span{color:var(--oro)}
+.svi-sit ul{margin:.4rem 0 .6rem;padding-left:1.1rem;line-height:1.45;font-size:.92rem}
+.svi-sit a.svi-ir{color:var(--oro);font-weight:700;text-decoration:none}
+.svi-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:p}
+.svi-pasos li{counter-increment:p;border:1px solid var(--borde);border-radius:12px;padding:.7rem .85rem;font-size:.92rem;line-height:1.4;background:rgba(255,255,255,.03)}
+.svi-pasos li::before{content:counter(p);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--oro);color:#141413;font:700 .85rem Oswald,sans-serif;margin-right:.5rem}
+.svi-pasos b{display:block;margin:.2rem 0 .1rem}
+.svi-f{margin:1.2rem 0 1rem;max-width:none}
+.svi-n{font-size:.85rem;opacity:.75;margin:.8rem 0 .4rem}
+.svi-c{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.svi-c .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 1.1rem;text-decoration:none}
+.svi-c .svi-o{background:transparent!important;color:var(--oro)!important;border:1px solid var(--oro)!important;box-shadow:none!important}
 </style>
-<section class="webs" id="rockerio-webs" aria-label="Desarrollo web para pymes">
-  <h2>Sitio desarrollado por <b>ROCKERÍO WEBS</b></h2>
-  <p>Hacemos sitios web para pymes y negocios, como este: con reservas o pedidos en línea, un panel para que administres todo tú mismo y respaldos automáticos. Los armamos con ayuda de Claude (IA), GitHub y Cloudflare, y un dominio .cl a tu nombre.</p>
-  <div class="webs-m">
-    <div><b>📅 Reservas y pedidos</b><small>Tus clientes eligen día y hora, o piden desde el celular.</small></div>
-    <div><b>🧾 Panel de administración</b><small>Clientes, ventas, stock y contabilidad en un solo lugar.</small></div>
-    <div><b>📦 Tienda y stock</b><small>Productos con fotos, carrito y control de inventario.</small></div>
-    <div><b>🔒 Respaldo y seguridad</b><small>Copias automáticas de tus datos y acceso solo para ti.</small></div>
+<section class="svi" id="servicios-informaticos" aria-label="Servicios informáticos">
+  <h2>Servicios informáticos · <b>Rockerío Webs</b> y <b>Rock and Mac</b></h2>
+  <p class="svi-sub">Además de la sala y el estudio, Juan Carlos Retamal trabaja en informática. Aquí puedes ver en qué podemos ayudarte.</p>
+  <div class="svi-tabs" role="tablist" aria-label="Elige un servicio">
+    <button class="svi-tab" role="tab" id="svt-webs" aria-controls="svp-webs" aria-selected="true" type="button">🌐 Rockerío Webs</button>
+    <button class="svi-tab" role="tab" id="svt-mac" aria-controls="svp-mac" aria-selected="false" type="button" tabindex="-1">🍎 Soporte Rock and Mac</button>
   </div>
-  <form id="f-web" class="form webs-f" novalidate>
-    <h3>Cotiza tu sitio web</h3>
-    <input type="hidden" name="tipo" value="web">
-    <div class="fila"><label>Tu nombre<input name="nombre" maxlength="60" required autocomplete="name" placeholder="Ej. Ozzy Osbourne"></label><label>Tu negocio<input name="negocio" maxlength="60" placeholder="Ej. Peluquería Black Sabbath"></label></div>
-    <div class="fila"><label>WhatsApp<input name="telefono" type="tel" required value="+569 "></label><label>Correo<input name="correo" type="email" required placeholder="Ej. ozzy@gmail.com" autocomplete="email"></label></div>
-    <label>¿Qué necesitas?<textarea name="mensaje" rows="3" maxlength="560" required placeholder="Ej. Quiero que mis clientes reserven horas y ver mis ventas desde el celular."></textarea></label>
+
+  <div id="svp-webs" role="tabpanel" aria-labelledby="svt-webs">
+    <p class="svi-sub"><b>Sitios web para pymes y negocios, hechos a medida y que tú administras solo.</b> Reservas o tienda en línea, un panel para ver tus clientes, ventas y stock, y respaldos automáticos. Los desarrollamos con ayuda de Claude (inteligencia artificial), GitHub y Cloudflare, sobre un dominio .cl a tu nombre.</p>
+    <h3>Dos ejemplos reales</h3>
+    <div class="svi-sit">
+      <article>
+        <h4>Plataforma de reservas · <span>rockerioproducciones.cl</span></h4>
+        <ul>
+          <li>Los músicos eligen día y hora, y el sistema evita las reservas dobles.</li>
+          <li>Planes mensuales, abonos y recordatorios por WhatsApp.</li>
+          <li>Panel de administración con agenda, clientes, tienda, stock y contabilidad.</li>
+          <li>Cada cliente puede ver y reagendar su propia reserva.</li>
+        </ul>
+        <a class="svi-ir" href="#reservar">Ver cómo funciona: reserva en esta página ›</a>
+      </article>
+      <article>
+        <h4>Tienda en línea · <span>rogercarpinteria.cl</span></h4>
+        <ul>
+          <li>Catálogo con fotos y precios, y un diseñador para armar el producto a la medida.</li>
+          <li>El cliente cotiza por WhatsApp con el mensaje ya escrito.</li>
+          <li>"Mi pedido": el cliente sigue el avance de su compra con fotos.</li>
+          <li>El dueño administra productos y pedidos desde su panel.</li>
+        </ul>
+        <a class="svi-ir" href="https://rogercarpinteria.cl" target="_blank" rel="noopener">Visitar rogercarpinteria.cl ›</a>
+      </article>
+    </div>
+    <h3>Qué resuelve en tu negocio</h3>
+    <div class="svi-grid">
+      <div><b>Menos mensajes, más ventas</b><small>Tus clientes reservan o piden solos, a cualquier hora, sin esperar tu respuesta.</small></div>
+      <div><b>Todo ordenado</b><small>Agenda, clientes, pedidos y stock en un solo lugar, sin planillas sueltas.</small></div>
+      <div><b>Control de tu plata</b><small>Ventas, abonos y gastos claros para saber cómo va tu mes.</small></div>
+      <div><b>Tus datos, a salvo</b><small>Copias de respaldo automáticas y acceso al panel solo para ti.</small></div>
+    </div>
+    <h3>Cómo lo hacemos</h3>
+    <ol class="svi-pasos">
+      <li><b>Conversamos</b>Entendemos tu negocio y qué necesitas que el sitio haga.</li>
+      <li><b>Lo construimos</b>Partimos de un modelo probado y lo adaptamos a ti, con IA, GitHub y Cloudflare.</li>
+      <li><b>Lo revisas</b>Ves una versión de prueba y pides los cambios antes de publicar.</li>
+      <li><b>Lo publicamos</b>En tu dominio .cl, con tu panel y tus respaldos, y te enseñamos a usarlo.</li>
+    </ol>
+    <p class="svi-n">Sin suscripciones: tu único costo fijo es la renovación anual de tu dominio .cl.</p>
+  </div>
+
+  <div id="svp-mac" role="tabpanel" aria-labelledby="svt-mac" hidden>
+    <p class="svi-sub"><b>Soporte Rock and Mac: soporte informático para equipos Apple Mac.</b> Te ayudamos a que tu MacBook, iMac o Mac mini funcione bien, con atención directa y explicaciones simples.</p>
+    <h3>Qué hacemos</h3>
+    <div class="svi-grid">
+      <div><b>🔄 Actualización de sistema</b><small>Dejamos macOS y tus programas al día, sin perder tu información.</small></div>
+      <div><b>💾 Respaldo de información</b><small>Copias de tus archivos y fotos para que no los pierdas.</small></div>
+      <div><b>🧭 Asesoría técnica</b><small>Te orientamos para elegir, configurar y sacarle partido a tu equipo.</small></div>
+      <div><b>💿 Cambio de sistema operativo</b><small>Instalación o reinstalación de macOS cuando lo necesitas.</small></div>
+      <div><b>🔧 Reparaciones de hardware</b><small>Diagnóstico y reparación de fallas del equipo.</small></div>
+      <div><b>🔋 Recambio de batería</b><small>Cambio de batería para recuperar autonomía.</small></div>
+      <div><b>⚡ Mejora de SSD y RAM</b><small>Más velocidad y memoria en los modelos que lo permiten.</small></div>
+      <div><b>🖥️ Asistencia remota</b><small>Resolvemos muchos problemas a distancia, sin que te muevas de casa.</small></div>
+    </div>
+    <p class="svi-n">Si tienes una falla o una duda con tu Mac, cuéntanos y te decimos cómo ayudarte. Puedes referir a quien lo necesite a esta página.</p>
+    <div class="svi-c"><a class="btn svi-o" href="https://www.instagram.com/soporterockandmac/" target="_blank" rel="noopener">Instagram @soporterockandmac</a></div>
+  </div>
+
+  <form id="f-web" class="form svi-f" novalidate>
+    <h3>Pide tu cotización o consulta</h3>
+    <div class="fila"><label>¿Qué necesitas?<select name="tipo" id="svi-tipo"><option value="web">Sitio web (Rockerío Webs)</option><option value="mac">Soporte para mi Mac (Rock and Mac)</option></select></label><label>Tu nombre<input name="nombre" maxlength="60" required autocomplete="name" placeholder="Ej. Ozzy Osbourne"></label></div>
+    <div class="fila"><label>Tu negocio (si aplica)<input name="negocio" maxlength="60" placeholder="Ej. Peluquería Black Sabbath"></label><label>WhatsApp<input name="telefono" type="tel" required value="+569 "></label></div>
+    <label>Correo<input name="correo" type="email" required placeholder="Ej. ozzy@gmail.com" autocomplete="email"></label>
+    <label>Cuéntanos qué necesitas<textarea name="mensaje" rows="3" maxlength="560" required placeholder="Ej. Quiero que mis clientes reserven horas y ver mis ventas desde el celular."></textarea></label>
     <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="trampa">
-    <p class="error" hidden></p><p class="ok" hidden></p><button class="btn" type="submit">Pedir cotización</button>
-    <small class="webs-n">Usamos tus datos solo para responderte esta cotización.</small>
+    <p class="error" hidden></p><p class="ok" hidden></p><button class="btn" type="submit">Enviar</button>
+    <small class="svi-n">Usamos tus datos solo para responderte.</small>
   </form>
-  <p class="webs-n">O escríbenos directo:</p>
-  <div class="webs-c">
-    <a class="btn" id="webs-wsp" href="https://wa.me/56963402567?text=Hola%2C%20quiero%20un%20sitio%20web%20para%20mi%20negocio%20(vi%20Rocker%C3%ADo%20Webs)" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-    <a class="btn webs-mail" href="mailto:rockerioestudio@gmail.com?subject=Sitio%20web%20para%20mi%20negocio">rockerioestudio@gmail.com</a>
+  <p class="svi-n">O escríbenos directo:</p>
+  <div class="svi-c">
+    <a class="btn" id="svi-wsp" href="https://wa.me/56963402567" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    <a class="btn svi-o" href="mailto:rockerioestudio@gmail.com?subject=Consulta%20de%20servicios%20inform%C3%A1ticos">rockerioestudio@gmail.com</a>
   </div>
-  <p class="webs-n">Sin suscripciones: tu único costo fijo es la renovación anual de tu dominio .cl.</p>
 </section>
-<script>window.addEventListener('load',function(){try{var c=window.RK&&RK.cfg&&RK.cfg();if(c&&c.whatsapp)document.getElementById('webs-wsp').href='https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent('Hola, quiero un sitio web para mi negocio (vi Rockerío Webs)')}catch(e){}})</script>
+<script>(function(){var T=[['svt-webs','svp-webs','web','Hola, quiero un sitio web para mi negocio (vi Rockerío Webs)'],['svt-mac','svp-mac','mac','Hola, necesito soporte para mi Mac (vi Rock and Mac)']],sel=document.getElementById('svi-tipo'),w=document.getElementById('svi-wsp');
+function ir(i){T.forEach(function(t,k){var b=document.getElementById(t[0]);b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1;document.getElementById(t[1]).hidden=k!==i});sel.value=T[i][2];w.dataset.msg=T[i][3];fijar()}
+function fijar(){var n='56963402567';try{var c=window.RK&&RK.cfg&&RK.cfg();if(c&&c.whatsapp)n=c.whatsapp}catch(e){}w.href='https://wa.me/'+n+'?text='+encodeURIComponent(w.dataset.msg||'')}
+T.forEach(function(t,k){var b=document.getElementById(t[0]);b.addEventListener('click',function(){ir(k)});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var j=(k+(e.key==='ArrowRight'?1:T.length-1))%T.length;ir(j);document.getElementById(T[j][0]).focus()}})});
+sel.addEventListener('change',function(){ir(sel.value==='mac'?1:0)});
+if(location.hash==='#rock-and-mac')ir(1);else ir(0);window.addEventListener('load',fijar)})()</script>
 
 <script src="js/config.js?v=202612261120"></script><script src="js/sincro.js?v=202612261120"></script>
 <script src="js/reglas.js?v=202612261120"></script>
-<script src="js/app.js?v=202612261730"></script>
-<script src="js/planes.js?v=202612261730"></script>
+<script src="js/app.js?v=202612261800"></script>
+<script src="js/planes.js?v=202612261800"></script>
 <script src="js/mezclador.js?v=202612261120"></script>
 <script src="js/contenido.js?v=202612261120"></script>
 <script src="js/colaboradores.js?v=202612261120"></script>
