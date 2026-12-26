@@ -137,3 +137,9 @@ body[data-vista=webs] #fondo-ciclo,body[data-vista=rockandmac] #fondo-ciclo{disp
 body[data-vista=webs],body[data-vista=rockandmac]{background:#000}
 /* Webs y Rock and Mac no se reservan: sin el botón Reservar en su barra */
 body[data-vista=webs] .vista-barra .vb-res,body[data-vista=rockandmac] .vista-barra .vb-res{display:none!important}
+
+/* Crédito del pie: sitio desarrollado por Rockerío Webs */
+footer .credito{display:grid;justify-items:center;gap:.1rem;margin:.7rem auto 0;padding-top:.7rem;border-top:1px solid var(--borde);text-align:center;text-decoration:none;color:inherit;opacity:.9;font-size:.78rem}
+footer .credito b{color:var(--oro);font-family:Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+footer .credito i{font-style:normal;opacity:.75;font-size:.72rem}
+footer .credito:hover{opacity:1}
