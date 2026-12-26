@@ -792,7 +792,7 @@
     pintarFicha(); pintarGaleria(); pintarPlaylist(); pintarConfig(); estado();
     cargar().then(function () { pintarConfig(); window.RK._listo(); aplicarSolicitud(); });
     document.querySelectorAll('input[name=servicio]').forEach(function (r) {
-      r.addEventListener('change', function () { S.servicio = r.value; pintarHoras(); alCambiarDuracion(); });
+      r.addEventListener('change', function () { if (/^plan/.test(r.value)) return; S.servicio = r.value; pintarHoras(); alCambiarDuracion(); });
     });
     ['video', 'raw', 'voces'].forEach(function (id) { $(id).addEventListener('change', resumen); }); ['banda', 'nombre', 'telefono'].forEach(function (id) { $(id).addEventListener('input', resumen); });
     [].forEach.call(document.querySelectorAll('#orient button'), function (b) { b.addEventListener('click', function () { $('zurdo').checked = b.getAttribute('data-z') === '1'; [].forEach.call(document.querySelectorAll('#orient button'), function (x) { x.className = x === b ? 'on' : ''; }); resumen(); }); });

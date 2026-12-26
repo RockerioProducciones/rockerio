@@ -20,17 +20,27 @@
       ].forEach(function (t) { if (t) ul.appendChild(el('li', '', t)); });
       c.appendChild(ul); c.appendChild(el('p', 'nota', R.clp(p.porSesion) + ' por ensayo'));
       var usaWeb = RK.conectado() && cfg.reservasActivas, b;
-      if (usaWeb) { b = el('button', 'btn', 'Elegir mis sesiones'); b.type = 'button'; b.addEventListener('click', function () { abrir(tipo); }); }
+      var op = $('op-' + tipo); if (op && usaWeb) { op.hidden = false; $('p-' + tipo).textContent = R.clp(p.precio) + ' · ' + p.sesiones + ' ensayos de ' + p.horasPorSesion + ' h'; $('d-' + tipo).textContent = 'Pago único. Eliges tus ' + p.sesiones + ' fechas de una vez.'; }
+      if (usaWeb) { b = el('a', 'btn', 'Elegir mis sesiones'); b.href = '#reservar'; b.addEventListener('click', function (ev) { ev.preventDefault(); elegir(tipo); }); }
       else { b = el('a', 'btn', 'Consultar por WhatsApp'); b.href = RK.wsp('Hola, quiero el ' + p.nombre.toLowerCase() + ' (' + R.clp(p.precio) + ').'); b.target = '_blank'; b.rel = 'noopener'; }
       c.appendChild(b); cont.appendChild(c);
     });
   }
 
+  function elegir(tipo) {
+    var rb = document.querySelector('input[name=servicio][value=' + tipo + ']'); if (!rb) return;
+    rb.checked = true; rb.dispatchEvent(new Event('change', { bubbles: true }));
+    if (location.hash !== '#reservar') location.hash = '#reservar'; else { var r = $('reservar'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'start' }); }
+  }
+  function alElegir(ev) {
+    var v = ev.target && ev.target.name === 'servicio' ? ev.target.value : '';
+    if (!v) return;
+    if (v === 'plan8' || v === 'plan12') abrir(v); else { $('plan-wiz').hidden = true; $('plan-listo').hidden = true; }
+  }
   function abrir(tipo) {
     plan = R.planInfo(RK.cfg(), tipo); sel = []; fecha = null;
     $('plan-wiz').classList.toggle('p12', tipo === 'plan12'); $('plan-wiz').hidden = false; $('plan-listo').hidden = true; $('f-plan').hidden = true;
     $('plan-tit').textContent = plan.nombre + ' · ' + R.clp(plan.precio);
-    $('plan-wiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
     RK.traerAgenda(R.diasPlan(RK.ahora().fecha) + 1, true).then(function (d) { agenda = d.dias; hoy = d.hoy; pintar(); });
   }
 
@@ -72,5 +82,5 @@
       .finally(function () { enviando = false; btn.disabled = false; btn.textContent = 'Solicitar plan'; });
   }
 
-  RK.listo.then(function () { tarjetas(); $('f-plan').addEventListener('submit', enviar); });
+  RK.listo.then(function () { tarjetas(); $('f-plan').addEventListener('submit', enviar); $('servicios').addEventListener('change', alElegir); var q = new URLSearchParams(location.search).get('plan'); if (q === 'plan8' || q === 'plan12') elegir(q); });
 })();

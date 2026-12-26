@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/clasico.css?v=202612261120">
 <link rel="stylesheet" href="css/pulido.css?v=202612261120">
 <link rel="stylesheet" href="css/produccion.css?v=202612261120">
-<link rel="stylesheet" href="css/legible.css?v=202612261230">
+<link rel="stylesheet" href="css/legible.css?v=202612261300">
 <script>document.documentElement.classList.add("rd")</script>
 <script>try{var _p=localStorage.getItem("rk-portada");if(/^https:\/\/[^\s"'()\\]+$/.test(_p||""))document.documentElement.style.setProperty("--portada-url","url(\""+_p+"\")")}catch(e){}</script>
 <script src="js/tema.js?v=202612261120"></script><script src="js/teclado.js?v=202612261120" defer></script>
@@ -94,6 +94,8 @@
         <div class="opciones" id="servicios">
           <label class="opcion"><input type="radio" name="servicio" value="ensayo" checked><span><b>Sala de ensayo</b><small id="p-ensayo"></small><em class="desc" data-ed="rv.d.ensayo" data-ed-l="Reservar: descripción de «Sala de ensayo»">Para ensayar con tu banda con batería, amplificadores y sonido de sala.</em></span></label>
           <label class="opcion"><input type="radio" name="servicio" value="grabacion"><span><b>Estudio de grabación</b><small id="p-grab"></small><em class="desc" data-ed="rv.d.grab" data-ed-l="Reservar: descripción de «Estudio de grabación»">Para grabar y mezclar tus canciones con técnico, micrófonos y control room.</em></span></label>
+          <label class="opcion" id="op-plan8" hidden><input type="radio" name="servicio" value="plan8"><span><b>Plan mensual 8 h</b><small id="p-plan8"></small><em class="desc" id="d-plan8"></em></span></label>
+          <label class="opcion" id="op-plan12" hidden><input type="radio" name="servicio" value="plan12"><span><b>Plan mensual 12 h</b><small id="p-plan12"></small><em class="desc" id="d-plan12"></em></span></label>
           <label class="opcion" id="op-vivo" hidden><input type="radio" name="servicio" value="vivo"><span><b>Rockerío en vivo</b><small id="p-vivo"></small><em class="desc" data-ed="rv.d.vivo" data-ed-l="Reservar: descripción de «Rockerío en vivo»">Tu show en nuestra sala: un bloque completo y exclusivo para tu banda, con sonido de escenario y técnico.</em></span></label>
         </div>
         <div id="aviso-incl" class="aviso-incl" hidden></div>
@@ -150,19 +152,6 @@
       </fieldset>
       <div class="wiz-acc" id="wiz-acc"><button type="button" class="btn" id="wiz-sig">Siguiente ›</button><button type="button" class="wiz-volver" hidden>‹ Volver al paso anterior</button></div>
     </form>
-  </div>
-  <div id="listo" class="caja" hidden></div>
-</section>
-
-<section id="planes" class="sec">
-  <h2>Planes mensuales</h2>
-  <p class="sub" data-ed="pl.sub" data-ed-l="Planes: texto bajo el título">Asegura 4 ensayos fijos para tu banda, con grabación incluida y condiciones preferentes. Elige el plan según las horas que necesitas.</p>
-  <div id="plan-cards" class="grid plan-grid"></div>
-  <div class="plan-cond caja"><h3 data-ed="pl.cond" data-ed-l="Planes: título de las condiciones">Condiciones del plan mensual</h3>
-    <ul><li data-ed="pl.c1" data-ed-l="Planes: condición · pago inicial"><b>Pago inicial:</b> se abona la totalidad del plan al inicio, para fijar tus 4 reservas en la agenda.</li>
-    <li data-ed="pl.c2" data-ed-l="Planes: condición · agendamiento"><b>Agendamiento:</b> eliges los 4 ensayos de una vez, dentro del mes en curso o del siguiente.</li>
-    <li data-ed="pl.c3" data-ed-l="Planes: condición · flexibilidad"><b>Flexibilidad:</b> puedes pedir cambios avisando con al menos 24 horas de anticipación. Si no avisas a tiempo, se retiene el abono de $5.000 por hora solicitada.</li>
-    <li data-ed="pl.c4" data-ed-l="Planes: condición · grabación incluida"><b>Grabación incluida:</b> en cada ensayo del plan, una parte del tiempo se graba y se mezcla (por ejemplo, en uno de 2 horas: 1 h 30 min de ensayo + 30 min grabados). Va dentro de las horas del ensayo, no se suma.</li></ul></div>
   <div id="plan-wiz" class="caja" hidden>
     <h3 id="plan-tit"></h3>
     <p>Elige tus sesiones: <b id="plan-prog"></b></p>
@@ -178,6 +167,19 @@
     </form>
   </div>
   <div id="plan-listo" class="caja" hidden></div>
+  </div>
+  <div id="listo" class="caja" hidden></div>
+</section>
+
+<section id="planes" class="sec">
+  <h2>Planes mensuales</h2>
+  <p class="sub" data-ed="pl.sub" data-ed-l="Planes: texto bajo el título">Asegura 4 ensayos fijos para tu banda, con grabación incluida y condiciones preferentes. Elige el plan según las horas que necesitas.</p>
+  <div id="plan-cards" class="grid plan-grid"></div>
+  <div class="plan-cond caja"><h3 data-ed="pl.cond" data-ed-l="Planes: título de las condiciones">Condiciones del plan mensual</h3>
+    <ul><li data-ed="pl.c1" data-ed-l="Planes: condición · pago inicial"><b>Pago inicial:</b> se abona la totalidad del plan al inicio, para fijar tus 4 reservas en la agenda.</li>
+    <li data-ed="pl.c2" data-ed-l="Planes: condición · agendamiento"><b>Agendamiento:</b> eliges los 4 ensayos de una vez, dentro del mes en curso o del siguiente.</li>
+    <li data-ed="pl.c3" data-ed-l="Planes: condición · flexibilidad"><b>Flexibilidad:</b> puedes pedir cambios avisando con al menos 24 horas de anticipación. Si no avisas a tiempo, se retiene el abono de $5.000 por hora solicitada.</li>
+    <li data-ed="pl.c4" data-ed-l="Planes: condición · grabación incluida"><b>Grabación incluida:</b> en cada ensayo del plan, una parte del tiempo se graba y se mezcla (por ejemplo, en uno de 2 horas: 1 h 30 min de ensayo + 30 min grabados). Va dentro de las horas del ensayo, no se suma.</li></ul></div>
 </section>
 
 <section id="nosotros" class="sec">
@@ -474,8 +476,8 @@
 
 <script src="js/config.js?v=202612261120"></script><script src="js/sincro.js?v=202612261120"></script>
 <script src="js/reglas.js?v=202612261120"></script>
-<script src="js/app.js?v=202612261230"></script>
-<script src="js/planes.js?v=202612261230"></script>
+<script src="js/app.js?v=202612261300"></script>
+<script src="js/planes.js?v=202612261300"></script>
 <script src="js/mezclador.js?v=202612261120"></script>
 <script src="js/contenido.js?v=202612261120"></script>
 <script src="js/colaboradores.js?v=202612261120"></script>
