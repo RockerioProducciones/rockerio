@@ -81,6 +81,12 @@
     else { var fr = (t / (b * 2)) % 1, fr2 = Math.floor(t / (b * 2)); e = hs(fr2 * 1.7) > .38 ? Math.sin(Math.PI * Math.min(1, fr * 1.25)) * (.4 + .45 * hs(Math.floor(t * 7) + 5)) : .03; }
     return Math.min(1, e * j);
   }
+  function sig(t, c) { /* señal tipo música: bombo en cada pulso, caja a contratiempo, ruido */
+    var b = 60 / bpm, ph = (t % b) / b, kk = Math.exp(-ph * 7), bar = Math.floor(t / b) % 4, sn = (bar % 2 === 1) ? Math.exp(-ph * 9) * .55 : 0;
+    var sw = .5 + .5 * Math.sin(t * .35 + c);
+    seed[c] += (Math.random() - .5) * .5; seed[c] *= .8;
+    return Math.min(1.05, (.30 + .45 * kk + sn + .18 * Math.abs(seed[c]) * 2 + .06 * Math.sin(t * 9 + c * 2)) * (.7 + .3 * sw) * (c ? .96 : 1));
+  }
   function pica(i, t) { var m = 0; for (var k = 0; k < 4; k++) m = Math.max(m, amp(i, t - k * .012)); return m; }
 
   var t0 = performance.now(), last = t0, vivo = true, raf = 0;
