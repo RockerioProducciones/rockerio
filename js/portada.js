@@ -82,13 +82,18 @@
     else if (i === 2) { var p2 = (t % (b * 2)) / (b * 2); e = (.28 + .6 * Math.exp(-p2 * 2.2)) * (hs(Math.floor(t / (b / 2)) * 3.3) > .25 ? 1 : .55); }
     else if (i === 3) { var p4 = (t % (b * 4)) / (b * 4); e = (.3 + .35 * hs(Math.floor(t / (b * 4)) * 2.3)) * (.55 + .45 * Math.sin(Math.PI * Math.min(1, p4 * 1.1))) * (.85 + .15 * Math.sin(t * 5.2)); }
     else { var fr = (t / (b * 2)) % 1, fr2 = Math.floor(t / (b * 2)); e = hs(fr2 * 1.7) > .38 ? Math.sin(Math.PI * Math.min(1, fr * 1.25)) * (.4 + .45 * hs(Math.floor(t * 7) + 5)) : .03; }
-    return Math.min(1, e * j);
+    return Math.min(1, e * j * (.55 + .5 * curva(PIEZA, DUR, t)));
   }
+  function curva(pts, P, t) { var u = (t % P) / P, k = 0; while (k < pts.length - 2 && u >= pts[k + 1][0]) k++; var a = pts[k], b = pts[k + 1], f = Math.max(0, Math.min(1, (u - a[0]) / (b[0] - a[0]))); f = f * f * (3 - 2 * f); return a[1] + (b[1] - a[1]) * f; }
+  var SONG = [[0, .38], [.08, .5], [.14, .62], [.24, .7], [.3, .98], [.42, 1], [.48, .55], [.56, .5], [.62, .8], [.72, .72], [.78, 1], [.9, .95], [.96, .45], [1, .38]];
+  var PIEZA = [[0, .5], [.17, .75], [.4, 1], [.55, .55], [.75, .95], [.92, .85], [1, .5]];
+  var P_CANCION = 72;
   function sig(t, c) { /* señal tipo música: bombo en cada pulso, caja a contratiempo, ruido */
     var b = 60 / bpm, ph = (t % b) / b, kk = Math.exp(-ph * 7), bar = Math.floor(t / b) % 4, sn = (bar % 2 === 1) ? Math.exp(-ph * 9) * .55 : 0;
     var sw = .5 + .5 * Math.sin(t * .35 + c);
     seed[c] += (Math.random() - .5) * .5; seed[c] *= .8;
-    return Math.min(1.05, (.30 + .45 * kk + sn + .18 * Math.abs(seed[c]) * 2 + .06 * Math.sin(t * 9 + c * 2)) * (.7 + .3 * sw) * (c ? .96 : 1));
+    var E = curva(SONG, P_CANCION, t), base = (.14 + .40 * E) * .55, cuerpo = E * E * (.5 * kk + sn * 1.1 + .44 * Math.abs(seed[c])) + .05 * E * Math.sin(t * 9 + c * 2);
+    return Math.min(1.05, (base + cuerpo) * (.82 + .18 * sw) * (c ? .96 : 1));
   }
   function pica(i, t) { var m = 0; for (var k = 0; k < 4; k++) m = Math.max(m, amp(i, t - k * .012)); return m; }
 
