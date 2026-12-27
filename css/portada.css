@@ -122,12 +122,27 @@ body.con-vistas:not([data-vista=inicio]) :is(.hero,#menu,.daw){display:none}
 .daw .rec{width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;animation:rk-pl 1s infinite}
 .daw .tc{margin-left:auto;font:500 .85rem Inter,monospace;letter-spacing:.06em;color:var(--sala);font-variant-numeric:tabular-nums}
 .daw .bd{display:flex}
-.daw canvas{flex:1;min-width:0;height:132px;display:block}
-.fad{display:flex;gap:9px;padding:10px 12px;border-left:1px solid rgba(255,255,255,.08);background:#0a0908}
-.fad div{position:relative;width:14px;height:112px}
-.fad div::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:#3a352f;border-radius:2px}
-.fad i{position:absolute;left:-3px;width:20px;height:11px;border-radius:2px;background:linear-gradient(#e9e4dc,#8d857b);box-shadow:0 2px 4px rgba(0,0,0,.8);top:50px;border-top:2px solid #fff}
-.fad i::after{content:"";position:absolute;left:3px;right:3px;top:4px;height:1px;background:var(--fc)}
+.daw canvas{width:100%;min-width:0;height:170px;display:block}
+.daw .bd{flex-direction:column}
+.fad{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#050505;border-top:1px solid rgba(255,255,255,.1)}
+.fad .ch{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 4px 8px;background:linear-gradient(#1d1a16,#12100d);border-top:2px solid var(--c)}
+.fad .ms-master{background:linear-gradient(#25211b,#15120f)}
+.fad .pn{position:relative;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#4a443c,#1a1713);box-shadow:0 1px 3px #000,inset 0 0 0 1px rgba(255,255,255,.1)}
+.fad .pn i{position:absolute;left:11px;top:2px;width:2px;height:9px;border-radius:2px;background:var(--c);transform-origin:1px 10px}
+.fad .bt{display:flex;gap:4px;min-height:15px}
+.fad .bt b{width:17px;height:15px;border-radius:3px;background:#2a261f;color:#9a9288;font:700 9px Inter,sans-serif;display:grid;place-items:center}
+.fad .fm{display:flex;gap:7px;height:112px;align-items:stretch}
+.fad .mt{display:flex;gap:2px;width:auto;position:relative}
+.fad .mt u{display:block;position:relative;width:6px;height:100%;background:linear-gradient(to top,#22c55e 0,#22c55e 62%,#eab308 78%,#ef4444 100%);text-decoration:none}
+.fad .mt u::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--h,0);background:#0a0908}
+.fad .mt u{--h:100%}
+.fad .mt u::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 2px,#0a0908 2px 3px);pointer-events:none}
+.fad .fd{position:relative;width:20px}
+.fad .fd::before{content:"";position:absolute;left:9px;top:3px;bottom:3px;width:2px;background:#050505;box-shadow:0 0 0 1px #2c2822;border-radius:2px}
+.fad .fd i{position:absolute;left:1px;width:18px;height:24px;margin-top:-12px;border-radius:3px;background:linear-gradient(#5a544b,#2b2722 45%,#3a352e);box-shadow:0 2px 4px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.22)}
+.fad .fd i::after{content:"";position:absolute;left:2px;right:2px;top:11px;height:2px;background:var(--c)}
+.fad .db{font:600 9.5px Inter,monospace;color:#c9c1b5;font-variant-numeric:tabular-nums}
+.fad .nm{font:700 8.5px Oswald,sans-serif;letter-spacing:.08em;color:#e8e2d8;white-space:nowrap}
 
 /* ---------- Pie ---------- */
 footer{text-align:center;color:#bdb5aa;font-size:.8rem;padding:20px 14px 26px;max-width:1180px;margin:0 auto}
@@ -162,7 +177,7 @@ footer{text-align:center;color:#bdb5aa;font-size:.8rem;padding:20px 14px 26px;ma
   .mas-tarjetas .tarjeta{grid-column:span 1;padding:11px 13px;min-height:64px}
   .mas-tarjetas .tarjeta.t-pa{grid-column:span 2}
   .y-tambien{margin-left:18px}
-  .daw{margin:26px 18px 0}.daw canvas{height:170px}.fad div{height:150px}.fad{gap:14px;padding:12px 20px}
+  .daw{margin:26px 18px 0}.daw canvas{height:220px}.fad .fm{height:130px}
 }
 @media(min-width:1100px){.hero{height:620px}.banda{width:620px}.mosaico{padding-inline:0;gap:14px}.mas-tarjetas{padding-inline:0}.y-tambien{margin-left:0}.daw{margin-inline:auto}}
 @media(min-width:1200px){.daw{margin-inline:auto}}
