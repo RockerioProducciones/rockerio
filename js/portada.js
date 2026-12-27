@@ -60,13 +60,13 @@
   var nd = vus.map(function (e) { return e.querySelector('.nd'); });
 
   /* Multitrack + mezclador (estilo estación de trabajo moderna: pistas con clips, regla de compases y canales con medidor, fader y paneo) */
-  var cols = ['#f5b400', '#4d9bff', '#ff5a4d', '#34d17a'], nom = ['BATERÍA', 'BAJO', 'GUITARRA', 'VOZ'], DUR = 24, W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), cx = cv && cv.getContext ? cv.getContext('2d') : null;
-  var FV = [.74, .68, .71, .78, .76], PAN = [0, -.35, .4, 0, 0], chs = [], nivel = [0, 0, 0, 0], pico = [0, 0, 0, 0];
+  var cols = ['#f5b400', '#4d9bff', '#ff5a4d', '#b57cff', '#34d17a'], nom = ['BATERÍA', 'BAJO', 'GUITARRA', 'TECLADOS', 'VOZ'], DUR = 24, W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), cx = cv && cv.getContext ? cv.getContext('2d') : null;
+  var FV = [.74, .68, .71, .64, .78, .76], PAN = [0, 0, -.45, .45, 0, 0], chs = [], nivel = [0, 0, 0, 0, 0], pico = [0, 0, 0, 0, 0];
   function hs(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
   function dbTxt(v) { var d = v > .75 ? (v - .75) * 24 : -(1 - v / .75) * 60; return (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1); }
   if (fad) {
-    for (var i = 0; i < 5; i++) {
-      var m = i === 4, c = document.createElement('div'); c.className = 'ch' + (m ? ' ms-master' : ''); c.style.setProperty('--c', m ? '#e9e4dc' : cols[i]);
+    for (var i = 0; i < 6; i++) {
+      var m = i === 5, c = document.createElement('div'); c.className = 'ch' + (m ? ' ms-master' : ''); c.style.setProperty('--c', m ? '#e9e4dc' : cols[i]);
       c.innerHTML = '<div class="pn"><i style="transform:rotate(' + (PAN[i] * 130) + 'deg)"></i></div><div class="bt"><b>' + (m ? '' : 'M') + '</b><b>' + (m ? '' : 'S') + '</b></div>' +
         '<div class="fm"><div class="mt"><u></u>' + (m ? '<u></u>' : '') + '</div><div class="fd"><i style="top:' + ((1 - FV[i]) * 100) + '%"></i></div></div><span class="db">' + dbTxt(FV[i]) + '</span><span class="nm">' + (m ? 'MASTER' : nom[i]) + '</span>';
       fad.appendChild(c); chs.push({ u: [].slice.call(c.querySelectorAll('.mt u')) });
@@ -78,6 +78,7 @@
     if (i === 0) { var h8 = (t % (b / 2)) / (b / 2); e = Math.max(Math.exp(-ph * 5.5) * .95, beat % 2 ? Math.exp(-ph * 6) * .8 : 0, .3 * Math.exp(-h8 * 6)); }
     else if (i === 1) { e = (.42 + .3 * hs(beat * 1.9 + Math.floor(beat / 4))) * (.65 + .35 * Math.exp(-ph * 1.6)); }
     else if (i === 2) { var p2 = (t % (b * 2)) / (b * 2); e = (.28 + .6 * Math.exp(-p2 * 2.2)) * (hs(Math.floor(t / (b / 2)) * 3.3) > .25 ? 1 : .55); }
+    else if (i === 3) { var p4 = (t % (b * 4)) / (b * 4); e = (.3 + .35 * hs(Math.floor(t / (b * 4)) * 2.3)) * (.55 + .45 * Math.sin(Math.PI * Math.min(1, p4 * 1.1))) * (.85 + .15 * Math.sin(t * 5.2)); }
     else { var fr = (t / (b * 2)) % 1, fr2 = Math.floor(t / (b * 2)); e = hs(fr2 * 1.7) > .38 ? Math.sin(Math.PI * Math.min(1, fr * 1.25)) * (.4 + .45 * hs(Math.floor(t * 7) + 5)) : .03; }
     return Math.min(1, e * j);
   }
@@ -92,14 +93,14 @@
   var t0 = performance.now(), last = t0, vivo = true, raf = 0;
   function dibujaMulti(t) {
     if (!cx || !W) return;
-    var p = t / DUR, RH = 18, HW = W < 420 ? 66 : 92, lh = (H - RH) / 4, aw = W - HW, i, j, n, y, mid, a, px = HW + aw * p, x0 = HW + 3, step = 1.7, bar = 60 / bpm * 4;
+    var p = t / DUR, RH = 18, HW = W < 420 ? 66 : 92, lh = (H - RH) / 5, aw = W - HW, i, j, n, y, mid, a, px = HW + aw * p, x0 = HW + 3, step = 1.7, bar = 60 / bpm * 4;
     cx.clearRect(0, 0, W, H);
     cx.fillStyle = '#0c0b0a'; cx.fillRect(0, 0, W, H);
     /* regla de compases */
     cx.fillStyle = '#16130f'; cx.fillRect(0, 0, W, RH);
     cx.font = '600 9px Inter,sans-serif'; cx.textBaseline = 'middle';
     for (j = 0; j * bar < DUR; j++) { var xx = HW + aw * (j * bar / DUR); cx.fillStyle = 'rgba(255,255,255,.07)'; cx.fillRect(xx, RH, 1, H - RH); cx.fillStyle = '#9a9288'; cx.fillRect(xx, 8, 1, 10); cx.fillText(String(j + 1), xx + 4, 8); for (var q = 1; q < 4; q++) { cx.fillStyle = 'rgba(255,255,255,.035)'; cx.fillRect(xx + aw * bar / DUR * q / 4, RH, 1, H - RH); cx.fillStyle = '#5c564e'; cx.fillRect(xx + aw * bar / DUR * q / 4, 14, 1, 4); } }
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < 5; i++) {
       y = RH + i * lh; mid = y + 6 + (lh - 6) / 2;
       cx.fillStyle = i % 2 ? '#100e0c' : '#13110e'; cx.fillRect(HW, y, aw, lh);
       /* cabecera de pista */
@@ -127,14 +128,14 @@
   }
   function mezcla(t, dt) {
     var i, v, m = [0, 0], g;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < 5; i++) {
       g = pica(i, t) * (.55 + FV[i] * .6); g = Math.min(.97, g);
       nivel[i] = g > nivel[i] ? g : Math.max(g, nivel[i] - dt * .9);
       if (nivel[i] >= pico[i]) pico[i] = nivel[i]; else pico[i] = Math.max(0, pico[i] - dt * .25);
       if (chs[i]) chs[i].u[0].style.setProperty('--h', ((1 - nivel[i]) * 100).toFixed(1) + '%');
       m[0] += nivel[i] * nivel[i] * (1 - Math.max(0, PAN[i])); m[1] += nivel[i] * nivel[i] * (1 - Math.max(0, -PAN[i]));
     }
-    if (chs[4]) for (i = 0; i < 2; i++) { v = Math.min(.95, Math.sqrt(m[i]) * .62 * (.5 + FV[4] * .6)); chs[4].u[i].style.setProperty('--h', ((1 - v) * 100).toFixed(1) + '%'); }
+    if (chs[5]) for (i = 0; i < 2; i++) { v = Math.min(.95, Math.sqrt(m[i]) * .55 * (.5 + FV[5] * .6)); chs[5].u[i].style.setProperty('--h', ((1 - v) * 100).toFixed(1) + '%'); }
   }
   function cuadro(now) {
     raf = 0; if (!vivo) return;

@@ -122,9 +122,9 @@ body.con-vistas:not([data-vista=inicio]) :is(.hero,#menu,.daw){display:none}
 .daw .rec{width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;animation:rk-pl 1s infinite}
 .daw .tc{margin-left:auto;font:500 .85rem Inter,monospace;letter-spacing:.06em;color:var(--sala);font-variant-numeric:tabular-nums}
 .daw .bd{display:flex}
-.daw canvas{width:100%;min-width:0;height:170px;display:block}
+.daw canvas{width:100%;min-width:0;height:200px;display:block}
 .daw .bd{flex-direction:column}
-.fad{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#050505;border-top:1px solid rgba(255,255,255,.1)}
+.fad{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:#050505;border-top:1px solid rgba(255,255,255,.1)}
 .fad .ch{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 4px 8px;background:linear-gradient(#1d1a16,#12100d);border-top:2px solid var(--c)}
 .fad .ms-master{background:linear-gradient(#25211b,#15120f)}
 .fad .pn{position:relative;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#4a443c,#1a1713);box-shadow:0 1px 3px #000,inset 0 0 0 1px rgba(255,255,255,.1)}
@@ -142,7 +142,7 @@ body.con-vistas:not([data-vista=inicio]) :is(.hero,#menu,.daw){display:none}
 .fad .fd i{position:absolute;left:1px;width:18px;height:24px;margin-top:-12px;border-radius:3px;background:linear-gradient(#5a544b,#2b2722 45%,#3a352e);box-shadow:0 2px 4px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.22)}
 .fad .fd i::after{content:"";position:absolute;left:2px;right:2px;top:11px;height:2px;background:var(--c)}
 .fad .db{font:600 9.5px Inter,monospace;color:#c9c1b5;font-variant-numeric:tabular-nums}
-.fad .nm{font:700 8.5px Oswald,sans-serif;letter-spacing:.08em;color:#e8e2d8;white-space:nowrap}
+.fad .nm{font:700 8px Oswald,sans-serif;letter-spacing:.04em;color:#e8e2d8;white-space:nowrap}
 
 /* ---------- Pie ---------- */
 footer{text-align:center;color:#bdb5aa;font-size:.8rem;padding:20px 14px 26px;max-width:1180px;margin:0 auto}
@@ -177,7 +177,7 @@ footer{text-align:center;color:#bdb5aa;font-size:.8rem;padding:20px 14px 26px;ma
   .mas-tarjetas .tarjeta{grid-column:span 1;padding:11px 13px;min-height:64px}
   .mas-tarjetas .tarjeta.t-pa{grid-column:span 2}
   .y-tambien{margin-left:18px}
-  .daw{margin:26px 18px 0}.daw canvas{height:220px}.fad .fm{height:130px}
+  .daw{margin:26px 18px 0}.daw canvas{height:250px}.fad .fm{height:130px}
 }
 @media(min-width:1100px){.hero{height:620px}.banda{width:620px}.mosaico{padding-inline:0;gap:14px}.mas-tarjetas{padding-inline:0}.y-tambien{margin-left:0}.daw{margin-inline:auto}}
 @media(min-width:1200px){.daw{margin-inline:auto}}
