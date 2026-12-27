@@ -159,3 +159,4 @@ body[data-vista=webs] #fondo-webs{display:flex}
 @media(prefers-reduced-motion:no-preference){.fw-v{transition:opacity .4s}}
 body[data-vista=webs]::before,body[data-vista=rockandmac]::before{display:none!important;background:none!important}
 body[data-vista=webs],body[data-vista=rockandmac]{background-image:none!important}
+.svi-fol:has(img[src$="folleto-servicios.webp"]) img{border:0;border-radius:0;background:none}
