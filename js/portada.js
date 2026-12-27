@@ -63,7 +63,7 @@
 
   /* Multitrack + mezclador (estilo estación de trabajo moderna: pistas con clips, regla de compases y canales con medidor, fader y paneo) */
   var cols = ['#ff5a4d', '#4d9bff', '#34d17a', '#f5b400', '#b57cff'], nom = ['BATERÍA', 'BAJO', 'GUITARRA', 'TECLADOS', 'VOZ'], DUR = 24, W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), cx = cv && cv.getContext ? cv.getContext('2d') : null;
-  var FV = [.74, .68, .71, .64, .78, .76], PAN = [0, 0, -.45, .45, 0, 0], chs = [], nivel = [0, 0, 0, 0, 0], pico = [0, 0, 0, 0, 0];
+  var ML = [0, 0], FV = [.74, .68, .71, .64, .78, .76], PAN = [0, 0, -.45, .45, 0, 0], chs = [], nivel = [0, 0, 0, 0, 0], pico = [0, 0, 0, 0, 0];
   function hs(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
   function dbTxt(v) { var d = v > .75 ? (v - .75) * 24 : -(1 - v / .75) * 60; return (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1); }
   if (fad) {
@@ -135,6 +135,7 @@
   }
   function mezcla(t, dt) {
     var i, v, m = [0, 0], g;
+    ML = ML || [0, 0];
     for (i = 0; i < 5; i++) {
       g = pica(i, t) * (.55 + FV[i] * .6); g = Math.min(.97, g);
       nivel[i] = g > nivel[i] ? g : Math.max(g, nivel[i] - dt * .9);
@@ -142,13 +143,14 @@
       if (chs[i]) chs[i].u[0].style.setProperty('--h', ((1 - nivel[i]) * 100).toFixed(1) + '%');
       m[0] += nivel[i] * nivel[i] * (1 - Math.max(0, PAN[i])); m[1] += nivel[i] * nivel[i] * (1 - Math.max(0, -PAN[i]));
     }
-    if (chs[5]) for (i = 0; i < 2; i++) { v = Math.min(.95, Math.sqrt(m[i]) * .55 * (.5 + FV[5] * .6)); chs[5].u[i].style.setProperty('--h', ((1 - v) * 100).toFixed(1) + '%'); }
+    if (chs[5]) for (i = 0; i < 2; i++) { v = Math.min(.95, Math.sqrt(m[i]) * .55 * (.5 + FV[5] * .6)); ML[i] = v; chs[5].u[i].style.setProperty('--h', ((1 - v) * 100).toFixed(1) + '%'); }
   }
   function cuadro(now) {
     raf = 0; if (!vivo) return;
-    var dt = Math.min(.05, (now - last) / 1000); last = now; var t = (now - t0) / 1000, c;
+    var dt = Math.min(.05, (now - last) / 1000); last = now; var t = (now - t0) / 1000, c; mezcla(t % DUR, dt);
     for (c = 0; c < 2; c++) {
-      var x = sig(t, c);
+      var x = Math.min(1.05, ML[c] * 1.3 + .02 * Math.abs(seed[c]));
+      seed[c] += (Math.random() - .5) * .5; seed[c] *= .8; /* leve temblor de lectura */
       lv[c] = x > lv[c] ? x : Math.max(x, lv[c] - dt * 1.3); /* pico: ataque instantáneo, caída ~20 dB/s */
       var acc = (x * .8 - vu[c]) * 70 - vv[c] * 13; vv[c] += acc * dt; vu[c] += vv[c] * dt; if (vu[c] < 0) { vu[c] = 0; vv[c] = 0; } /* VU: ~300 ms con leve rebasamiento */
       var n = Math.min(TOPE, Math.round(Math.min(1, lv[c]) * N));
@@ -156,7 +158,6 @@
       if (rows[c]) for (var i = 0; i < N; i++) { var s = rows[c][i], on = i < n, p = (i === pk[c] - 1 && pk[c] > 0); s.classList.toggle('on', on); s.classList.toggle('pk', p && !on); }
       var fr = Math.min(.69, .3 + vu[c] * .6); if (nd[c]) nd[c].style.transform = 'rotate(' + (-50 + fr * 100) + 'deg)';
     }
-    mezcla(t % DUR, dt);
     dibujaMulti(t % DUR);
     raf = requestAnimationFrame(cuadro);
   }
