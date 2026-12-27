@@ -60,7 +60,7 @@
   var nd = vus.map(function (e) { return e.querySelector('.nd'); });
 
   /* Multitrack + mezclador (estilo estación de trabajo moderna: pistas con clips, regla de compases y canales con medidor, fader y paneo) */
-  var cols = ['#f5b400', '#4d9bff', '#ff5a4d', '#b57cff', '#34d17a'], nom = ['BATERÍA', 'BAJO', 'GUITARRA', 'TECLADOS', 'VOZ'], DUR = 24, W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), cx = cv && cv.getContext ? cv.getContext('2d') : null;
+  var cols = ['#ff5a4d', '#4d9bff', '#34d17a', '#f5b400', '#b57cff'], nom = ['BATERÍA', 'BAJO', 'GUITARRA', 'TECLADOS', 'VOZ'], DUR = 24, W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), cx = cv && cv.getContext ? cv.getContext('2d') : null;
   var FV = [.74, .68, .71, .64, .78, .76], PAN = [0, 0, -.45, .45, 0, 0], chs = [], nivel = [0, 0, 0, 0, 0], pico = [0, 0, 0, 0, 0];
   function hs(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
   function dbTxt(v) { var d = v > .75 ? (v - .75) * 24 : -(1 - v / .75) * 60; return (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1); }
