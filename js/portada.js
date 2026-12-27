@@ -42,21 +42,23 @@
   var rows = [], lv = [0, 0], pk = [0, 0], pkT = [0, 0], vu = [0, 0], vv = [0, 0], seed = [0, 0], bpm = 104;
   if (led) [].forEach.call(led.querySelectorAll('span'), function (sp) { var a = []; for (var i = 0; i < N; i++) { var s = document.createElement('s'); s.className = i >= N - 3 ? 'r' : i >= N - 8 ? 'y' : 'g'; sp.appendChild(s); a.push(s); } rows.push(a); });
 
-  /* VU: cara oscura retroiluminada, escala fina, aguja naranja (se mueve alrededor del 0) */
-  var VU = '<svg viewBox="0 0 92 56"><defs><radialGradient id="gvu" cx="50%" cy="100%" r="110%"><stop offset="0" stop-color="#5a4020"/><stop offset=".6" stop-color="#1c140b"/><stop offset="1" stop-color="#0a0807"/></radialGradient></defs><rect width="92" height="56" fill="url(#gvu)"/>' +
+  /* VU: cara cálida retroiluminada, escala de -20 a +3, zona roja impresa (la aguja nunca llega a ella), cristal con reflejo */
+  var CX = 60, CY = 84, VU = '<svg viewBox="0 0 120 72" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gvu" cx="50%" cy="105%" r="120%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#f0d98a"/><stop offset="1" stop-color="#b9923f"/></radialGradient><linearGradient id="gcr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="120" height="72" fill="url(#gvu)"/><rect width="120" height="72" fill="none" stroke="rgba(60,30,0,.45)" stroke-width="3"/>' +
     escala() +
-    '<text x="46" y="53" text-anchor="middle" fill="#e8dcc0" style="font:600 6.5px Oswald,sans-serif;letter-spacing:.15em">VU</text>' +
-    '<line class="nd" x1="46" y1="60" x2="46" y2="13" stroke="#ff8a1f" stroke-width="1.3" stroke-linecap="round" style="transform-origin:46px 60px;filter:drop-shadow(0 0 2px #ff8a1f)"/><circle cx="46" cy="60" r="4" fill="#15110d" stroke="#3a3530"/><path d="M0 0H92V16Q46 24 0 16Z" fill="#fff" opacity=".07"/></svg>';
-  function pt(a, r) { var t = (a - 90) * Math.PI / 180; return [46 + r * Math.cos(t), 60 + r * Math.sin(t)]; }
+    '<text x="60" y="53" text-anchor="middle" fill="#3a2a14" style="font:700 12px Oswald,sans-serif;letter-spacing:.2em">VU</text>' +
+    '<line class="nd" x1="60" y1="86" x2="60" y2="17" stroke="#16100a" stroke-width="1.4" stroke-linecap="round" style="transform-origin:60px 84px"/><path d="M0 0H120V26Q60 38 0 26Z" fill="url(#gcr)"/><circle cx="60" cy="84" r="9" fill="#17120d" stroke="#3a3530" stroke-width="1.5"/></svg>';
+  function pt(a, r) { var t = (a - 90) * Math.PI / 180; return [CX + r * Math.cos(t), CY + r * Math.sin(t)]; }
   function escala() {
-    var s = '', i, a, p1, p2;
-    var arc = function (a0, a1, r, c, w) { var x = pt(a0, r), y = pt(a1, r); return '<path d="M' + x[0].toFixed(1) + ' ' + x[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 0 1 ' + y[0].toFixed(1) + ' ' + y[1].toFixed(1) + '" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; };
-    s += arc(-48, 48, 45, '#e8dcc0', .7) + arc(24, 48, 43, '#ff4d3d', 2.2);
-    for (i = 0, a = -48; a <= 48; a += 12, i++) { p1 = pt(a, 44); p2 = pt(a, 44 - (i % 2 ? 3.5 : 6)); s += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="' + (a >= 24 ? '#ff4d3d' : '#e8dcc0') + '" stroke-width="1"/>'; }
-    [[-48, '-20', '#e8dcc0'], [24, '0', '#e8dcc0'], [48, '+3', '#ff4d3d']].forEach(function (l) { var p = pt(l[0], l[0] === 48 ? 33 : 34); s += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 2).toFixed(1) + '" text-anchor="middle" fill="' + l[2] + '" style="font:600 6.5px Oswald,sans-serif">' + l[1] + '</text>'; });
+    var s = '', f = function (n) { return n.toFixed(1); }, i, p1, p2, x, y;
+    var arc = function (a0, a1, r, c, w) { x = pt(a0, r); y = pt(a1, r); return '<path d="M' + f(x[0]) + ' ' + f(x[1]) + 'A' + r + ' ' + r + ' 0 0 1 ' + f(y[0]) + ' ' + f(y[1]) + '" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; };
+    s += arc(-50, 50, 60, '#2a1d0d', .9) + arc(22, 50, 58, '#c2271d', 3.4) + arc(-50, 22, 56.5, '#2a1d0d', .5);
+    var marc = [[-50, '-20'], [-30, '-10'], [-19, '-7'], [-10, '-5'], [-1, '-3'], [22, '0'], [48, '+3']];
+    var menores = [-40, -25, -14.5, -5.5, 3.5, 7, 11, 15, 18.5, 26, 30, 34, 38, 42, 45];
+    menores.forEach(function (a) { p1 = pt(a, 60); p2 = pt(a, 55.5); s += '<line x1="' + f(p1[0]) + '" y1="' + f(p1[1]) + '" x2="' + f(p2[0]) + '" y2="' + f(p2[1]) + '" stroke="' + (a > 22 ? '#c2271d' : '#2a1d0d') + '" stroke-width=".7"/>'; });
+    marc.forEach(function (m) { var rojo = m[0] >= 22; p1 = pt(m[0], 60); p2 = pt(m[0], 52.5); s += '<line x1="' + f(p1[0]) + '" y1="' + f(p1[1]) + '" x2="' + f(p2[0]) + '" y2="' + f(p2[1]) + '" stroke="' + (rojo ? '#c2271d' : '#2a1d0d') + '" stroke-width="1.3"/>'; var q = pt(m[0], 45.5); s += '<text x="' + f(q[0]) + '" y="' + f(q[1] + 2.4) + '" text-anchor="middle" fill="' + (rojo ? '#c2271d' : '#2a1d0d') + '" style="font:600 6.2px Oswald,sans-serif">' + m[1] + '</text>'; });
     return s;
   }
-  vus.forEach(function (e) { e.innerHTML = VU; });
+  vus.forEach(function (e) { e.insertAdjacentHTML('beforeend', VU); });
   var nd = vus.map(function (e) { return e.querySelector('.nd'); });
 
   /* Multitrack + mezclador (estilo estación de trabajo moderna: pistas con clips, regla de compases y canales con medidor, fader y paneo) */
@@ -147,7 +149,7 @@
       var n = Math.min(TOPE, Math.round(Math.min(1, lv[c]) * N));
       if (n >= pk[c]) { pk[c] = n; pkT[c] = now; } else if (now - pkT[c] > 1200) { pk[c] = Math.max(n, pk[c] - 1); pkT[c] = now - 1100; }
       if (rows[c]) for (var i = 0; i < N; i++) { var s = rows[c][i], on = i < n, p = (i === pk[c] - 1 && pk[c] > 0); s.classList.toggle('on', on); s.classList.toggle('pk', p && !on); }
-      var fr = Math.min(.86, .5 + vu[c] * .5); if (nd[c]) nd[c].style.transform = 'rotate(' + (-48 + fr * 96) + 'deg)';
+      var fr = Math.min(.69, .3 + vu[c] * .6); if (nd[c]) nd[c].style.transform = 'rotate(' + (-50 + fr * 100) + 'deg)';
     }
     mezcla(t % DUR, dt);
     dibujaMulti(t % DUR);
@@ -155,7 +157,7 @@
   }
   function arrancar() { if (reducir || raf || !vivo) return; last = performance.now(); raf = requestAnimationFrame(cuadro); }
   medir(); addEventListener('resize', medir);
-  if (reducir) { lv = [.6, .55]; if (rows[0]) rows.forEach(function (r, c) { for (var i = 0; i < 17; i++) r[i].classList.add('on'); }); nd.forEach(function (n) { if (n) n.style.transform = 'rotate(24deg)'; }); medir(); mezcla(DUR * .6, 0); dibujaMulti(DUR * .6); return; }
+  if (reducir) { lv = [.6, .55]; if (rows[0]) rows.forEach(function (r, c) { for (var i = 0; i < 17; i++) r[i].classList.add('on'); }); nd.forEach(function (n) { if (n) n.style.transform = 'rotate(12deg)'; }); medir(); mezcla(DUR * .6, 0); dibujaMulti(DUR * .6); return; }
   var visibles = 0, vigila = function (e) { e.forEach(function (x) { x.target._v = x.isIntersecting; }); vivo = !document.hidden && [led, cv].some(function (z) { return z && z._v; }); if (vivo) { medir(); arrancar(); } };
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(vigila, { rootMargin: '80px' }); [led, cv].forEach(function (z) { if (z) io.observe(z); }); } else arrancar();
   document.addEventListener('visibilitychange', function () { vivo = !document.hidden; if (vivo) arrancar(); });

@@ -79,15 +79,20 @@ body.con-vistas:not([data-vista=inicio]) :is(.hero,#menu,.daw){display:none}
 @keyframes rk-pl{50%{opacity:.4}}
 
 /* Medidor LED estéreo (nunca llega al rojo) */
-.led{margin:12px 0 0;display:grid;gap:3px}
+.led{margin:12px 0 0;display:grid;gap:4px;padding:8px 10px 6px;border-radius:7px;background:linear-gradient(#050504,#0b0a09);border:1px solid #2b2722;box-shadow:inset 0 2px 6px #000,0 1px 0 rgba(255,255,255,.07)}
 .led div{display:flex;align-items:center;gap:6px;font:700 9px var(--disp);letter-spacing:.1em;color:#8d857b}
 .led div span{display:flex;gap:2px;flex:1}
-.led s{flex:1;height:7px;border-radius:1px;background:#2a2622}
-.led s.on.g{background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.55)}
-.led s.on.y{background:#facc15;box-shadow:0 0 6px rgba(250,204,21,.55)}
-.led s.pk{background:#e9e4dc}
-.vus{position:absolute;z-index:5;right:12px;bottom:12px;display:flex;gap:7px}
-.vu{width:96px;height:58px;border-radius:8px;background:#0a0807;border:2px solid #3a3530;box-shadow:0 6px 16px rgba(0,0,0,.7),inset 0 0 0 1px #000;overflow:hidden}
+.led s{flex:1;height:7px;border-radius:1px}
+.led s.g{background:#0e2a17}.led s.y{background:#2b2509}.led s.r{background:#2a0e0e}
+.led s.on.g{background:linear-gradient(#6ee79a,#16a34a);box-shadow:0 0 7px rgba(34,197,94,.6)}
+.led s.on.y{background:linear-gradient(#fde68a,#ca8a04);box-shadow:0 0 7px rgba(250,204,21,.55)}
+.led s.pk{background:#f3efe8;box-shadow:0 0 5px rgba(255,255,255,.5)}
+.led .esc{position:relative;display:block;height:11px;margin:0 0 0 16px;font:600 8px Inter,sans-serif;letter-spacing:0;color:#7a7268}
+.led .esc b{position:absolute;top:1px;font-weight:600;transform:translateX(-30%)}
+.led .esc em{position:absolute;right:0;top:1px;font-style:normal;color:#5c564e;display:none}
+.vus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px auto 0;max-width:480px;position:static}
+.vu{position:relative;aspect-ratio:120/72;border-radius:9px;background:#0a0807;border:3px solid #2a2622;box-shadow:0 8px 18px rgba(0,0,0,.7),0 0 0 1px #4a443c,inset 0 0 0 1px #000;overflow:hidden}
+.vu em{position:absolute;left:8px;top:5px;font:700 9px var(--disp);font-style:normal;letter-spacing:.12em;color:#3a2a14;z-index:2}
 .vu svg{display:block;width:100%;height:100%}
 
 /* ---------- Tarjetas ---------- */
@@ -166,8 +171,6 @@ footer{text-align:center;color:#bdb5aa;font-size:.8rem;padding:20px 14px 26px;ma
   .banda{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:min(580px,72%);margin:0;padding:24px 26px 20px}
   .banda h1{font-size:1.85rem}
   .rv-b{min-height:76px}.rv-b b{font-size:1.1rem}.rv-b small{font-size:.78rem}
-  .vus{right:22px;bottom:92px}
-  .vu{width:120px;height:72px}
   .led s{height:8px}
   .mosaico{grid-template-columns:repeat(5,1fr);gap:12px;padding:30px 18px 0}
   .tarjeta{min-height:150px}
