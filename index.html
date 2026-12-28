@@ -17,21 +17,21 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://rockerioproducciones.cl/#negocio","name":"ROCKERÍO Producciones","alternateName":"Rockerío Producciones sala de ensayo y estudio de grabación","description":"Sala de ensayo y estudio de grabación en Quinta Normal, Santiago, con reserva en línea.","url":"https://rockerioproducciones.cl/","image":"https://rockerioproducciones.cl/assets/og.jpg","logo":"https://rockerioproducciones.cl/assets/favicon-blanca.png?v=2","telephone":"+56963402567","address":{"@type":"PostalAddress","streetAddress":"José Joaquín Pérez 4547","addressLocality":"Quinta Normal","addressRegion":"Región Metropolitana","postalCode":"8500106","addressCountry":"CL"},"areaServed":["Quinta Normal","Santiago"],"sameAs":["https://instagram.com/rockerio_producciones"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sala de ensayo","areaServed":"Santiago"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Estudio de grabación","areaServed":"Santiago"}}]}</script>
 <link rel="icon" href="assets/favicon-blanca.png?v=2">
 
-<link rel="preload" href="assets/fuentes/oswald-700.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/fuentes/inter-400.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="css/fuentes.css?v=202612271700">
-<link rel="stylesheet" href="css/styles.css?v=202612271700">
-<link rel="stylesheet" href="css/temas.css?v=202612271700">
-<link rel="stylesheet" href="css/movil.css?v=202612271700">
-<link rel="stylesheet" href="css/clasico.css?v=202612271700">
-<link rel="stylesheet" href="css/pulido.css?v=202612271700">
-<link rel="stylesheet" href="css/produccion.css?v=202612271700">
-<link rel="stylesheet" href="css/legible.css?v=202612271700">
+<link rel="preload" href="assets/fuentes/oswald-700.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/fuentes/inter-400.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="css/fuentes.css?v=202612280230">
+<link rel="stylesheet" href="css/styles.css?v=202612280230">
+<link rel="stylesheet" href="css/temas.css?v=202612280230">
+<link rel="stylesheet" href="css/movil.css?v=202612280230">
+<link rel="stylesheet" href="css/clasico.css?v=202612280230">
+<link rel="stylesheet" href="css/pulido.css?v=202612280230">
+<link rel="stylesheet" href="css/produccion.css?v=202612280230">
+<link rel="stylesheet" href="css/legible.css?v=202612280230">
 <script>document.documentElement.classList.add("rd")</script>
 <script>try{var _p=localStorage.getItem("rk-portada");if(/^https:\/\/[^\s"'()\\]+$/.test(_p||""))document.documentElement.style.setProperty("--portada-url","url(\""+_p+"\")")}catch(e){}</script>
-<script src="js/tema.js?v=202612271700"></script><script src="js/teclado.js?v=202612271700" defer></script>
-<link rel="stylesheet" href="css/colaboradores.css?v=202612271700">
-<link rel="stylesheet" href="css/tipografia.css?v=202612271700">
-<link rel="stylesheet" href="css/estetica.css?v=202612271700"><link rel="stylesheet" href="css/portada.css?v=202612271700">
-<link rel="stylesheet" href="css/coherencia.css?v=202612271700"><link rel="stylesheet" href="css/rediseno.css?v=202612271700"><script src="js/estetica.js?v=202612271700" defer></script>
+<script src="js/tema.js?v=202612280230"></script><script src="js/teclado.js?v=202612280230" defer></script>
+<link rel="stylesheet" href="css/colaboradores.css?v=202612280230">
+<link rel="stylesheet" href="css/tipografia.css?v=202612280230">
+<link rel="stylesheet" href="css/estetica.css?v=202612280230"><link rel="stylesheet" href="css/portada.css?v=202612280230">
+<link rel="stylesheet" href="css/coherencia.css?v=202612280230"><link rel="stylesheet" href="css/rediseno.css?v=202612280230"><script src="js/estetica.js?v=202612280230" defer></script>
 </head>
 <body>
 <div id="aviso" class="aviso" hidden></div>
@@ -478,11 +478,15 @@
 .svi-grid b{display:block;font-weight:700;margin-bottom:.15rem}
 .svi-grid small{opacity:.82;line-height:1.4;display:block}
 .svi-sit{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:0 0 .6rem}
-.svi-sit article{border:1px solid var(--borde);border-radius:14px;padding:.9rem 1rem;background:rgba(255,255,255,.03)}
+.svi-sit article{position:relative;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--ac,#FCC631) 38%,#2a2622);border-radius:16px;padding:150px 1rem 1rem;background:#0b0a09;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.svi-sit .svi-shot{position:absolute;z-index:-1;left:0;top:0;width:100%;height:210px;object-fit:cover;object-position:top;opacity:.92;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.svi-sit article::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:210px;background:linear-gradient(transparent 55%,rgba(11,10,9,.85))}
+.svi-sit .svi-tag{position:absolute;left:12px;top:12px;padding:4px 11px;border-radius:99px;background:rgba(8,7,6,.78);border:1px solid var(--ac);color:var(--ac);font:700 .72rem Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(4px)}
+.svi-sit h4 span{color:var(--ac,var(--oro))}
+.svi-sit a.svi-ir{display:inline-block;margin-top:.2rem;padding:.45rem .9rem;border:1px solid var(--ac);border-radius:99px;color:var(--ac);background:rgba(0,0,0,.35)}
 .svi-sit h4{margin:0 0 .25rem;font:700 1.05rem Oswald,sans-serif;letter-spacing:.04em}
-.svi-sit h4 span{color:var(--oro)}
 .svi-sit ul{margin:.4rem 0 .6rem;padding-left:1.1rem;line-height:1.45;font-size:.92rem}
-.svi-sit a.svi-ir{color:var(--oro);font-weight:700;text-decoration:none}
+.svi-sit a.svi-ir{font-weight:700;text-decoration:none}
 .svi-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:p}
 .svi-pasos li{counter-increment:p;border:1px solid var(--borde);border-radius:12px;padding:.7rem .85rem;font-size:.92rem;line-height:1.4;background:rgba(255,255,255,.03)}
 .svi-pasos li::before{content:counter(p);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--oro);color:#141413;font:700 .85rem Oswald,sans-serif;margin-right:.5rem}
@@ -510,9 +514,10 @@
 <section id="webs" class="sec svi-v">
   <h2>Rockerío Webs · sitios web para pymes</h2>
   <p class="svi-sub"><b>Sitios web para pymes y negocios, hechos a medida y que tú administras solo.</b> Reservas o tienda en línea, un panel para ver tus clientes, ventas y stock, y respaldos automáticos. Los desarrollamos con ayuda de Claude (inteligencia artificial), GitHub y Cloudflare, sobre un dominio .cl a tu nombre.</p>
-  <h3>Dos ejemplos reales</h3>
+  <h3>Tres ejemplos reales</h3>
   <div class="svi-sit">
-    <article>
+    <article style="--ac:#FCC631">
+      <img class="svi-shot" src="assets/webs/rockerio.webp" alt="" loading="lazy" width="800" height="600"><span class="svi-tag">🎙️ Portal de reservas</span>
       <h4>Plataforma de reservas · <span>rockerioproducciones.cl</span></h4>
       <ul>
         <li>Los músicos eligen día y hora, y el sistema evita las reservas dobles.</li>
@@ -522,7 +527,8 @@
       </ul>
       <a class="svi-ir" href="#reservar">Ver cómo funciona: la reserva de esta página ›</a>
     </article>
-    <article>
+    <article style="--ac:#e0a463">
+      <img class="svi-shot" src="assets/webs/roger.webp" alt="" loading="lazy" width="800" height="600"><span class="svi-tag">🛒 Tienda online</span>
       <h4>Tienda en línea · <span>rogercarpinteria.cl</span></h4>
       <p class="svi-q">Roger Carpintería fabrica muebles de pino para perros y gatos, con el nombre de la mascota tallado. Es nuestro sitio más reciente y de un rubro muy distinto a la música.</p>
       <ul>
@@ -533,6 +539,19 @@
         <li>El dueño administra pedidos, clientes, entregas y ventas desde su propio panel.</li>
       </ul>
       <a class="svi-ir" href="https://rogercarpinteria.cl" target="_blank" rel="noopener">Visitar rogercarpinteria.cl ›</a>
+    </article>
+    <article style="--ac:#b77cff">
+      <img class="svi-shot" src="assets/webs/lugozy.webp" alt="" loading="lazy" width="800" height="600"><span class="svi-tag">🎸 Web de banda</span>
+      <h4>Sitio de una banda · <span>lugozy.cl</span></h4>
+      <p class="svi-q">Lugozy es una banda chilena de hard rock. Su web junta la música, los videos y las fechas en un solo lugar, para que los fans la encuentren y los productores la contraten.</p>
+      <ul>
+        <li><b>Música y videos:</b> el single nuevo y los shows completos, a un clic.</li>
+        <li><b>Galería:</b> más de 80 fotos de la banda en escena.</li>
+        <li><b>Próximos shows:</b> apenas se confirma una fecha, aparece en la web.</li>
+        <li><b>Avisos a fans:</b> dejan su WhatsApp o correo y se les avisa de shows y discos nuevos.</li>
+        <li><b>Dossier y contacto</b> para llevar a la banda a tu escenario.</li>
+      </ul>
+      <a class="svi-ir" href="https://lugozy.cl" target="_blank" rel="noopener">Visitar lugozy.cl ›</a>
     </article>
   </div>
   <h3>Qué resuelve en tu negocio</h3>
@@ -626,16 +645,16 @@
 <footer><p id="franja-dir" class="franja-dir" hidden><span>📍 <b id="dir2"></b></span><span id="sep2" hidden> · </span><a id="maps2" target="_blank" rel="noopener" hidden>VER MAPA</a></p><p class="pie-l"><img src="assets/marcas/calavera.png" alt="ROCKERÍO Producciones" width="28" height="28"> <span id="pie"></span> · <a href="#privacidad" data-vista="privacidad">Privacidad</a></p><a class="credito" href="#webs" data-vista="webs">Sitio desarrollado por <b>Rockerío Webs</b><i>¿Quieres uno para tu negocio? Cotízalo aquí</i></a></footer>
 
 
-<script src="js/config.js?v=202612271700"></script><script src="js/sincro.js?v=202612271700"></script>
-<script src="js/reglas.js?v=202612271700"></script>
-<script src="js/app.js?v=202612271700"></script>
-<script src="js/planes.js?v=202612271700"></script>
-<script src="js/mezclador.js?v=202612271700"></script>
-<script src="js/contenido.js?v=202612271700"></script>
-<script src="js/colaboradores.js?v=202612271700"></script>
-<script src="js/fondo-webs.js?v=202612271700" defer></script>
-<script src="js/pasos.js?v=202612271700"></script>
-<script src="js/portada.js?v=202612271700" defer></script><script src="js/playlist.js?v=202612271700" defer></script><script src="js/concurso.js?v=202612271700" defer></script><script src="js/fondos.js?v=202612271700" defer></script><script src="js/efectos.js?v=202612271700" defer></script><script src="js/inicio.js?v=202612271700" defer></script><script src="js/vistas.js?v=202612271700"></script><script src="js/visitas.js?v=202612271700" defer></script>
-<script src="js/frescura.js?v=202612271700" defer></script><script>try{if(/[?&]editor=1(&|$)/.test(location.search)&&window.parent!==window){var _e=document.createElement("script");_e.src="js/editor.js?v=202612271700";document.body.appendChild(_e)}}catch(e){}</script>
+<script src="js/config.js?v=202612280230"></script><script src="js/sincro.js?v=202612280230"></script>
+<script src="js/reglas.js?v=202612280230"></script>
+<script src="js/app.js?v=202612280230"></script>
+<script src="js/planes.js?v=202612280230"></script>
+<script src="js/mezclador.js?v=202612280230"></script>
+<script src="js/contenido.js?v=202612280230"></script>
+<script src="js/colaboradores.js?v=202612280230"></script>
+<script src="js/fondo-webs.js?v=202612280230" defer></script>
+<script src="js/pasos.js?v=202612280230"></script>
+<script src="js/portada.js?v=202612280230" defer></script><script src="js/playlist.js?v=202612280230" defer></script><script src="js/concurso.js?v=202612280230" defer></script><script src="js/fondos.js?v=202612280230" defer></script><script src="js/efectos.js?v=202612280230" defer></script><script src="js/inicio.js?v=202612280230" defer></script><script src="js/vistas.js?v=202612280230"></script><script src="js/visitas.js?v=202612280230" defer></script>
+<script src="js/frescura.js?v=202612280230" defer></script><script>try{if(/[?&]editor=1(&|$)/.test(location.search)&&window.parent!==window){var _e=document.createElement("script");_e.src="js/editor.js?v=202612280230";document.body.appendChild(_e)}}catch(e){}</script>
 </body>
 </html>
