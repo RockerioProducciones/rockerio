@@ -42,7 +42,7 @@ for (const [, href] of enlaces) {
   css = css.replace(/@import[^;]+;/g, (m) => { imports += m + '\n'; return ''; });
   todo += '/* ' + href + ' */\n' + css + '\n';
 }
-const version = ((enlaces[0] || [])[2] || '').slice(3) || Date.now();
+const version = Math.max(0, ...enlaces.map((e) => Number((e[2] || '').slice(3)) || 0)) || Date.now();
 fs.writeFileSync(path.join(dist, 'css/todo.css'), imports + todo);
 let primero = true;
 html = html.replace(/<link rel="stylesheet" href="css\/[a-z0-9-]+\.css(\?v=[0-9]+)?">\n?/g, (m) => {
