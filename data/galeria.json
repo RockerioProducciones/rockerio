@@ -184,5 +184,17 @@
     "alt": "Bajo con Darkglass B7K Ultra",
     "titulo": "Bajo con Darkglass B7K Ultra",
     "descripcion": "Pedal Microtubes B7K Ultra, desarrollado por Neural DSP, para el tono del bajo."
+  },
+  {
+    "src": "assets/proceso/grabando-el-ensayo-1.webp",
+    "alt": "Banda ensayando en la sala mientras se graba en multipista en LUNA",
+    "titulo": "Ensayo grabado en multipista",
+    "descripcion": "Mientras la banda toca en la sala, cada instrumento se graba en su propia pista en LUNA."
+  },
+  {
+    "src": "assets/proceso/grabando-el-ensayo-2.webp",
+    "alt": "Sala de ensayo con la banda tocando y las pistas grabándose en LUNA",
+    "titulo": "La sala y la grabación, al mismo tiempo",
+    "descripcion": "Cámara de la sala junto a la sesión: lo que suena en vivo queda registrado pista por pista."
   }
 ]
