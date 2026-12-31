@@ -54,13 +54,32 @@
     for (i = 0; i < n; i++) { var m = 0, ini = i * paso, fin = Math.min(buf.length, ini + paso); for (c = 0; c < canales.length; c++) { var d = canales[c]; for (k = ini; k < fin; k += 8) { var v = d[k] < 0 ? -d[k] : d[k]; if (v > m) m = v; } } out[i] = m; }
     return out;
   }
+  /* Mezcla un color #rrggbb con blanco (k de 0 a 1). */
+  function claro(hex, k) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return 'rgb(' + Math.round(r + (255 - r) * k) + ',' + Math.round(g + (255 - g) * k) + ',' + Math.round(b + (255 - b) * k) + ')'; }
+  /* Forma de onda al estilo de un DAW (LUNA): clip de color con la onda llena, clara y simétrica. */
   function dibujar(cv, pk, color) {
-    var dpr = window.devicePixelRatio || 1, w = Math.max(10, Math.round(cv.clientWidth * dpr)), h = Math.max(10, Math.round(cv.clientHeight * dpr));
-    cv.width = w; cv.height = h; var g = cv.getContext('2d'); g.clearRect(0, 0, w, h); g.fillStyle = color;
-    var mid = h / 2, ancho = Math.max(1, Math.round(2 * dpr)), paso = ancho + Math.max(1, Math.round(dpr));
-    if (!pk) { g.globalAlpha = .25; g.fillRect(0, mid - 0.5 * dpr, w, Math.max(1, dpr)); g.globalAlpha = 1; return; }
-    var max = 0.001; for (var a = 0; a < pk.length; a++) if (pk[a] > max) max = pk[a];
-    for (var x = 0; x < w; x += paso) { var v = pk[Math.min(pk.length - 1, Math.floor(x / w * pk.length))] / max, alto = Math.max(dpr, v * (h - 6 * dpr)); g.fillRect(x, mid - alto / 2, ancho, alto); }
+    var dpr = window.devicePixelRatio || 1, cw = cv.clientWidth, ch = cv.clientHeight;
+    if (!cw || !ch) return; /* sección oculta: se vuelve a dibujar al mostrarse */
+    var w = Math.round(cw * dpr), h = Math.round(ch * dpr);
+    if (cv.width !== w) cv.width = w; if (cv.height !== h) cv.height = h;
+    var g = cv.getContext('2d'); g.clearRect(0, 0, w, h);
+    var m = Math.round(3 * dpr), r = Math.round(4 * dpr), x0 = 0, y0 = m, cwid = w, chei = h - 2 * m, mid = h / 2;
+    g.beginPath(); g.moveTo(x0 + r, y0); g.arcTo(x0 + cwid, y0, x0 + cwid, y0 + chei, r); g.arcTo(x0 + cwid, y0 + chei, x0, y0 + chei, r); g.arcTo(x0, y0 + chei, x0, y0, r); g.arcTo(x0, y0, x0 + cwid, y0, r); g.closePath();
+    g.save(); g.clip();
+    g.fillStyle = color; g.globalAlpha = .34; g.fillRect(0, 0, w, h); g.globalAlpha = 1;
+    g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, mid - dpr / 2, w, Math.max(1, dpr));
+    if (pk) {
+      var max = 0.001, a, x; for (a = 0; a < pk.length; a++) if (pk[a] > max) max = pk[a];
+      var amp = (chei / 2) - 3 * dpr, paso = Math.max(1, Math.round(dpr)), n = pk.length;
+      g.fillStyle = claro(color, .82);
+      g.beginPath(); g.moveTo(0, mid);
+      for (x = 0; x <= w; x += paso) { var i0 = Math.floor(x / w * n), i1 = Math.min(n - 1, Math.max(i0, Math.floor((x + paso) / w * n))), v = 0, k; for (k = i0; k <= i1; k++) if (pk[k] > v) v = pk[k]; g.lineTo(x, mid - Math.max(dpr * .6, Math.pow(v / max, .8) * amp)); }
+      for (x = w; x >= 0; x -= paso) { var j0 = Math.floor(x / w * n), j1 = Math.min(n - 1, Math.max(j0, Math.floor((x + paso) / w * n))), u = 0, q; for (q = j0; q <= j1; q++) if (pk[q] > u) u = pk[q]; g.lineTo(x, mid + Math.max(dpr * .6, Math.pow(u / max, .8) * amp)); }
+      g.closePath(); g.fill();
+    }
+    g.restore();
+    g.beginPath(); g.moveTo(x0 + r, y0); g.arcTo(x0 + cwid, y0, x0 + cwid, y0 + chei, r); g.arcTo(x0 + cwid, y0 + chei, x0, y0 + chei, r); g.arcTo(x0, y0 + chei, x0, y0, r); g.arcTo(x0, y0, x0 + cwid, y0, r); g.closePath();
+    g.strokeStyle = color; g.globalAlpha = .75; g.lineWidth = Math.max(1, dpr); g.stroke(); g.globalAlpha = 1;
   }
 
   function montar(cont, g, auto) {
@@ -106,7 +125,7 @@
       Object.keys(buffers).forEach(function (k) { var s = ctx.createBufferSource(); s.buffer = buffers[k]; s.loop = true; s.loopStart = 0; s.loopEnd = dur; s.connect(gains[k]); s.start(0, off); fuentes.push(s); });
     }
     function hora(t) { var m = Math.floor(t / 60), s = t - m * 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); }
-    function mostrarPos() { var p = pos(), f = dur ? p / dur : 0; ui.tiempo.textContent = hora(p); ui.lanes.setAttribute('aria-valuenow', String(Math.round(f * 100))); FILAS.forEach(function (i) { ui.filas[i].prog.style.transform = 'scaleX(' + f.toFixed(4) + ')'; }); }
+    function mostrarPos() { var p = pos(), f = dur ? p / dur : 0; ui.tiempo.textContent = hora(p); ui.lanes.setAttribute('aria-valuenow', String(Math.round(f * 100))); FILAS.forEach(function (i) { ui.filas[i].prog.style.left = (f * 100).toFixed(2) + '%'; }); }
     function bucle() { mostrarPos(); if (sonando) raf = requestAnimationFrame(bucle); }
     function reproducir() { if (activo && activo !== api) activo.pausar(); ctx.resume(); iniciar(desde); sonando = true; activo = api; ui.play.textContent = '⏸'; ui.play.setAttribute('aria-label', 'Pausa'); ui.play.setAttribute('aria-pressed', 'true'); bucle(); }
     function pausar() { if (!sonando) return; desde = pos(); sonando = false; detener(); ui.play.textContent = '▶'; ui.play.setAttribute('aria-label', 'Reproducir'); ui.play.setAttribute('aria-pressed', 'false'); cancelAnimationFrame(raf); mostrarPos(); }
@@ -142,6 +161,9 @@
       ui.lanes.addEventListener('keydown', function (ev) {
         if (ev.key === 'ArrowRight') { ir((pos() + 1) / dur); ev.preventDefault(); } else if (ev.key === 'ArrowLeft') { ir((pos() - 1) / dur); ev.preventDefault(); } else if (ev.key === ' ') { if (sonando) pausar(); else reproducir(); ev.preventDefault(); }
       });
+      var reg = el('div', 'mz-regla'); reg.appendChild(el('span', 'mz-regla-t', 'TRACKS')); var rr = el('div', 'mz-regla-m'); reg.appendChild(rr);
+      var cada = dur > 90 ? 15 : dur > 40 ? 10 : 5; for (var tk = 0; tk < dur; tk += cada) { var mk = el('span', 'mz-tick', Math.floor(tk / 60) + ':' + (tk % 60 < 10 ? '0' : '') + (tk % 60)); mk.style.left = (tk / dur * 100) + '%'; rr.appendChild(mk); }
+      ui.lanes.appendChild(reg);
       ui.filas = {};
       FILAS.forEach(function (i) {
         var row = el('div', 'mz-pista'); row.style.setProperty('--c', COLOR[i]);
@@ -167,6 +189,7 @@
       daw.appendChild(pie); cont.appendChild(daw);
       aplicar(); mostrarPos(); globo('Toca ▶ y cambia entre EN BRUTO, MIX y MASTER mientras suena. Con S escuchas una pista sola.');
       var tmr = 0; window.addEventListener('resize', function () { clearTimeout(tmr); tmr = setTimeout(pintarOndas, 150); });
+      if (window.ResizeObserver) { var ro = new ResizeObserver(function () { clearTimeout(tmr); tmr = setTimeout(pintarOndas, 60); }); ro.observe(ui.lanes); }
     }
 
     if (auto && Ctx) { /* precarga en segundo plano: cuando el visitante llega a Demostración técnica ya está listo */
