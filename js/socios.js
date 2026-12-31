@@ -307,7 +307,22 @@
     s.appendChild(bloqueMes(tipo === 'musica' ? 'Música' : 'Bebestibles', tipo));
     s.appendChild(bloquePendientes(tipo === 'musica' ? 'Música' : 'Bebestibles'));
     s.appendChild(histVentas(tipo === 'musica' ? 'Música' : 'Bebestibles', tipo));
+    s.appendChild(bloqueReponer(tipo));
     s.appendChild(histStock(tipo));
+  }
+  /* Reponer: suma unidades al stock cuando se compra para el cooler o la tienda. */
+  function bloqueReponer(tipo) {
+    var cat = (tipo === 'musica' ? datos.musica : datos.bebestibles).filter(function (p) { return p.stock !== '' && p.stock !== null; });
+    var dt = document.createElement('details'); dt.className = 'rk-card'; dt.appendChild(el('summary', '', '📦 Agregar stock (compré productos)'));
+    var sel = el('select'); cat.forEach(function (p) { var o = el('option', '', p.nombre + (p.detalle && p.detalle.toLowerCase() !== String(p.nombre).toLowerCase() ? ' · ' + p.detalle : '') + ' (hay ' + p.stock + ')'); o.value = p.fila; sel.appendChild(o); });
+    var n = el('input'); n.type = 'number'; n.min = '1'; n.max = '500'; n.inputMode = 'numeric'; n.placeholder = 'Unidades'; n.style.width = '110px';
+    var b = el('button', 'pb', 'Agregar'); b.type = 'button';
+    b.onclick = function () {
+      var c = Math.floor(Number(n.value)); if (!(c >= 1)) { aviso('Anota cuántas unidades entraron'); return; }
+      b.disabled = true;
+      post('socios_stock', { tipo: tipo, fila: Number(sel.value), cantidad: c }).then(function (r) { b.disabled = false; if (r.ok) { aviso('Stock actualizado: ahora hay ' + r.stock, true); cargar(); } else aviso(r.error || 'No se pudo agregar.'); }).catch(function () { b.disabled = false; aviso('No se pudo agregar. Revisa tu conexión.'); });
+    };
+    var f = el('div'); f.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px'; f.appendChild(sel); f.appendChild(n); f.appendChild(b); dt.appendChild(f); return dt;
   }
   function pintarHistorial() {
     var s = $('v-historial'); s.textContent = ''; var r = datos.resumen;
