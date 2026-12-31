@@ -11,6 +11,14 @@ const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), dist
 const FUERA = new Set(['.git', '.github', 'apps-script', 'tests', 'instalacion', 'docs', 'scripts', 'node_modules', 'dist', '.wrangler', 'admin']);
 const fuera = (rel) => /\.(md|zip|gs)$/i.test(rel) || /^[^/]+\.png$/.test(rel) || ['CNAME', 'wrangler.jsonc', 'package.json', 'package-lock.json', '.gitignore', '.DS_Store', '.clasp.json', '.nojekyll'].includes(rel);
 
+// Guardia: los enlaces ya compartidos deben seguir existiendo. Si falta uno, no se publica (el sitio en vivo queda como estaba).
+const guardia = JSON.parse(fs.readFileSync(path.join(raiz, 'scripts/enlaces-compartidos.json'), 'utf8'));
+const portada = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+const redirige = fs.existsSync(path.join(raiz, '_redirects')) ? fs.readFileSync(path.join(raiz, '_redirects'), 'utf8') : '';
+const faltan = [...guardia.paginas.filter((f) => !fs.existsSync(path.join(raiz, f)) && !redirige.includes('/' + f.replace(/index\.html$/, ''))),
+  ...guardia.secciones.filter((id) => !portada.includes('id="' + id + '"')).map((id) => 'sección #' + id)];
+if (faltan.length) { console.error('No se publica: dejarían de funcionar enlaces ya compartidos: ' + faltan.join(', ') + '. Ver scripts/enlaces-compartidos.json.'); process.exit(1); }
+
 fs.rmSync(dist, { recursive: true, force: true });
 (function copiar(dir) {
   for (const e of fs.readdirSync(path.join(raiz, dir), { withFileTypes: true })) {

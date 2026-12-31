@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 Disallow: /admin/
+Disallow: /socios
 Disallow: /socios.html
 Disallow: /agenda/
 Sitemap: https://rockerioproducciones.cl/sitemap.xml

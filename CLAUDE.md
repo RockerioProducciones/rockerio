@@ -22,6 +22,7 @@ Este archivo ya no se publica en el sitio, pero el repositorio es público: no e
 - Nunca escribir claves ni tokens en el código ni en el chat.
 - Antes de subir: `git fetch` y revisar si otra conversación subió algo. Cambios chicos y con descripción clara.
 - El crédito «Sitio desarrollado por Rockerío Webs» va en el pie.
+- **Enlaces compartidos:** las páginas y secciones de `scripts/enlaces-compartidos.json` (disponibilidad, ficha, reservar, agenda, ProAudix, socios, bases, etc.) no se renombran ni se borran: si falta una, Cloudflare no publica. Para mover una, agregar la redirección en `_redirects` (lo viejo lleva a lo nuevo) y dejarla en la lista. `www` redirige al dominio sin www (regla de Cloudflare).
 
 ## Velocidad
 - Las imágenes creadas por código nacen con carga diferida (`loading="lazy"`) antes de recibir su dirección; si no, el navegador las baja igual.
