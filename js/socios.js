@@ -180,16 +180,14 @@
     var inv = datos.inventario && datos.inventario[key];
     if (inv && inv.items.length) {
       var T = inv.tot, g = el('div', 'rk-g');
-      w.appendChild(el('p', 'sub', 'Período ' + fechaHoraTxt(datos.inventario.desde) + ' al ' + fechaHoraTxt(datos.inventario.hasta) + (datos.inventario.cerrado ? ' · cerrado' : ' · abierto') + '. Es el mismo que ve Juan Carlos en el administrador.'));
-      g.appendChild(tarjeta('Empezó con', T.inicial === null ? '—' : T.inicial + ' un.', inv.items.some(function (x) { return x.origen === 'conteo' || x.origen === 'cierre'; }) ? 'conteo oficial' : 'calculado', '#60a5fa'));
+      g.appendChild(tarjeta('Empezó con', T.inicial === null ? '—' : T.inicial + ' un.', datos.inventario.desde ? 'desde el ' + fechaHoraTxt(datos.inventario.desde) : '', '#60a5fa'));
       g.appendChild(tarjeta('Entró', T.ingresos + ' un.', 'reposiciones', '#22c55e'));
-      g.appendChild(tarjeta('Vendido a clientes', T.clientes + ' un.', ac.ventas + ' ventas', '#FCC631'));
-      g.appendChild(tarjeta('Consumo del equipo', T.equipo + ' un.', 'Gaby, Jaime, Juan Carlos', '#ffb454'));
+      g.appendChild(tarjeta('Vendido a clientes', T.clientes + ' un.', '', '#FCC631'));
+      g.appendChild(tarjeta('Consumo del equipo', T.equipo + ' un.', 'no es venta', '#ffb454'));
       g.appendChild(tarjeta('Debería haber', T.esperado + ' un.', 'hay ' + T.stock + ' en el sistema', '#f472b6')); w.appendChild(g);
+      var dt = document.createElement('details'); dt.className = 'rk-det'; dt.appendChild(el('summary', 'sub', 'Ver por producto'));
       var lw = el('div', 'rk-sk'); inv.items.forEach(function (x) { var f = el('div', 'rk-sk-f'); f.appendChild(el('b', '', x.nombre + (x.detalle && x.detalle.toLowerCase() !== String(x.nombre).toLowerCase() ? ' · ' + x.detalle : '')));
-        var eq = Object.keys(x.equipo || {}).map(function (q) { return q + ' ' + x.equipo[q]; }).join(', ');
-        var r = el('span', ''); r.textContent = (x.inicial === null ? '' : 'Inicio ' + x.inicial + ' · ') + 'entró ' + x.ingresos + ' · clientes ' + x.clientes + (x.equipoTotal ? ' · equipo ' + x.equipoTotal + ' (' + eq + ')' : '') + (x.contado === null ? '' : ' · contado ' + x.contado + (x.diferencia ? ' (' + (x.diferencia > 0 ? '+' : '') + x.diferencia + ')' : '')); f.appendChild(r);
-        var q = el('em', x.stock === 0 ? 'ag' : '', x.stock === 0 ? 'Agotado' : 'Quedan ' + x.stock); f.appendChild(q); lw.appendChild(f); }); w.appendChild(lw);
+        f.appendChild(el('em', x.stock === 0 ? 'ag' : '', x.stock === 0 ? 'Agotado' : 'Quedan ' + x.stock)); lw.appendChild(f); }); dt.appendChild(lw); w.appendChild(dt);
       var pe = datos.inventario.pendiente; if (pe && (pe.clientes.n || pe.equipo.n)) w.appendChild(el('p', 'sub', 'Por pagar: clientes ' + pe.clientes.n + ' (' + clp(pe.clientes.total) + ') · equipo ' + pe.equipo.n + ' (' + clp(pe.equipo.total) + ').'));
     } else w.appendChild(el('p', 'sub', 'Sin productos con control de stock.'));
     w.appendChild(el('h4', 'rk-h', 'Ventas de ' + mesTxt(mes)));
