@@ -10,7 +10,8 @@
   var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
   function txt(e, t) { e.textContent = t; return e; }
-  function el(tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; if (t !== undefined) e.textContent = t; return e; }
+  /* Las imágenes nacen con carga diferida: así la foto se baja solo al acercarse, aunque luego se le asigne la dirección */
+  function el(tag, cls, t) { var e = document.createElement(tag); if (tag === 'img') { e.loading = 'lazy'; e.decoding = 'async'; } if (cls) e.className = cls; if (t !== undefined) e.textContent = t; return e; }
   function wspUrl(msg) { return 'https://wa.me/' + cfg.whatsapp + (msg ? '?text=' + encodeURIComponent(msg) : ''); }
 
   function pedir(url, opts) {
