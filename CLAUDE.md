@@ -2,10 +2,12 @@
 
 Sitio de Rockerío Producciones (sala de ensayo y estudio de grabación, Quinta Normal, Santiago): rockerioproducciones.cl. Lo trabajan **varias conversaciones** a la vez. Este archivo es el punto de encuentro: léelo antes de cada cambio y anota en «Trabajo en curso» lo que estés haciendo.
 
-Este archivo es público (el sitio publica todos los archivos del repositorio). No escribir aquí claves, tokens, datos de clientes, montos internos ni repartos entre socios.
+Este archivo ya no se publica en el sitio, pero el repositorio es público: no escribir aquí claves, tokens, datos de clientes, montos internos ni repartos entre socios.
 
 ## Cómo está armado
-- **Sitio público:** este repositorio (`index.html`, `css/`, `js/`, `assets/`, `data/`). Hoy se publica con GitHub Pages; se está pasando a un Worker de Cloudflare (ver «Trabajo en curso»).
+- **Sitio público:** este repositorio (`index.html`, `css/`, `js/`, `assets/`, `data/`). Desde el 31/12/2026 se publica en el Worker de Cloudflare `rockerio-sitio`: cada cambio en `main` se publica solo en unos minutos. Al publicar, `scripts/armar-cloudflare.mjs` arma `dist/` (solo lo público, estilos de la portada juntos en `css/todo.css`). Rutas del dominio: `rockerioproducciones.cl/*` y `www` van a `rockerio-sitio`; `/admin*` y `/api/admin/*` a `rockerio-reservas`. GitHub Pages queda encendido como respaldo: para volver a él, borrar las dos rutas de `rockerio-sitio` en Cloudflare.
+- Las páginas `.html` sueltas se abren sin la terminación (`/socios.html` lleva a `/socios`, con sus parámetros). Los archivos internos (este, `apps-script/`, pruebas, documentos) ya no son públicos.
+- Una hoja de estilo nueva para la portada se enlaza en el `<head>` de `index.html` como las demás; el armado la junta sola.
 - **Reservas, admin y portales:** Worker `rockerio-reservas` (base D1, respaldos y fotos en R2), código en `rockerio-webs/plantilla-servicios-reservas`. En el dominio atiende `/admin*` y `/api/admin/*`; el sitio consulta su API.
 - **Admin:** rockerioproducciones.cl/admin, protegido con Cloudflare Access (un solo correo autorizado).
 - **Portales:** `/proaudix`, `/agenda`, `/disponibilidad`, `socios.html`, `bases.html`.
@@ -29,8 +31,7 @@ Este archivo es público (el sitio publica todos los archivos del repositorio). 
 ## Trabajo en curso
 Anotar: fecha, conversación, qué se hace y qué archivos toca. Borrar la línea al terminar.
 
-- **31/12/2026 · Conversación «Rockerío Webs»:** paso del sitio público de GitHub Pages a un Worker de Cloudflare (`rockerio-sitio`), con los estilos y programas juntados al publicar. Primero en una dirección de prueba; el dominio cambia solo con aprobación del dueño. `/admin` y `/api/admin` siguen en `rockerio-reservas`. Mientras dure, las otras conversaciones trabajan en admin, portales y Worker de reservas, no en el sitio público.
-- **31/12/2026 · Conversación «Rockerío Webs»:** mejora de velocidad lista en la rama `velocidad` (sin publicar): fotos ocultas con carga diferida, logo y calavera livianos, título de portada escrito desde el inicio. Se publicará junto con el paso a Cloudflare.
+(nada en curso)
 
 ## Pruebas que fallan y no son del sitio público (31/12/2026)
 - `cerrar el mes` en `tests/e2e/flujo.test.js` (portal de socios).
