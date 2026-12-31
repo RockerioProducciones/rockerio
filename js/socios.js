@@ -315,38 +315,26 @@
     sel.onchange = function () { mes = sel.value; cargar(); }; sel.style.maxWidth = '180px'; s.appendChild(sel);
     var gn = datos.general;
     function paso(n, t, col) { var p = el('div', 'rk-paso'); p.style.setProperty('--k', col); p.appendChild(el('i', '', String(n))); p.appendChild(el('b', '', t)); return p; }
-    var c1 = el('div', 'rk-card'); c1.appendChild(paso(1, 'Ingresos de ' + mesTxt(mes), '#22c55e'));
-    var g1 = el('div', 'rk-g');
+    var iv = datos.inventario || {}, sB = (iv.bebestible || {}).tot || {}, sM = (iv.musica || {}).tot || {}, mo = iv.montos || { clientes: 0, equipo: 0 }, pe = iv.pendiente || { clientes: { n: 0, total: 0 }, equipo: { n: 0, total: 0 } };
     var adS = gn.salaAdic != null ? gn.salaAdic : (gn.extras + gn.video + gn.bruto), adE = gn.estudioAdic || 0;
-    function det(base, ad) { return ad ? 'sala ' + clp(base) + ' + extras ' + clp(ad) : 'solo ensayos'; }
-    g1.appendChild(tarjeta('🎸 Sala y extras', clp(gn.sala + adS), det(gn.sala, adS), '#22c55e'));
-    g1.appendChild(tarjeta('🎛️ Estudio', clp(gn.estudio + adE), adE ? 'grabación ' + clp(gn.estudio) + ' + extras ' + clp(adE) : 'solo grabación', '#ef4444')); c1.appendChild(g1);
-    if (gn.retenciones) { var g1b = el('div', 'rk-g'); g1b.style.marginTop = '8px'; g1b.appendChild(tarjeta('No asiste (retención)', clp(gn.retenciones), 'aparte, no está en sala ni estudio', '#94a3b8')); c1.appendChild(g1b); }
-    c1.appendChild(el('p', 'sub', gn.jornadas + (gn.jornadas === 1 ? ' jornada · ' : ' jornadas · ') + gn.horas + ' h en el mes.'));
-    c1.appendChild(el('p', 'sub', 'Solo cuentan las reservas finalizadas o «No asiste».' + (gn.pendientes ? ' ⏳ ' + gn.pendientes + ' reserva(s) por realizar aún no suman.' : ''))); s.appendChild(c1);
-    var c2 = el('div', 'rk-card'); c2.appendChild(paso(2, 'Tienda y bebestibles · cuenta aparte', '#f59e0b'));
-    var g2 = el('div', 'rk-g');
-    var MS = { cobrado: 0, efectivo: 0, transferencia: 0, porCobrar: 0, pendienteAnterior: 0, ant: 0 }, porArea = [];
-    Object.keys(r.mensual || {}).forEach(function (k) { var q = r.mensual[k]; MS.cobrado += q.cobrado; MS.efectivo += q.efectivo; MS.transferencia += q.transferencia; MS.porCobrar += q.porCobrar; MS.pendienteAnterior += q.pendienteAnterior; MS.ant += (q.cobrosAnteriores || {}).total || 0; if (q.cobrado + q.porCobrar) porArea.push(k + ': ' + clp(q.cobrado + q.porCobrar)); });
-    g2.appendChild(tarjeta('Total vendido', clp(MS.cobrado + MS.porCobrar), 'ventas de ' + mesTxt(mes), '#a78bfa')); g2.appendChild(tarjeta('Transferencia directa', clp(MS.transferencia), 'a la cuenta de Jaime', '#60a5fa'));
-    g2.appendChild(tarjeta('Efectivo', clp(MS.efectivo), 'se transfiere al cierre', '#22c55e')); g2.appendChild(tarjeta('Por cobrar', clp(MS.porCobrar), MS.pendienteAnterior ? '+ ' + clp(MS.pendienteAnterior) + ' de meses anteriores' : 'entregado sin pagar', '#ffb454')); c2.appendChild(g2);
-    if (MS.ant) c2.appendChild(el('p', 'sub', '↩ Además se cobraron este mes ' + clp(MS.ant) + ' de ventas de meses anteriores (no son ventas de este mes).'));
-    if (porArea.length) c2.appendChild(el('p', 'sub', 'Por área → ' + porArea.join(' · ')));
-    s.appendChild(c2);
-    if (gn.historial && gn.historial.length) {
-      var c3 = el('div', 'rk-card'); c3.appendChild(paso(3, 'Balances de meses cerrados', '#60a5fa'));
-      gn.historial.slice(0, 12).forEach(function (h) {
-        var f = el('div', 'rk-card'); f.style.margin = '.4rem 0'; f.appendChild(el('b', '', mesTxt(h.mes) || h.mes)); var gg = el('div', 'rk-g'); gg.style.marginTop = '6px';
-        gg.appendChild(tarjeta('Ingresos', clp(h.brutos), 'sala ' + clp(h.sala) + ' · estudio ' + clp(h.estudio), '#a78bfa')); gg.appendChild(tarjeta('Juan Carlos', clp(h.jc), '', '#FCC631')); gg.appendChild(tarjeta('Jaime', clp(h.jaime), '', '#60a5fa')); gg.appendChild(tarjeta('Gabriela', clp(h.est), 'estudio', '#f472b6'));
-        f.appendChild(gg); c3.appendChild(f);
-      }); s.appendChild(c3);
-    }
+    var c1 = el('div', 'rk-card'); c1.appendChild(paso(1, 'Sala · ' + mesTxt(mes), '#22c55e'));
+    var g1 = el('div', 'rk-g'); g1.appendChild(tarjeta('Ingresos de sala', clp(gn.sala + adS), gn.jornadas + ' jornadas · ' + gn.horas + ' h', '#22c55e')); c1.appendChild(g1); s.appendChild(c1);
+    var c2 = el('div', 'rk-card'); c2.appendChild(paso(2, 'Estudio · ' + mesTxt(mes), '#ef4444'));
+    var g2 = el('div', 'rk-g'); g2.appendChild(tarjeta('Ingresos de estudio', clp(gn.estudio + adE), 'grabación y extras', '#ef4444')); c2.appendChild(g2);
+    c2.appendChild(el('p', 'sub', 'Cuentan las reservas finalizadas o «No asiste»' + (gn.pendientes ? ' · ' + gn.pendientes + ' por realizar aún no suman.' : '.'))); s.appendChild(c2);
+    var c3 = el('div', 'rk-card'); c3.appendChild(paso(3, 'Insumos (música y bebestibles) · ' + mesTxt(mes), '#f59e0b'));
+    var g3 = el('div', 'rk-g');
+    g3.appendChild(tarjeta('Empezó con', (sB.inicial === null && sM.inicial === null ? '—' : (sB.inicial || 0) + (sM.inicial || 0) + ' un.'), 'inicio del período', '#60a5fa'));
+    g3.appendChild(tarjeta('Vendido a clientes', clp(mo.clientes), ((sB.clientes || 0) + (sM.clientes || 0)) + ' un.', '#FCC631'));
+    g3.appendChild(tarjeta('Consumo del equipo', clp(mo.equipo), ((sB.equipo || 0) + (sM.equipo || 0)) + ' un. · no es venta', '#ffb454'));
+    g3.appendChild(tarjeta('Hay ahora', ((sB.stock || 0) + (sM.stock || 0)) + ' un.', 'debería haber ' + ((sB.esperado || 0) + (sM.esperado || 0)), '#f472b6')); c3.appendChild(g3);
+    if (pe.clientes.n || pe.equipo.n) c3.appendChild(el('p', 'sub', 'Por pagar: clientes ' + clp(pe.clientes.total) + ' · equipo ' + clp(pe.equipo.total)));
+    s.appendChild(c3);
     s.appendChild(el('h3', '', 'Por cobrar'));
     if (!datos.pendientes.length) s.appendChild(el('p', 'sub', 'Nada por cobrar.'));
     if (datos.pendientes.length) {
       var hp = el('div', 'vt-hist'); hp.appendChild(tablaVentas(datos.pendientes, accionCobrar)); s.appendChild(hp);
     }
-    s.appendChild(histVentas('', null));
   }
   cargar();
 })();
