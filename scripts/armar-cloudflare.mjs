@@ -1,0 +1,48 @@
+/* Arma el sitio para Cloudflare en dist/: node scripts/armar-cloudflare.mjs
+   - Copia solo lo que se publica (sin apps-script, pruebas, instalación, documentos ni capturas).
+   - Junta las hojas de estilo de la portada en una sola (css/todo.css), en el mismo orden, sin comentarios ni espacios de más.
+   - No cambia textos, programas ni funcionamiento: el repositorio se sigue editando igual que siempre.
+   Cloudflare lo corre en cada publicación (wrangler.jsonc) y comprime todo solo. */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), dist = path.join(raiz, 'dist');
+const FUERA = new Set(['.git', '.github', 'apps-script', 'tests', 'instalacion', 'docs', 'scripts', 'node_modules', 'dist', '.wrangler', 'admin']);
+const fuera = (rel) => /\.(md|zip|gs)$/i.test(rel) || /^[^/]+\.png$/.test(rel) || ['CNAME', 'wrangler.jsonc', 'package.json', 'package-lock.json', '.gitignore', '.DS_Store', '.clasp.json', '.nojekyll'].includes(rel);
+
+fs.rmSync(dist, { recursive: true, force: true });
+(function copiar(dir) {
+  for (const e of fs.readdirSync(path.join(raiz, dir), { withFileTypes: true })) {
+    const rel = dir ? dir + '/' + e.name : e.name;
+    if (!dir && FUERA.has(e.name)) continue;
+    if (e.isDirectory()) { copiar(rel); continue; }
+    if (fuera(rel)) continue;
+    fs.mkdirSync(path.join(dist, dir), { recursive: true }); fs.copyFileSync(path.join(raiz, rel), path.join(dist, rel));
+  }
+})('');
+
+// Estilos de la portada: una sola hoja, en el orden en que estaban
+const archivo = path.join(dist, 'index.html'); let html = fs.readFileSync(archivo, 'utf8');
+const cabeza = html.slice(0, html.indexOf('</head>'));
+const enlaces = [...cabeza.matchAll(/<link rel="stylesheet" href="(css\/[a-z0-9-]+\.css)(\?v=[0-9]+)?">/g)];
+const limpiar = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').replace(/\n{2,}/g, '\n').trim();
+let todo = '', imports = '';
+for (const [, href] of enlaces) {
+  let css = limpiar(fs.readFileSync(path.join(dist, href), 'utf8'));
+  // Los @import deben ir al comienzo de la hoja final
+  css = css.replace(/@import[^;]+;/g, (m) => { imports += m + '\n'; return ''; });
+  todo += '/* ' + href + ' */\n' + css + '\n';
+}
+const version = ((enlaces[0] || [])[2] || '').slice(3) || Date.now();
+fs.writeFileSync(path.join(dist, 'css/todo.css'), imports + todo);
+let primero = true;
+html = html.replace(/<link rel="stylesheet" href="css\/[a-z0-9-]+\.css(\?v=[0-9]+)?">\n?/g, (m) => {
+  if (!enlaces.some(([e]) => e === m.trim())) return m;
+  if (primero) { primero = false; return `<link rel="stylesheet" href="css/todo.css?v=${version}">\n`; }
+  return '';
+});
+fs.writeFileSync(archivo, html);
+
+const kb = (f) => Math.round(fs.statSync(f).size / 1024);
+console.log(`dist listo: ${enlaces.length} hojas de estilo de la portada en css/todo.css (${kb(path.join(dist, 'css/todo.css'))} KB)`);

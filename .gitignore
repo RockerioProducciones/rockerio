@@ -6,3 +6,7 @@ node_modules/
 
 # capturas que generan las pruebas (no se publican)
 /*.png
+
+# armado para Cloudflare (se genera al publicar)
+dist/
+.wrangler/

@@ -1,0 +1,10 @@
+// Sitio público de rockerioproducciones.cl en Cloudflare (solo archivos, sin servidor propio).
+// Cloudflare corre "node scripts/armar-cloudflare.mjs" y publica dist/.
+// /admin y /api/admin siguen en el Worker rockerio-reservas (rutas propias en el dominio).
+{
+  "name": "rockerio-sitio",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "workers_dev": true,
+  "preview_urls": false
+}
