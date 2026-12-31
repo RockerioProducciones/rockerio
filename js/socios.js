@@ -283,7 +283,7 @@
       var lr = el('label', 'pos-nota'); lr.appendChild(el('b', '', '¿A qué cliente va esta venta?'));
       var sr = el('select'); sr.appendChild(new Option(ses.length ? '— Elige la reserva —' : '— Sin reservas hoy —', ''));
       ses.forEach(function (q) { sr.appendChild(new Option((q.fase === 'curso' ? '🟢 En curso · ' : q.fase === 'proxima' ? '🕒 Próxima · ' : '⚪ Terminada · ') + q.banda + ' · ' + q.inicio + '–' + q.fin + ' · ' + q.servicio, q.codigo)); });
-      sr.appendChild(new Option('Venta suelta (sin reserva)', 'SUELTA')); sr.value = RES_SEL[tipo] || ''; if (sr.value !== (RES_SEL[tipo] || '')) { RES_SEL[tipo] = ''; sr.value = ''; }
+      sr.appendChild(new Option('Venta suelta (sin reserva)', 'SUELTA')); ['Gaby', 'Jaime', 'Juan Carlos'].forEach(function (q) { sr.appendChild(new Option('Consumo del equipo · ' + q, 'EQ:' + q)); }); sr.value = RES_SEL[tipo] || ''; if (sr.value !== (RES_SEL[tipo] || '')) { RES_SEL[tipo] = ''; sr.value = ''; }
       sr.onchange = function () { RES_SEL[tipo] = sr.value; }; lr.appendChild(sr); lr.appendChild(el('small', 'sub', 'Si hay dos bandas a la vez, elige para cada pedido. Los ingresos quedan separados por reserva.')); der.appendChild(lr);
       der.appendChild(el('small', 'lb', '¿Cómo se paga?')); var pg = el('div', 'pos-pago');
       [[PAGOS[0], '💵 Efectivo'], [PAGOS[1], '🏦 Transferencia'], [PAGOS[2], '🎧 Entregado en sala']].forEach(function (x) { var b = el('button', 'pb' + (PAGO_SEL[tipo] === x[0] ? ' on' : ''), x[1]); b.onclick = function () { PAGO_SEL[tipo] = x[0]; carro(); }; pg.appendChild(b); });
@@ -294,7 +294,7 @@
       ok.onclick = function () {
         if (!ks.length) { aviso('Agrega productos a la venta.'); return; } if (!RES_SEL[tipo]) { aviso('Elige a qué reserva (cliente) va la venta, o «Venta suelta».'); return; } if (!PAGO_SEL[tipo]) { aviso('Elige cómo se paga.'); return; }
         ok.disabled = true;
-        post('socios_carrito', { tipo: tipo, items: ks.map(function (k) { return { fila: Number(k), cantidad: cart[k] }; }), pago: PAGO_SEL[tipo], nota: NOTA[tipo], reserva: RES_SEL[tipo] === 'SUELTA' ? '' : RES_SEL[tipo] }).then(function (r) {
+        post('socios_carrito', { tipo: tipo, items: ks.map(function (k) { return { fila: Number(k), cantidad: cart[k] }; }), pago: PAGO_SEL[tipo], nota: NOTA[tipo], reserva: RES_SEL[tipo] === 'SUELTA' || RES_SEL[tipo].indexOf('EQ:') === 0 ? '' : RES_SEL[tipo], equipo: RES_SEL[tipo].indexOf('EQ:') === 0 ? RES_SEL[tipo].slice(3) : '' }).then(function (r) {
           if (r.ok) { CART[tipo] = {}; PAGO_SEL[tipo] = ''; NOTA[tipo] = ''; RES_SEL[tipo] = ''; aviso('Venta registrada ✔', true); cargar(); } else { ok.disabled = false; aviso(r.error || 'No se pudo registrar.'); }
         }).catch(function () { ok.disabled = false; aviso('No se pudo registrar. Revisa tu conexión.'); });
       };
