@@ -74,7 +74,7 @@ var Reglas = (function () {
     // Colores de los servicios en el calendario del portal
     colorEnsayo: '#f5b400', colorEstudio: '#ef4444', colorPlan8: '#3b82f6', colorPlan12: '#a855f7', colorVivo: '#06b6d4', colorBloqueo: '#8a8581',
     // Contacto y redes (enlaces https://; vacío = no se muestra)
-    sitioWeb: '', redInstagram: 'https://instagram.com/rockerio_producciones', redFacebook: '', redYoutube: '', redTiktok: '', redSpotify: '', redYoutubeMusic: 'https://music.youtube.com/playlist?list=PLVvxu7INRfmo', redTwitch: '', redLinktree: '', correoContacto: 'rockerioestudio@gmail.com', mapsUrl: '',
+    sitioWeb: '', redInstagram: 'https://instagram.com/rockerioproducciones.cl', redFacebook: '', redYoutube: '', redTiktok: '', redSpotify: '', redYoutubeMusic: 'https://music.youtube.com/playlist?list=PLVvxu7INRfmo', redTwitch: '', redLinktree: '', correoContacto: 'rockerioestudio@gmail.com', mapsUrl: '',
     enlacesExtra: '',             // una línea por enlace: «Texto | https://…»
     // Apartado ProAudix (colega audiovisual)
     proaudixTexto: 'ProAudix es el espacio matriz de Rockerío Producciones: la infraestructura donde operamos. La tienda de insumos y los bebestibles del estudio los atiende ProAudix.',
