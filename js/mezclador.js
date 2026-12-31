@@ -46,7 +46,7 @@
     'Otros': 'escúchala aislada para notar qué aporta al conjunto.'
   };
   var TXT_ETAPA_CORTA = { 'En bruto': 'Sin procesar', 'Mezcla': 'Con mezcla', 'Master': 'Con master' };
-  var COLOR = { 'Completa': '#f5c542', 'Batería': '#ff8a3d', 'Bajo': '#a78bfa', 'Guitarras': '#4ea8ff', 'Voces': '#ff5fa2', 'Otros': '#3ddc84' };
+  var COLOR = { 'Completa': '#cbd5e1', 'Batería': '#ef4444', 'Bajo': '#3b82f6', 'Guitarras': '#22c55e', 'Voces': '#a855f7', 'Otros': '#facc15' };
   function picos(buf, n) {
     var out = new Float32Array(n), canales = [], c, k, i;
     for (c = 0; c < buf.numberOfChannels; c++) canales.push(buf.getChannelData(c));
