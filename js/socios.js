@@ -176,16 +176,21 @@
     var cab = el('div', 'rk-cab'); var t = el('b', '', (tipo === 'musica' ? '🎸 ' : '🥤 ') + 'Resumen de ' + mesTxt(mes)); cab.appendChild(t);
     var sel = el('select'); datos.resumen.meses.forEach(function (m) { var o = el('option', '', mesTxt(m)); o.value = m; if (m === mes) o.selected = true; sel.appendChild(o); });
     sel.onchange = function () { mes = sel.value; cargar(); }; cab.appendChild(sel); w.appendChild(cab);
-    w.appendChild(el('h4', 'rk-h', 'Stock'));
-    if (st && st.items.length) {
-      var sum = function (k) { return st.items.reduce(function (a, x) { return a + (typeof x[k] === 'number' ? x[k] : 0); }, 0); }, g = el('div', 'rk-g');
-      g.appendChild(tarjeta('Empezó el mes con', st.items.some(function (x) { return x.inicial !== null; }) ? sum('inicial') + ' un.' : '—', st.items.some(function (x) { return x.origen === 'conteo' || x.origen === 'cierre'; }) ? 'conteo oficial' : 'calculado', '#60a5fa'));
-      g.appendChild(tarjeta('Entró', sum('ingresos') + ' un.', 'reposiciones', '#22c55e'));
-      g.appendChild(tarjeta('Se vendió', sum('vendidas') + ' un.', ac.ventas + ' ventas', '#FCC631'));
-      g.appendChild(tarjeta('Hay ahora', sum('actual') + ' un.', st.cerrado ? 'mes cerrado' : 'stock del sistema', '#f472b6')); w.appendChild(g);
-      var lw = el('div', 'rk-sk'); st.items.forEach(function (x) { var f = el('div', 'rk-sk-f'); f.appendChild(el('b', '', x.nombre + (x.detalle && x.detalle.toLowerCase() !== String(x.nombre).toLowerCase() ? ' · ' + x.detalle : '')));
-        var r = el('span', ''); r.textContent = (x.inicial === null ? '' : 'Inicio ' + x.inicial + ' · ') + 'entró ' + x.ingresos + ' · vendió ' + x.vendidas; f.appendChild(r);
-        var q = el('em', x.actual === 0 ? 'ag' : '', x.actual === 0 ? 'Agotado' : 'Quedan ' + x.actual); f.appendChild(q); lw.appendChild(f); }); w.appendChild(lw);
+    w.appendChild(el('h4', 'rk-h', 'Inventario'));
+    var inv = datos.inventario && datos.inventario[key];
+    if (inv && inv.items.length) {
+      var T = inv.tot, g = el('div', 'rk-g');
+      w.appendChild(el('p', 'sub', 'Período ' + fechaHoraTxt(datos.inventario.desde) + ' al ' + fechaHoraTxt(datos.inventario.hasta) + (datos.inventario.cerrado ? ' · cerrado' : ' · abierto') + '. Es el mismo que ve Juan Carlos en el administrador.'));
+      g.appendChild(tarjeta('Empezó con', T.inicial === null ? '—' : T.inicial + ' un.', inv.items.some(function (x) { return x.origen === 'conteo' || x.origen === 'cierre'; }) ? 'conteo oficial' : 'calculado', '#60a5fa'));
+      g.appendChild(tarjeta('Entró', T.ingresos + ' un.', 'reposiciones', '#22c55e'));
+      g.appendChild(tarjeta('Vendido a clientes', T.clientes + ' un.', ac.ventas + ' ventas', '#FCC631'));
+      g.appendChild(tarjeta('Consumo del equipo', T.equipo + ' un.', 'Gaby, Jaime, Juan Carlos', '#ffb454'));
+      g.appendChild(tarjeta('Debería haber', T.esperado + ' un.', 'hay ' + T.stock + ' en el sistema', '#f472b6')); w.appendChild(g);
+      var lw = el('div', 'rk-sk'); inv.items.forEach(function (x) { var f = el('div', 'rk-sk-f'); f.appendChild(el('b', '', x.nombre + (x.detalle && x.detalle.toLowerCase() !== String(x.nombre).toLowerCase() ? ' · ' + x.detalle : '')));
+        var eq = Object.keys(x.equipo || {}).map(function (q) { return q + ' ' + x.equipo[q]; }).join(', ');
+        var r = el('span', ''); r.textContent = (x.inicial === null ? '' : 'Inicio ' + x.inicial + ' · ') + 'entró ' + x.ingresos + ' · clientes ' + x.clientes + (x.equipoTotal ? ' · equipo ' + x.equipoTotal + ' (' + eq + ')' : '') + (x.contado === null ? '' : ' · contado ' + x.contado + (x.diferencia ? ' (' + (x.diferencia > 0 ? '+' : '') + x.diferencia + ')' : '')); f.appendChild(r);
+        var q = el('em', x.stock === 0 ? 'ag' : '', x.stock === 0 ? 'Agotado' : 'Quedan ' + x.stock); f.appendChild(q); lw.appendChild(f); }); w.appendChild(lw);
+      var pe = datos.inventario.pendiente; if (pe && (pe.clientes.n || pe.equipo.n)) w.appendChild(el('p', 'sub', 'Por pagar: clientes ' + pe.clientes.n + ' (' + clp(pe.clientes.total) + ') · equipo ' + pe.equipo.n + ' (' + clp(pe.equipo.total) + ').'));
     } else w.appendChild(el('p', 'sub', 'Sin productos con control de stock.'));
     w.appendChild(el('h4', 'rk-h', 'Ventas de ' + mesTxt(mes)));
     var m = el('div', 'rk-g');
