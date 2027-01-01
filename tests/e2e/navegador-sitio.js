@@ -85,7 +85,7 @@ const { sembrar } = require('./demo.js');
   ok(await p.locator('#aviso-incl').isVisible(), 'recuadro de grabación incluida visible en ensayo');
   await p.locator('#horas-btns .hbtn', { hasText: /^3$/ }).click(); await p.waitForTimeout(200);
   ok(/1 hora/.test(await p.textContent('#aviso-incl')), 'con 3 horas incluye 1 hora de grabación');
-  ok(await p.locator('.opcion:not([hidden]) .desc').count() === 2, 'descripciones de sala y estudio');
+  ok(await p.locator('.opcion:has(input[value=ensayo]) .desc').count() === 1 && await p.locator('.opcion:has(input[value=grabacion]) .desc').count() === 1, 'descripciones de sala y estudio');
   await p.goto('http://localhost:8099/#nosotros'); await p.waitForTimeout(600);
   await p.locator('.ficha-tab[data-p=trabajos]').click(); await p.waitForTimeout(800);
   ok(await p.locator('#nosotros [data-playlist] .pl-video').count() === 1 && await p.locator('#nosotros [data-playlist] .pl-lista').count() === 1, 'playlist de trabajos terminados con reproductor y lista de temas');

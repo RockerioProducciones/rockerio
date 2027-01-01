@@ -18,7 +18,7 @@ const { sembrar } = require('./demo.js');
   chk(await p.locator('#op-vivo').isVisible(), 'encendido: Reservar ofrece Rockerío en vivo');
   chk(/100\.000/.test(await p.locator('#p-vivo').innerText()), 'muestra la tarifa configurada ($100.000)');
   await p.locator('#op-vivo').click(); await p.waitForTimeout(600);
-  chk((await p.locator('#horas-btns .hbtn').count()) === 1 && /4/.test(await p.locator('#horas-btns').innerText()), 'una sola duración: el bloque fijo de 4 horas');
+  chk((await p.locator('#horas-btns .hbtn[aria-pressed=true]').innerText()) === '4' && (await p.locator('#horas-btns .hbtn:not([disabled])').count()) === 0, 'una sola duración: el bloque fijo de 4 horas (las demás quedan bloqueadas)');
   chk(/19:00 a 23:00|7:00 PM/.test(await p.locator('#aviso-incl').innerText()) || /19:00/.test(await p.locator('#aviso-incl').innerText()), 'explica el bloque 19:00 a 23:00');
   chk(await p.locator('#adicionales').isHidden(), 'sin arriendos ni video para el show');
   const dias = await p.locator('#cal .dia.libre, #cal button:not([disabled]), #cal [data-f]:not(.cerrado):not(.lleno)').count();

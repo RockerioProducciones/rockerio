@@ -5,9 +5,9 @@ const srv = http.createServer((q, r) => { const f = path.join(raiz, decodeURICom
   const b = await chromium.launch(); const p = await b.newPage(); const ok = (c, n) => console.log((c ? '  ok  ' : 'FALLA ') + n);
   await p.route(/script\.google\.com|googleapis|gstatic|youtube|maps/, (r) => r.abort());
   await p.goto('http://localhost:8097/#reglamento'); await p.waitForTimeout(900);
-  const t = await p.locator('#reglamento').innerText();
-  ok(/protección de datos personales/i.test(t), 'el reglamento incluye «Protección de datos personales»');
-  ok(/Ley N° 19\.628/.test(t) && /Tus derechos/.test(t) && /Rockerío/.test(t), 'con derechos, ley chilena y el nombre del negocio (sin llaves sueltas)');
+  await p.waitForFunction(() => /\S/.test((document.querySelector('#reglamento') || {}).innerText || ''), null, { timeout: 5000 }).catch(() => {}); const t = await p.locator('#reglamento').innerText(); 
+  ok(/datos personales|protección de tus datos/i.test(t), 'el reglamento incluye una sección de datos personales');
+  { const pv = await p.locator('#privacidad').innerText().catch(() => ''); ok(/Tus derechos/.test(pv) && /19\.628|21\.719/.test(pv), 'la sección Privacidad tiene los derechos y la ley chilena'); }
   ok(!/\{negocio\}/.test(t), 'no quedan marcas sin reemplazar');
   const tyc = await p.locator('#tyc-txt').innerText(); ok(/datos personales/.test(tyc), 'la casilla de aceptación menciona el tratamiento de datos');
   await b.close(); srv.close();

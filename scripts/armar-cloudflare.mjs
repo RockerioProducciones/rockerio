@@ -1,9 +1,11 @@
 /* Arma el sitio para Cloudflare en dist/: node scripts/armar-cloudflare.mjs
    - Copia solo lo que se publica (sin apps-script, pruebas, instalación, documentos ni capturas).
+   - Pone a cada estilo y script un ?v= con la huella de su contenido: si cambia, el navegador lo baja de nuevo.
    - Junta las hojas de estilo de la portada en una sola (css/todo.css), en el mismo orden, sin comentarios ni espacios de más.
    - No cambia textos, programas ni funcionamiento: el repositorio se sigue editando igual que siempre.
    Cloudflare lo corre en cada publicación (wrangler.jsonc) y comprime todo solo. */
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -42,8 +44,8 @@ for (const [, href] of enlaces) {
   css = css.replace(/@import[^;]+;/g, (m) => { imports += m + '\n'; return ''; });
   todo += '/* ' + href + ' */\n' + css + '\n';
 }
-const version = Math.max(0, ...enlaces.map((e) => Number((e[2] || '').slice(3)) || 0)) || Date.now();
 fs.writeFileSync(path.join(dist, 'css/todo.css'), imports + todo);
+const version = huella(path.join(dist, 'css/todo.css'));
 let primero = true;
 html = html.replace(/<link rel="stylesheet" href="css\/[a-z0-9-]+\.css(\?v=[0-9]+)?">\n?/g, (m) => {
   if (!enlaces.some(([e]) => e === m.trim())) return m;
@@ -51,6 +53,18 @@ html = html.replace(/<link rel="stylesheet" href="css\/[a-z0-9-]+\.css(\?v=[0-9]
   return '';
 });
 fs.writeFileSync(archivo, html);
+
+// Cada estilo y script lleva ?v= con la huella de su contenido: si cambia, el navegador lo baja de nuevo (si no, guarda la copia un día).
+function huella(f) { return crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 10); }
+const paginas = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? paginas(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+for (const pag of paginas(dist)) {
+  const antes = fs.readFileSync(pag, 'utf8');
+  const despues = antes.replace(/((?:href|src)=")((?:\.\.\/|\/)*(?:css|js)\/[A-Za-z0-9_.\/-]+\.(?:css|js))(?:\?v=\w+)?"/g, (m, a, ruta) => {
+    const f = [ruta.startsWith('/') ? path.join(dist, ruta) : path.join(path.dirname(pag), ruta), path.join(dist, ruta)].find((x) => x.startsWith(dist) && fs.existsSync(x));
+    return f ? `${a}${ruta}?v=${huella(f)}"` : m;
+  });
+  if (despues !== antes) fs.writeFileSync(pag, despues);
+}
 
 const kb = (f) => Math.round(fs.statSync(f).size / 1024);
 console.log(`dist listo: ${enlaces.length} hojas de estilo de la portada en css/todo.css (${kb(path.join(dist, 'css/todo.css'))} KB)`);

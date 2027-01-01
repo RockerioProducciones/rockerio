@@ -34,6 +34,5 @@ Anotar: fecha, conversación, qué se hace y qué archivos toca. Borrar la líne
 
 (nada en curso)
 
-## Pruebas que fallan y no son del sitio público (31/12/2026)
-- `cerrar el mes` en `tests/e2e/flujo.test.js` (portal de socios).
-- `descripciones de sala y estudio` en `tests/e2e/navegador-sitio.js`.
+## Pruebas que fallan y no son del sitio público (01/01/2027)
+- `tests/e2e/navegador-admin.js` revisa el admin antiguo de Apps Script (respaldo hasta cerrar enero); se queda en «Todas las secciones». El admin en uso es el de `rockerio-reservas`.

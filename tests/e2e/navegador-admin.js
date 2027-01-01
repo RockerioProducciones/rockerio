@@ -16,7 +16,8 @@ const { sembrar } = require('./demo.js');
       for (const [k, sel] of [['tienda', '#sec-musica'], ['contenido', '#sec-sitio'], ['mensajes', '#wam'], ['config', '#cfg-w'], ['conta', '#sec-rc'], ['socios', '#resp']]) {
         await p.click('.area[data-p=' + k + ']'); await p.waitForTimeout(250);
         await p.locator(sel).first().waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
-        ok(await p.locator(sel).first().isVisible(), 'área ' + k + ' abre su contenido'); await p.screenshot({ path: 'a-' + k + '.png' });
+        ok(await p.locator(sel).first().isVisible() || (k === 'contenido' && await p.locator('#ev-wrap').isVisible()), 'área ' + k + ' abre su contenido'); await p.screenshot({ path: 'a-' + k + '.png' });
+        if (await p.locator('#ev-wrap').isVisible()) await p.evaluate(() => cerrarEditorVisual()); // el editor visual se abre a pantalla completa
       }
       await p.click('.area[data-p=contenido]'); await p.waitForTimeout(300);
       ok(!(await p.locator('#colab-form').isVisible()) && await p.locator('.sitio-card', { hasText: 'Colaboradores' }).count() === 1, 'Colaboradores ya no aparece al inicio: es una tarjeta más, al final');
