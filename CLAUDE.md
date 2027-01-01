@@ -32,7 +32,7 @@ Este archivo ya no se publica en el sitio, pero el repositorio es público: no e
 ## Trabajo en curso
 Anotar: fecha, conversación, qué se hace y qué archivos toca. Borrar la línea al terminar.
 
-- 31/12/2026 · conversación «Reservas/admin» (Claude): auditoría de estabilidad y aspecto del sitio público; puede tocar `css/`, `js/` y `index.html` (solo arreglos de errores y estética).
+(nada en curso)
 
 ## Pruebas que fallan y no son del sitio público (31/12/2026)
 - `cerrar el mes` en `tests/e2e/flujo.test.js` (portal de socios).
