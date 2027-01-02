@@ -19,22 +19,22 @@
 
 <link rel="preload" href="assets/fuentes/oswald-700.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/fuentes/inter-400.woff" as="font" type="font/woff" crossorigin><link rel="preload" as="image" href="assets/sala-1.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/fotos/control-consola.webp" fetchpriority="high">
-<link rel="stylesheet" href="css/fuentes.css?v=202701020946">
-<link rel="stylesheet" href="css/styles.css?v=202701020946">
-<link rel="stylesheet" href="css/temas.css?v=202701020946">
-<link rel="stylesheet" href="css/movil.css?v=202701020946">
-<link rel="stylesheet" href="css/clasico.css?v=202701020946">
-<link rel="stylesheet" href="css/pulido.css?v=202701020946">
-<link rel="stylesheet" href="css/produccion.css?v=202701020946">
-<link rel="stylesheet" href="css/legible.css?v=202701020946">
+<link rel="stylesheet" href="css/fuentes.css?v=202701021327">
+<link rel="stylesheet" href="css/styles.css?v=202701021327">
+<link rel="stylesheet" href="css/temas.css?v=202701021327">
+<link rel="stylesheet" href="css/movil.css?v=202701021327">
+<link rel="stylesheet" href="css/clasico.css?v=202701021327">
+<link rel="stylesheet" href="css/pulido.css?v=202701021327">
+<link rel="stylesheet" href="css/produccion.css?v=202701021327">
+<link rel="stylesheet" href="css/legible.css?v=202701021327">
 <script>document.documentElement.classList.add("rd")</script>
 <script>try{var _p=localStorage.getItem("rk-portada");if(/^https:\/\/[^\s"'()\\]+$/.test(_p||""))document.documentElement.style.setProperty("--portada-url","url(\""+_p+"\")")}catch(e){}</script>
-<script src="js/tema.js?v=202701020946"></script><script src="js/teclado.js?v=202701020946" defer></script>
-<link rel="stylesheet" href="css/colaboradores.css?v=202701020946">
-<link rel="stylesheet" href="css/tipografia.css?v=202701020946">
-<link rel="stylesheet" href="css/estetica.css?v=202701020946"><link rel="stylesheet" href="css/portada.css?v=202701020946">
-<link rel="stylesheet" href="css/coherencia.css?v=202701020946"><link rel="stylesheet" href="css/rediseno.css?v=202701020946">
-<link rel="stylesheet" href="css/vida.css?v=202701020946"><script src="js/estetica.js?v=202701020946" defer></script>
+<script src="js/tema.js?v=202701021327"></script><script src="js/teclado.js?v=202701021327" defer></script>
+<link rel="stylesheet" href="css/colaboradores.css?v=202701021327">
+<link rel="stylesheet" href="css/tipografia.css?v=202701021327">
+<link rel="stylesheet" href="css/estetica.css?v=202701021327"><link rel="stylesheet" href="css/portada.css?v=202701021327">
+<link rel="stylesheet" href="css/coherencia.css?v=202701021327"><link rel="stylesheet" href="css/rediseno.css?v=202701021327">
+<link rel="stylesheet" href="css/vida.css?v=202701021327"><script src="js/estetica.js?v=202701021327" defer></script>
 </head>
 <body>
 <div id="aviso" class="aviso" hidden></div>
@@ -503,9 +503,17 @@
 .svi-tabs>input{position:absolute;opacity:0;pointer-events:none}
 .svi-tb{display:flex;gap:8px;margin:0 0 .8rem;flex-wrap:wrap}
 .svi-tb label{cursor:pointer;padding:.5rem 1rem;border:1px solid var(--borde);border-radius:99px;font:700 .9rem Oswald,sans-serif;letter-spacing:.05em;background:rgba(255,255,255,.03)}
-#svt1:checked~.svi-tb label[for=svt1],#svt2:checked~.svi-tb label[for=svt2]{background:var(--oro);color:#141413;border-color:var(--oro)}
-#svt1:focus-visible~.svi-tb label[for=svt1],#svt2:focus-visible~.svi-tb label[for=svt2]{outline:2px solid #fff;outline-offset:2px}
-#svt1:checked~.svi-p2,#svt2:checked~.svi-p1{display:none}
+#svt1:checked~.svi-tb label[for=svt1],#svt2:checked~.svi-tb label[for=svt2],#svt3:checked~.svi-tb label[for=svt3]{background:var(--oro);color:#141413;border-color:var(--oro)}
+#svt1:focus-visible~.svi-tb label[for=svt1],#svt2:focus-visible~.svi-tb label[for=svt2],#svt3:focus-visible~.svi-tb label[for=svt3]{outline:2px solid #fff;outline-offset:2px}
+#svt1:checked~.svi-p2,#svt1:checked~.svi-p3,#svt2:checked~.svi-p1,#svt2:checked~.svi-p3,#svt3:checked~.svi-p1,#svt3:checked~.svi-p2{display:none}
+.svi-pub{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.svi-pub a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--borde);transition:transform .2s,border-color .2s}
+.svi-pub a:hover,.svi-pub a:focus-visible{transform:translateY(-3px);border-color:var(--oro)}
+.svi-pub img{display:block;width:100%;height:auto;aspect-ratio:1}
+.svi-pub-n{margin:.6rem 0 0;font-size:.88rem;opacity:.85}
+.svi-req{max-width:72ch;line-height:1.5;margin:0 0 .9rem;padding:.6rem .85rem;border:1px solid var(--oro);border-radius:12px;background:rgba(252,198,49,.07)}
+@media(max-width:900px){.svi-pub{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.svi-pub li{scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.svi-pub a{transition:none}.svi-pub a:hover{transform:none}}
 .svi-c1{margin:.2rem 0 .4rem;font-size:.9rem;line-height:1.45}
 .svi-mod .svi-c1{margin-bottom:.2rem}
 .svi-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:p}
@@ -542,9 +550,10 @@
     <div><b>🧑‍💼 Profesionales</b><small>Presenta quién eres y qué haces, muestra tu portafolio y recibe consultas o reservas de horas.</small></div>
   </div>
   <p class="svi-res"><b>Todos los sitios traen:</b> tu dominio .cl, panel con clave para administrar desde el celular, respaldos en tu Google Drive y preparación para aparecer en Google. Elige abajo un sitio real o un modelo por rubro, y prueba las demos.</p>
+  <p class="svi-req"><b>Para empezar necesitas:</b> un Gmail de tu negocio y tu dominio .cl o .com (según corresponda). Si aún no los tienes, te guiamos para crearlos.</p>
   <div class="svi-tabs">
-    <input type="radio" name="svt" id="svt1" checked><input type="radio" name="svt" id="svt2">
-    <div class="svi-tb"><label for="svt1">🎸 Sitios reales</label><label for="svt2">🧰 Modelos por rubro</label></div>
+    <input type="radio" name="svt" id="svt1" checked><input type="radio" name="svt" id="svt2"><input type="radio" name="svt" id="svt3">
+    <div class="svi-tb"><label for="svt1">🎸 Sitios reales</label><label for="svt2">🧰 Modelos por rubro</label><label for="svt3">🖼️ Publicaciones</label></div>
     <div class="svi-p1 svi-sit">
       <article style="--ac:#FCC631">
         <img class="svi-shot" src="assets/webs/rockerio.webp" alt="" loading="lazy" width="800" height="600"><span class="svi-tag">🎙️ Reservas</span>
@@ -593,6 +602,10 @@
         <p class="svi-q">Bandas, solistas, productores.</p>
         <p class="svi-c1">Música, videos, shows, dossier, merch y avisos a fans. <b>Panel:</b> fechas, fotos y lista de fans.</p>
         <p class="svi-d"><a href="https://lugozy.cl" target="_blank" rel="noopener">Ver ejemplo real ›</a></p></article>
+    </div>
+    <div class="svi-p3">
+      <ul class="svi-pub"><li><a href="https://demo-carniceria.rockerio.workers.dev" target="_blank" rel="noopener"><img src="assets/webs/pub-tiendas.webp" alt="Tiendas con pedidos: tu negocio recibe pedidos por internet, desde $100.000. Abre la demo de carnicería" loading="lazy" width="720" height="720"></a></li><li><a href="https://demo-barberia.rockerio.workers.dev" target="_blank" rel="noopener"><img src="assets/webs/pub-agenda.webp" alt="Agenda de horas: tus clientes reservan hora solos, desde $100.000. Abre la demo de barbería" loading="lazy" width="720" height="720"></a></li><li><a href="https://demo-banqueteria.rockerio.workers.dev" target="_blank" rel="noopener"><img src="assets/webs/pub-pasteleria.webp" alt="Pastelería: tu cliente arma su torta y ve el precio, desde $100.000. Abre la demo de pastelería" loading="lazy" width="720" height="720"></a></li><li><a href="https://demo-sala-ensayo.rockerio.workers.dev" target="_blank" rel="noopener"><img src="assets/webs/pub-sala.webp" alt="Sala de ensayo: reservas de sala sin contestar mensajes, desde $100.000. Abre la demo de sala de ensayo" loading="lazy" width="720" height="720"></a></li><li><a href="https://lugozy.cl" target="_blank" rel="noopener"><img src="assets/webs/pub-bandas.webp" alt="Bandas: tu banda con sitio y entradas propias, desde $100.000. Abre el ejemplo real, lugozy.cl" loading="lazy" width="720" height="720"></a></li></ul>
+      <p class="svi-pub-n">Toca una para abrir su demo. Pago único, desde $100.000, sin mensualidades. Necesitas un Gmail de tu negocio y tu dominio .cl o .com.</p>
     </div>
   </div>
   <p class="svi-n">¿Tu rubro no está? Lo adaptamos desde el modelo más parecido.</p>
@@ -687,17 +700,17 @@
 <footer><p id="franja-dir" class="franja-dir" hidden><span>📍 <b id="dir2"></b></span><span id="sep2" hidden> · </span><a id="maps2" target="_blank" rel="noopener" hidden>VER MAPA</a></p><p class="pie-l"><img src="assets/marcas/calavera-160.webp" alt="ROCKERÍO Producciones" width="28" height="28" loading="lazy" decoding="async"> <span id="pie"></span> · <a href="#privacidad" data-vista="privacidad">Privacidad</a></p><a class="credito" href="#webs" data-vista="webs">Sitio desarrollado por <b>Rockerío Webs</b><i>¿Quieres uno para tu negocio o tu banda? Cotízalo aquí</i></a></footer>
 
 
-<script src="js/config.js?v=202701020946"></script><script src="js/sincro.js?v=202701020946"></script>
-<script src="js/reglas.js?v=202701020946"></script>
-<script src="js/app.js?v=202701020946"></script>
-<script src="js/planes.js?v=202701020946"></script>
-<script src="js/mezclador.js?v=202701020946"></script>
-<script src="js/contenido.js?v=202701020946"></script>
-<script src="js/colaboradores.js?v=202701020946"></script>
-<script src="js/fondo-webs.js?v=202701020946" defer></script>
-<script src="js/pasos.js?v=202701020946"></script>
-<script src="js/portada.js?v=202701020946" defer></script><script src="js/playlist.js?v=202701020946" defer></script><script src="js/concurso.js?v=202701020946" defer></script><script src="js/fondos.js?v=202701020946" defer></script><script src="js/efectos.js?v=202701020946" defer></script><script src="js/inicio.js?v=202701020946" defer></script><script src="js/vistas.js?v=202701020946"></script><script src="js/visitas.js?v=202701020946" defer></script>
-<script src="js/frescura.js?v=202701020946" defer></script>
-<script src="js/vida.js?v=202701020946" defer></script><script>try{if(/[?&]editor=1(&|$)/.test(location.search)&&window.parent!==window){var _e=document.createElement("script");_e.src="js/editor.js?v=202701020946";document.body.appendChild(_e)}}catch(e){}</script>
+<script src="js/config.js?v=202701021327"></script><script src="js/sincro.js?v=202701021327"></script>
+<script src="js/reglas.js?v=202701021327"></script>
+<script src="js/app.js?v=202701021327"></script>
+<script src="js/planes.js?v=202701021327"></script>
+<script src="js/mezclador.js?v=202701021327"></script>
+<script src="js/contenido.js?v=202701021327"></script>
+<script src="js/colaboradores.js?v=202701021327"></script>
+<script src="js/fondo-webs.js?v=202701021327" defer></script>
+<script src="js/pasos.js?v=202701021327"></script>
+<script src="js/portada.js?v=202701021327" defer></script><script src="js/playlist.js?v=202701021327" defer></script><script src="js/concurso.js?v=202701021327" defer></script><script src="js/fondos.js?v=202701021327" defer></script><script src="js/efectos.js?v=202701021327" defer></script><script src="js/inicio.js?v=202701021327" defer></script><script src="js/vistas.js?v=202701021327"></script><script src="js/visitas.js?v=202701021327" defer></script>
+<script src="js/frescura.js?v=202701021327" defer></script>
+<script src="js/vida.js?v=202701021327" defer></script><script>try{if(/[?&]editor=1(&|$)/.test(location.search)&&window.parent!==window){var _e=document.createElement("script");_e.src="js/editor.js?v=202701021327";document.body.appendChild(_e)}}catch(e){}</script>
 </body>
 </html>
