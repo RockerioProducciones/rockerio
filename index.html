@@ -19,22 +19,22 @@
 
 <link rel="preload" href="assets/fuentes/oswald-700.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/fuentes/inter-400.woff" as="font" type="font/woff" crossorigin><link rel="preload" as="image" href="assets/sala-1.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/fotos/control-consola.webp" fetchpriority="high">
-<link rel="stylesheet" href="css/fuentes.css?v=202701012146">
-<link rel="stylesheet" href="css/styles.css?v=202701012146">
-<link rel="stylesheet" href="css/temas.css?v=202701012146">
-<link rel="stylesheet" href="css/movil.css?v=202701012146">
-<link rel="stylesheet" href="css/clasico.css?v=202701012146">
-<link rel="stylesheet" href="css/pulido.css?v=202701012146">
-<link rel="stylesheet" href="css/produccion.css?v=202701012146">
-<link rel="stylesheet" href="css/legible.css?v=202701012146">
+<link rel="stylesheet" href="css/fuentes.css?v=202701020930">
+<link rel="stylesheet" href="css/styles.css?v=202701020930">
+<link rel="stylesheet" href="css/temas.css?v=202701020930">
+<link rel="stylesheet" href="css/movil.css?v=202701020930">
+<link rel="stylesheet" href="css/clasico.css?v=202701020930">
+<link rel="stylesheet" href="css/pulido.css?v=202701020930">
+<link rel="stylesheet" href="css/produccion.css?v=202701020930">
+<link rel="stylesheet" href="css/legible.css?v=202701020930">
 <script>document.documentElement.classList.add("rd")</script>
 <script>try{var _p=localStorage.getItem("rk-portada");if(/^https:\/\/[^\s"'()\\]+$/.test(_p||""))document.documentElement.style.setProperty("--portada-url","url(\""+_p+"\")")}catch(e){}</script>
-<script src="js/tema.js?v=202701012146"></script><script src="js/teclado.js?v=202701012146" defer></script>
-<link rel="stylesheet" href="css/colaboradores.css?v=202701012146">
-<link rel="stylesheet" href="css/tipografia.css?v=202701012146">
-<link rel="stylesheet" href="css/estetica.css?v=202701012146"><link rel="stylesheet" href="css/portada.css?v=202701012146">
-<link rel="stylesheet" href="css/coherencia.css?v=202701012146"><link rel="stylesheet" href="css/rediseno.css?v=202701012146">
-<link rel="stylesheet" href="css/vida.css?v=202701012146"><script src="js/estetica.js?v=202701012146" defer></script>
+<script src="js/tema.js?v=202701020930"></script><script src="js/teclado.js?v=202701020930" defer></script>
+<link rel="stylesheet" href="css/colaboradores.css?v=202701020930">
+<link rel="stylesheet" href="css/tipografia.css?v=202701020930">
+<link rel="stylesheet" href="css/estetica.css?v=202701020930"><link rel="stylesheet" href="css/portada.css?v=202701020930">
+<link rel="stylesheet" href="css/coherencia.css?v=202701020930"><link rel="stylesheet" href="css/rediseno.css?v=202701020930">
+<link rel="stylesheet" href="css/vida.css?v=202701020930"><script src="js/estetica.js?v=202701020930" defer></script>
 </head>
 <body>
 <div id="aviso" class="aviso" hidden></div>
@@ -490,6 +490,15 @@
 .svi-sit h4{margin:0 0 .25rem;font:700 1.05rem Oswald,sans-serif;letter-spacing:.04em}
 .svi-sit ul{margin:.4rem 0 .6rem;padding-left:1.1rem;line-height:1.45;font-size:.92rem}
 .svi-sit a.svi-ir{font-weight:700;text-decoration:none}
+.svi-l{margin:.55rem 0 .1rem;font:700 .78rem Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ac,var(--oro))}
+.svi-v2{margin:.5rem 0 .6rem;font-size:.9rem;line-height:1.45;padding:.5rem .65rem;border-left:3px solid var(--ac,var(--oro));background:rgba(255,255,255,.04);border-radius:0 8px 8px 0}
+.svi-mod{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:0 0 .8rem}
+.svi-mod article{border:1px solid color-mix(in srgb,var(--ac,#FCC631) 40%,#2a2622);border-top:3px solid var(--ac,#FCC631);border-radius:14px;padding:.9rem 1rem;background:#0b0a09}
+.svi-mod h4{margin:0 0 .2rem;font:700 1.08rem Oswald,sans-serif;letter-spacing:.04em}
+.svi-mod ul{margin:.2rem 0 .3rem;padding-left:1.1rem;line-height:1.45;font-size:.9rem}
+.svi-mod .svi-q{margin:.1rem 0 .3rem;font-size:.9rem;opacity:.9}
+.svi-d{margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
+.svi-d a{padding:.35rem .8rem;border:1px solid var(--ac);border-radius:99px;color:var(--ac);text-decoration:none;font-weight:700;font-size:.85rem;background:rgba(0,0,0,.35)}
 .svi-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:p}
 .svi-pasos li{counter-increment:p;border:1px solid var(--borde);border-radius:12px;padding:.7rem .85rem;font-size:.92rem;line-height:1.4;background:rgba(255,255,255,.03)}
 .svi-pasos li::before{content:counter(p);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--oro);color:#141413;font:700 .85rem Oswald,sans-serif;margin-right:.5rem}
@@ -523,45 +532,182 @@
     <div><b>🎸 Bandas y artistas</b><small>Música, videos, fotos, fechas de shows, tienda de merch, dossier de prensa y aviso a tus fans.</small></div>
     <div><b>🧑‍💼 Profesionales</b><small>Presenta quién eres y qué haces, muestra tu portafolio y recibe consultas o reservas de horas.</small></div>
   </div>
-  <h3>Tres ejemplos reales</h3>
+  <h3>Tres sitios reales funcionando</h3>
   <div class="svi-sit">
     <article style="--ac:#FCC631">
       <img class="svi-shot" src="assets/webs/rockerio.webp" alt="" loading="lazy" width="800" height="600"><span class="svi-tag">🎙️ Portal de reservas</span>
-      <h4>Plataforma de reservas · <span>rockerioproducciones.cl</span></h4>
+      <h4>Reservas y jornadas · <span>rockerioproducciones.cl</span></h4>
+      <p class="svi-q">Sala de ensayo y estudio de grabación. Es el sitio que estás viendo: todo lo que ves aquí, también puede ser tuyo.</p>
+      <p class="svi-l">Qué incluye</p>
       <ul>
-        <li>Los músicos eligen día y hora, y el sistema evita las reservas dobles.</li>
-        <li>Planes mensuales y abonos para confirmar cada reserva.</li>
-        <li>Panel de administración con agenda, clientes, tienda, stock y contabilidad.</li>
-        <li>Cada cliente puede ver y reagendar su propia reserva.</li>
+        <li>Reserva en línea con disponibilidad en tiempo real: sin reservas dobles.</li>
+        <li>Planes mensuales, abonos y precios por tipo de servicio.</li>
+        <li>«Mi reserva»: el cliente ve, reagenda o cancela dentro del plazo.</li>
+        <li>Reseñas, galería, ficha técnica y tienda integradas.</li>
       </ul>
+      <p class="svi-l">Tu panel</p>
+      <ul>
+        <li>Agenda del día, ficha única de cada reserva y clientes con su historial.</li>
+        <li>Tarifas especiales por cliente, tienda, stock e inventario.</li>
+        <li>Contabilidad con cierre de mes, y correo automático al terminar cada sesión.</li>
+      </ul>
+      <p class="svi-v2"><b>Ventajas:</b> tus clientes reservan solos, a cualquier hora; tú no llevas la agenda de memoria y tienes las cuentas claras.</p>
       <a class="svi-ir" href="#reservar">Ver cómo funciona: la reserva de esta página ›</a>
     </article>
     <article style="--ac:#e0a463">
       <img class="svi-shot" src="assets/webs/roger.webp" alt="" loading="lazy" width="800" height="600"><span class="svi-tag">🛒 Tienda online</span>
       <h4>Tienda en línea · <span>rogercarpinteria.cl</span></h4>
-      <p class="svi-q">Roger Carpintería fabrica muebles de pino para perros y gatos, con el nombre de la mascota tallado. Es nuestro sitio más reciente y de un rubro muy distinto a la música.</p>
+      <p class="svi-q">Roger Carpintería fabrica muebles de pino para perros y gatos, con el nombre de la mascota tallado. Un rubro muy distinto a la música.</p>
+      <p class="svi-l">Qué incluye</p>
       <ul>
-        <li><b>Tienda:</b> modelos con fotos y precios, y entrega a domicilio en Santiago.</li>
-        <li><b>Diseña tu mueble:</b> el cliente arma su pieza según el tamaño, la tela y el nombre de su mascota.</li>
-        <li><b>Mi pedido:</b> el cliente sigue el avance de su compra, con fotos del proceso.</li>
-        <li><b>Cotiza por WhatsApp</b> con el mensaje ya escrito, o envía el dibujo o la foto de una idea para que le den un precio.</li>
-        <li>El dueño administra pedidos, clientes, entregas y ventas desde su propio panel.</li>
+        <li>Tienda con página propia por modelo, fotos, precios y entrega a domicilio en Santiago.</li>
+        <li><b>Diseña tu mueble:</b> el cliente elige tamaño, tela y nombre de su mascota.</li>
+        <li><b>Mi pedido:</b> sigue el avance de su compra, con fotos del proceso.</li>
+        <li>Cotización por WhatsApp con el mensaje ya escrito, o enviando el dibujo de una idea.</li>
       </ul>
+      <p class="svi-l">Tu panel</p>
+      <ul>
+        <li>Pedidos con su estado, clientes, entregas y ventas.</li>
+        <li>Productos y fotos editables sin llamar a nadie.</li>
+      </ul>
+      <p class="svi-v2"><b>Ventajas:</b> vendes y cotizas mientras trabajas, el cliente ve cómo avanza su pedido y preguntas menos «¿cómo va lo mío?».</p>
       <a class="svi-ir" href="https://rogercarpinteria.cl" target="_blank" rel="noopener">Visitar rogercarpinteria.cl ›</a>
     </article>
     <article style="--ac:#b77cff">
       <img class="svi-shot" src="assets/webs/lugozy.webp" alt="" loading="lazy" width="800" height="600"><span class="svi-tag">🎸 Web de banda</span>
       <h4>Sitio de una banda · <span>lugozy.cl</span></h4>
-      <p class="svi-q">Lugozy es una banda chilena de hard rock. Su web junta la música, los videos y las fechas en un solo lugar, para que los fans la encuentren y los productores la contraten.</p>
+      <p class="svi-q">Lugozy es una banda chilena de hard rock. Su web junta música, videos y fechas en un solo lugar, para que los fans la encuentren y los productores la contraten.</p>
+      <p class="svi-l">Qué incluye</p>
       <ul>
-        <li><b>Música y videos:</b> el single nuevo y los shows completos, a un clic.</li>
-        <li><b>Galería:</b> más de 80 fotos de la banda en escena.</li>
-        <li><b>Próximos shows:</b> apenas se confirma una fecha, aparece en la web.</li>
-        <li><b>Avisos a fans:</b> dejan su WhatsApp o correo y se les avisa de shows y discos nuevos.</li>
-        <li><b>Dossier y contacto</b> para llevar a la banda a tu escenario.</li>
+        <li>Música y videos: el single nuevo y los shows completos, a un clic.</li>
+        <li>Galería con más de 80 fotos de la banda en escena.</li>
+        <li>Próximos shows, dossier y contacto para contratarla.</li>
+        <li>Fans que dejan su WhatsApp o correo para recibir avisos.</li>
       </ul>
+      <p class="svi-l">Tu panel</p>
+      <ul>
+        <li>Publicas una fecha y aparece en la web al tiro.</li>
+        <li>Ves quién quiere enterarse de tus shows y discos.</li>
+      </ul>
+      <p class="svi-v2"><b>Ventajas:</b> tu música y tus datos viven en tu propio sitio, no en una red social que cambia las reglas; un solo link para fans, prensa y productores.</p>
       <a class="svi-ir" href="https://lugozy.cl" target="_blank" rel="noopener">Visitar lugozy.cl ›</a>
     </article>
+  </div>
+  <h3>Modelos listos para tu rubro</h3>
+  <p class="svi-sub">Partimos de un modelo probado y lo dejamos con tu marca, tus fotos y tus precios. Todos traen sitio público, panel de administración con clave, respaldos y están preparados para aparecer en Google. Puedes probar cada demo y su panel.</p>
+  <div class="svi-mod">
+    <article style="--ac:#f5b800">
+      <h4>🛠️ Catálogo y pedidos</h4>
+      <p class="svi-q">Ferreterías, distribuidoras, carnicerías, restaurantes, carpinterías y tiendas.</p>
+      <p class="svi-l">Qué incluye</p>
+      <ul>
+        <li>Catálogo con buscador, filtros, opciones (medida, color, talla) y disponibilidad.</li>
+        <li>Carro y pedido: retiro o despacho por comuna, con costo y envío gratis desde un monto.</li>
+        <li>Código de pedido, aviso por WhatsApp y «Mi pedido» para seguirlo.</li>
+      </ul>
+      <p class="svi-l">Tu panel</p>
+      <ul>
+        <li>Pedidos por etapa, con nota interna, abonos y pedidos hechos a mano.</li>
+        <li>Productos, stock automático, clientes y ventas y gastos por mes.</li>
+      </ul>
+      <p class="svi-v2"><b>Ventajas:</b> recibes pedidos ordenados y completos, sin anotar nada a mano, y el stock se descuenta solo.</p>
+      <p class="svi-d"><a href="https://demo-ferreteria.rockerio.workers.dev" target="_blank" rel="noopener">Ferretería ›</a> <a href="https://demo-carniceria.rockerio.workers.dev" target="_blank" rel="noopener">Carnicería (por kilo) ›</a> <a href="https://demo-restaurante.rockerio.workers.dev" target="_blank" rel="noopener">Restaurante (carta) ›</a></p>
+    </article>
+    <article style="--ac:#4fc3a1">
+      <h4>💈 Agenda de servicios</h4>
+      <p class="svi-q">Barberías, peluquerías, estética, manicure, masajes y consultas.</p>
+      <p class="svi-l">Qué incluye</p>
+      <ul>
+        <li>Servicios por categoría con precio y duración.</li>
+        <li>Reserva en pasos: servicio, con quién, día y hora. Solo aparecen horas libres.</li>
+        <li>Confirmación automática o manual, con abono si lo quieres; agregar al calendario y «Mi reserva» para ver o cancelar dentro del plazo.</li>
+      </ul>
+      <p class="svi-l">Tu panel</p>
+      <ul>
+        <li>Agenda diaria por profesional, bloqueos (colación, vacaciones) y reservas a mano.</li>
+        <li>Estados (atendida, no asistió), reagendar, avisos por WhatsApp.</li>
+        <li>Clientes con historial, ventas por profesional y gastos.</li>
+      </ul>
+      <p class="svi-v2"><b>Ventajas:</b> nunca se topan dos citas, bajan las inasistencias y ves quién te rinde más.</p>
+      <p class="svi-d"><a href="https://demo-barberia.rockerio.workers.dev" target="_blank" rel="noopener">Barbería (confirma sola) ›</a> <a href="https://demo-estetica.rockerio.workers.dev" target="_blank" rel="noopener">Estética (con abono) ›</a></p>
+    </article>
+    <article style="--ac:#ff7ab0">
+      <h4>🎂 Pastelería y banquetería</h4>
+      <p class="svi-q">Tortas a pedido, repostería y banquetes para eventos.</p>
+      <p class="svi-l">Qué incluye</p>
+      <ul>
+        <li>Catálogo con página por producto y carro.</li>
+        <li><b>Torta en 3D:</b> el cliente la arma y ve el precio al instante.</li>
+        <li><b>Cotizador de banquetería</b> por evento y cantidad de personas.</li>
+        <li>Seguimiento del pedido con código.</li>
+      </ul>
+      <p class="svi-l">Tu panel</p>
+      <ul>
+        <li>Pedidos y cotizaciones, clientes, ventas e historial.</li>
+        <li>Productos, precios y textos editables por ti.</li>
+      </ul>
+      <p class="svi-v2"><b>Ventajas:</b> el cliente llega con la torta y el presupuesto claros, y tú dejas de cotizar lo mismo diez veces al día.</p>
+      <p class="svi-d"><a href="https://demo-banqueteria.rockerio.workers.dev" target="_blank" rel="noopener">Ver la demo ›</a></p>
+    </article>
+    <article style="--ac:#d94a4a">
+      <h4>🖋️ Estudio de tatuajes</h4>
+      <p class="svi-q">Estudios y tatuadores.</p>
+      <p class="svi-l">Qué incluye</p>
+      <ul>
+        <li><b>Cotiza tu tatuaje:</b> el cliente sube fotos de referencia desde la cámara o galería.</li>
+        <li>Galería por estilo, flash con precio y reserva directa, y página de cover up con antes y después.</li>
+        <li>Página de cada artista, cuidados, políticas y preguntas frecuentes, y «Mi cita».</li>
+      </ul>
+      <p class="svi-l">Tu panel</p>
+      <ul>
+        <li>Bandeja de cotizaciones: respondes con precio, duración, sesiones y abono.</li>
+        <li>Agenda que se refleja con tu Google Calendar, y piezas de varias sesiones.</li>
+        <li>Galería, flash, artistas, clientes, ventas y gastos.</li>
+      </ul>
+      <p class="svi-v2"><b>Ventajas:</b> llegan cotizaciones con referencias listas, no mensajes sueltos; la agenda queda en tu celular.</p>
+      <p class="svi-d"><a href="https://demo-estudio-tatuajes.rockerio.workers.dev" target="_blank" rel="noopener">Ver la demo ›</a></p>
+    </article>
+    <article style="--ac:#FCC631">
+      <h4>🎙️ Sala de ensayo y estudio</h4>
+      <p class="svi-q">Salas de ensayo y estudios de grabación: el modelo de este mismo sitio.</p>
+      <p class="svi-l">Qué incluye</p>
+      <ul>
+        <li>Reservas en línea de ensayo, grabación y en vivo, más planes.</li>
+        <li>Disponibilidad en tiempo real, ficha técnica, galería, tienda y reseñas.</li>
+        <li>«Mi reserva», portal de socios y agenda pública.</li>
+      </ul>
+      <p class="svi-l">Tu panel</p>
+      <ul>
+        <li>Reservas y jornadas, clientes, tienda y bebestibles, inventario.</li>
+        <li>Contabilidad, textos del sitio editables, ajustes y respaldos.</li>
+      </ul>
+      <p class="svi-v2"><b>Ventajas:</b> reservas sin doble agenda y una sala que se administra casi sola.</p>
+      <p class="svi-d"><a href="https://demo-sala-ensayo.rockerio.workers.dev" target="_blank" rel="noopener">Ver la demo ›</a></p>
+    </article>
+    <article style="--ac:#b77cff">
+      <h4>🎸 Banda o artista</h4>
+      <p class="svi-q">Bandas, solistas y productores.</p>
+      <p class="svi-l">Qué incluye</p>
+      <ul>
+        <li>Música, videos y canal de YouTube, canciones con letra y galería.</li>
+        <li>Próximos shows, dossier de prensa y contacto.</li>
+        <li>Tienda de merch y avisos a tus fans.</li>
+      </ul>
+      <p class="svi-l">Tu panel</p>
+      <ul>
+        <li>Fechas, fotos y contenido editables, y lista de fans que quieren enterarse.</li>
+      </ul>
+      <p class="svi-v2"><b>Ventajas:</b> un solo link para todo, con tu dominio y tus datos.</p>
+      <p class="svi-d"><a href="https://lugozy.cl" target="_blank" rel="noopener">Ver un ejemplo real ›</a></p>
+    </article>
+  </div>
+  <p class="svi-n">¿Tu rubro no está en la lista? Lo adaptamos desde el modelo más parecido; cuéntanos qué necesitas.</p>
+  <h3>Lo que tienen todos</h3>
+  <div class="svi-grid">
+    <div><b>Tu dominio .cl</b><small>El sitio es tuyo, con tu cuenta y tus datos. Tu único costo fijo es renovar el dominio cada año.</small></div>
+    <div><b>Rápido y listo para Google</b><small>Páginas livianas, pensadas para celular y preparadas para que te encuentren.</small></div>
+    <div><b>Panel con clave</b><small>Administras tú mismo, desde el celular o el computador, sin depender de nadie.</small></div>
+    <div><b>Respaldos automáticos</b><small>Copia de tus datos en tu propio Google Drive.</small></div>
   </div>
   <h3>Qué resuelve</h3>
   <div class="svi-grid">
@@ -654,17 +800,17 @@
 <footer><p id="franja-dir" class="franja-dir" hidden><span>📍 <b id="dir2"></b></span><span id="sep2" hidden> · </span><a id="maps2" target="_blank" rel="noopener" hidden>VER MAPA</a></p><p class="pie-l"><img src="assets/marcas/calavera-160.webp" alt="ROCKERÍO Producciones" width="28" height="28" loading="lazy" decoding="async"> <span id="pie"></span> · <a href="#privacidad" data-vista="privacidad">Privacidad</a></p><a class="credito" href="#webs" data-vista="webs">Sitio desarrollado por <b>Rockerío Webs</b><i>¿Quieres uno para tu negocio o tu banda? Cotízalo aquí</i></a></footer>
 
 
-<script src="js/config.js?v=202701012146"></script><script src="js/sincro.js?v=202701012146"></script>
-<script src="js/reglas.js?v=202701012146"></script>
-<script src="js/app.js?v=202701012146"></script>
-<script src="js/planes.js?v=202701012146"></script>
-<script src="js/mezclador.js?v=202701012146"></script>
-<script src="js/contenido.js?v=202701012146"></script>
-<script src="js/colaboradores.js?v=202701012146"></script>
-<script src="js/fondo-webs.js?v=202701012146" defer></script>
-<script src="js/pasos.js?v=202701012146"></script>
-<script src="js/portada.js?v=202701012146" defer></script><script src="js/playlist.js?v=202701012146" defer></script><script src="js/concurso.js?v=202701012146" defer></script><script src="js/fondos.js?v=202701012146" defer></script><script src="js/efectos.js?v=202701012146" defer></script><script src="js/inicio.js?v=202701012146" defer></script><script src="js/vistas.js?v=202701012146"></script><script src="js/visitas.js?v=202701012146" defer></script>
-<script src="js/frescura.js?v=202701012146" defer></script>
-<script src="js/vida.js?v=202701012146" defer></script><script>try{if(/[?&]editor=1(&|$)/.test(location.search)&&window.parent!==window){var _e=document.createElement("script");_e.src="js/editor.js?v=202701012146";document.body.appendChild(_e)}}catch(e){}</script>
+<script src="js/config.js?v=202701020930"></script><script src="js/sincro.js?v=202701020930"></script>
+<script src="js/reglas.js?v=202701020930"></script>
+<script src="js/app.js?v=202701020930"></script>
+<script src="js/planes.js?v=202701020930"></script>
+<script src="js/mezclador.js?v=202701020930"></script>
+<script src="js/contenido.js?v=202701020930"></script>
+<script src="js/colaboradores.js?v=202701020930"></script>
+<script src="js/fondo-webs.js?v=202701020930" defer></script>
+<script src="js/pasos.js?v=202701020930"></script>
+<script src="js/portada.js?v=202701020930" defer></script><script src="js/playlist.js?v=202701020930" defer></script><script src="js/concurso.js?v=202701020930" defer></script><script src="js/fondos.js?v=202701020930" defer></script><script src="js/efectos.js?v=202701020930" defer></script><script src="js/inicio.js?v=202701020930" defer></script><script src="js/vistas.js?v=202701020930"></script><script src="js/visitas.js?v=202701020930" defer></script>
+<script src="js/frescura.js?v=202701020930" defer></script>
+<script src="js/vida.js?v=202701020930" defer></script><script>try{if(/[?&]editor=1(&|$)/.test(location.search)&&window.parent!==window){var _e=document.createElement("script");_e.src="js/editor.js?v=202701020930";document.body.appendChild(_e)}}catch(e){}</script>
 </body>
 </html>
