@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de tu negocio · Rockerío Webs</title>
+<meta name="description" content="Cuéntanos de tu negocio para armar tu sitio. No se guarda nada en internet: la ficha queda en tu teléfono hasta que nos la envías.">
+<link rel="canonical" href="https://rockerioproducciones.cl/webs">
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:Oswald;font-weight:500;font-display:swap;src:url(/assets/fuentes/oswald-500.woff) format("woff")}
+@font-face{font-family:Oswald;font-weight:700;font-display:swap;src:url(/assets/fuentes/oswald-700.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/assets/fuentes/inter-400.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/assets/fuentes/inter-600.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(/assets/fuentes/inter-700.woff) format("woff")}
+:root{--bg:#141413;--bg2:#0e0e0d;--panel:#1d1c1b;--borde:#32302e;--oro:#FCC631;--rojo:#D81D23;--txt:#f3efe8;--mut:#b5afa6;--vidrio:rgba(16,14,12,.52);--vborde:rgba(255,255,255,.14)}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:radial-gradient(900px 420px at 50% -8%,rgba(252,198,49,.13),transparent 70%),radial-gradient(700px 500px at 100% 100%,rgba(216,29,35,.10),transparent 70%),var(--bg);background-attachment:fixed;color:var(--txt);font:17px/1.55 Inter,system-ui,sans-serif}
+header{padding:34px 20px 10px;text-align:center}
+header div,main{max-width:720px;margin:0 auto}
+.marca{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 20px}.marca img{width:56px;height:56px;object-fit:contain}.marca span{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:22px;color:var(--oro);line-height:1}.marca b{color:#fff}
+input[type=color]{height:50px;padding:5px;cursor:pointer}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:6px}
+h1{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0;color:#fff}
+h1::after{content:"";display:block;width:72px;height:3px;border-radius:3px;margin:.6rem auto 0;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+header p{margin:14px auto 0;color:var(--mut);max-width:54ch}
+main{padding:8px 16px 50px}
+fieldset{border:1px solid var(--vborde);background:var(--vidrio);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;margin:22px 0 0;padding:6px 18px 20px;box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+legend{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:19px;color:var(--oro);padding:0 8px;margin-left:-8px;float:left;width:100%;margin-top:14px}
+legend::after{content:"";display:block;width:48px;height:3px;border-radius:3px;margin-top:.45rem;background:linear-gradient(90deg,var(--oro),transparent)}
+legend+*{clear:both}
+.ayuda{color:var(--mut);font-size:15px;margin:10px 0}
+label{display:block;font-weight:600;margin:16px 0 6px}
+label small{font-weight:400;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;padding:12px 13px;border:1px solid var(--borde);border-radius:10px;background:var(--panel);color:var(--txt)}
+input::placeholder,textarea::placeholder{color:#7d786f}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--oro) 50%),linear-gradient(135deg,var(--oro) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--oro);outline-offset:2px;border-color:var(--oro)}
+textarea{min-height:92px;resize:vertical}
+.fila{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.si{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:14px 0}
+.si input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--oro)}
+.oculto{display:none!important}
+.rubro-info{border-left:3px solid var(--oro);background:rgba(252,198,49,.08);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:12px;font-size:15px}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+button,.btn{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:17px;border-radius:12px;padding:15px 22px;cursor:pointer;text-decoration:none;display:inline-block;flex:1 1 220px;transition:transform .15s,box-shadow .15s}
+.primario{background:var(--oro);color:#141413;border:0;box-shadow:0 8px 24px rgba(252,198,49,.25)}
+.secundario{background:transparent;color:var(--txt);border:1px solid var(--vborde)}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+#aviso{margin-top:14px;font-weight:600}
+#aviso.mal{color:#ff7a6e}
+.privado{font-size:14px;color:var(--mut);margin-top:26px}
+footer{font-size:14px;color:var(--mut);text-align:center;padding:10px 20px 34px}
+footer b{color:var(--oro);font-family:Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:hover{transform:none}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="marca"><img src="/webs/calavera.webp" alt="" width="173" height="240"><span>Rockerío <b>Webs</b></span></div>
+<h1>Ficha de tu negocio</h1>
+<p>Con esto armamos tu sitio. Llena lo que sepas; lo que falte lo vemos juntos. No se guarda nada en internet: la ficha queda contigo hasta que nos la envías.</p>
+</div></header>
+<main>
+<form id="f" novalidate>
+<fieldset><legend>Tu negocio</legend>
+<label for="rubro">¿Qué tipo de negocio es?</label>
+<select id="rubro" required><option value="">Elige uno</option></select>
+<div id="info" class="rubro-info oculto"></div>
+<label for="nombre">Nombre del negocio</label><input id="nombre" required autocomplete="organization">
+<div class="fila">
+<div><label for="ciudad">Comuna</label><input id="ciudad" required placeholder="Por ejemplo, Maipú"></div>
+<div><label for="direccion">Dirección <small>(si atiendes público)</small></label><input id="direccion" autocomplete="street-address"></div>
+</div>
+<label for="eslogan">Una frase que te describa <small>(opcional)</small></label><input id="eslogan" placeholder="Por ejemplo, el pan calentito del barrio">
+<label for="descripcion">¿Qué vendes y qué te hace distinto?</label><textarea id="descripcion"></textarea>
+</fieldset>
+
+<fieldset><legend>Contacto</legend>
+<div class="fila">
+<div><label for="whatsapp">WhatsApp del negocio</label><input id="whatsapp" required inputmode="tel" placeholder="9 1234 5678" autocomplete="tel"></div>
+<div><label for="correo">Gmail del negocio</label><input id="correo" type="email" inputmode="email" placeholder="tunegocio@gmail.com"></div>
+</div>
+<div class="fila">
+<div><label for="instagram">Instagram <small>(enlace)</small></label><input id="instagram" inputmode="url"></div>
+<div><label for="facebook">Facebook <small>(enlace)</small></label><input id="facebook" inputmode="url"></div>
+</div>
+<label for="dominio">Dominio <small>(si ya lo tienes, o el que te gustaría)</small></label><input id="dominio" placeholder="tunegocio.cl">
+</fieldset>
+
+<fieldset><legend>Horario</legend>
+<p class="ayuda">Escribe como 09:00-19:00. Si cierras a mediodía: 09:00-13:00, 15:00-19:00. Vacío si no abres.</p>
+<div class="fila">
+<div><label for="h1">Lunes a viernes</label><input id="h1"></div>
+<div><label for="h2">Sábado</label><input id="h2"></div>
+<div><label for="h3">Domingo</label><input id="h3"></div>
+</div>
+</fieldset>
+
+<fieldset id="s-catalogo" class="oculto"><legend>Productos y despacho</legend>
+<label for="categorias">Categorías de tus productos <small>(una por línea)</small></label><textarea id="categorias"></textarea>
+<p class="ayuda">La lista de productos con precios nos la mandas en Excel, o una foto de tu lista. La cargamos nosotros.</p>
+<label for="comunas">Comunas donde despachas y su valor <small>(una por línea: Maipú; 2000)</small></label><textarea id="comunas" placeholder="Maipú; 2000&#10;Cerrillos; 3000"></textarea>
+<div class="fila">
+<div><label for="minimo">Pedido mínimo para despacho</label><input id="minimo" inputmode="numeric" placeholder="$"></div>
+<div><label for="gratis">Despacho gratis desde <small>(opcional)</small></label><input id="gratis" inputmode="numeric" placeholder="$"></div>
+</div>
+<label for="plazo">¿Cuándo llega un pedido?</label><input id="plazo" placeholder="Por ejemplo, en el día si pides antes de las 15:00">
+<label class="si"><input type="checkbox" id="iva"> Emito boleta o factura con IVA</label>
+<label class="si oculto" id="l-alcohol"><input type="checkbox" id="alcohol"> Vendo alcohol (el sitio pedirá confirmar que son mayores de 18)</label>
+</fieldset>
+
+<fieldset id="s-agenda" class="oculto"><legend>Servicios y reservas</legend>
+<label for="categorias2">Tipos de servicio <small>(una por línea)</small></label><textarea id="categorias2"></textarea>
+<p class="ayuda">La lista de servicios con duración y precio nos la mandas aparte (Excel o foto).</p>
+<div class="fila">
+<div><label for="equipo">¿Cómo se llama tu equipo?</label><input id="equipo" placeholder="Barberos, Profesionales…"></div>
+<div><label for="abono">Abono para reservar <small>($, 0 si no pides)</small></label><input id="abono" inputmode="numeric"></div>
+<div><label for="cancelar">Horas mínimas para cancelar</label><input id="cancelar" inputmode="numeric" value="3"></div>
+</div>
+</fieldset>
+
+<fieldset id="s-pasteleria" class="oculto"><legend>Encargos</legend>
+<div class="fila">
+<div><label for="dias">Días de anticipación para un pedido</label><input id="dias" inputmode="numeric" value="3"></div>
+<div><label for="porc">Abono para reservar la fecha <small>(%)</small></label><input id="porc" inputmode="numeric" value="50"></div>
+</div>
+<p class="ayuda">Tus productos y precios nos los mandas en Excel o en una foto de tu lista.</p>
+</fieldset>
+
+<fieldset><legend>Tu estilo</legend>
+<p class="ayuda">Con esto te armamos varias propuestas de diseño para que elijas la que más te guste.</p>
+<label class="si"><input type="checkbox" id="con-marca"> Mi marca ya tiene colores</label>
+<div class="fila oculto" id="marca">
+<div><label for="c1">Color principal</label><input type="color" id="c1" value="#1f5f8b"></div>
+<div><label for="c2">Color de acento</label><input type="color" id="c2" value="#f2a516"></div>
+</div>
+<label for="modo">Fondo del sitio</label>
+<select id="modo"><option value="">Me da igual, muéstrenme opciones</option><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select>
+<label>¿Cómo quieres que se sienta?</label>
+<label class="si"><input type="radio" name="sensacion" value="sobrio y elegante"> Sobrio y elegante</label>
+<label class="si"><input type="radio" name="sensacion" value="cálido y de barrio"> Cálido y de barrio</label>
+<label class="si"><input type="radio" name="sensacion" value="moderno y fresco"> Moderno y fresco</label>
+<label class="si"><input type="radio" name="sensacion" value="con carácter, llamativo"> Con carácter, llamativo</label>
+<label for="refs">Sitios o cuentas de Instagram que te gustan <small>(opcional)</small></label><input id="refs">
+<label for="ventajas">¿Por qué te eligen tus clientes? <small>(de 2 a 4, una por línea)</small></label><textarea id="ventajas" placeholder="Despacho en el día&#10;Atención de la familia hace 20 años"></textarea>
+</fieldset>
+
+<fieldset><legend>Material</legend>
+<label for="drive">Carpeta de Google Drive con logo y fotos <small>(compartida con "cualquiera con el enlace")</small></label><input id="drive" inputmode="url" placeholder="https://drive.google.com/...">
+<label for="lista">Lista de productos o servicios con precios <small>(enlace a Excel o Google Sheets)</small></label><input id="lista" inputmode="url">
+<label for="gmail">Gmail con que entrarás a tu panel</label><input id="gmail" type="email" inputmode="email">
+<label class="si"><input type="checkbox" id="tiene-dominio"> Ya compré mi dominio (.cl o .com)</label>
+</fieldset>
+
+<fieldset><legend>Pagos</legend>
+<label class="si"><input type="checkbox" name="pago" value="Efectivo" checked> Efectivo</label>
+<label class="si"><input type="checkbox" name="pago" value="Transferencia" checked> Transferencia</label>
+<label class="si"><input type="checkbox" name="pago" value="Tarjeta"> Tarjeta (débito o crédito)</label>
+<p class="ayuda">No escribas aquí tu RUT ni tu cuenta: eso lo anotas tú mismo en tu panel.</p>
+</fieldset>
+
+<fieldset><legend>Para terminar</legend>
+<div id="preguntas"></div>
+<label for="google">¿Cómo te buscaría alguien en Google? <small>(dos o tres frases)</small></label><input id="google" placeholder="Por ejemplo, gas a domicilio en Maipú">
+<label for="notas">¿Algo más que debamos saber?</label><textarea id="notas"></textarea>
+</fieldset>
+
+<div class="botones">
+<button type="button" class="primario" id="b-wsp">Enviar por WhatsApp</button>
+<button type="button" class="secundario" id="b-json">Descargar ficha</button>
+</div>
+<p id="aviso" role="status" aria-live="polite"></p>
+<label for="salida" id="l-salida" class="oculto">Tu ficha (si no se copió sola, mantén presionado, copia y pégala en WhatsApp)</label><textarea id="salida" class="oculto" readonly style="min-height:180px;font-size:14px"></textarea>
+<p class="privado">Logo y fotos: mándalos por WhatsApp o compártenos una carpeta de Google Drive. Tus datos solo se usan para armar tu sitio.</p>
+</form>
+</main>
+<footer>Sitio desarrollado por <b>Rockerío Webs</b></footer>
+<script>
+const RUBROS = [{"id":"botilleria","nombre":"Botillería","plantilla":"catalogo","google":"LiquorStore","categorias":["Cervezas","Vinos","Destilados","Packs","Bebidas y hielo","Para picar"],"alcohol":["Cervezas","Vinos","Destilados","Packs"],"preguntas":["¿Tienes patente de alcoholes vigente?","¿Hasta qué hora vendes y despachas? (lo fija tu comuna)"]},{"id":"almacen","nombre":"Almacén o minimarket","plantilla":"catalogo","google":"GroceryStore","categorias":["Despensa","Lácteos y huevos","Bebidas","Aseo","Snacks","Congelados"],"alcohol":["Cervezas y vinos"],"preguntas":["¿Vendes alcohol? Si es así, ¿tienes patente?","¿Vendes productos a granel o por kilo?"]},{"id":"panaderia","nombre":"Panadería","plantilla":"catalogo","google":"Bakery","categorias":["Pan del día","Pan especial","Dulces","Tortas y kuchen","Empanadas","Café y bebidas"],"preguntas":["¿Qué pan vendes por kilo y cuál por unidad?","¿Tomas encargos con fecha (tortas, pan para eventos)? Si es mucho, conviene la plantilla de pastelería"]},{"id":"pasteleria","nombre":"Pastelería y banquetería","plantilla":"pasteleria","google":"Bakery","categorias":["Tortas","Dulces","Cóctel","Salados"],"preguntas":["¿Con cuántos días de anticipación tomas un encargo?","¿Cuánto abono pides para reservar la fecha?"]},{"id":"floreria","nombre":"Florería","plantilla":"pasteleria","google":"Florist","categorias":["Ramos","Arreglos","Plantas","Regalos","Eventos"],"preguntas":["¿Despachas el mismo día? ¿Hasta qué hora?","¿Puede el cliente escribir una tarjeta con mensaje?"]},{"id":"libreria","nombre":"Librería o papelería","plantilla":"catalogo","google":"BookStore","categorias":["Útiles escolares","Oficina","Libros","Arte y manualidades","Impresiones","Listas escolares"],"preguntas":["¿Armas listas escolares? ¿De qué colegios?","¿Haces impresiones o fotocopias?"]},{"id":"bazar","nombre":"Bazar, paquetería o mercería","plantilla":"catalogo","google":"Store","categorias":["Mercería","Regalos","Hogar","Juguetería","Cumpleaños","Temporada"],"preguntas":["¿Cuántos productos distintos tienes, más o menos?","¿Cambias productos según la temporada?"]},{"id":"agua","nombre":"Agua purificada a domicilio","plantilla":"catalogo","google":"Store","categorias":["Recargas","Bidones nuevos","Dispensadores","Packs"],"preguntas":["¿Qué tamaños de bidón tienes (20 L, 10 L, 6 L)?","¿Qué días y horario repartes en cada comuna?"]},{"id":"gas","nombre":"Gas a domicilio","plantilla":"catalogo","google":"Store","categorias":["Recarga de balón","Balón nuevo","Accesorios"],"preguntas":["¿Eres distribuidor autorizado? ¿De qué marca?","¿Aceptas vales o cupones de gas?"]},{"id":"ferreteria","nombre":"Ferretería","plantilla":"catalogo","google":"HardwareStore","categorias":["Herramientas","Electricidad","Gasfitería","Pinturas","Fijaciones","Jardín"],"preguntas":["¿Vendes por metro o por kilo algo (cables, clavos)?"]},{"id":"carniceria","nombre":"Carnicería","plantilla":"catalogo","google":"ButcherShop","categorias":["Vacuno","Cerdo","Pollo","Embutidos","Packs parrilleros","Para acompañar"],"preguntas":["¿Despachas con caja refrigerada?"]},{"id":"restaurante","nombre":"Restaurante o comida","plantilla":"catalogo","google":"Restaurant","categorias":["Sándwiches","Platos","Para compartir","Bebidas","Postres"],"preguntas":["¿En qué horario recibes pedidos?","¿Vendes alcohol? Si es así, ¿en qué categorías?"]},{"id":"pub","nombre":"Pub o bar","plantilla":"catalogo","google":"BarOrPub","categorias":["Schop y cervezas","Tragos","Sin alcohol","Para picar","Promociones"],"alcohol":["Schop y cervezas","Tragos","Promociones"],"preguntas":["¿Tienes patente de alcoholes vigente?","¿Tienes música en vivo o eventos para mostrar en el sitio?"]},{"id":"cafeteria","nombre":"Cafetería","plantilla":"catalogo","google":"CafeOrCoffeeShop","categorias":["Café","Té e infusiones","Dulces","Salados","Café en grano"],"preguntas":["¿Vendes café en grano o molido para llevar?"]},{"id":"mascotas","nombre":"Tienda de mascotas","plantilla":"catalogo","google":"PetStore","categorias":["Alimento perro","Alimento gato","Accesorios","Higiene","Juguetes","Camas y casas"],"preguntas":["¿Vendes alimento a granel por kilo?","¿Tienes peluquería canina? (se agrega una agenda)"]},{"id":"emprendedor","nombre":"Emprendimiento con productos (artesanía, cosmética, ropa)","plantilla":"catalogo","google":"Store","categorias":["Novedades","Más vendidos","Sets y regalos","Por encargo"],"preguntas":["¿Haces productos por encargo o personalizados?","¿Envías a regiones? ¿Con qué empresa?"]},{"id":"boutique","nombre":"Tienda de ropa o boutique","plantilla":"catalogo","google":"ClothingStore","categorias":["Mujer","Hombre","Niños","Accesorios","Ofertas"],"preguntas":["¿Cómo manejas las tallas y colores de cada prenda?","¿Aceptas cambios? ¿En cuántos días?"]},{"id":"barberia","nombre":"Barbería","plantilla":"agenda","google":"BarberShop","categorias":["Cortes","Barba","Combos","Color y tratamientos"],"preguntas":["¿Cuántos barberos atienden y qué días?"]},{"id":"estetica","nombre":"Peluquería, estética o uñas","plantilla":"agenda","google":"BeautySalon","categorias":["Cabello","Color","Uñas","Rostro","Cuerpo"],"preguntas":["¿Pides abono para reservar? ¿De cuánto?","¿Con cuánta anticipación se puede cancelar?"]},{"id":"taller-bicicletas","nombre":"Taller de bicicletas","plantilla":"agenda","google":"BicycleStore","categorias":["Mantención","Reparaciones","Armado","Revisión"],"preguntas":["¿Cuánto demora cada servicio?","¿Vendes repuestos? (se puede sumar un catálogo)"]},{"id":"taller-mecanico","nombre":"Taller mecánico","plantilla":"agenda","google":"AutoRepair","categorias":["Mantención","Frenos","Diagnóstico","Neumáticos","Electricidad"],"preguntas":["¿Qué marcas o tipos de vehículo atiendes?","¿Cuántos autos puedes atender a la vez?"]},{"id":"consulta","nombre":"Consulta (psicología, kinesiología, nutrición)","plantilla":"agenda","google":"MedicalBusiness","categorias":["Primera consulta","Control","Online","Domicilio"],"preguntas":["¿Atiendes online, presencial o a domicilio?","¿Emites boleta de honorarios o reembolso con isapre?"]},{"id":"clases","nombre":"Clases y profesores particulares","plantilla":"agenda","google":"EducationalOrganization","categorias":["Clase individual","Clase grupal","Online","Packs de clases"],"preguntas":["¿Qué enseñas y a qué edades?","¿Vendes packs de clases?"]},{"id":"tatuajes","nombre":"Estudio de tatuajes","plantilla":"tatuajes","google":"TattooParlor","categorias":["Tradicional","Fineline","Realismo","Cover up","Flash"],"preguntas":["¿Cuántos artistas trabajan y qué estilos hacen?","¿Haces cover up?"]},{"id":"sala-ensayo","nombre":"Sala de ensayo o estudio de grabación","plantilla":"sala","google":"RecordingStudio","categorias":["Ensayo","Grabación","Planes mensuales"],"preguntas":["¿Cuántas salas tienes y qué equipos?","¿Ofreces grabación y mezcla?"]},{"id":"banda","nombre":"Banda o músico","plantilla":"a-medida","google":"MusicGroup","categorias":["Música","Shows","Videos","Tienda"],"preguntas":["Enlaces de Spotify, YouTube, Bandcamp e Instagram","¿Vendes entradas o merch?"]},{"id":"artista","nombre":"Artista, ilustrador o fotógrafo","plantilla":"ilustrador","google":"Person","categorias":["Portafolio","Encargos","Tienda","Exposiciones"],"preguntas":["¿Vendes obras, láminas o encargos?","Enlace a tu portafolio o Instagram"]}];
+const WSP = "";
+const $ = (id) => document.getElementById(id), v = (id) => $(id).value.trim();
+const sel = $('rubro');
+for (const r of RUBROS) sel.add(new Option(r.nombre, r.id));
+sel.add(new Option('Otro (lo cuento en las notas)', 'otro'));
+const rub = () => RUBROS.find((r) => r.id === sel.value);
+sel.addEventListener('change', () => {
+  const r = rub(), p = r ? r.plantilla : '';
+  for (const k of ['catalogo', 'agenda', 'pasteleria']) $('s-' + k).classList.toggle('oculto', p !== k);
+  $('info').classList.toggle('oculto', !r);
+  if (r) $('info').textContent = r.plantilla === 'a-medida' ? 'Este sitio lo armamos a medida. Cuéntanos todo en las notas.' : 'Tu sitio trae: ' + ({ catalogo: 'catálogo con carro, pedidos por WhatsApp, despacho por comuna y panel para ver tus ventas.', agenda: 'reservas con hora, tu equipo, recordatorios y panel con tu agenda.', pasteleria: 'catálogo, encargos con fecha y abono, cotizador y panel.', tatuajes: 'galería, flash, cotización y agenda.', sala: 'reservas de sala y grabación, planes y panel.', ilustrador: 'portafolio, láminas y encargos.' })[r.plantilla];
+  if (r && p === 'catalogo') $('categorias').value = r.categorias.join('\n');
+  if (r && p === 'agenda') $('categorias2').value = r.categorias.join('\n');
+  $('l-alcohol').classList.toggle('oculto', !(r && r.alcohol)); $('alcohol').checked = !!(r && r.alcohol);
+  $('preguntas').innerHTML = '';
+  (r ? r.preguntas : []).forEach((q, i) => { const l = document.createElement('label'); l.htmlFor = 'q' + i; l.textContent = q; const t = document.createElement('input'); t.id = 'q' + i; t.dataset.q = q; $('preguntas').append(l, t); });
+});
+const num = (id) => Number(v(id).replace(/\D/g, '')) || 0, lineas = (id) => v(id).split('\n').map((x) => x.trim()).filter(Boolean);
+const tramos = (id) => { const t = v(id).split(/[,y]+/).map((x) => x.replace(/\s|hrs?|h/gi, '').replace(/a/i, '-')).filter((x) => /^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(x)).map((x) => x.replace(/^(\d):/, '0$1:').replace(/-(\d):/, '-0$1:')); return t.length > 1 ? t : t[0]; };
+function ficha() {
+  const r = rub(), p = r ? r.plantilla : '', F = { nombre: v('nombre'), rubro: r ? r.nombre.split(/[,(]/)[0].trim().toLowerCase() : 'otro', ciudad: v('ciudad'), direccion: v('direccion'), whatsapp: v('whatsapp'), correo: v('correo'), redes: { instagram: v('instagram'), facebook: v('facebook') }, eslogan: v('eslogan'), descripcion: v('descripcion') };
+  const h = {}; [['h1', 'lun-vie'], ['h2', 'sab'], ['h3', 'dom']].forEach(([i, k]) => { const t = tramos(i); if (t) h[k] = t; }); F.horario = h;
+  F.pagos = [...document.querySelectorAll('[name=pago]:checked')].map((x) => x.value);
+  F.google = { titulo: v('google'), tipo: r ? r.google : 'Store' };
+  F.dominio = v('dominio').replace(/^https?:\/\//, '').replace(/\/.*$/, ''); F.gmail_dueno = v('gmail') || v('correo');
+  const vt = lineas('ventajas'); if (vt.length) F.ventajas = vt.slice(0, 4);
+  const se = document.querySelector('[name=sensacion]:checked'); F.estilo = { marca: $('con-marca').checked ? $('c1').value + ',' + $('c2').value : '', modo: v('modo'), sensacion: se ? se.value : '', referencias: v('refs') };
+  if (p === 'catalogo') { F.categorias = lineas('categorias'); F.iconos = {}; const c = {}; lineas('comunas').forEach((l) => { const [n, x] = l.split(/[;:=\t]|\s\$/); if (n && n.trim()) c[n.trim()] = Number(String(x || '').replace(/\D/g, '')) || 0; }); F.despacho = { comunas: c, gratisDesde: num('gratis'), minimo: num('minimo'), texto: v('plazo') }; F.iva = $('iva').checked; F.vende_alcohol = $('alcohol').checked ? (r.alcohol || true) : false; }
+  if (p === 'agenda') { F.categorias = lineas('categorias2'); F.nombre_equipo = v('equipo') || 'Equipo'; F.agenda = { abono: num('abono'), confirmacion: 'automatica', cancelarHoras: num('cancelar') || 3 }; }
+  if (p === 'pasteleria') { F.anticipacion = { pedidos: num('dias') || 3 }; F.abono = { porcentaje: num('porc'), dias: 2 }; }
+  const n = [...document.querySelectorAll('[data-q]')].filter((x) => x.value.trim()).map((x) => x.dataset.q + ' ' + x.value.trim());
+  if (v('drive')) n.push('Logo y fotos: ' + v('drive')); if (v('lista')) n.push('Lista de precios: ' + v('lista')); n.push($('tiene-dominio').checked ? 'Ya tiene dominio' : 'Dominio: por comprar'); if (v('notas')) n.push(v('notas')); n.unshift('Rubro: ' + sel.value + ' · plantilla: ' + (p || 'a medida')); F.notas = n;
+  return F;
+}
+function revisa() {
+  const f = [];
+  if (!sel.value) f.push('el tipo de negocio'); if (!v('nombre')) f.push('el nombre'); if (!v('ciudad')) f.push('la comuna');
+  const w = v('whatsapp').replace(/\D/g, ''); if (!/^(56)?9\d{8}$/.test(w)) f.push('un WhatsApp de 9 dígitos');
+  for (const k of ['correo', 'gmail']) if (v(k) && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v(k))) f.push('un correo válido');
+  const todo = JSON.stringify(ficha()); if (/\b\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b/.test(todo)) f.push('quitar el RUT (ese lo anotas tú en tu panel)');
+  $('aviso').className = f.length ? 'mal' : ''; $('aviso').textContent = f.length ? 'Falta ' + f.join(', ') + '.' : '';
+  return !f.length;
+}
+function texto(F) {
+  const h = Object.entries(F.horario).map(([k, t]) => k + ' ' + [].concat(t).join(' y ')).join('; ');
+  return ['Hola, soy ' + F.nombre + ' (' + F.rubro + ', ' + F.ciudad + '). Esta es mi ficha para el sitio:', F.descripcion, 'WhatsApp: ' + F.whatsapp + (F.correo ? ' · Correo: ' + F.correo : ''), h && 'Horario: ' + h, F.categorias && 'Categorías: ' + F.categorias.join(', '), F.despacho && Object.keys(F.despacho.comunas).length && 'Despacho: ' + Object.entries(F.despacho.comunas).map(([c, x]) => c + ' $' + x.toLocaleString('es-CL')).join(', '), 'Pagos: ' + F.pagos.join(', '), F.dominio && 'Dominio: ' + F.dominio, ...F.notas, '', 'Ficha: ' + JSON.stringify(F)].filter((x) => x !== undefined && x !== false && x !== null).join('\n');
+}
+const muestra = (t) => { $('salida').value = t; $('salida').classList.remove('oculto'); $('l-salida').classList.remove('oculto'); };
+let bajar = null; if (window.claude && claude.use) claude.use('downloads').then((d) => { bajar = d; }).catch(() => {});
+$('con-marca').addEventListener('change', (e) => $('marca').classList.toggle('oculto', !e.target.checked));
+$('b-json').addEventListener('click', async () => {
+  if (!revisa()) return; const F = ficha(), datos = JSON.stringify(F, null, 2), nombre = 'ficha-' + F.nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.json';
+  try { if (bajar) await bajar.save({ filename: nombre, data: datos }); else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([datos], { type: 'application/json' })); a.download = nombre; a.click(); } $('aviso').textContent = 'Listo: la ficha quedó en tus descargas.'; }
+  catch { $('aviso').textContent = 'No se pudo descargar: copia la ficha de abajo.'; muestra(datos); }
+});
+$('b-wsp').addEventListener('click', async () => {
+  if (!revisa()) return; const t = texto(ficha());
+  if (WSP) { location.href = 'https://wa.me/' + WSP + '?text=' + encodeURIComponent(t); return; }
+  muestra(t); try { await navigator.clipboard.writeText(t); $('aviso').textContent = 'Copiado. Pégalo en el chat de WhatsApp con Rockerío Webs.'; } catch { $('aviso').textContent = 'Copia el mensaje de abajo y pégalo en WhatsApp.'; }
+});
+</script>
+</body>
+</html>
